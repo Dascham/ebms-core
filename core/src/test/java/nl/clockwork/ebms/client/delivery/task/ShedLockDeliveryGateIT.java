@@ -187,7 +187,7 @@ public class ShedLockDeliveryGateIT
 		jdbcTemplate.update(
 				"insert into shedlock (name, lock_until, locked_at, locked_by) values (?, ?, ?, ?)",
 				LOCK_NAME,
-				java.sql.Timestamp.from(Instant.now().plusSeconds(3)),
+				java.sql.Timestamp.from(Instant.now().plusSeconds(3_600)),
 				java.sql.Timestamp.from(Instant.now()),
 				"dead-node");
 
@@ -204,10 +204,11 @@ public class ShedLockDeliveryGateIT
 		start(executorB);
 
 		Thread.sleep(1_500);
-		int pollsBeforeExpire = pollsB.get();
-		// a single startup-boundary poll (winning the lock before the simulated lease row is observed)
-		// is tolerated; repeated polling means the lease is not blocking
-		assertTrue(pollsBeforeExpire <= 1, "node B polled %d times while the (simulated) live lease stands".formatted(pollsBeforeExpire));
+		// the lease row exists before B starts and cannot expire by itself during the test, so B must never get in
+		assertEquals(0, pollsB.get(), "node B must not poll while the (simulated) live lease stands");
+		assertTrue(dispatchesB.isEmpty(), "node B must not dispatch while the (simulated) live lease stands");
+		// expire the lease explicitly rather than depending on a wall-clock window
+		jdbcTemplate.update("update shedlock set lock_until = ? where name = ?", java.sql.Timestamp.from(Instant.now().minusSeconds(60)), LOCK_NAME);
 		long deadline = System.currentTimeMillis() + 10_000;
 		while (dispatchesB.isEmpty() && System.currentTimeMillis() < deadline)
 			Thread.sleep(50);

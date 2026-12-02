@@ -15,7 +15,7 @@
 - Lease semantics: `lockAtMostForMillis` (default 300s) must be > `taskAwaitTimeoutMillis` (default 60s), enforced in the constructor; the lease is renewed with `SimpleLock.extend()` before each awaited future; on lost lease the worker cancels remaining futures and never calls `unlock()` (JDBC unlock has no owner check).
 - `shedlock` table: columns `name/lock_until/locked_at/locked_by`; create scripts under `plugin/db/*/` and Flyway migrations.
 - Two-node behavioural tests: `ShedLockDeliveryGateIT` (H2, real JdbcLockProvider); unit-level: `DAODeliveryTaskExecutorTest` with `TestableSimpleLock`.
-- FLAKY (CI, observed 2026-10): `ShedLockDeliveryGateIT.liveLeaseBlocksTheOtherNodeUntilItExpires` can fail under parallel `-T 1C` load — node B polls a few extra times within the 1.5s startup window (assertion tolerates <=1), e.g. "node B polled 1445 times..." on GitHub runners while passing 10/10 serial local runs and on commits without dependency changes; treat a lone failure of this test as a flake and rerun, do not bisect dependency bumps for it.
+- Lease timing tests: don't rely on a wall-clock window (setup plus sleep can overshoot a short lease under load); insert a long lease and expire it with an explicit `update shedlock set lock_until`.
 
 ## Naming
 
