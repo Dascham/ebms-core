@@ -42,6 +42,7 @@ import nl.clockwork.ebms.common.model.EbMSMessage;
 import nl.clockwork.ebms.common.model.EbMSMessageError;
 import nl.clockwork.ebms.common.model.EbMSMessageResponse;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.common.util.EbMSValidationException;
 import nl.clockwork.ebms.common.util.LoggingUtils;
 import nl.clockwork.ebms.common.util.LoggingUtils.Status;
@@ -65,6 +66,8 @@ public class EbMSMessageProcessor
 	@NonNull
 	EbMSDAO ebMSDAO;
 	@NonNull
+	UnitOfWork unitOfWork;
+	@NonNull
 	CPAManager cpaManager;
 	@NonNull
 	EbMSMessageValidator messageValidator;
@@ -81,6 +84,7 @@ public class EbMSMessageProcessor
 	public EbMSMessageProcessor(
 			@NonNull MessageEventListener messageEventListener,
 			@NonNull EbMSDAO ebMSDAO,
+			@NonNull UnitOfWork unitOfWork,
 			@NonNull CPAManager cpaManager,
 			@NonNull EbMSMessageValidator messageValidator,
 			@NonNull DuplicateMessageHandler duplicateMessageHandler,
@@ -91,6 +95,7 @@ public class EbMSMessageProcessor
 		super();
 		this.messageEventListener = messageEventListener;
 		this.ebMSDAO = ebMSDAO;
+		this.unitOfWork = unitOfWork;
 		this.cpaManager = cpaManager;
 		this.messageValidator = messageValidator;
 		this.duplicateMessageHandler = duplicateMessageHandler;
@@ -252,7 +257,7 @@ public class EbMSMessageProcessor
 			ebMSDAO.insertMessage(timestamp, null, messageDocument.getMessage(), message, message.getAttachments(), EbMSMessageStatus.RECEIVED);
 			messageEventListener.onMessageReceived(message.getMessageHeader().getMessageData().getMessageId());
 		};
-		ebMSDAO.executeTransaction(storeMessage);
+		unitOfWork.execute(storeMessage);
 	}
 
 	private void processMessage(final EbMSMessage message)
@@ -267,7 +272,7 @@ public class EbMSMessageProcessor
 					ebMSDAO.deleteAttachments(messageHeader.getMessageData().getMessageId());
 			}
 		};
-		ebMSDAO.executeTransaction(updateMessage);
+		unitOfWork.execute(updateMessage);
 	}
 
 	private EbMSMessage getRequestMessage(EbMSMessageResponse messageResponse) throws EbMSProcessingException

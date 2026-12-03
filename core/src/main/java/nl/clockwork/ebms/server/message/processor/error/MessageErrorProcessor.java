@@ -43,6 +43,7 @@ import nl.clockwork.ebms.common.model.EbMSMessage;
 import nl.clockwork.ebms.common.model.EbMSMessageError;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 import nl.clockwork.ebms.common.security.EbMSSignatureGenerator;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.common.util.DOMUtils;
 import nl.clockwork.ebms.common.util.EbMSValidationException;
 import nl.clockwork.ebms.common.util.ValidationException;
@@ -60,6 +61,8 @@ public class MessageErrorProcessor
 {
 	@NonNull
 	EbMSDAO ebMSDAO;
+	@NonNull
+	UnitOfWork unitOfWork;
 	@NonNull
 	CPAManager cpaManager;
 	@NonNull
@@ -111,7 +114,7 @@ public class MessageErrorProcessor
 			if (receiveDeliveryChannel != null)
 				storeDeliveryTask(messageHeader.getCPAId(), sendDeliveryChannel, receiveDeliveryChannel, messageError, isSyncReply);
 		};
-		ebMSDAO.executeTransaction(storeMessage);
+		unitOfWork.execute(storeMessage);
 		if (!isSyncReply && receiveDeliveryChannel == null)
 			throw new ValidationException(DOMUtils.toString(result.getMessage()));
 		return result;
@@ -199,6 +202,6 @@ public class MessageErrorProcessor
 					ebMSDAO.deleteAttachments(responseMessageHeader.getMessageData().getRefToMessageId());
 			}
 		};
-		ebMSDAO.executeTransaction(insertMessage);
+		unitOfWork.execute(insertMessage);
 	}
 }

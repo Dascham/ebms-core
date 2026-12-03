@@ -23,8 +23,6 @@ import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 
 public interface EbMSDAO
 {
-	void executeTransaction(Runnable runnable);
-
 	Optional<EbMSMessageProperties> getEbMSMessageProperties(String messageId);
 
 	Optional<EbMSDocument> getEbMSDocumentIfUnsent(String messageId);

@@ -28,8 +28,6 @@ import org.w3c.dom.Document;
 
 public interface EbMSDAO
 {
-	void executeTransaction(Runnable runnable);
-
 	boolean existsMessage(String messageId);
 
 	boolean existsIdenticalMessage(EbMSBaseMessage message);

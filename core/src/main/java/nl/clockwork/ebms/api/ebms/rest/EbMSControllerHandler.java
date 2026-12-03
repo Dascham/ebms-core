@@ -61,6 +61,7 @@ import nl.clockwork.ebms.common.model.EbMSStatusResponse;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 import nl.clockwork.ebms.common.security.EbMSSignatureGenerator;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.common.util.LoggingUtils;
 import nl.clockwork.ebms.common.util.LoggingUtils.Status;
 import nl.clockwork.ebms.common.util.StreamUtils;
@@ -78,6 +79,8 @@ public class EbMSControllerHandler
 	DeliveryManager deliveryManager;
 	@NonNull
 	EbMSDAO ebMSDAO;
+	@NonNull
+	UnitOfWork unitOfWork;
 	@NonNull
 	MessageEventDAO messageEventDAO;
 	@NonNull
@@ -225,7 +228,7 @@ public class EbMSControllerHandler
 			if (ebMSDAO.updateMessage(messageId, EbMSMessageStatus.RECEIVED, EbMSMessageStatus.PROCESSED) > 0 && deleteEbMSAttachmentsOnMessageProcessed)
 				ebMSDAO.deleteAttachments(messageId);
 		};
-		ebMSDAO.executeTransaction(runnable);
+		unitOfWork.execute(runnable);
 		log.info("Processed message {}", messageId);
 	}
 
@@ -283,7 +286,7 @@ public class EbMSControllerHandler
 			messageEventDAO.processEbMSMessageEvent(messageId);
 			processMessage(messageId);
 		};
-		ebMSDAO.executeTransaction(processMessage);
+		unitOfWork.execute(processMessage);
 	}
 
 	private void resetMessage(@NonNull MessageRequestProperties messageRequestProperties)
@@ -348,7 +351,7 @@ public class EbMSControllerHandler
 								messageHeader.getMessageData().getTimestamp(),
 								confidential));
 			};
-			ebMSDAO.executeTransaction(runnable);
+			unitOfWork.execute(runnable);
 		}
 		catch (IllegalStateException | TransformerFactoryConfigurationError e)
 		{

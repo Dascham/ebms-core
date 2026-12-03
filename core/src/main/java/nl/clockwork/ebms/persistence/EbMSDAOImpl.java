@@ -58,7 +58,6 @@ import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.jdbc.core.BatchPreparedStatementSetter;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.transaction.support.TransactionTemplate;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -143,8 +142,6 @@ class EbMSDAOImpl implements EbMSDAO, nl.clockwork.ebms.api.ebms.dao.EbMSDAO, nl
 	}
 
 	@NonNull
-	TransactionTemplate transactionTemplate;
-	@NonNull
 	JdbcTemplate jdbcTemplate;
 	@NonNull
 	RowMapper<EbMSAttachment> ebMSAttachmentRowMapper = (rs, rowNum) ->
@@ -185,12 +182,6 @@ class EbMSDAOImpl implements EbMSDAO, nl.clockwork.ebms.api.ebms.dao.EbMSDAO, nl
 			throw new DataRetrievalFailureException("", e);
 		}
 	};
-
-	@Override
-	public void executeTransaction(final Runnable runnable)
-	{
-		transactionTemplate.executeWithoutResult(t -> runnable.run());
-	}
 
 	@Override
 	public boolean existsMessage(String messageId)

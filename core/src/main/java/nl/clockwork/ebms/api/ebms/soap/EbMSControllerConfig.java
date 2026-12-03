@@ -27,6 +27,7 @@ import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.event.MessageEventDAO;
 import nl.clockwork.ebms.common.message.EbMSMessageFactory;
 import nl.clockwork.ebms.common.security.EbMSSignatureGenerator;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -66,6 +67,7 @@ public class EbMSControllerConfig
 	public EbMSControllerHandler ebMSControllerHandler(
 			DeliveryManager deliveryManager,
 			EbMSDAO ebMSDAO,
+			UnitOfWork unitOfWork,
 			MessageEventDAO messageEventDAO,
 			CPAManager cpaManager,
 			EbMSMessageFactory ebMSMessageFactory,
@@ -76,6 +78,7 @@ public class EbMSControllerConfig
 		return EbMSControllerHandler.builder()
 				.deliveryManager(deliveryManager)
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.messageEventDAO(messageEventDAO)
 				.cpaManager(cpaManager)
 				.ebMSMessageFactory(ebMSMessageFactory)

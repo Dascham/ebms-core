@@ -50,6 +50,7 @@ import nl.clockwork.ebms.common.model.EbMSPong;
 import nl.clockwork.ebms.common.model.EbMSStatusRequest;
 import nl.clockwork.ebms.common.model.EbMSStatusResponse;
 import nl.clockwork.ebms.common.security.EbMSSignatureGenerator;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.common.util.LoggingUtils;
 import nl.clockwork.ebms.common.util.LoggingUtils.Status;
 import nl.clockwork.ebms.common.util.ValidationException;
@@ -74,6 +75,8 @@ public class EbMSMessageRouter
 	@NonNull
 	EbMSDAO ebMSDAO;
 	@NonNull
+	UnitOfWork unitOfWork;
+	@NonNull
 	CPAManager cpaManager;
 	@NonNull
 	EbMSMessageValidator messageValidator;
@@ -91,6 +94,7 @@ public class EbMSMessageRouter
 			@NonNull DeliveryManager deliveryManager,
 			@NonNull MessageEventListener messageEventListener,
 			@NonNull EbMSDAO ebMSDAO,
+			@NonNull UnitOfWork unitOfWork,
 			@NonNull CPAManager cpaManager,
 			@NonNull EbMSMessageFactory ebMSMessageFactory,
 			@NonNull DeliveryTaskManager deliveryTaskManager,
@@ -102,12 +106,14 @@ public class EbMSMessageRouter
 		super();
 		this.messageEventListener = messageEventListener;
 		this.ebMSDAO = ebMSDAO;
+		this.unitOfWork = unitOfWork;
 		this.cpaManager = cpaManager;
 		this.messageValidator = messageValidator;
 		this.duplicateMessageHandler = duplicateMessageHandler;
 		this.deleteEbMSAttachmentsOnMessageProcessed = deleteEbMSAttachmentsOnMessageProcessed;
 		this.messageErrorProcessor = MessageErrorProcessor.builder()
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.deliveryTaskManager(deliveryTaskManager)
 				.messageValidator(messageValidator)
@@ -119,6 +125,7 @@ public class EbMSMessageRouter
 				.build();
 		this.acknowledgmentProcessor = AcknowledgmentProcessor.builder()
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.deliveryTaskManager(deliveryTaskManager)
 				.messageValidator(messageValidator)
@@ -232,6 +239,7 @@ public class EbMSMessageRouter
 		return EbMSMessageProcessor.builder()
 				.messageEventListener(messageEventListener)
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.messageValidator(messageValidator)
 				.duplicateMessageHandler(duplicateMessageHandler)
@@ -293,6 +301,7 @@ public class EbMSMessageRouter
 		EbMSMessageProcessor.builder()
 				.messageEventListener(messageEventListener)
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.messageValidator(messageValidator)
 				.duplicateMessageHandler(duplicateMessageHandler)

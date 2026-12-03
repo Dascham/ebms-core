@@ -44,6 +44,7 @@ import nl.clockwork.ebms.common.model.EbMSDocument;
 import nl.clockwork.ebms.common.model.EbMSMessage;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 import nl.clockwork.ebms.common.security.EbMSSignatureGenerator;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.common.util.StreamUtils;
 import nl.clockwork.ebms.common.util.ValidatorException;
 import nl.clockwork.ebms.server.message.processor.duplicate.DuplicateMessageHandler;
@@ -60,6 +61,8 @@ public class AcknowledgmentProcessor
 {
 	@NonNull
 	EbMSDAO ebMSDAO;
+	@NonNull
+	UnitOfWork unitOfWork;
 	@NonNull
 	CPAManager cpaManager;
 	@NonNull
@@ -88,7 +91,7 @@ public class AcknowledgmentProcessor
 			storeDeliveryTask(acknowledgment, isSyncReply);
 			messageEventListener.onMessageReceived(message.getMessageHeader().getMessageData().getMessageId());
 		};
-		ebMSDAO.executeTransaction(storeMessages);
+		unitOfWork.execute(storeMessages);
 		return acknowledgmentDocument;
 	}
 
@@ -205,6 +208,6 @@ public class AcknowledgmentProcessor
 					ebMSDAO.deleteAttachments(responseMessageHeader.getMessageData().getRefToMessageId());
 			}
 		};
-		ebMSDAO.executeTransaction(storeMessage);
+		unitOfWork.execute(storeMessage);
 	}
 }

@@ -29,8 +29,6 @@ import org.w3c.dom.Document;
 
 public interface EbMSDAO
 {
-	void executeTransaction(Runnable runnable);
-
 	Optional<EbMSMessageProperties> getEbMSMessageProperties(String messageId);
 
 	Optional<Message> getMessage(String messageId);

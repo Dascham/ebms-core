@@ -33,6 +33,7 @@ import nl.clockwork.ebms.common.model.EbMSDocument;
 import nl.clockwork.ebms.common.model.EbMSMessage;
 import nl.clockwork.ebms.common.model.EbMSMessageError;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.common.util.DOMUtils;
 import nl.clockwork.ebms.common.util.StreamUtils;
 import nl.clockwork.ebms.common.util.ValidationException;
@@ -46,6 +47,8 @@ public class DuplicateMessageHandler
 {
 	@NonNull
 	EbMSDAO ebMSDAO;
+	@NonNull
+	UnitOfWork unitOfWork;
 	@NonNull
 	CPAManager cpaManager;
 	@NonNull
@@ -122,7 +125,7 @@ public class DuplicateMessageHandler
 								messageProperties.get().getTimestamp(),
 								false));
 		};
-		ebMSDAO.executeTransaction(storeMessage);
+		unitOfWork.execute(storeMessage);
 
 		if (receiveDeliveryChannel == null && messageProperties.isPresent())
 		{

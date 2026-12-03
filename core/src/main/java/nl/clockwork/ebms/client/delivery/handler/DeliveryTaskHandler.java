@@ -40,6 +40,7 @@ import nl.clockwork.ebms.common.event.MessageEventListener;
 import nl.clockwork.ebms.common.model.EbMSDocument;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 import nl.clockwork.ebms.common.security.EbMSMessageEncrypter;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.common.util.LoggingUtils;
 import nl.clockwork.ebms.common.util.LoggingUtils.Status;
 import nl.clockwork.ebms.common.util.StreamUtils;
@@ -58,6 +59,8 @@ public class DeliveryTaskHandler
 	MessageEventListener messageEventListener;
 	@NonNull
 	EbMSDAO ebMSDAO;
+	@NonNull
+	UnitOfWork unitOfWork;
 	@NonNull
 	CPAManager cpaManager;
 	@NonNull
@@ -78,6 +81,7 @@ public class DeliveryTaskHandler
 	public DeliveryTaskHandler(
 			@NonNull MessageEventListener messageEventListener,
 			@NonNull EbMSDAO ebMSDAO,
+			@NonNull UnitOfWork unitOfWork,
 			@NonNull CPAManager cpaManager,
 			@NonNull URLMappingRepository urlMappingRepository,
 			@NonNull DeliveryTaskManager deliveryTaskManager,
@@ -90,6 +94,7 @@ public class DeliveryTaskHandler
 	{
 		this.messageEventListener = messageEventListener;
 		this.ebMSDAO = ebMSDAO;
+		this.unitOfWork = unitOfWork;
 		this.cpaManager = cpaManager;
 		this.urlMappingRepository = urlMappingRepository;
 		this.deliveryTaskManager = deliveryTaskManager;
@@ -180,7 +185,7 @@ public class DeliveryTaskHandler
 					ebMSDAO.deleteAttachments(task.getMessageId());
 			}
 		};
-		ebMSDAO.executeTransaction(runnable);
+		unitOfWork.execute(runnable);
 	}
 
 	private void sendMessage(final DeliveryTask task, DeliveryChannel receiveDeliveryChannel, final String url, EbMSDocument requestDocument)
@@ -212,7 +217,7 @@ public class DeliveryTaskHandler
 					ebMSDAO.deleteAttachments(task.getMessageId());
 			}
 		};
-		ebMSDAO.executeTransaction(runnable);
+		unitOfWork.execute(runnable);
 	}
 
 	private EbMSClient createClient(DeliveryTask task)
@@ -232,7 +237,7 @@ public class DeliveryTaskHandler
 			log.info("Finished task {}", task);
 			deliveryTaskManager.deleteTask(task.getMessageId());
 		};
-		ebMSDAO.executeTransaction(runnable);
+		unitOfWork.execute(runnable);
 	}
 
 	private void updateMessage(final String messageId)

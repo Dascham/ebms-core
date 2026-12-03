@@ -25,6 +25,7 @@ import nl.clockwork.ebms.common.dao.EbMSDAO;
 import nl.clockwork.ebms.common.event.MessageEventListener;
 import nl.clockwork.ebms.common.message.EbMSMessageFactory;
 import nl.clockwork.ebms.common.security.EbMSSignatureGenerator;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.server.message.processor.acknowledgment.AcknowledgmentProcessor;
 import nl.clockwork.ebms.server.message.processor.duplicate.DuplicateMessageHandler;
 import nl.clockwork.ebms.server.message.processor.error.MessageErrorProcessor;
@@ -44,6 +45,7 @@ public class EbMSMessageProcessorConfig
 	public EbMSMessageProcessor ebMSMessageProcessor(
 			MessageEventListener messageEventListener,
 			EbMSDAO ebMSDAO,
+			UnitOfWork unitOfWork,
 			CPAManager cpaManager,
 			EbMSMessageFactory ebMSMessageFactory,
 			DeliveryManager deliveryManager,
@@ -53,12 +55,14 @@ public class EbMSMessageProcessorConfig
 	{
 		val duplicateMessageHandler = DuplicateMessageHandler.builder()
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.deliveryTaskManager(deliveryTaskManager)
 				.messageValidator(messageValidator)
 				.build();
 		val messageErrorProcessor = MessageErrorProcessor.builder()
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.deliveryTaskManager(deliveryTaskManager)
 				.messageValidator(messageValidator)
@@ -70,6 +74,7 @@ public class EbMSMessageProcessorConfig
 				.build();
 		val acknowledgmentProcessor = AcknowledgmentProcessor.builder()
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.deliveryTaskManager(deliveryTaskManager)
 				.messageValidator(messageValidator)
@@ -82,6 +87,7 @@ public class EbMSMessageProcessorConfig
 		return EbMSMessageProcessor.builder()
 				.messageEventListener(messageEventListener)
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.messageValidator(messageValidator)
 				.duplicateMessageHandler(duplicateMessageHandler)

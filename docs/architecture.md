@@ -101,9 +101,10 @@ Edges that point **upward** from the kernel or would-be Engine:
 5. **DOM as the domain message.** `EbMSDocument` flows through `server.message`, `client.delivery`,
    `client.transport`, `common.dao`, `common.security` and `server.security`. This is the deepest
    Engine↔SOAP coupling.
-6. **Implicit unit of work.** `executeTransaction(...)` on the DAO interfaces is called from
-   `EbMSMessageProcessor`, `AcknowledgmentProcessor`, `MessageErrorProcessor`, `DuplicateMessageHandler`,
-   `DeliveryTaskHandler` and `EbMSControllerHandler`. It spans `EbMSDAO`, `DeliveryTaskDAO` and
+6. ~~**Implicit unit of work.**~~ Fixed in step 4b: the engine-owned port
+   `common.transaction.UnitOfWork` replaced `executeTransaction(...)` on the DAO interfaces. Its callers
+   (`EbMSMessageProcessor`, `AcknowledgmentProcessor`, `MessageErrorProcessor`, `DuplicateMessageHandler`,
+   `DeliveryTaskHandler`, `EbMSControllerHandler`) still span `EbMSDAO`, `DeliveryTaskDAO` and
    `MessageEventDAO` on the single `dataSourceTransactionManager`.
 
 ### Duplicate and role interfaces (partly segregated already)
@@ -227,9 +228,20 @@ or `org.springframework.jdbc.*`.
      - Externally visible: the fully qualified names of `DAOConfig`, `DataSourceConfig`,
        `TransactionManagerConfig` and `DeliveryTaskDAOImpl` changed. Code importing them
        (the server module did) must follow.
-   - **4b: unit-of-work port.** Replace `executeTransaction` on the three `EbMSDAO` interfaces with an
-     engine-owned port. `client.delivery.EbMSDAO` is plugin surface: the JMS and Kafka plugins don't
-     call `executeTransaction`, but external plugins could.
+   - **4b (done): unit-of-work port.**
+     - `executeTransaction` is removed from all three `EbMSDAO` interfaces and from `EbMSDAOImpl`,
+       without a deprecated forwarder. As with `MessageEventDAO` in step 3, this trims accidental
+       DAO/transaction surface instead of keeping compatibility for hypothetical external callers.
+       That includes `client.delivery.EbMSDAO` (plugin surface); the JMS and Kafka plugins never called it.
+     - The engine-owned port `common.transaction.UnitOfWork` (`execute(Runnable)`) replaces it. It's
+       implemented by `persistence.TransactionTemplateUnitOfWork`: a `TransactionTemplate` with default
+       settings on `dataSourceTransactionManager`, the same as the old `EbMSDAOImpl` internals. The bean is
+       `unitOfWork` in `persistence.DAOConfig`.
+     - The six callers and `EbMSMessageRouter` take a `UnitOfWork` through their builders, and their
+       configs wire it.
+     - `TransactionTemplateUnitOfWorkTest` (H2) pins the semantics: work commits, failing work rolls back
+       completely, and nested work joins the running unit (propagation REQUIRED).
+     - The frozen store is unchanged: the port adds no violating edge.
    - **4c: migrations into core.** Today every `plugin/db/<vendor>` jar ships its scripts at the same
      classpath path, `db/migration/{default,strict}/`, and `DataSourceConfig` picks
      `ebms.jdbc.migrationBasePath` + `default/` or `strict/`. Moving them into core under per-vendor

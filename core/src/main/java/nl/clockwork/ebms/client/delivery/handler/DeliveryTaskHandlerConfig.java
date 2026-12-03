@@ -31,6 +31,7 @@ import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.cpa.url.URLMappingRepository;
 import nl.clockwork.ebms.common.event.MessageEventListener;
 import nl.clockwork.ebms.common.security.EbMSMessageEncrypter;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.server.message.processor.message.EbMSMessageProcessor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -147,6 +148,7 @@ public class DeliveryTaskHandlerConfig
 	public DeliveryTaskHandler deliveryTaskHandler(
 			MessageEventListener messageEventListener,
 			EbMSDAO ebMSDAO,
+			UnitOfWork unitOfWork,
 			CPAManager cpaManager,
 			URLMappingRepository urlMappingRepository,
 			DeliveryTaskManager deliveryTaskManager,
@@ -157,6 +159,7 @@ public class DeliveryTaskHandlerConfig
 		return DeliveryTaskHandler.builder()
 				.messageEventListener(messageEventListener)
 				.ebMSDAO(ebMSDAO)
+				.unitOfWork(unitOfWork)
 				.cpaManager(cpaManager)
 				.urlMappingRepository(urlMappingRepository)
 				.deliveryTaskManager(deliveryTaskManager)

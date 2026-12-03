@@ -22,6 +22,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAO;
 import nl.clockwork.ebms.common.event.MessageEventDAO;
+import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -34,11 +35,16 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class DAOConfig
 {
 	@Bean
-	public EbMSDAOImpl ebMSDAO(@Qualifier("dataSourceTransactionManager") PlatformTransactionManager dataSourceTransactionManager, DataSource dataSource)
+	public EbMSDAOImpl ebMSDAO(DataSource dataSource)
 	{
-		val transactionTemplate = new TransactionTemplate(Objects.requireNonNull(dataSourceTransactionManager));
 		val jdbcTemplate = new JdbcTemplate(Objects.requireNonNull(dataSource));
-		return new EbMSDAOImpl(transactionTemplate, jdbcTemplate);
+		return new EbMSDAOImpl(jdbcTemplate);
+	}
+
+	@Bean
+	public UnitOfWork unitOfWork(@Qualifier("dataSourceTransactionManager") PlatformTransactionManager dataSourceTransactionManager)
+	{
+		return new TransactionTemplateUnitOfWork(new TransactionTemplate(Objects.requireNonNull(dataSourceTransactionManager)));
 	}
 
 	@Bean
