@@ -27,6 +27,7 @@ import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import nl.clockwork.ebms.persistence.MigrationLocation;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.DefaultParser;
 import org.apache.commons.cli.Options;
@@ -106,7 +107,7 @@ public class DBMigrate
 		val username = cmd.getOptionValue("username");
 		val password = cmd.getOptionValue("password");
 		val isStrict = "true".equals(cmd.getOptionValue("strict"));
-		val location = isStrict ? "classpath:db/migration/strict/" : "classpath:db/migration/default/";
+		val location = MigrationLocation.of(null, jdbcUrl, isStrict);
 		val baselineVersion = parseBaselineVersion(cmd.getOptionValue("ebmsVersion"));
 		val config = StringUtils.isNotEmpty(baselineVersion)
 				? Flyway.configure()

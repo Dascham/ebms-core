@@ -50,7 +50,7 @@ public class DataSourceConfig
 	boolean updateDb;
 	@Value("${ebms.jdbc.strict}")
 	boolean updateDbStrict;
-	@Value("${ebms.jdbc.migrationBasePath:classpath:/db/migration/}")
+	@Value("${ebms.jdbc.migrationBasePath:#{null}}")
 	String migrationBasePath;
 	@Value("${ebms.pool.autoCommit}")
 	boolean isAutoCommit;
@@ -99,7 +99,7 @@ public class DataSourceConfig
 	{
 		if (updateDb)
 		{
-			val location = migrationBasePath + (updateDbStrict ? "strict/" : "default/");
+			val location = MigrationLocation.of(migrationBasePath, jdbcUrl, updateDbStrict);
 			val config = Flyway.configure().dataSource(jdbcUrl, username, password).locations(location).ignoreMigrationPatterns("*:missing").outOfOrder(true);
 			config.load().migrate();
 		}

@@ -24,9 +24,15 @@
 
 - JGroups/Raft and Atomikos JTA were removed; delivery-task single-writer is a ShedLock 7.10.1 JDBC gate: `DAODeliveryTaskExecutor` (core, `client.delivery.handler`) acquires lock `ebms-delivery-task-executor` each poll cycle via `JdbcLockProvider`.
 - Lease semantics: `lockAtMostForMillis` (default 300s) must be > `taskAwaitTimeoutMillis` (default 60s), enforced in the constructor; the lease is renewed with `SimpleLock.extend()` before each awaited future; on lost lease the worker cancels remaining futures and never calls `unlock()` (JDBC unlock has no owner check).
-- `shedlock` table: columns `name/lock_until/locked_at/locked_by`; create scripts under `plugin/db/*/` and Flyway migrations.
+- `shedlock` table: columns `name/lock_until/locked_at/locked_by`; created by the Flyway migrations in `core/src/main/resources/db/migration/<vendor>/{default,strict}/`.
 - Two-node behavioural tests: `ShedLockDeliveryGateIT` (H2, real JdbcLockProvider); unit-level: `DAODeliveryTaskExecutorTest` with `TestableSimpleLock`.
 - Lease timing tests: don't rely on a wall-clock window (setup plus sleep can overshoot a short lease under load); insert a long lease and expire it with an explicit `update shedlock set lock_until`.
+
+## Database migrations
+
+- Flyway scripts live in core under `core/src/main/resources/db/migration/<vendor>/{default,strict}/` (vendors: db2, h2, hsqldb, mariadb, mssql, oracle, postgres); `persistence.MigrationLocation` picks the vendor from the JDBC URL, and a configured `ebms.jdbc.migrationBasePath` overrides it.
+- Never edit or rename an existing script: Flyway validates applied scripts by relative name and checksum. Add a new versioned script per vendor instead.
+- `plugin/db/*` modules now hold only the driver, Flyway database module and default properties; dropping them is a planned release cleanup. Per-vendor migration ITs live in core (`persistence.migration`, see `docs/migration-tests.md`).
 
 ## Naming
 

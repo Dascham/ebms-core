@@ -29,11 +29,15 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
   - a `flyway-database-*` module
   - `*Config` + `*PluginProvider`
   - `default.properties` (driver class, URL)
-  - Flyway scripts `db/migration/{default,strict}/V*.sql`. Their histories differ per database:
-    H2 has 5 files, Postgres/Oracle/HSQLDB 20.
+
+  Until step 4c each module also shipped its Flyway scripts at `db/migration/{default,strict}/V*.sql`.
+  They now live in core under `db/migration/<vendor>/{default,strict}/`. Their histories differ per
+  database: H2 has 5 files, Postgres/Oracle/HSQLDB 20.
+
 - **Runtime SQL is already one portable dialect** in core: ANSI `offset 0 rows fetch first ? rows only`
   and `setBinaryStream`/`getBinaryStream`, with no dialect branching. ShedLock's `JdbcLockProvider`
   handles its own dialects. Dialect differences exist **only in the DDL migrations**.
+
 - **Wiring is Java `@Configuration`** (24 classes in core) plus property-driven
   `@Conditional(*Type)` beans. The only Spring XML is the ActiveMQ broker
   (`plugin/messaging/jms/.../activemq.xml`).
@@ -46,7 +50,7 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
 | `core`                             | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                                                |
 | `server`                           | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`, its own `DataSourceConfig`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
 | `cli`                              | Property file tooling                                                                                                                                                                                                                                                  |
-| `plugin/db/*`                      | Driver + Flyway migrations (see above)                                                                                                                                                                                                                                 |
+| `plugin/db/*`                      | Driver + Flyway database module (see above); dropping them is a planned release cleanup                                                                                                                                                                                |
 | `plugin/cache/{ehcache,hazelcast}` | Cache provider config                                                                                                                                                                                                                                                  |
 | `plugin/messaging/{jms,kafka}`     | Delivery manager, delivery task handler and event listener implementations                                                                                                                                                                                             |
 
@@ -152,7 +156,7 @@ Edges that point **upward** from the kernel or would-be Engine:
 | Engine                 | `common.{protocol,model}`, `common.cpa` (rules), `common.event` (types, listener SPI), `server.message`, `server.security`, `client.client`, `client.delivery` (scheduling) | nothing below; persistence and transport only through interfaces it owns |
 | Wire adapter           | `server.endpoint`, `client.transport`, codec/crypto parts of `common.message`/`common.security`                                                                             | Engine                                                                   |
 | Management-API adapter | `api.*` (CXF JAX-WS/JAX-RS, DTOs, `MessageMapper`)                                                                                                                          | Engine                                                                   |
-| Persistence            | `persistence` (since step 4a); later the migrations                                                                                                                         | Engine (implements its ports)                                            |
+| Persistence            | `persistence` (since step 4a) and the migrations (since step 4c)                                                                                                            | Engine (implements its ports)                                            |
 
 Rules:
 - The Engine never imports `api.*`, `org.apache.cxf.*`, `jakarta.servlet.*`, `java.sql.*`/`javax.sql.*`
@@ -242,11 +246,30 @@ or `org.springframework.jdbc.*`.
      - `TransactionTemplateUnitOfWorkTest` (H2) pins the semantics: work commits, failing work rolls back
        completely, and nested work joins the running unit (propagation REQUIRED).
      - The frozen store is unchanged: the port adds no violating edge.
-   - **4c: migrations into core.** Today every `plugin/db/<vendor>` jar ships its scripts at the same
-     classpath path, `db/migration/{default,strict}/`, and `DataSourceConfig` picks
-     `ebms.jdbc.migrationBasePath` + `default/` or `strict/`. Moving them into core under per-vendor
-     locations changes that property's meaning and the deployable plugin jars. Flyway's history keeps
-     script names and checksums, not locations, so byte-identical scripts keep validating.
+   - **4c (done): migrations into core.**
+     - All 101 scripts moved byte-identical (file names and contents untouched) from
+       `plugin/db/<vendor>/src/main/resources/db/migration/{default,strict}/` to
+       `core/src/main/resources/db/migration/<vendor>/{default,strict}/`.
+     - `persistence.MigrationLocation` resolves the Flyway location. With `ebms.jdbc.migrationBasePath`
+       configured it's `<basePath>default/` or `<basePath>strict/`, exactly as before. Otherwise it's
+       `classpath:/db/migration/<vendor>/{default,strict}/`, with the vendor taken from the JDBC URL
+       (`jdbc:tc:` Testcontainers URLs included; `mysql` maps to `mariadb`). An unknown URL without
+       an override fails with a message naming the property. `DataSourceConfig` and the server
+       module's `DBMigrate` both use it.
+     - Existing databases keep validating: Flyway records relative script names and checksums, not
+       locations. `MigrationRelocationTest` (H2) migrates from one location and validates from the
+       core location.
+     - The vendor ITs (`*FlywayMigrationIT`) moved to core (`persistence.migration`) with their test
+       dependencies; `docs/migration-tests.md` (formerly `plugin/db/resources/MIGRATION-TESTS.md`)
+       describes them. Core's test dependency on `ebms-postgres-db-plugin` became direct
+       `postgresql` + `flyway-database-postgresql` test dependencies; core's own ITs now migrate their
+       Testcontainers Postgres from core's scripts.
+     - Externally visible: the plugin jars no longer contain scripts. A deployment whose
+       `ebms.jdbc.migrationBasePath` explicitly points at the old shared path
+       (`classpath:/db/migration/`) finds no scripts any more; drop the property or point it at
+       `classpath:/db/migration/<vendor>/`.
+   - **Release cleanup (open):** drop the `plugin/db/*` modules. Each holds only a driver, a Flyway
+     database module, `*Config`/`*PluginProvider` and `default.properties`.
 5. **Wire adapter:** `server.endpoint`, `client.transport` and the codec/crypto split. Replace
    `CachedOutputStream` last, behind characterisation tests.
 6. **DOM out of the Engine (`EbMSDocument`):** long-term, after steps 1–5.
