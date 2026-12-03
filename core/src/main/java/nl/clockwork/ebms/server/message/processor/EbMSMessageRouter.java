@@ -35,6 +35,8 @@ import nl.clockwork.ebms.client.client.DeliveryTaskManager;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.dao.EbMSDAO;
 import nl.clockwork.ebms.common.event.MessageEventListener;
+import nl.clockwork.ebms.common.exception.EbMSProcessingException;
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.common.message.EbMSMessageFactory;
 import nl.clockwork.ebms.common.message.EbMSMessageUtils;
 import nl.clockwork.ebms.common.model.EbMSAcknowledgment;

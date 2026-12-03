@@ -15,6 +15,8 @@
  */
 package nl.clockwork.ebms.server.security.certificate;
 
+import java.time.Instant;
+import java.util.function.BiPredicate;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import nl.clockwork.ebms.api.ebms.MessagePropertiesValidator;
@@ -33,13 +35,19 @@ public class ValidationConfig
 {
 	@Autowired
 	CPAManager cpaManager;
-	@Autowired
-	CPAValidator cpaValidator;
 	@Value("${https.clientCertificateAuthentication}")
 	boolean clientCertificateValidatorEnabled;
 
 	@Bean
-	public EbMSMessageValidator messageValidator(EbMSDAO ebMSDAO, EbMSSignatureValidator signatureValidator, EbMSMessageDecrypter messageDecrypter)
+	public CPAValidator cpaValidator(BiPredicate<String, Instant> isValidCPA)
+	{
+		return new CPAValidator(isValidCPA);
+	}
+
+	@Bean
+	public
+			EbMSMessageValidator
+			messageValidator(EbMSDAO ebMSDAO, EbMSSignatureValidator signatureValidator, EbMSMessageDecrypter messageDecrypter, CPAValidator cpaValidator)
 	{
 		return EbMSMessageValidator.builder()
 				.ebMSDAO(ebMSDAO)

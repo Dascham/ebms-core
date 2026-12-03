@@ -16,10 +16,10 @@
 package nl.clockwork.ebms.client.client;
 
 import java.util.Optional;
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.common.model.EbMSBaseMessage;
 import nl.clockwork.ebms.common.model.EbMSRequestMessage;
 import nl.clockwork.ebms.common.model.EbMSResponseMessage;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessorException;
 
 public interface DeliveryManager
 {

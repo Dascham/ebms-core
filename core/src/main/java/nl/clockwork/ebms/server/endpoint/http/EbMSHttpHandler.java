@@ -25,8 +25,8 @@ import lombok.AccessLevel;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.server.message.processor.EbMSMessageRouter;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessorException;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EbMSHttpHandler

@@ -26,6 +26,7 @@ import lombok.val;
 import nl.clockwork.ebms.client.client.DeliveryTaskManager;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.dao.EbMSDAO;
+import nl.clockwork.ebms.common.exception.EbMSProcessingException;
 import nl.clockwork.ebms.common.model.EbMSAcknowledgment;
 import nl.clockwork.ebms.common.model.EbMSBaseMessage;
 import nl.clockwork.ebms.common.model.EbMSDocument;
@@ -35,7 +36,6 @@ import nl.clockwork.ebms.common.protocol.EbMSAction;
 import nl.clockwork.ebms.common.util.DOMUtils;
 import nl.clockwork.ebms.common.util.StreamUtils;
 import nl.clockwork.ebms.common.util.ValidationException;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessingException;
 import nl.clockwork.ebms.server.security.certificate.EbMSMessageValidator;
 
 @Slf4j

@@ -29,6 +29,8 @@ import lombok.val;
 import nl.clockwork.ebms.client.client.DeliveryManager;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.dao.EbMSDAO;
+import nl.clockwork.ebms.common.exception.EbMSProcessingException;
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.common.message.EbMSMessageFactory;
 import nl.clockwork.ebms.common.model.EbMSMessageProperties;
 import nl.clockwork.ebms.common.model.EbMSStatusRequest;
@@ -36,8 +38,6 @@ import nl.clockwork.ebms.common.model.EbMSStatusResponse;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 import nl.clockwork.ebms.common.util.ValidatorException;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessingException;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessorException;
 import nl.clockwork.ebms.server.security.certificate.EbMSMessageValidator;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageStatusType;
 

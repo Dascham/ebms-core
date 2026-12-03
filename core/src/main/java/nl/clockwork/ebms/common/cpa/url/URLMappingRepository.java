@@ -15,7 +15,7 @@
  */
 package nl.clockwork.ebms.common.cpa.url;
 
-interface URLMappingRepository
+public interface URLMappingRepository
 {
 
 	String getURL(String source);

@@ -29,8 +29,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.lang.reflect.Field;
 import lombok.val;
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.server.endpoint.http.EbMSHttpHandler;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessorException;
 import org.junit.jupiter.api.Test;
 
 class EbMSServletTest

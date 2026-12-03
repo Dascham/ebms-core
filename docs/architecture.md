@@ -1,0 +1,220 @@
+# ebms-core architecture map
+
+Read this before refactoring architecture, persistence, SOAP/transport or plugin APIs.
+Package names are relative to `nl.clockwork.ebms` in `core/src/main/java` unless noted. In core,
+`client.*` means **outbound** EbMS and `server.*` means **inbound** EbMS. Neither is the `server`
+Maven module, which lives under `server.embedded.*` and `server.model.*` in its own jar.
+
+Goal: three boundaries (**Engine**, **Transport adapters**, **Persistence**), reached by
+**logical modularity first**. Carve acyclic package boundaries inside `ebms-core` and only then
+split Maven modules. Every step must preserve behaviour (see "Verification gates").
+
+## Facts that correct common assumptions
+
+- **The EbMS wire path does not use CXF, and there are no CXF interceptors.**
+  - Inbound: `server.endpoint.servlet.EbMSServlet`/`EbMSMessageServlet` →
+    `server.endpoint.http.EbMSHttpHandler`/`EbMSInputStreamHandler`.
+  - Outbound: JDK `java.net.http` (`client.transport.http.EbMSHttpClient`, `MultipartBodyPublisher`).
+  - SOAP/MIME: SAAJ, DOM and mime4j (`common.message.EbMSMessageReader`, `EbMSContentHandler`,
+    `EbMSMessageBuilder`).
+  - Signing and encryption: Santuario xmlsec (`common.security`).
+- **CXF is used for only two things:**
+  - The management API (`api.*` JAX-WS and JAX-RS controllers), hosted by the server module's
+    `server.embedded.web.EmbeddedWebConfig` (`SpringBus`).
+  - `org.apache.cxf.io.CachedOutputStream`, a spill-to-disk buffer, in
+    `common.model.CachedEbMSAttachment`, `common.message.EbMSAttachmentFactory` and
+    `common.security.StreamingXmlEncrypter`/`StreamingXmlDecrypter`.
+- **`plugin/db/*` contains no SQL logic.** Each module holds only:
+  - a JDBC driver
+  - a `flyway-database-*` module
+  - `*Config` + `*PluginProvider`
+  - `default.properties` (driver class, URL)
+  - Flyway scripts `db/migration/{default,strict}/V*.sql`. Their histories differ per database:
+    H2 has 5 files, Postgres/Oracle/HSQLDB 20.
+- **Runtime SQL is already one portable dialect** in core: ANSI `offset 0 rows fetch first ? rows only`
+  and `setBinaryStream`/`getBinaryStream`, with no dialect branching. ShedLock's `JdbcLockProvider`
+  handles its own dialects. Dialect differences exist **only in the DDL migrations**.
+- **Wiring is Java `@Configuration`** (24 classes in core) plus property-driven
+  `@Conditional(*Type)` beans. The only Spring XML is the ActiveMQ broker
+  (`plugin/messaging/jms/.../activemq.xml`).
+
+## Modules
+
+|               Module               |                                                                                                                                  Owns                                                                                                                                  |
+|------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `common`                           | SPI only: `PluginProvider` (ServiceLoader), `ThrowingFunction`                                                                                                                                                                                                         |
+| `core`                             | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                                                |
+| `server`                           | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`, its own `DataSourceConfig`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
+| `cli`                              | Property file tooling                                                                                                                                                                                                                                                  |
+| `plugin/db/*`                      | Driver + Flyway migrations (see above)                                                                                                                                                                                                                                 |
+| `plugin/cache/{ehcache,hazelcast}` | Cache provider config                                                                                                                                                                                                                                                  |
+| `plugin/messaging/{jms,kafka}`     | Delivery manager, delivery task handler and event listener implementations                                                                                                                                                                                             |
+
+There are no split packages across jars.
+
+## Core packages
+
+|                                    Package                                    |                                                      Owns                                                       |                Notable deps                |
+|-------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|--------------------------------------------|
+| `common.protocol`, `common.model`, `common.jaxb`, `common.xml`, `common.util` | Shared kernel. `EbMSDocument` is a DOM `Document` plus attachments                                              | CXF (`CachedEbMSAttachment`), xmlsec, JAXB |
+| `common.cpa` (+`.url`, `.certificate`)                                        | CPA rules (`CPAManager`), CPA, URL-mapping and certificate repositories with their JDBC impls                   | Spring JDBC, cache                         |
+| `common.message`                                                              | Build and parse EbMS messages                                                                                   | SAAJ, mime4j, xmlsec, CXF                  |
+| `common.security`                                                             | Signing, encryption, keystores                                                                                  | xmlsec, CXF                                |
+| `common.dao`                                                                  | `EbMSDAO` + JDBC `EbMSDAOImpl`, `DAOConfig`                                                                     | Spring JDBC and Tx                         |
+| `common.event`                                                                | Message events, `MessageEventListener`, `MessageEventDAOImpl`                                                   | Spring JDBC                                |
+| `common.datasource`, `common.transaction`                                     | Hikari + Flyway (`DataSourceConfig`), `TransactionManagerConfig`                                                | JDBC                                       |
+| `common.cache`                                                                | Default cache config                                                                                            | Spring Cache                               |
+| `server.endpoint`                                                             | Inbound servlet, filters, HTTP handlers                                                                         | Servlet, mime4j                            |
+| `server.message.processor.*`                                                  | Inbound state machine: `EbMSMessageRouter` → message, acknowledgment, error, duplicate, status, pong processors | SAAJ, JAXB                                 |
+| `server.security.certificate`                                                 | Inbound validators (header, manifest, signature, client certificate, `CPAValidator`)                            |                                            |
+| `server.config`                                                               | Inbound wiring                                                                                                  |                                            |
+| `client.client`                                                               | `DeliveryManager`, `DeliveryTaskManager`, `DeliveryTask`, `DeliveryTaskDispatcher`, `EbMSClient`                |                                            |
+| `client.delivery` (+`.task`, `.handler`)                                      | Retry scheduling, `DeliveryTaskDAOImpl`, `DAODeliveryTaskExecutor` (ShedLock gate)                              | Spring JDBC, ShedLock                      |
+| `client.transport.http`                                                       | Outbound HTTP client, `EbMSHttpClientFactory`                                                                   | JDK HttpClient                             |
+| `api.{ebms,cpa,url,certificate}`                                              | Management SOAP and REST controllers, `api.ebms.model` DTOs (JAXB), MapStruct `MessageMapper`                   | JAX-WS, JAX-RS, CXF                        |
+
+## Coupling hotspots
+
+Measured on bytecode by `ArchitectureTest`. Fully qualified references count, not only imports.
+- **One tangle, not isolated cycles.** 70 dependency edges between package groups (78 before step 1, 72 before step 2)
+(`nl.clockwork.ebms.<a>.<b>`) lie on a cycle, and almost every group belongs to one tangle.
+- **Acyclic groups, a clean kernel to build on:** `common.protocol`, `common.model`, `common.jaxb`,
+`common.xml`, `common.cache`, `common.datasource`, `common.transaction` and `server.config`.
+
+Edges that point **upward** from the kernel or would-be Engine:
+
+1. **API DTOs used as the domain model.** `common.dao`, `common.event` and `common.message` import
+   `api.ebms.model.{Message, MessageFilter, MessageProperties, MessageEvent, DataSource, MTOMDataSource,
+   MTOMMessage, MessageRequest, MessageRequestProperties, MTOMMessageRequest}`.
+2. ~~**Misplaced processing exceptions.**~~ Fixed in step 1: `EbMSProcessingException` and
+   `EbMSProcessorException` now live in `common.exception`, a dependency-free leaf.
+3. **`common.cpa` reaching into other layers:**
+   - ~~`URLMappingRepositoryImpl`/`URLMappingConfig` → `client.client.URLMappingRepository`~~ and
+     ~~`CPAConfig` → `server.security.certificate.CPAValidator`~~: fixed in step 2.
+   - `CPARepositoryImpl`, `URLMappingRepositoryImpl` and `CertificateMappingRepositoryImpl` implement
+     `api.*.repository` interfaces (fully qualified, so they don't show up as imports).
+4. **CXF in the kernel:** `CachedEbMSAttachment` wraps `CachedOutputStream`, and the temp-file,
+   memory-threshold and `cipherTransformation` behaviour lives there. Replacing it is behaviour-sensitive.
+5. **DOM as the domain message.** `EbMSDocument` flows through `server.message`, `client.delivery`,
+   `client.transport`, `common.dao`, `common.security` and `server.security`. This is the deepest
+   Engine↔SOAP coupling.
+6. **Implicit unit of work.** `executeTransaction(...)` on the DAO interfaces is called from
+   `EbMSMessageProcessor`, `AcknowledgmentProcessor`, `MessageErrorProcessor`, `DuplicateMessageHandler`,
+   `DeliveryTaskHandler` and `EbMSControllerHandler`. It spans `EbMSDAO`, `DeliveryTaskDAO` and
+   `MessageEventDAO` on the single `dataSourceTransactionManager`.
+
+### Duplicate and role interfaces (partly segregated already)
+
+- `common.dao.EbMSDAOImpl` implements `common.dao.EbMSDAO`, `api.ebms.dao.EbMSDAO` and
+  `client.delivery.EbMSDAO`.
+- `CPARepositoryImpl`, `URLMappingRepositoryImpl` and `CertificateMappingRepositoryImpl` each implement
+  an `api.*.repository` interface plus a `common.*`/`client.*` one.
+- `URLMappingRepository` exists twice: the engine port `common.cpa.url.URLMappingRepository`
+  (`getURL`, used by outbound delivery) and the management interface `api.url.repository.URLMappingRepository`.
+- `CPAValidator` exists twice with different roles: `api.cpa.validator` (management input) and
+  `server.security.certificate` (inbound).
+
+## Traps when moving code
+
+- **Component scan:** `context.scan("nl.clockwork.ebms")` in `Start`/`StartEmbedded` registers every
+  `@Configuration` under the root. Moves *within* `nl.clockwork.ebms` are picked up automatically.
+  Leaving the root, or adding a config class, changes the context.
+- **Conditional beans:** implementations are chosen by `@Conditional(*Type)` on properties
+  (`deliveryManager.type`, `deliveryTaskHandler.type`, `eventListener.type`, `cache.type`, …).
+  Moving a config class must keep its condition. The JMS and Kafka plugins rely on the same mechanism.
+- **ServiceLoader:**
+  - Plugins: `PluginProvider` (`common`) via `META-INF/services/nl.clockwork.ebms.PluginProvider`,
+    merged by the shade `ServicesResourceTransformer`.
+  - Flyway database support and CXF `META-INF/cxf/bus-extensions.txt` also depend on shade merging.
+  - `ExtensionProvider` (server module) has no implementations in this repo.
+- **Plugin API surface, frozen in practice.** `plugin/messaging/{jms,kafka}` compile against:
+  - `client.client.{DeliveryManager, DeliveryTask, DeliveryTaskDispatcher, EbMSClient}`
+  - `client.delivery.{EbMSDAO, DeliveryManagerConfig.DeliveryManagerType, handler.DeliveryTaskHandler}`
+  - `client.transport.http.EbMSHttpClientFactory`
+  - `common.event.*`, `common.model.*` and `common.exception.{EbMSProcessorException, EbMSProcessingException}`
+
+  Moving any of these breaks external plugins, so move the in-repo plugins in the same change.
+
+- **Public contract:** the `api.ebms.model` classes are JAXB-annotated and exposed via JAX-WS
+  (`targetNamespace="http://www.ordina.nl/ebms/2.18"`) and JSON. Never move or rename them without a
+  WSDL and JSON diff.
+
+- **Two SQL locations:** core DAOs, plus `server.embedded.dao.EbMSDAOImpl` (admin) in the server module.
+
+## Target layering
+
+|         Layer          |                                                                          Packages (today → target)                                                                          |                              May depend on                               |
+|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
+| Engine                 | `common.{protocol,model}`, `common.cpa` (rules), `common.event` (types, listener SPI), `server.message`, `server.security`, `client.client`, `client.delivery` (scheduling) | nothing below; persistence and transport only through interfaces it owns |
+| Wire adapter           | `server.endpoint`, `client.transport`, codec/crypto parts of `common.message`/`common.security`                                                                             | Engine                                                                   |
+| Management-API adapter | `api.*` (CXF JAX-WS/JAX-RS, DTOs, `MessageMapper`)                                                                                                                          | Engine                                                                   |
+| Persistence            | `*DAOImpl`, `*RepositoryImpl`, `DAOConfig`, `common.datasource`, `common.transaction`; later the migrations                                                                 | Engine (implements its ports)                                            |
+
+Rules:
+- The Engine never imports `api.*`, `org.apache.cxf.*`, `jakarta.servlet.*`, `java.sql.*`/`javax.sql.*`
+or `org.springframework.jdbc.*`.
+- Adapters never import each other.
+- DTOs in `api.ebms.model` stay where they are; map them at the edge.
+
+## Extraction order (safest first)
+
+0. **Guardrail (done):** `core/src/test/java/nl/clockwork/ebms/architecture/ArchitectureTest.java`.
+   - Encodes the rules above, plus "kernel must not depend upward" and "package groups free of cycles".
+   - Each rule is a `FreezingArchRule`. Today's violations are recorded in
+     `core/src/test/resources/archunit_store`, and only **new** violations fail.
+   - Fixing a recorded violation shrinks the store automatically: commit that change.
+   - Accept a new violation deliberately with `-Darchunit.freeze.refreeze=true`.
+   - Matching ignores parameter lists and line numbers (`SignatureInsensitiveLineMatcher`, set in
+     `archunit.properties`). Changing an unrelated parameter type of a method with a frozen violation
+     is therefore not a new violation.
+   - **A failing run still deletes stored lines it couldn't match.** After a red run, restore the
+     store (`git checkout -- core/src/test/resources/archunit_store`) before retrying.
+1. **Exceptions moved (done):** `EbMSProcessingException`/`EbMSProcessorException` went from
+   `server.message.processor` to `common.exception`, with the JMS and Kafka plugins updated.
+   - Frozen violations: kernel-upward 114 → 75, cycle edges 78 → 72.
+   - There's no compatibility shim at the old package, on purpose. A deprecated subclass there would
+     compile, but `catch` blocks in external plugins would silently stop matching the new type. A
+     compile error is the safer failure.
+   - Observable side effect: the exception's fully qualified name appears in stack traces, which
+     `DeliveryTaskHandler` stores as the delivery error message and logs. New rows and log lines show
+     the new package.
+2. **`common.cpa` edges inverted (done):**
+   - The previously unused package-private `common.cpa.url.URLMappingRepository` became the single
+     public port. The `client.client` copy was deleted, and `DeliveryTaskHandler`/`DeliveryTaskHandlerConfig`
+     now use the `common.cpa.url` one.
+   - The `cpaValidator` `@Bean` moved out of `common.cpa.CPAConfig` into
+     `server.security.certificate.ValidationConfig`, the only user. There, `@Autowired CPAValidator` became
+     a `messageValidator(...)` parameter, because a config class can't field-inject its own bean.
+   - Same bean name and type. Test contexts that import `CPAConfig` without `ValidationConfig`
+     (`CPAServiceImplIT`) no longer get the unused bean.
+   - Frozen violations: kernel-upward 75 → 71, cycle edges 72 → 70. `common.cpa` stays in the tangle
+     through its `*RepositoryImpl` → `api.*` edges (steps 3–4).
+3. **Make `api.*` a leaf:** engine-owned query and event types replace the `api.ebms.model` imports in
+   `common.{dao,event,message}`, gated by a WSDL and JSON diff. `api.*` plus CXF then becomes the first
+   candidate Maven module.
+4. **Persistence:**
+   - Collect the impls, `DAOConfig`, `common.datasource` and `common.transaction` into one package.
+   - Introduce an explicit unit-of-work port replacing `executeTransaction` on the DAO interfaces.
+   - Then move migrations into core under Flyway `{vendor}` locations, with multi-dialect ITs in core.
+     `plugin/db/*` shrinks to driver-only and can then be removed.
+5. **Wire adapter:** `server.endpoint`, `client.transport` and the codec/crypto split. Replace
+   `CachedOutputStream` last, behind characterisation tests.
+6. **DOM out of the Engine (`EbMSDocument`):** long-term, after steps 1–5.
+
+Steps 0–2 change neither wiring nor contracts, so `smoke-test.sh` is unaffected.
+
+## Verification gates per step
+
+- CI: `mvn -B -T 1C clean install -Ddependency-check.skip=true`, then `./smoke-test.sh` (22 passed).
+  `ArchitectureTest` runs as part of it.
+- Build or packaging changes: compare `dependency:list` per module and jar entries (name plus CRC)
+  against the base commit.
+- Anything touching `api.*`: a diff of the generated WSDL and of the REST JSON.
+- Moves of plugin API types: build `plugin/messaging/{jms,kafka}` in the same reactor.
+- Known test gaps:
+  - The Maven suite sends no signed, HTTPS or encrypted message end-to-end.
+  - DAO SQL only runs on PostgreSQL and H2.
+  - The smoke test uses H2 only, against the released 2.20.4 image.
+
+  Add characterisation tests before touching those areas.
+

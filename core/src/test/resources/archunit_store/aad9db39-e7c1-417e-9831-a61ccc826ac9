@@ -1,0 +1,2 @@
+Method <nl.clockwork.ebms.api.cpa.validator.CPAValidator.validateEndpointUri(org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.Endpoint)> calls method <nl.clockwork.ebms.server.endpoint.servlet.filters.LoopbackUtils.isLoopback(java.lang.String)> in (CPAValidator.java:250)
+Method <nl.clockwork.ebms.api.cpa.validator.CPAValidator.validateEndpointUri(org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.Endpoint)> calls method <nl.clockwork.ebms.server.endpoint.servlet.filters.LoopbackUtils.isPrivateOrLocalHost(java.lang.String)> in (CPAValidator.java:256)

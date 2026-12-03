@@ -27,7 +27,6 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import nl.clockwork.ebms.common.security.EbMSKeyStore;
-import nl.clockwork.ebms.server.security.certificate.CPAValidator;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.CollaborationProtocolAgreement;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.StatusValueType;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -49,12 +48,6 @@ public class CPAConfig
 			@Value("${https.useClientCertificate}") boolean useClientCertificate)
 	{
 		return new CPAManager(cpaRepository, overrideCertificate, overrideURL, keyStore, useClientCertificate);
-	}
-
-	@Bean
-	public CPAValidator cpaValidator(BiPredicate<String, Instant> isValidCPA)
-	{
-		return new CPAValidator(isValidCPA);
 	}
 
 	@Bean

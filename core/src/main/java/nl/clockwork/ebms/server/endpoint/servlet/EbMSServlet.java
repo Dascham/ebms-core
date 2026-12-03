@@ -26,8 +26,8 @@ import java.io.IOException;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.server.endpoint.http.EbMSHttpHandler;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessorException;
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)

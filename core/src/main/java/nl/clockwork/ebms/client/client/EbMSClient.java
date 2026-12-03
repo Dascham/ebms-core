@@ -15,8 +15,8 @@
  */
 package nl.clockwork.ebms.client.client;
 
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.common.model.EbMSDocument;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessorException;
 
 public interface EbMSClient
 {

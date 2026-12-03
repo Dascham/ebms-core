@@ -24,11 +24,11 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import nl.clockwork.ebms.client.client.DeliveryManager;
 import nl.clockwork.ebms.common.cpa.CPAManager;
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.common.message.EbMSMessageFactory;
 import nl.clockwork.ebms.common.model.EbMSPing;
 import nl.clockwork.ebms.common.model.EbMSPong;
 import nl.clockwork.ebms.common.util.ValidatorException;
-import nl.clockwork.ebms.server.message.processor.EbMSProcessorException;
 import nl.clockwork.ebms.server.security.certificate.EbMSMessageValidator;
 
 @Slf4j

@@ -13,11 +13,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.client.client;
+package nl.clockwork.ebms.common.exception;
 
-public interface URLMappingRepository
+import lombok.NoArgsConstructor;
+
+@NoArgsConstructor
+public class EbMSProcessorException extends RuntimeException
 {
+	private static final long serialVersionUID = 1L;
 
-	String getURL(String source);
+	public EbMSProcessorException(String message, Throwable cause)
+	{
+		super(message, cause);
+	}
+
+	public EbMSProcessorException(String message)
+	{
+		super(message);
+	}
+
+	public EbMSProcessorException(Throwable cause)
+	{
+		super(cause);
+	}
 
 }

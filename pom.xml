@@ -501,6 +501,12 @@
         <version>3.0.6</version>
       </dependency>
       <dependency>
+        <groupId>com.tngtech.archunit</groupId>
+        <artifactId>archunit</artifactId>
+        <version>1.5.1</version>
+        <scope>test</scope>
+      </dependency>
+      <dependency>
         <groupId>org.assertj</groupId>
         <artifactId>assertj-core</artifactId>
         <version>3.27.7</version>
@@ -838,6 +844,7 @@
                 <exclude>src/**/*.pem</exclude>
                 <exclude>src/main/resources/nl/clockwork/ebms/xsd/**/*</exclude>
                 <exclude>src/main/resources/db/migration/**/*</exclude>
+                <exclude>src/test/resources/archunit_store/**/*</exclude>
               </excludes>
             </licenseSet>
           </licenseSets>

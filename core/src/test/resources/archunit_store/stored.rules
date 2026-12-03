@@ -1,0 +1,9 @@
+#
+#Thu Dec 03 13:29:43 CET 2026
+EbMS\ wire\ adapter\ must\ not\ depend\ on\ the\ management\ API\ adapter=ba5feaef-86f2-45da-82dc-440e6d9816d6
+Engine\ must\ not\ depend\ on\ CXF,\ Servlet\ or\ JDBC,\ because\ transport\ and\ persistence\ belong\ in\ adapters\ that\ implement\ engine\ ports=f72c760f-7854-43f6-a33d-fcf98282f76b
+Engine\ must\ not\ depend\ on\ the\ EbMS\ wire\ adapter\ (server.endpoint..,\ client.transport..)=2782ad7d-9e14-47ed-b6bb-cf4988622137
+Engine\ must\ not\ depend\ on\ the\ management\ API\ (api..),\ because\ api.ebms.model\ DTOs\ are\ the\ public\ SOAP/JSON\ contract;\ map\ them\ at\ the\ edge=abd7ecae-d726-45e4-b8a5-45b02c269c20
+Management\ API\ adapter\ must\ not\ depend\ on\ the\ EbMS\ wire\ adapter=aad9db39-e7c1-417e-9831-a61ccc826ac9
+Package\ groups\ (nl.clockwork.ebms.<a>.<b>)\ must\ be\ free\ of\ cycles=507b0619-3d7b-4a3f-91ff-1998cf18d178
+common..\ (except\ persistence)\ must\ not\ depend\ on\ api..,\ server..\ or\ client..,\ because\ common\ is\ the\ shared\ kernel;\ see\ the\ coupling\ hotspots\ in\ docs/architecture.md=904b3ce0-b798-4d83-bf3d-dae8f95b7edc
