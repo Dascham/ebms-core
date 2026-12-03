@@ -25,7 +25,6 @@ import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.io.input.CloseShieldInputStream;
 import org.apache.commons.io.output.CloseShieldOutputStream;
-import org.apache.cxf.io.CachedOutputStream;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
@@ -40,7 +39,7 @@ public class CachedEbMSAttachment implements EbMSAttachment
 	@Getter
 	String contentType;
 	@NonNull
-	CachedOutputStream content;
+	AttachmentBuffer content;
 
 	@Override
 	public InputStream getInputStream() throws IOException
@@ -51,13 +50,13 @@ public class CachedEbMSAttachment implements EbMSAttachment
 	@Override
 	public OutputStream getOutputStream() throws IOException
 	{
-		return CloseShieldOutputStream.wrap(content.getOut());
+		return CloseShieldOutputStream.wrap(content.getOutputStream());
 	}
 
 	@Override
 	public void writeTo(OutputStream outputStream) throws IOException
 	{
-		content.writeCacheTo(outputStream);
+		content.writeTo(outputStream);
 	}
 
 	@Override

@@ -1,0 +1,97 @@
+/*
+ * Copyright 2011 - 2026 Clockwork
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package nl.clockwork.ebms.common.message;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import lombok.val;
+import org.apache.cxf.io.CachedOutputStream;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+/**
+ * Characterises a cached attachment (CXF {@link CachedOutputStream} behind the engine's {@code AttachmentBuffer}), in memory and spilled to a temp file.
+ * <p>
+ * Pins existing behaviour, including a temp-file retention: {@code getInputStream()} wraps CXF's stream in a {@code CloseShieldInputStream}, so closing it
+ * never closes the underlying stream, and CXF only deletes the temp file on {@code close()} once all its input streams are closed. A spilled attachment that
+ * was read through {@code getInputStream()} therefore keeps its temp file after {@code close()}.
+ */
+class CachedEbMSAttachmentTest
+{
+	private static final byte[] CONTENT = "0123456789abcdefghijklmnopqrstuvwxyz".repeat(10).getBytes(StandardCharsets.UTF_8);
+	private static final int SPILL = 64;
+	private static final int IN_MEMORY = 1024 * 1024;
+
+	@ParameterizedTest
+	@ValueSource(ints = {SPILL, IN_MEMORY})
+	void readsBackRepeatedly(int threshold) throws Exception
+	{
+		val cos = cached(threshold);
+		assertThat(cos.getTempFile() != null).isEqualTo(threshold == SPILL);
+		val attachment = EbMSAttachmentFactory.createCachedEbMSAttachment("a.txt", "cid", "text/plain", cos);
+		assertThat(attachment.getName()).isEqualTo("a.txt");
+		assertThat(attachment.getContentId()).isEqualTo("cid");
+		assertThat(attachment.getContentType()).isEqualTo("text/plain");
+		for (int i = 0; i < 2; i++)
+			try (val in = attachment.getInputStream())
+			{
+				assertThat(in.readAllBytes()).isEqualTo(CONTENT);
+			}
+		val out = new ByteArrayOutputStream();
+		attachment.writeTo(out);
+		assertThat(out.toByteArray()).isEqualTo(CONTENT);
+		attachment.close();
+	}
+
+	@Test
+	void closeDeletesTheTempFileWhenOnlyWrittenOut() throws Exception
+	{
+		val cos = cached(SPILL);
+		val tempFile = cos.getTempFile();
+		val attachment = EbMSAttachmentFactory.createCachedEbMSAttachment("a.txt", "cid", "text/plain", cos);
+		attachment.writeTo(new ByteArrayOutputStream());
+		attachment.close();
+		assertThat(tempFile).doesNotExist();
+	}
+
+	@Test
+	void closeKeepsTheTempFileAfterGetInputStream() throws Exception
+	{
+		val cos = cached(SPILL);
+		val tempFile = cos.getTempFile();
+		val attachment = EbMSAttachmentFactory.createCachedEbMSAttachment("a.txt", "cid", "text/plain", cos);
+		try (val in = attachment.getInputStream())
+		{
+			in.readAllBytes();
+		}
+		attachment.close();
+		assertThat(tempFile).exists();
+		Files.deleteIfExists(tempFile.toPath());
+	}
+
+	private static CachedOutputStream cached(int threshold) throws Exception
+	{
+		val result = new CachedOutputStream();
+		result.setThreshold(threshold);
+		result.write(CONTENT);
+		result.lockOutputStream();
+		return result;
+	}
+}

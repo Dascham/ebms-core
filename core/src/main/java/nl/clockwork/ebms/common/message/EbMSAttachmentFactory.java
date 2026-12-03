@@ -75,7 +75,7 @@ public class EbMSAttachmentFactory
 
 	public static EbMSAttachment createCachedEbMSAttachment(String filename, String contentId, String contentType, CachedOutputStream content)
 	{
-		return new CachedEbMSAttachment(filename, contentId, contentType, content);
+		return new CachedEbMSAttachment(filename, contentId, contentType, new CachedOutputStreamBuffer(content));
 	}
 
 	public static EbMSAttachment createCachedEbMSAttachment(String filename, String contentId, String contentType, InputStream content) throws IOException

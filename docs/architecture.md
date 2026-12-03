@@ -102,9 +102,10 @@ Edges that point **upward** from the kernel or would-be Engine:
      ~~`CPAConfig` → `server.security.certificate.CPAValidator`~~: fixed in step 2.
    - ~~The `*RepositoryImpl`s implementing `api.*.repository` interfaces~~: moved to `persistence` in
      step 4a, so `common.cpa` no longer depends on `api.*`.
-4. **CXF in the kernel:** `CachedEbMSAttachment` wraps `CachedOutputStream`, and the temp-file,
-   memory-threshold and `cipherTransformation` behaviour lives there. Replacing it is behaviour-sensitive.
-   These are the last 6 frozen engine→infrastructure violations (step 5, open).
+4. ~~**CXF in the kernel.**~~ Fixed in step 5: `CachedEbMSAttachment` holds the engine-owned
+   `common.model.AttachmentBuffer`. The CXF `CachedOutputStream`, with its temp-file, memory-threshold
+   and `cipherTransformation` behaviour, sits behind `common.message.CachedOutputStreamBuffer` in the
+   codec.
 5. **DOM as the domain message.** `EbMSDocument` flows through `server.message`, `client.delivery`,
    `client.transport`, `common.dao`, `common.security` and `server.security`. This is the deepest
    Engine↔SOAP coupling.
@@ -296,12 +297,23 @@ or `org.springframework.jdbc.*`.
      `persistence.DAOConfig`, with the same name and `TaskHandlerActive` condition.
    - Frozen violations: engine→wire 16 → **0**, api→wire 2 → **0**, engine→infrastructure 7 → 6,
      package-group cycle edges 24 → 12.
-   - **Open: `CachedOutputStream`.** The last 6 engine→infrastructure violations are
-     `common.model.CachedEbMSAttachment` holding a CXF `CachedOutputStream`. CXF also backs
-     `EbMSAttachmentFactory`, `StreamingXmlEncrypter`/`StreamingXmlDecrypter` and the server module's
-     admin DAO. Options: hide it behind an engine-owned buffer interface with the CXF implementation in
-     an adapter (no behaviour change), or replace it with an own implementation behind
-     characterisation tests (temp-file spill-over, threshold, encrypted temp files, cleanup).
+   - **Done (option 1): `CachedOutputStream` behind an engine port.**
+     - `common.model.CachedEbMSAttachment` holds the engine-owned `common.model.AttachmentBuffer`
+       (`getInputStream`, `getOutputStream`, `writeTo`, `close`) instead of CXF's `CachedOutputStream`.
+     - The package-private `common.message.CachedOutputStreamBuffer` implements it by plain delegation.
+       `EbMSAttachmentFactory`, the only creator of `CachedEbMSAttachment`, wraps the stream. CXF still
+       backs the codec (`EbMSAttachmentFactory`, `StreamingXmlEncrypter`/`Decrypter`) and the server
+       module's admin DAO. It wasn't reimplemented, so there's no behaviour change.
+     - `CachedEbMSAttachment`'s constructor now takes an `AttachmentBuffer` (`common.model` is plugin
+       surface in practice; nothing in the repo besides the factory constructs it).
+     - Frozen violations: engine→infrastructure 6 → **0**.
+     - `CachedEbMSAttachmentTest` characterises in-memory and spilled attachments. **Pre-existing
+       finding, pinned and not changed:** `getInputStream()` wraps CXF's stream in a
+       `CloseShieldInputStream`, and CXF deletes a spilled temp file on `close()` only once all its input
+       streams are closed. A spilled attachment that was read through `getInputStream()` therefore keeps
+       its temp file after `close()`. Production reads attachments that way when storing (`EbMSDAOImpl`),
+       sending (`MultipartBodyPublisher`), signing and encrypting/decrypting. Verified identical on
+       `d0b20ee`, before this change. Fixing it is a separate, deliberate behaviour change.
 6. **DOM out of the Engine (`EbMSDocument`):** long-term, after steps 1–5.
 
 Steps 0–2 change neither wiring nor contracts, so `smoke-test.sh` is unaffected.
