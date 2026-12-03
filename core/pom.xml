@@ -25,7 +25,6 @@
   </parent>
   <groupId>nl.clockwork.ebms</groupId>
   <artifactId>ebms-core</artifactId>
-  <packaging>jar</packaging>
   <name>EbMS Core</name>
   <dependencies>
     <dependency>
@@ -107,7 +106,6 @@
     <dependency>
       <groupId>org.mindrot</groupId>
       <artifactId>jbcrypt</artifactId>
-      <version>0.4</version>
     </dependency>
     <dependency>
       <groupId>org.projectlombok</groupId>
@@ -168,7 +166,6 @@
     <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
-      <version>2.5.252</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -238,11 +235,4 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
-  <repositories>
-    <repository>
-      <id>redhat</id>
-      <name>redhat</name>
-      <url>https://maven.repository.redhat.com/ga/</url>
-    </repository>
-  </repositories>
 </project>

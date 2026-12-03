@@ -25,7 +25,5 @@
   </parent>
   <groupId>nl.clockwork.ebms.common</groupId>
   <artifactId>ebms-common</artifactId>
-  <packaging>jar</packaging>
   <name>EbMS Common</name>
-  <dependencies/>
 </project>

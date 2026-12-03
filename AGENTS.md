@@ -9,6 +9,12 @@
 - Java sources in `core/` use **tabs** for indentation; whitespace-sensitive edits (str_replace/sed) must use tabs.
 - `core/logs/`, `server/logs/` are log4j runtime output (gitignored); delete after test runs if created.
 
+## POM conventions
+
+- All dependency versions live in the root `pom.xml` (`<dependencyManagement>`, shared families via `*.version` properties); child POMs declare dependencies without `<version>`.
+- `maven-shade-plugin` is configured once in the root `pluginManagement`; a plugin module only overrides `artifactSet`/`filters` with `combine.self="override"` (ebms-server/cli append their main-class transformer).
+- Spotless `sortPom` rewrites POMs on every build (`process-resources`): keep them in its order or expect a dirty tree.
+
 ## High availability (Gen3: ShedLock)
 
 - JGroups/Raft and Atomikos JTA were removed; delivery-task single-writer is a ShedLock 7.10.1 JDBC gate: `DAODeliveryTaskExecutor` (core, `client.delivery.handler`) acquires lock `ebms-delivery-task-executor` each poll cycle via `JdbcLockProvider`.
