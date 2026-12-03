@@ -34,41 +34,41 @@
 
 	<Loggers>
 
-		<AsyncRoot level="INFO">
+		<Root level="INFO">
 			<AppenderRef ref="Console" />
-		</AsyncRoot>
+		</Root>
 
-		<AsyncLogger name="com.zaxxer.hikari" level="DEBUG" />
+		<Logger name="com.zaxxer.hikari" level="WARN" />
 
-		<AsyncLogger name="nl.clockwork.ebms" level="INFO" />
+		<Logger name="nl.clockwork.ebms" level="INFO" />
 
-		<AsyncLogger name="nl.clockwork.ebms.message" level="INFO" />
+		<Logger name="nl.clockwork.ebms.message" level="INFO" />
 
-		<AsyncLogger name="nl.clockwork.ebms.client" level="DEBUG" />
+		<Logger name="nl.clockwork.ebms.client" level="DEBUG" />
 
-		<AsyncLogger name="nl.clockwork.ebms.server" level="DEBUG" />
+		<Logger name="nl.clockwork.ebms.server" level="DEBUG" />
 
-		<AsyncLogger name="nl.clockwork.ebms.job" level="INFO" />
+		<Logger name="nl.clockwork.ebms.job" level="INFO" />
 
-		<AsyncLogger name="org.apache" level="WARN" />
+		<Logger name="org.apache" level="WARN" />
 
-		<AsyncLogger name="org.apache.http.headers" level="WARN" />
+		<Logger name="org.apache.http.headers" level="WARN" />
 
-		<AsyncLogger name="org.apache.http.wire" level="WARN" />
+		<Logger name="org.apache.http.wire" level="WARN" />
 
-		<AsyncLogger name="org.apache.cxf" level="WARN" />
+		<Logger name="org.apache.cxf" level="WARN" />
 		
-		<AsyncLogger name="org.apache.wicket" level="WARN" />
+		<Logger name="org.apache.wicket" level="WARN" />
 		
-		<AsyncLogger name="org.apache.wicket.protocol.http.HttpSessionStore" level="DEBUG" />
+		<Logger name="org.apache.wicket.protocol.http.HttpSessionStore" level="DEBUG" />
 
-		<AsyncLogger name="org.apache.wicket.version" level="DEBUG" />
+		<Logger name="org.apache.wicket.version" level="DEBUG" />
 
-		<AsyncLogger name="org.apache.wicket.RequestCycle" level="WARN" />
+		<Logger name="org.apache.wicket.RequestCycle" level="WARN" />
 
-		<AsyncLogger name="org.springframework.beans.factory" level="WARN" />
+		<Logger name="org.springframework.beans.factory" level="WARN" />
 
-		<AsyncLogger name="org.springframework.jdbc" level="WARN" />
+		<Logger name="org.springframework.jdbc" level="WARN" />
 
 	</Loggers>
 
