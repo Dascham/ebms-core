@@ -39,9 +39,7 @@ common.dao -> api.ebms lies on a package group cycle
 common.dao -> client.delivery lies on a package group cycle
 common.dao -> common.message lies on a package group cycle
 common.dao -> common.util lies on a package group cycle
-common.event -> api.ebms lies on a package group cycle
 common.event -> common.dao lies on a package group cycle
-common.message -> api.ebms lies on a package group cycle
 common.message -> common.cpa lies on a package group cycle
 common.message -> common.util lies on a package group cycle
 common.security -> common.cpa lies on a package group cycle
@@ -62,7 +60,6 @@ server.message -> common.message lies on a package group cycle
 server.message -> common.security lies on a package group cycle
 server.message -> common.util lies on a package group cycle
 server.message -> server.security lies on a package group cycle
-server.security -> api.ebms lies on a package group cycle
 server.security -> common.cpa lies on a package group cycle
 server.security -> common.dao lies on a package group cycle
 server.security -> common.message lies on a package group cycle

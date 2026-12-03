@@ -76,23 +76,25 @@ There are no split packages across jars.
 ## Coupling hotspots
 
 Measured on bytecode by `ArchitectureTest`. Fully qualified references count, not only imports.
-- **One tangle, not isolated cycles.** 70 dependency edges between package groups (78 before step 1, 72 before step 2)
+- **One tangle, not isolated cycles.** 67 dependency edges between package groups (78 before step 1, 72 before step 2, 70 before step 3)
 (`nl.clockwork.ebms.<a>.<b>`) lie on a cycle, and almost every group belongs to one tangle.
 - **Acyclic groups, a clean kernel to build on:** `common.protocol`, `common.model`, `common.jaxb`,
 `common.xml`, `common.cache`, `common.datasource`, `common.transaction` and `server.config`.
 
 Edges that point **upward** from the kernel or would-be Engine:
 
-1. **API DTOs used as the domain model.** `common.dao`, `common.event` and `common.message` import
-   `api.ebms.model.{Message, MessageFilter, MessageProperties, MessageEvent, DataSource, MTOMDataSource,
-   MTOMMessage, MessageRequest, MessageRequestProperties, MTOMMessageRequest}`.
+1. **API DTOs used as the domain model.** Mostly fixed in step 3: `common.event` and `common.message`
+   no longer touch `api.*`. What's left is persistence: `common.dao.EbMSDAOImpl` implements
+   `api.ebms.dao.EbMSDAO`, whose `getMessage`/`getMTOMMessage` return
+   `api.ebms.model.{Message, MTOMMessage, MessageProperties, DataSource, MTOMDataSource}` (step 4).
 2. ~~**Misplaced processing exceptions.**~~ Fixed in step 1: `EbMSProcessingException` and
    `EbMSProcessorException` now live in `common.exception`, a dependency-free leaf.
 3. **`common.cpa` reaching into other layers:**
    - ~~`URLMappingRepositoryImpl`/`URLMappingConfig` → `client.client.URLMappingRepository`~~ and
      ~~`CPAConfig` → `server.security.certificate.CPAValidator`~~: fixed in step 2.
    - `CPARepositoryImpl`, `URLMappingRepositoryImpl` and `CertificateMappingRepositoryImpl` implement
-     `api.*.repository` interfaces (fully qualified, so they don't show up as imports).
+     `api.*.repository` interfaces (fully qualified, so they don't show up as imports). This is
+     persistence implementing management ports; it moves with step 4.
 4. **CXF in the kernel:** `CachedEbMSAttachment` wraps `CachedOutputStream`, and the temp-file,
    memory-threshold and `cipherTransformation` behaviour lives there. Replacing it is behaviour-sensitive.
 5. **DOM as the domain message.** `EbMSDocument` flows through `server.message`, `client.delivery`,
@@ -189,9 +191,25 @@ or `org.springframework.jdbc.*`.
      (`CPAServiceImplIT`) no longer get the unused bean.
    - Frozen violations: kernel-upward 75 → 71, cycle edges 72 → 70. `common.cpa` stays in the tangle
      through its `*RepositoryImpl` → `api.*` edges (steps 3–4).
-3. **Make `api.*` a leaf:** engine-owned query and event types replace the `api.ebms.model` imports in
-   `common.{dao,event,message}`, gated by a WSDL and JSON diff. `api.*` plus CXF then becomes the first
-   candidate Maven module.
+3. **Engine off the API DTOs (done):**
+   - `EbMSMessageFactory.createEbMSMessage(MTOM)` now takes engine-owned
+     `common.message.{OutgoingMessageProperties, AttachmentContent, MTOMAttachmentContent}`.
+   - `MessageEventDAO` and `WithMessageFilter` take `common.model.MessageQuery`;
+     `MessageEventDAO` returns `common.event.StoredMessageEvent`. `api.ebms.dao.EbMSDAO.getMessageIds`
+     also takes `MessageQuery`.
+   - `api.ebms.EngineTypeMapper` maps DTO ↔ engine type at the API edge
+     (`EbMSControllerHandler`). `EngineTypeMapperTest` characterises the mapping and the SQL filter it
+     produces.
+   - The `messagePropertiesValidator` `@Bean` moved from `ValidationConfig` to `EbMSControllerConfig`,
+     its only user. Same bean name and type.
+   - No `api.ebms.model` class changed, so the WSDL and JSON contract is unchanged by construction.
+   - `MessageEventDAO` lives in `common.event`, part of the plugin surface in practice. The in-repo
+     plugins don't use it, but an external plugin calling it directly would need the new types.
+   - Frozen violations: kernel-upward 71 → **0**, engine→api 9 → **0**, cycle edges 70 → 67. `common`
+     (apart from persistence) no longer depends upward at all.
+   - `api.*` isn't a leaf yet: persistence (`EbMSDAOImpl`, `*RepositoryImpl`) still implements `api.*`
+     interfaces and returns `api.ebms.model` read models. That moves with step 4, after which `api.*`
+     plus CXF becomes the first candidate Maven module.
 4. **Persistence:**
    - Collect the impls, `DAOConfig`, `common.datasource` and `common.transaction` into one package.
    - Introduce an explicit unit-of-work port replacing `executeTransaction` on the DAO interfaces.

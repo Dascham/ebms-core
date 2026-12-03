@@ -17,11 +17,11 @@ package nl.clockwork.ebms.common.dao;
 
 import java.util.List;
 import lombok.val;
-import nl.clockwork.ebms.api.ebms.model.MessageFilter;
+import nl.clockwork.ebms.common.model.MessageQuery;
 
 public interface WithMessageFilter
 {
-	default String getMessageFilter(MessageFilter messageFilter, List<Object> parameters)
+	default String getMessageFilter(MessageQuery messageFilter, List<Object> parameters)
 	{
 		if (messageFilter == null)
 			return "";
@@ -40,22 +40,16 @@ public interface WithMessageFilter
 		return result.toString();
 	}
 
-	private void appendFromPartyCondition(StringBuilder result, List<Object> parameters, MessageFilter messageFilter)
+	private void appendFromPartyCondition(StringBuilder result, List<Object> parameters, MessageQuery messageFilter)
 	{
-		if (messageFilter.getFromParty() == null)
-			return;
-
-		appendEqualsCondition(result, parameters, messageFilter.getFromParty().getPartyId(), "ebms_message.from_party_id");
-		appendEqualsCondition(result, parameters, messageFilter.getFromParty().getRole(), "ebms_message.from_role");
+		appendEqualsCondition(result, parameters, messageFilter.getFromPartyId(), "ebms_message.from_party_id");
+		appendEqualsCondition(result, parameters, messageFilter.getFromRole(), "ebms_message.from_role");
 	}
 
-	private void appendToPartyCondition(StringBuilder result, List<Object> parameters, MessageFilter messageFilter)
+	private void appendToPartyCondition(StringBuilder result, List<Object> parameters, MessageQuery messageFilter)
 	{
-		if (messageFilter.getToParty() == null)
-			return;
-
-		appendEqualsCondition(result, parameters, messageFilter.getToParty().getPartyId(), "ebms_message.to_party_id");
-		appendEqualsCondition(result, parameters, messageFilter.getToParty().getRole(), "ebms_message.to_role");
+		appendEqualsCondition(result, parameters, messageFilter.getToPartyId(), "ebms_message.to_party_id");
+		appendEqualsCondition(result, parameters, messageFilter.getToRole(), "ebms_message.to_role");
 	}
 
 	private void appendEqualsCondition(StringBuilder result, List<Object> parameters, Object value, String column)

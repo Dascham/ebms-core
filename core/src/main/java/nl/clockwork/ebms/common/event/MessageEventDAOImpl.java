@@ -29,9 +29,8 @@ import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import nl.clockwork.ebms.api.ebms.model.MessageEvent;
-import nl.clockwork.ebms.api.ebms.model.MessageFilter;
 import nl.clockwork.ebms.common.dao.WithMessageFilter;
+import nl.clockwork.ebms.common.model.MessageQuery;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.lang.Nullable;
@@ -40,13 +39,13 @@ import org.springframework.lang.Nullable;
 @AllArgsConstructor
 class MessageEventDAOImpl implements MessageEventDAO, WithMessageFilter
 {
-	public static class EbMSMessageEventRowMapper implements RowMapper<MessageEvent>
+	public static class EbMSMessageEventRowMapper implements RowMapper<StoredMessageEvent>
 	{
 		@Override
 		@Nullable
-		public MessageEvent mapRow(@org.jspecify.annotations.NonNull ResultSet rs, int nr) throws SQLException
+		public StoredMessageEvent mapRow(@org.jspecify.annotations.NonNull ResultSet rs, int nr) throws SQLException
 		{
-			return new MessageEvent(rs.getString("message_id"), MessageEventType.values()[rs.getInt("event_type")]);
+			return new StoredMessageEvent(rs.getString("message_id"), MessageEventType.values()[rs.getInt("event_type")]);
 		}
 	}
 
@@ -54,7 +53,7 @@ class MessageEventDAOImpl implements MessageEventDAO, WithMessageFilter
 	JdbcTemplate jdbcTemplate;
 
 	@Override
-	public List<MessageEvent> getEbMSMessageEvents(MessageFilter messageFilter, MessageEventType[] types)
+	public List<StoredMessageEvent> getEbMSMessageEvents(MessageQuery messageFilter, MessageEventType[] types)
 	{
 		val parameters = new ArrayList<Object>();
 		return jdbcTemplate.query(
@@ -90,7 +89,7 @@ class MessageEventDAOImpl implements MessageEventDAO, WithMessageFilter
 	}
 
 	@Override
-	public List<MessageEvent> getEbMSMessageEvents(MessageFilter messageFilter, MessageEventType[] types, int maxNr)
+	public List<StoredMessageEvent> getEbMSMessageEvents(MessageQuery messageFilter, MessageEventType[] types, int maxNr)
 	{
 		val parameters = new ArrayList<Object>();
 		val messageContextFilter = Objects.requireNonNull(getMessageFilter(messageFilter, parameters));

@@ -16,14 +16,13 @@
 package nl.clockwork.ebms.common.event;
 
 import java.util.List;
-import nl.clockwork.ebms.api.ebms.model.MessageEvent;
-import nl.clockwork.ebms.api.ebms.model.MessageFilter;
+import nl.clockwork.ebms.common.model.MessageQuery;
 
 public interface MessageEventDAO
 {
-	List<MessageEvent> getEbMSMessageEvents(MessageFilter messageFilter, MessageEventType[] types);
+	List<StoredMessageEvent> getEbMSMessageEvents(MessageQuery messageFilter, MessageEventType[] types);
 
-	List<MessageEvent> getEbMSMessageEvents(MessageFilter messageFilter, MessageEventType[] types, int maxNr);
+	List<StoredMessageEvent> getEbMSMessageEvents(MessageQuery messageFilter, MessageEventType[] types, int maxNr);
 
 	String insertEbMSMessageEvent(String messageId, MessageEventType eventType);
 

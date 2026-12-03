@@ -38,6 +38,7 @@ import javax.xml.transform.stream.StreamResult;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import nl.clockwork.ebms.api.ebms.EngineTypeMapper;
 import nl.clockwork.ebms.api.ebms.model.DataSource;
 import nl.clockwork.ebms.api.ebms.model.MessageRequest;
 import nl.clockwork.ebms.api.ebms.model.MessageRequestProperties;
@@ -309,7 +310,9 @@ class EncryptionTest
 	private EbMSMessage createMessage() throws EbMSProcessorException
 	{
 		val message = createMessage(cpaId);
-		return messageFactory.createEbMSMessage(message);
+		return messageFactory.createEbMSMessage(
+				EngineTypeMapper.toOutgoingMessageProperties(message.getProperties()),
+				EngineTypeMapper.toAttachmentContents(message.getDataSources()));
 	}
 
 	private EbMSMessage createMessage(byte[] payload) throws EbMSProcessorException
@@ -317,7 +320,9 @@ class EncryptionTest
 		val message = createMessage(cpaId);
 		message.getDataSources().clear();
 		message.getDataSources().add(new DataSource("payload.bin", null, "application/octet-stream", payload));
-		return messageFactory.createEbMSMessage(message);
+		return messageFactory.createEbMSMessage(
+				EngineTypeMapper.toOutgoingMessageProperties(message.getProperties()),
+				EngineTypeMapper.toAttachmentContents(message.getDataSources()));
 	}
 
 	private MessageRequest createMessage(String cpaId)

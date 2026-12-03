@@ -19,7 +19,6 @@ import java.time.Instant;
 import java.util.function.BiPredicate;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import nl.clockwork.ebms.api.ebms.MessagePropertiesValidator;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.dao.EbMSDAO;
 import nl.clockwork.ebms.common.security.EbMSMessageDecrypter;
@@ -59,11 +58,5 @@ public class ValidationConfig
 				.signatureValidator(new SignatureValidator(cpaManager, signatureValidator))
 				.messageDecrypter(messageDecrypter)
 				.build();
-	}
-
-	@Bean
-	public MessagePropertiesValidator messagePropertiesValidator()
-	{
-		return new MessagePropertiesValidator(cpaManager);
 	}
 }

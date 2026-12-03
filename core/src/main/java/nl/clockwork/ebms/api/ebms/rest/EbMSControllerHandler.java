@@ -30,6 +30,7 @@ import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import nl.clockwork.ebms.api.ebms.EngineTypeMapper;
 import nl.clockwork.ebms.api.ebms.MessagePropertiesValidator;
 import nl.clockwork.ebms.api.ebms.dao.EbMSDAO;
 import nl.clockwork.ebms.api.ebms.exception.EbMSControllerException;
@@ -113,7 +114,9 @@ public class EbMSControllerHandler
 		{
 			log.debug("SendMessage");
 			messagePropertiesValidator.validate(messageRequest.getProperties());
-			val message = ebMSMessageFactory.createEbMSMessage(messageRequest);
+			val message = ebMSMessageFactory.createEbMSMessage(
+					EngineTypeMapper.toOutgoingMessageProperties(messageRequest.getProperties()),
+					EngineTypeMapper.toAttachmentContents(messageRequest.getDataSources()));
 			if (LoggingUtils.mdc == Status.ENABLED)
 				LoggingUtils.getPropertyMap(message.getMessageHeader()).forEach(MDC::put);
 			val document = EbMSMessageUtils.getEbMSDocument(message);
@@ -137,7 +140,9 @@ public class EbMSControllerHandler
 		{
 			log.debug("SendMessage");
 			messagePropertiesValidator.validate(messageRequest.getProperties());
-			val message = ebMSMessageFactory.createEbMSMessageMTOM(messageRequest);
+			val message = ebMSMessageFactory.createEbMSMessageMTOM(
+					EngineTypeMapper.toOutgoingMessageProperties(messageRequest.getProperties()),
+					EngineTypeMapper.toMTOMAttachmentContents(messageRequest.getDataSources()));
 			if (LoggingUtils.mdc == Status.ENABLED)
 				LoggingUtils.getPropertyMap(message.getMessageHeader()).forEach(MDC::put);
 			val document = EbMSMessageUtils.getEbMSDocument(message);
@@ -163,7 +168,9 @@ public class EbMSControllerHandler
 			{
 				val messageRequest = MessageMapper.INSTANCE.toMessage(p);
 				resetMessage(messageRequest.getProperties());
-				val message = ebMSMessageFactory.createEbMSMessage(messageRequest);
+				val message = ebMSMessageFactory.createEbMSMessage(
+						EngineTypeMapper.toOutgoingMessageProperties(messageRequest.getProperties()),
+						EngineTypeMapper.toAttachmentContents(messageRequest.getDataSources()));
 				if (LoggingUtils.mdc == Status.ENABLED)
 					LoggingUtils.getPropertyMap(message.getMessageHeader()).forEach(MDC::put);
 				val document = EbMSMessageUtils.getEbMSDocument(message);
@@ -190,8 +197,8 @@ public class EbMSControllerHandler
 	{
 		log.debug("GetMessageIds");
 		return maxNr == null || maxNr == 0
-				? ebMSDAO.getMessageIds(messageFilter, EbMSMessageStatus.RECEIVED)
-				: ebMSDAO.getMessageIds(messageFilter, EbMSMessageStatus.RECEIVED, maxNr);
+				? ebMSDAO.getMessageIds(EngineTypeMapper.toMessageQuery(messageFilter), EbMSMessageStatus.RECEIVED)
+				: ebMSDAO.getMessageIds(EngineTypeMapper.toMessageQuery(messageFilter), EbMSMessageStatus.RECEIVED, maxNr);
 	}
 
 	public Message getMessage(final String messageId, Boolean process)
@@ -261,9 +268,11 @@ public class EbMSControllerHandler
 			throws EbMSControllerException
 	{
 		log.debug("GetMessageEvents");
-		return maxNr == null || maxNr == 0
-				? messageEventDAO.getEbMSMessageEvents(messageFilter, eventTypes)
-				: messageEventDAO.getEbMSMessageEvents(messageFilter, eventTypes, maxNr);
+		val messageQuery = EngineTypeMapper.toMessageQuery(messageFilter);
+		return EngineTypeMapper.toMessageEvents(
+				maxNr == null || maxNr == 0
+						? messageEventDAO.getEbMSMessageEvents(messageQuery, eventTypes)
+						: messageEventDAO.getEbMSMessageEvents(messageQuery, eventTypes, maxNr));
 	}
 
 	public void processMessageEvent(final String messageId)

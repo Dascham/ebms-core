@@ -33,6 +33,7 @@ import javax.xml.transform.TransformerFactoryConfigurationError;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import nl.clockwork.ebms.api.ebms.EngineTypeMapper;
 import nl.clockwork.ebms.api.ebms.model.DataSource;
 import nl.clockwork.ebms.api.ebms.model.MessageRequest;
 import nl.clockwork.ebms.api.ebms.model.MessageRequestProperties;
@@ -197,7 +198,9 @@ class SigningTest
 	private EbMSMessage createMessage() throws EbMSProcessorException
 	{
 		val message = createMessage(cpaId);
-		return messageFactory.createEbMSMessage(message);
+		return messageFactory.createEbMSMessage(
+				EngineTypeMapper.toOutgoingMessageProperties(message.getProperties()),
+				EngineTypeMapper.toAttachmentContents(message.getDataSources()));
 	}
 
 	private EbMSMessage createMessage(List<DataSource> dataSources) throws EbMSProcessorException
@@ -205,7 +208,9 @@ class SigningTest
 		val message = new MessageRequest();
 		message.setProperties(createMessageProperties(cpaId));
 		message.setDataSources(dataSources);
-		return messageFactory.createEbMSMessage(message);
+		return messageFactory.createEbMSMessage(
+				EngineTypeMapper.toOutgoingMessageProperties(message.getProperties()),
+				EngineTypeMapper.toAttachmentContents(message.getDataSources()));
 	}
 
 	private MessageRequest createMessage(String cpaId)

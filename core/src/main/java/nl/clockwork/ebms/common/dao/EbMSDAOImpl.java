@@ -39,13 +39,13 @@ import nl.clockwork.ebms.api.ebms.model.DataSource;
 import nl.clockwork.ebms.api.ebms.model.MTOMDataSource;
 import nl.clockwork.ebms.api.ebms.model.MTOMMessage;
 import nl.clockwork.ebms.api.ebms.model.Message;
-import nl.clockwork.ebms.api.ebms.model.MessageFilter;
 import nl.clockwork.ebms.api.ebms.model.MessageProperties;
 import nl.clockwork.ebms.common.message.EbMSAttachmentFactory;
 import nl.clockwork.ebms.common.model.EbMSAttachment;
 import nl.clockwork.ebms.common.model.EbMSBaseMessage;
 import nl.clockwork.ebms.common.model.EbMSDocument;
 import nl.clockwork.ebms.common.model.EbMSMessageProperties;
+import nl.clockwork.ebms.common.model.MessageQuery;
 import nl.clockwork.ebms.common.model.Party;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
@@ -359,7 +359,7 @@ class EbMSDAOImpl implements EbMSDAO, nl.clockwork.ebms.api.ebms.dao.EbMSDAO, nl
 	}
 
 	@Override
-	public List<String> getMessageIds(MessageFilter messageFilter, EbMSMessageStatus status)
+	public List<String> getMessageIds(MessageQuery messageFilter, EbMSMessageStatus status)
 	{
 		val parameters = new ArrayList<Object>();
 		return jdbcTemplate.queryForList(
@@ -374,7 +374,7 @@ class EbMSDAOImpl implements EbMSDAO, nl.clockwork.ebms.api.ebms.dao.EbMSDAO, nl
 	}
 
 	@Override
-	public List<String> getMessageIds(MessageFilter messageFilter, EbMSMessageStatus status, int maxNr)
+	public List<String> getMessageIds(MessageQuery messageFilter, EbMSMessageStatus status, int maxNr)
 	{
 		val parameters = new ArrayList<Object>();
 		val messageContextFilter = getMessageFilter(messageFilter, parameters);

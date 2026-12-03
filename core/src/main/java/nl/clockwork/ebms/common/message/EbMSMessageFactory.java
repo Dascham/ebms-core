@@ -28,11 +28,6 @@ import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import nl.clockwork.ebms.api.ebms.model.DataSource;
-import nl.clockwork.ebms.api.ebms.model.MTOMDataSource;
-import nl.clockwork.ebms.api.ebms.model.MTOMMessageRequest;
-import nl.clockwork.ebms.api.ebms.model.MessageRequest;
-import nl.clockwork.ebms.api.ebms.model.MessageRequestProperties;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.cpa.CPAUtils;
 import nl.clockwork.ebms.common.exception.EbMSProcessingException;
@@ -190,18 +185,18 @@ public class EbMSMessageFactory
 		}
 	}
 
-	public EbMSMessage createEbMSMessage(MessageRequest messageRequest) throws EbMSProcessorException
+	public EbMSMessage createEbMSMessage(OutgoingMessageProperties properties, List<AttachmentContent> dataSources) throws EbMSProcessorException
 	{
 		try
 		{
 			val builder = EbMSMessage.builder()
-					.messageHeader(createMessageHeader(messageRequest.getProperties()))
-					.ackRequested(createAckRequested(messageRequest.getProperties()))
-					.syncReply(createSyncReply(messageRequest.getProperties()));
-			if (messageRequest.getDataSources() != null && !messageRequest.getDataSources().isEmpty())
+					.messageHeader(createMessageHeader(properties))
+					.ackRequested(createAckRequested(properties))
+					.syncReply(createSyncReply(properties));
+			if (dataSources != null && !dataSources.isEmpty())
 			{
 				val manifest = EbMSMessageUtils.createManifest();
-				val attachments = messageRequest.getDataSources().stream().map(ds -> createEbMSAttachment(manifest, ds)).collect(Collectors.toList());
+				val attachments = dataSources.stream().map(ds -> createEbMSAttachment(manifest, ds)).collect(Collectors.toList());
 				builder.manifest(manifest);
 				builder.attachments(attachments);
 			}
@@ -213,25 +208,25 @@ public class EbMSMessageFactory
 		}
 	}
 
-	private EbMSAttachment createEbMSAttachment(Manifest manifest, DataSource ds)
+	private EbMSAttachment createEbMSAttachment(Manifest manifest, AttachmentContent ds)
 	{
 		val contentId = ds.getContentId() == null ? ebMSIdGenerator.generateConversationId() : ds.getContentId();
 		manifest.getReference().add(EbMSMessageUtils.createReference(contentId));
 		return EbMSAttachmentFactory.createEbMSAttachment(ds.getName(), contentId, ds.getContentType(), ds.getContent());
 	}
 
-	public EbMSMessage createEbMSMessageMTOM(MTOMMessageRequest message) throws EbMSProcessorException
+	public EbMSMessage createEbMSMessageMTOM(OutgoingMessageProperties properties, List<MTOMAttachmentContent> dataSources) throws EbMSProcessorException
 	{
 		try
 		{
 			val builder = EbMSMessage.builder()
-					.messageHeader(createMessageHeader(message.getProperties()))
-					.ackRequested(createAckRequested(message.getProperties()))
-					.syncReply(createSyncReply(message.getProperties()));
-			if (message.getDataSources() != null && !message.getDataSources().isEmpty())
+					.messageHeader(createMessageHeader(properties))
+					.ackRequested(createAckRequested(properties))
+					.syncReply(createSyncReply(properties));
+			if (dataSources != null && !dataSources.isEmpty())
 			{
 				val manifest = EbMSMessageUtils.createManifest();
-				val attachments = message.getDataSources().stream().map(ds -> createEbMSAttachmentMTOM(manifest, ds)).collect(Collectors.toList());
+				val attachments = dataSources.stream().map(ds -> createEbMSAttachmentMTOM(manifest, ds)).collect(Collectors.toList());
 				builder.manifest(manifest);
 				builder.attachments(attachments);
 			}
@@ -243,7 +238,7 @@ public class EbMSMessageFactory
 		}
 	}
 
-	private EbMSAttachment createEbMSAttachmentMTOM(Manifest manifest, MTOMDataSource ds)
+	private EbMSAttachment createEbMSAttachmentMTOM(Manifest manifest, MTOMAttachmentContent ds)
 	{
 		try
 		{
@@ -298,7 +293,7 @@ public class EbMSMessageFactory
 		return createMessageHeader(cpaId, conversationId, from, to, service, action.getAction(), messageData, null);
 	}
 
-	private MessageHeader createMessageHeader(MessageRequestProperties properties) throws DatatypeConfigurationException
+	private MessageHeader createMessageHeader(OutgoingMessageProperties properties) throws DatatypeConfigurationException
 	{
 		val cpaId = properties.getCpaId();
 		val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());
@@ -407,7 +402,7 @@ public class EbMSMessageFactory
 			return null;
 	}
 
-	private AckRequested createAckRequested(MessageRequestProperties properties)
+	private AckRequested createAckRequested(OutgoingMessageProperties properties)
 	{
 		val cpaId = properties.getCpaId();
 		val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());
@@ -437,7 +432,7 @@ public class EbMSMessageFactory
 						.orElseThrow(() -> StreamUtils.illegalStateException(DEFAULT_DELIVERY_CHANNEL, cpaId, partyId, action)));
 	}
 
-	private SyncReply createSyncReply(MessageRequestProperties properties)
+	private SyncReply createSyncReply(OutgoingMessageProperties properties)
 	{
 		val cpaId = properties.getCpaId();
 		val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());

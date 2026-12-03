@@ -57,6 +57,12 @@ public class EbMSControllerConfig
 	}
 
 	@Bean
+	public MessagePropertiesValidator messagePropertiesValidator(CPAManager cpaManager)
+	{
+		return new MessagePropertiesValidator(cpaManager);
+	}
+
+	@Bean
 	public EbMSControllerHandler ebMSControllerHandler(
 			DeliveryManager deliveryManager,
 			EbMSDAO ebMSDAO,
