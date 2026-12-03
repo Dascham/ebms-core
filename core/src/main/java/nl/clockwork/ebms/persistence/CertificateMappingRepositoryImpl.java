@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.common.cpa.certificate;
+package nl.clockwork.ebms.persistence;
 
 import io.vavr.Tuple;
 import io.vavr.Tuple2;
@@ -30,6 +30,8 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import nl.clockwork.ebms.common.cpa.certificate.CertificateMapping;
+import nl.clockwork.ebms.common.cpa.certificate.CertificateMappingRepository;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;

@@ -17,15 +17,12 @@ package nl.clockwork.ebms.common.cpa;
 
 import java.security.cert.X509Certificate;
 import java.time.Instant;
-import java.util.Objects;
 import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import nl.clockwork.ebms.common.security.EbMSKeyStore;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.CollaborationProtocolAgreement;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.StatusValueType;
@@ -33,7 +30,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -48,13 +44,6 @@ public class CPAConfig
 			@Value("${https.useClientCertificate}") boolean useClientCertificate)
 	{
 		return new CPAManager(cpaRepository, overrideCertificate, overrideURL, keyStore, useClientCertificate);
-	}
-
-	@Bean
-	public CPARepositoryImpl cpaRepository(DataSource dataSource)
-	{
-		val jdbcTemplate = new JdbcTemplate(Objects.requireNonNull(dataSource));
-		return new CPARepositoryImpl(jdbcTemplate);
 	}
 
 	@Bean

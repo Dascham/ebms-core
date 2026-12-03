@@ -18,7 +18,6 @@ package nl.clockwork.ebms.architecture;
 import static com.tngtech.archunit.base.DescribedPredicate.not;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAnyPackage;
-import static com.tngtech.archunit.core.domain.JavaClass.Predicates.simpleNameEndingWith;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.freeze.FreezingArchRule.freeze;
@@ -62,19 +61,15 @@ class ArchitectureTest
 			"nl.clockwork.ebms.client.delivery.."};
 	private static final String[] INFRASTRUCTURE_LIBRARIES = {"org.apache.cxf..", "jakarta.servlet..", "java.sql..", "javax.sql..", "org.springframework.jdbc.."};
 
-	/** Persistence today: its own packages, plus the JDBC implementations that still live next to the ports they implement. */
-	private static final DescribedPredicate<JavaClass> PERSISTENCE =
-			resideInAnyPackage("nl.clockwork.ebms.common.dao..", "nl.clockwork.ebms.common.datasource..", "nl.clockwork.ebms.common.transaction..")
-					.or(simpleNameEndingWith("DAOImpl"))
-					.or(simpleNameEndingWith("RepositoryImpl"))
-					.as("persistence");
+	/** The persistence adapter: JDBC implementations of the engine's ports, plus the data source and transaction wiring. */
+	private static final DescribedPredicate<JavaClass> PERSISTENCE = resideInAPackage("nl.clockwork.ebms.persistence..").as("persistence");
 	private static final DescribedPredicate<JavaClass> ENGINE_CLASSES = resideInAnyPackage(ENGINE).and(not(PERSISTENCE)).as("engine classes");
 	private static final DescribedPredicate<JavaClass> KERNEL_CLASSES =
 			resideInAPackage("nl.clockwork.ebms.common..").and(not(PERSISTENCE)).as("common (kernel) classes");
 
-	/** Only ebms-core's own production classes: the four top-level groups, without tests or other modules' packages. */
+	/** Only ebms-core's own production classes: the top-level groups, without tests or other modules' packages. */
 	private static final List<String> CORE_ROOTS =
-			List.of("nl.clockwork.ebms.api", "nl.clockwork.ebms.client", "nl.clockwork.ebms.common", "nl.clockwork.ebms.server");
+			List.of("nl.clockwork.ebms.api", "nl.clockwork.ebms.client", "nl.clockwork.ebms.common", "nl.clockwork.ebms.persistence", "nl.clockwork.ebms.server");
 	private static final JavaClasses CORE = new ClassFileImporter().withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS).importPackages(CORE_ROOTS);
 
 	@Test

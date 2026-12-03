@@ -25,9 +25,9 @@ import nl.clockwork.ebms.api.ebms.model.MessageEvent;
 import nl.clockwork.ebms.api.ebms.model.MessageFilter;
 import nl.clockwork.ebms.api.ebms.model.MessageRequestProperties;
 import nl.clockwork.ebms.api.ebms.model.Party;
-import nl.clockwork.ebms.common.dao.WithMessageFilter;
 import nl.clockwork.ebms.common.event.MessageEventType;
 import nl.clockwork.ebms.common.event.StoredMessageEvent;
+import nl.clockwork.ebms.persistence.WithMessageFilter;
 import org.junit.jupiter.api.Test;
 
 /** Characterises the API-to-engine mapping, including the SQL filter the DAOs build from it (unchanged from when they took the API DTO). */

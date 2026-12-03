@@ -16,13 +16,10 @@
 package nl.clockwork.ebms.common.cpa.url;
 
 import java.util.function.UnaryOperator;
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -32,12 +29,5 @@ public class URLMappingConfig
 	public UnaryOperator<String> overrideURL(URLMappingRepository urlMappingRepository)
 	{
 		return urlMappingRepository::getURL;
-	}
-
-	@Bean
-	public URLMappingRepositoryImpl urlMappingRepository(@org.jspecify.annotations.NonNull DataSource dataSource)
-	{
-		val jdbcTemplate = new JdbcTemplate(dataSource);
-		return new URLMappingRepositoryImpl(jdbcTemplate);
 	}
 }

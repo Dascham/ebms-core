@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.common.cpa.url;
+package nl.clockwork.ebms.persistence;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -23,6 +23,8 @@ import lombok.AccessLevel;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import nl.clockwork.ebms.common.cpa.url.URLMapping;
+import nl.clockwork.ebms.common.cpa.url.URLMappingRepository;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.CacheEvict;

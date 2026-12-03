@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.common.event;
+package nl.clockwork.ebms.persistence;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -29,7 +29,9 @@ import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import nl.clockwork.ebms.common.dao.WithMessageFilter;
+import nl.clockwork.ebms.common.event.MessageEventDAO;
+import nl.clockwork.ebms.common.event.MessageEventType;
+import nl.clockwork.ebms.common.event.StoredMessageEvent;
 import nl.clockwork.ebms.common.model.MessageQuery;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;

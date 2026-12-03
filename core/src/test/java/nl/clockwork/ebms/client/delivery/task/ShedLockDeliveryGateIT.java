@@ -36,6 +36,7 @@ import nl.clockwork.ebms.client.client.DeliveryTaskDispatcher;
 import nl.clockwork.ebms.client.client.DeliveryTaskStatus;
 import nl.clockwork.ebms.client.delivery.handler.DAODeliveryTaskExecutor;
 import nl.clockwork.ebms.client.delivery.handler.TimedTask;
+import nl.clockwork.ebms.persistence.DeliveryTaskDAOImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

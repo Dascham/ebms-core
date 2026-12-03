@@ -13,29 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.common.dao;
+package nl.clockwork.ebms.persistence;
 
-import java.util.Objects;
 import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @Configuration
+@EnableTransactionManagement
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class DAOConfig
+public class TransactionManagerConfig
 {
-	@Bean
-	public EbMSDAOImpl ebMSDAO(@Qualifier("dataSourceTransactionManager") PlatformTransactionManager dataSourceTransactionManager, DataSource dataSource)
+	@Bean("dataSourceTransactionManager")
+	public PlatformTransactionManager dataSourceTransactionManager(@org.jspecify.annotations.NonNull DataSource dataSource)
 	{
-		val transactionTemplate = new TransactionTemplate(Objects.requireNonNull(dataSourceTransactionManager));
-		val jdbcTemplate = new JdbcTemplate(Objects.requireNonNull(dataSource));
-		return new EbMSDAOImpl(transactionTemplate, jdbcTemplate);
+		return new DataSourceTransactionManager(dataSource);
 	}
 }

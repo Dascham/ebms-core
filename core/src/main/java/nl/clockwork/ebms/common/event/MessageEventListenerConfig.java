@@ -15,8 +15,6 @@
  */
 package nl.clockwork.ebms.common.event;
 
-import java.util.Objects;
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.context.annotation.Bean;
@@ -26,7 +24,6 @@ import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.core.type.AnnotatedTypeMetadata;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -49,12 +46,6 @@ public class MessageEventListenerConfig
 	public MessageEventListener daoMessageEventListener(MessageEventDAO messageEventDAO)
 	{
 		return new DAOMessageEventListener(messageEventDAO);
-	}
-
-	@Bean
-	public MessageEventDAO messageEventDAO(DataSource dataSource)
-	{
-		return new MessageEventDAOImpl(new JdbcTemplate(Objects.requireNonNull(dataSource)));
 	}
 
 	// Static so Spring does not instantiate this configuration class (and inject its fields) just to

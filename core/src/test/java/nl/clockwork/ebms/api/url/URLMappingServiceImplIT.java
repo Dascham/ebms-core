@@ -27,8 +27,9 @@ import nl.clockwork.ebms.api.url.soap.URLMappingController;
 import nl.clockwork.ebms.api.url.soap.URLMappingControllerConfig;
 import nl.clockwork.ebms.common.cpa.url.URLMapping;
 import nl.clockwork.ebms.common.cpa.url.URLMappingConfig;
-import nl.clockwork.ebms.common.datasource.DataSourceConfig;
-import nl.clockwork.ebms.common.transaction.TransactionManagerConfig;
+import nl.clockwork.ebms.persistence.DAOConfig;
+import nl.clockwork.ebms.persistence.DataSourceConfig;
+import nl.clockwork.ebms.persistence.TransactionManagerConfig;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
@@ -46,7 +47,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @Testcontainers
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(
-		classes = {PropertiesConfig.class, URLMappingConfig.class, URLMappingControllerConfig.class, DataSourceConfig.class, TransactionManagerConfig.class})
+		classes = {PropertiesConfig.class, URLMappingConfig.class, URLMappingControllerConfig.class, DAOConfig.class, DataSourceConfig.class,
+				TransactionManagerConfig.class})
 class URLMappingServiceImplIT implements WithFile
 {
 	@Autowired

@@ -30,9 +30,10 @@ import nl.clockwork.ebms.api.url.soap.URLMappingControllerConfig;
 import nl.clockwork.ebms.common.cpa.CPAConfig;
 import nl.clockwork.ebms.common.cpa.certificate.CertificateMappingConfig;
 import nl.clockwork.ebms.common.cpa.url.URLMappingConfig;
-import nl.clockwork.ebms.common.datasource.DataSourceConfig;
 import nl.clockwork.ebms.common.security.KeyStoreConfig;
-import nl.clockwork.ebms.common.transaction.TransactionManagerConfig;
+import nl.clockwork.ebms.persistence.DAOConfig;
+import nl.clockwork.ebms.persistence.DataSourceConfig;
+import nl.clockwork.ebms.persistence.TransactionManagerConfig;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
@@ -49,7 +50,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(
 		classes = {PropertiesConfig.class, KeyStoreConfig.class, CPAConfig.class, CPAControllerConfig.class, CertificateMappingConfig.class,
-				CertificateMappingControllerConfig.class, URLMappingConfig.class, URLMappingControllerConfig.class, DataSourceConfig.class,
+				CertificateMappingControllerConfig.class, URLMappingConfig.class, URLMappingControllerConfig.class, DAOConfig.class, DataSourceConfig.class,
 				TransactionManagerConfig.class})
 class CPAServiceImplIT implements WithFile
 {

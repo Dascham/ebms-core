@@ -19,13 +19,10 @@ import static nl.clockwork.ebms.common.cpa.certificate.CertificateMapping.getCer
 
 import java.security.cert.X509Certificate;
 import java.util.function.BiFunction;
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -37,12 +34,5 @@ public class CertificateMappingConfig
 		return (cpaId, certificate) -> certificate != null
 				? certificateMappingRepository.getCertificateMapping(getCertificateId(certificate), cpaId, false).orElse(certificate)
 				: null;
-	}
-
-	@Bean
-	public CertificateMappingRepositoryImpl certificateMappingRepository(@org.jspecify.annotations.NonNull DataSource dataSource)
-	{
-		val jdbcTemplate = new JdbcTemplate(dataSource);
-		return new CertificateMappingRepositoryImpl(jdbcTemplate);
 	}
 }

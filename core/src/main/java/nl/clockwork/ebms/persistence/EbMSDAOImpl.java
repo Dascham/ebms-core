@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.common.dao;
+package nl.clockwork.ebms.persistence;
 
 import com.google.common.collect.ObjectArrays;
 import jakarta.activation.DataHandler;
@@ -40,6 +40,7 @@ import nl.clockwork.ebms.api.ebms.model.MTOMDataSource;
 import nl.clockwork.ebms.api.ebms.model.MTOMMessage;
 import nl.clockwork.ebms.api.ebms.model.Message;
 import nl.clockwork.ebms.api.ebms.model.MessageProperties;
+import nl.clockwork.ebms.common.dao.EbMSDAO;
 import nl.clockwork.ebms.common.message.EbMSAttachmentFactory;
 import nl.clockwork.ebms.common.model.EbMSAttachment;
 import nl.clockwork.ebms.common.model.EbMSBaseMessage;

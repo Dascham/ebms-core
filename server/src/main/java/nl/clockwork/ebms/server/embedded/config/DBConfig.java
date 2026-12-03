@@ -17,9 +17,9 @@ package nl.clockwork.ebms.server.embedded.config;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import nl.clockwork.ebms.common.dao.DAOConfig;
-import nl.clockwork.ebms.common.datasource.DataSourceConfig;
-import nl.clockwork.ebms.common.transaction.TransactionManagerConfig;
+import nl.clockwork.ebms.persistence.DAOConfig;
+import nl.clockwork.ebms.persistence.DataSourceConfig;
+import nl.clockwork.ebms.persistence.TransactionManagerConfig;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.PropertySource;

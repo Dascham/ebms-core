@@ -15,19 +15,16 @@
  */
 package nl.clockwork.ebms.client.delivery.handler;
 
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import nl.clockwork.ebms.client.client.DeliveryTaskManager;
 import nl.clockwork.ebms.client.delivery.EbMSDAO;
 import nl.clockwork.ebms.client.delivery.task.DAODeliveryTaskManager;
 import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAO;
-import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAOImpl;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -44,11 +41,5 @@ public class DeliveryTaskManagerConfig
 	public DeliveryTaskManager deliveryTaskManager(DeliveryTaskDAO deliveryTaskDAO, EbMSDAO ebMSDAO, CPAManager cpaManager)
 	{
 		return new DAODeliveryTaskManager(ebMSDAO, deliveryTaskDAO, cpaManager, serverId, nrAutoRetries, autoRetryInterval);
-	}
-
-	@Bean
-	public DeliveryTaskDAO deliveryTaskDAO(@org.jspecify.annotations.NonNull DataSource dataSource)
-	{
-		return new DeliveryTaskDAOImpl(new JdbcTemplate(dataSource));
 	}
 }
