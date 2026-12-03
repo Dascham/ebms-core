@@ -37,7 +37,6 @@ import nl.clockwork.ebms.common.model.EbMSMessage;
 import nl.clockwork.ebms.common.model.EbMSResponseMessage;
 import nl.clockwork.ebms.common.protocol.Constants;
 import nl.clockwork.ebms.common.util.DOMUtils;
-import nl.clockwork.ebms.common.util.SecurityUtils;
 import nl.clockwork.ebms.common.util.StreamUtils;
 import nl.clockwork.ebms.common.xml.dsig.EbMSAttachmentResolver;
 import org.apache.xml.security.exceptions.XMLSecurityException;

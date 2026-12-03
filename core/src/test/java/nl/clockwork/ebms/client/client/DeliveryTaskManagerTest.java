@@ -24,7 +24,6 @@ import java.time.Instant;
 import java.util.Optional;
 import nl.clockwork.ebms.client.delivery.EbMSDAO;
 import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAO;
-import nl.clockwork.ebms.client.transport.http.EbMSUnrecoverableResponseException;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
 import org.junit.jupiter.api.AfterEach;

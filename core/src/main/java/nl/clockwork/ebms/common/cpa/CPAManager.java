@@ -35,7 +35,6 @@ import nl.clockwork.ebms.common.model.FromPartyInfo;
 import nl.clockwork.ebms.common.model.Party;
 import nl.clockwork.ebms.common.model.ToPartyInfo;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
-import nl.clockwork.ebms.common.security.EbMSKeyStore;
 import nl.clockwork.ebms.common.util.StreamUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.DeliveryChannel;
@@ -63,7 +62,7 @@ public class CPAManager
 	@NonNull
 	Function<String, String> overrideURL;
 	@NonNull
-	EbMSKeyStore keyStore;
+	ClientCertificateAliases keyStore;
 	boolean useClientCertificate;
 
 	// Self-injection of the Spring proxy so internal @Cacheable calls hit the proxy (S6809). Field injection is required here because constructor injection would

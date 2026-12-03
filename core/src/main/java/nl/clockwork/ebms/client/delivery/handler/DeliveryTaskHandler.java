@@ -29,10 +29,10 @@ import nl.clockwork.ebms.client.client.DeliveryTask;
 import nl.clockwork.ebms.client.client.DeliveryTaskManager;
 import nl.clockwork.ebms.client.client.DeliveryTaskStatus;
 import nl.clockwork.ebms.client.client.EbMSClient;
+import nl.clockwork.ebms.client.client.EbMSClientFactory;
+import nl.clockwork.ebms.client.client.EbMSResponseException;
+import nl.clockwork.ebms.client.client.EbMSUnrecoverableResponseException;
 import nl.clockwork.ebms.client.delivery.EbMSDAO;
-import nl.clockwork.ebms.client.transport.http.EbMSHttpClientFactory;
-import nl.clockwork.ebms.client.transport.http.EbMSResponseException;
-import nl.clockwork.ebms.client.transport.http.EbMSUnrecoverableResponseException;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.cpa.CPAUtils;
 import nl.clockwork.ebms.common.cpa.url.URLMappingRepository;
@@ -68,7 +68,7 @@ public class DeliveryTaskHandler
 	@NonNull
 	DeliveryTaskManager deliveryTaskManager;
 	@NonNull
-	EbMSHttpClientFactory ebMSClientFactory;
+	EbMSClientFactory ebMSClientFactory;
 	@NonNull
 	EbMSMessageEncrypter messageEncrypter;
 	@NonNull
@@ -85,7 +85,7 @@ public class DeliveryTaskHandler
 			@NonNull CPAManager cpaManager,
 			@NonNull URLMappingRepository urlMappingRepository,
 			@NonNull DeliveryTaskManager deliveryTaskManager,
-			@NonNull EbMSHttpClientFactory ebMSClientFactory,
+			@NonNull EbMSClientFactory ebMSClientFactory,
 			@NonNull EbMSMessageEncrypter messageEncrypter,
 			@NonNull EbMSMessageProcessor messageProcessor,
 			TimedTask timedTask,

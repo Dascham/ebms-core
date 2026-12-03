@@ -31,11 +31,12 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.ToString;
 import lombok.experimental.FieldDefaults;
+import nl.clockwork.ebms.common.cpa.ClientCertificateAliases;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Getter
 @ToString(onlyExplicitlyIncluded = true)
-public class EbMSKeyStore
+public class EbMSKeyStore implements ClientCertificateAliases
 {
 	private static Map<String, EbMSKeyStore> keyStores = new ConcurrentHashMap<>();
 	@NonNull
@@ -93,6 +94,7 @@ public class EbMSKeyStore
 		return keyStore.getCertificate(alias);
 	}
 
+	@Override
 	public String getCertificateAlias(X509Certificate cert) throws KeyStoreException
 	{
 		return keyStore.getCertificateAlias(cert);

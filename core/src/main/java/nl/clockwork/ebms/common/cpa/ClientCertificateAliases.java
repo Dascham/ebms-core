@@ -13,26 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.common.util;
+package nl.clockwork.ebms.common.cpa;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.security.KeyStoreException;
+import java.security.cert.X509Certificate;
 
-import java.security.NoSuchAlgorithmException;
-import org.apache.xml.security.encryption.XMLCipher;
-import org.junit.jupiter.api.Test;
-
-class SecurityUtilsTest
+/** What {@link CPAManager} needs from the client keystore to pick the TLS client alias. Implemented by {@code common.security.EbMSKeyStore}. */
+public interface ClientCertificateAliases
 {
-	@Test
-	void shouldGenerateAesKey() throws Exception
-	{
-		assertNotNull(SecurityUtils.generateKey(XMLCipher.AES_256));
-	}
+	String getCertificateAlias(X509Certificate cert) throws KeyStoreException;
 
-	@Test
-	void shouldRejectLegacyTripleDesAlgorithm()
-	{
-		assertThrows(NoSuchAlgorithmException.class, () -> SecurityUtils.generateKey(XMLCipher.TRIPLEDES));
-	}
+	String getDefaultAlias();
 }

@@ -195,7 +195,7 @@ class EncryptionTest
 		val attachment = message.getAttachments().get(0);
 		val certificate = loadCertificate();
 		val algorithm = "http://www.w3.org/2001/04/xmlenc#aes256-cbc";
-		val secretKey = nl.clockwork.ebms.common.util.SecurityUtils.generateKey(algorithm);
+		val secretKey = nl.clockwork.ebms.common.security.SecurityUtils.generateKey(algorithm);
 
 		val document = DOMUtils.getDocumentBuilder().newDocument();
 		document.appendChild(document.createElement("root"));

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.common.util;
+package nl.clockwork.ebms.common.security;
 
 import java.security.GeneralSecurityException;
 import java.security.KeyPair;
@@ -35,8 +35,8 @@ import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import nl.clockwork.ebms.common.exception.EbMSProcessorException;
-import nl.clockwork.ebms.common.security.EbMSKeyStore;
-import nl.clockwork.ebms.common.security.EbMSTrustStore;
+import nl.clockwork.ebms.common.util.StreamUtils;
+import nl.clockwork.ebms.common.util.ValidationException;
 import org.apache.xml.security.encryption.XMLCipher;
 
 @Slf4j

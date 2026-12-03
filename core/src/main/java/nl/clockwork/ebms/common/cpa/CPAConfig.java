@@ -23,7 +23,6 @@ import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import nl.clockwork.ebms.common.security.EbMSKeyStore;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.CollaborationProtocolAgreement;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.StatusValueType;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -40,7 +39,7 @@ public class CPAConfig
 			CPARepository cpaRepository,
 			BiFunction<String, X509Certificate, X509Certificate> overrideCertificate,
 			UnaryOperator<String> overrideURL,
-			@Qualifier("clientKeyStore") EbMSKeyStore keyStore,
+			@Qualifier("clientKeyStore") ClientCertificateAliases keyStore,
 			@Value("${https.useClientCertificate}") boolean useClientCertificate)
 	{
 		return new CPAManager(cpaRepository, overrideCertificate, overrideURL, keyStore, useClientCertificate);

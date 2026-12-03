@@ -19,7 +19,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import nl.clockwork.ebms.client.client.DeliveryManager;
-import nl.clockwork.ebms.client.transport.http.EbMSHttpClientFactory;
+import nl.clockwork.ebms.client.client.EbMSClientFactory;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -61,7 +61,7 @@ public class DeliveryManagerConfig
 
 	@Bean
 	@Conditional(DefaultDeliveryManagerType.class)
-	public DeliveryManager defaultDeliveryManager(CPAManager cpaManager, EbMSHttpClientFactory ebMSClientFactory)
+	public DeliveryManager defaultDeliveryManager(CPAManager cpaManager, EbMSClientFactory ebMSClientFactory)
 	{
 		return DefaultDeliveryManager.builder()
 				.messageQueue(new EbMSMessageQueue(maxEntries, timeout))

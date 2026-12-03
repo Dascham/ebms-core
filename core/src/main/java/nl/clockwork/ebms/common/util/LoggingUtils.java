@@ -21,7 +21,6 @@ import java.util.Map;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.val;
-import nl.clockwork.ebms.common.message.EbMSMessageUtils;
 import nl.clockwork.ebms.common.model.EbMSMessageProperties;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
 
@@ -47,9 +46,9 @@ public class LoggingUtils
 		if (header != null)
 		{
 			result.put("cpaId", header.getCPAId());
-			result.put("fromPartyId", EbMSMessageUtils.toString(header.getFrom().getPartyId()));
+			result.put("fromPartyId", firstPartyId(header.getFrom().getPartyId()));
 			result.put("fromRole", header.getFrom().getRole());
-			result.put("toPartyId", EbMSMessageUtils.toString(header.getTo().getPartyId()));
+			result.put("toPartyId", firstPartyId(header.getTo().getPartyId()));
 			result.put("toRole", header.getTo().getRole());
 			result.put("service", header.getService().toString());
 			result.put("action", header.getAction());
@@ -84,4 +83,8 @@ public class LoggingUtils
 		return List.of("cpaId", "fromPartyId", "fromRole", "toPartyId", "toRole", "service", "action", "messageId", "conversationId", "refToMessageId");
 	}
 
+	private static String firstPartyId(java.util.List<org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.PartyId> partyIds)
+	{
+		return partyIds.stream().map(Object::toString).findFirst().orElse(null);
+	}
 }

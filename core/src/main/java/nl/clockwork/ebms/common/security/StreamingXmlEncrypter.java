@@ -30,7 +30,6 @@ import javax.crypto.spec.IvParameterSpec;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.val;
-import nl.clockwork.ebms.common.util.SecurityUtils;
 import org.apache.commons.io.output.CloseShieldOutputStream;
 import org.apache.cxf.io.CachedOutputStream;
 import org.apache.xml.security.algorithms.JCEMapper;

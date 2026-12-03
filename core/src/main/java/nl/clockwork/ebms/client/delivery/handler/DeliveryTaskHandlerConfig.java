@@ -16,17 +16,15 @@
 package nl.clockwork.ebms.client.delivery.handler;
 
 import jakarta.annotation.PostConstruct;
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.javacrumbs.shedlock.core.LockProvider;
-import net.javacrumbs.shedlock.provider.jdbc.JdbcLockProvider;
 import nl.clockwork.ebms.client.client.DeliveryTaskDispatcher;
 import nl.clockwork.ebms.client.client.DeliveryTaskManager;
+import nl.clockwork.ebms.client.client.EbMSClientFactory;
 import nl.clockwork.ebms.client.delivery.EbMSDAO;
 import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAO;
-import nl.clockwork.ebms.client.transport.http.EbMSHttpClientFactory;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.cpa.url.URLMappingRepository;
 import nl.clockwork.ebms.common.event.MessageEventListener;
@@ -114,13 +112,6 @@ public class DeliveryTaskHandlerConfig
 	}
 
 	@Bean
-	@Conditional(TaskHandlerActive.class)
-	public LockProvider lockProvider(DataSource dataSource)
-	{
-		return new JdbcLockProvider(dataSource);
-	}
-
-	@Bean
 	@Conditional(DefaultTaskHandlerType.class)
 	public DeliveryTaskDispatcher directDispatcher(DeliveryTaskHandler deliveryTaskHandler)
 	{
@@ -152,7 +143,7 @@ public class DeliveryTaskHandlerConfig
 			CPAManager cpaManager,
 			URLMappingRepository urlMappingRepository,
 			DeliveryTaskManager deliveryTaskManager,
-			EbMSHttpClientFactory ebMSClientFactory,
+			EbMSClientFactory ebMSClientFactory,
 			EbMSMessageEncrypter messageEncrypter,
 			EbMSMessageProcessor messageProcessor)
 	{

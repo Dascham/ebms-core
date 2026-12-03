@@ -20,11 +20,15 @@ import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import net.javacrumbs.shedlock.core.LockProvider;
+import net.javacrumbs.shedlock.provider.jdbc.JdbcLockProvider;
+import nl.clockwork.ebms.client.delivery.handler.DeliveryTaskHandlerConfig;
 import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAO;
 import nl.clockwork.ebms.common.event.MessageEventDAO;
 import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -78,5 +82,13 @@ public class DAOConfig
 	{
 		val jdbcTemplate = new JdbcTemplate(dataSource);
 		return new CertificateMappingRepositoryImpl(jdbcTemplate);
+	}
+
+	/** ShedLock's JDBC gate for the delivery-task executor (table {@code shedlock}); only when the task handler runs. */
+	@Bean
+	@Conditional(DeliveryTaskHandlerConfig.TaskHandlerActive.class)
+	public LockProvider lockProvider(DataSource dataSource)
+	{
+		return new JdbcLockProvider(dataSource);
 	}
 }

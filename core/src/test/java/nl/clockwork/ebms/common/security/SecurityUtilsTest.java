@@ -13,22 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package nl.clockwork.ebms.client.transport.http;
+package nl.clockwork.ebms.common.security;
 
-import java.net.http.HttpResponse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class EbMSUnrecoverableResponseException extends EbMSResponseException
+import java.security.NoSuchAlgorithmException;
+import org.apache.xml.security.encryption.XMLCipher;
+import org.junit.jupiter.api.Test;
+
+class SecurityUtilsTest
 {
-	private static final long serialVersionUID = 1L;
-
-	public EbMSUnrecoverableResponseException(HttpResponse<String> response)
+	@Test
+	void shouldGenerateAesKey() throws Exception
 	{
-		super(response);
+		assertNotNull(SecurityUtils.generateKey(XMLCipher.AES_256));
 	}
 
-	public EbMSUnrecoverableResponseException(HttpResponse<String> response, String message)
+	@Test
+	void shouldRejectLegacyTripleDesAlgorithm()
 	{
-		super(response, message);
+		assertThrows(NoSuchAlgorithmException.class, () -> SecurityUtils.generateKey(XMLCipher.TRIPLEDES));
 	}
-
 }

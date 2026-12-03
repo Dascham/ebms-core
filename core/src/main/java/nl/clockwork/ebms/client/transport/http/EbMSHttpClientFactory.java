@@ -28,12 +28,13 @@ import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import nl.clockwork.ebms.client.client.EbMSClient;
+import nl.clockwork.ebms.client.client.EbMSClientFactory;
 import nl.clockwork.ebms.client.transport.ssl.SSLContextFactory;
 import nl.clockwork.ebms.common.security.EbMSKeyStore;
 import nl.clockwork.ebms.common.security.EbMSTrustStore;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EbMSHttpClientFactory
+public class EbMSHttpClientFactory implements EbMSClientFactory
 {
 	int connectTimeout;
 	int readTimeout;
@@ -74,6 +75,7 @@ public class EbMSHttpClientFactory
 		System.getProperties().setProperty("jdk.internal.httpclient.disableHostnameVerification", Boolean.toString(!verifyHostnames));
 	}
 
+	@Override
 	public EbMSClient getEbMSClient(String clientAlias)
 	{
 		val key = clientAlias == null ? "" : clientAlias;

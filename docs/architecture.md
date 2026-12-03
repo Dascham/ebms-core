@@ -74,16 +74,18 @@ There are no split packages across jars.
 | `server.config`                                                               | Inbound wiring                                                                                                                              |                                            |
 | `client.client`                                                               | `DeliveryManager`, `DeliveryTaskManager`, `DeliveryTask`, `DeliveryTaskDispatcher`, `EbMSClient`                                            |                                            |
 | `client.delivery` (+`.task`, `.handler`)                                      | Retry scheduling, `DeliveryTaskDAO` port, `DAODeliveryTaskExecutor` (ShedLock gate)                                                         | Spring JDBC, ShedLock                      |
-| `client.transport.http`                                                       | Outbound HTTP client, `EbMSHttpClientFactory`                                                                                               | JDK HttpClient                             |
+| `client.transport.http`                                                       | Outbound HTTP client, `EbMSHttpClientFactory` (implements the `client.client.EbMSClientFactory` port)                                       | JDK HttpClient                             |
 | `api.{ebms,cpa,url,certificate}`                                              | Management SOAP and REST controllers, `api.ebms.model` DTOs (JAXB), MapStruct `MessageMapper`                                               | JAX-WS, JAX-RS, CXF                        |
 
 ## Coupling hotspots
 
 Measured on bytecode by `ArchitectureTest`. Fully qualified references count, not only imports.
-- **No longer one tangle.** 24 dependency edges between package groups (`nl.clockwork.ebms.<a>.<b>`)
-lie on a cycle (78 before step 1, 72 before step 2, 70 before step 3, 67 before step 4a). Since step 4a
-they form four local knots instead of one tangle: inside `api`, `client.{client,delivery,transport}`
-plus `server.message`, and `common.{cpa,message,security,util}`.
+- **No longer one tangle.** 12 dependency edges between package groups (`nl.clockwork.ebms.<a>.<b>`)
+lie on a cycle (78 before step 1, 72 before step 2, 70 before step 3, 67 before step 4a, 24 before
+step 5). Two local knots remain: inside `api` (the management adapter's root package and its
+sub-packages) and the engine's outbound/inbound loop `client.client ↔ client.delivery → server.message
+→ client.client`. `client.transport`, `server.endpoint` and `common.{cpa,message,security,util}` are
+acyclic since step 5.
 - **Acyclic groups, a clean kernel to build on:** `common.protocol`, `common.model`, `common.jaxb`,
 `common.xml`, `common.cache`, `persistence` and `server.config`.
 
@@ -102,6 +104,7 @@ Edges that point **upward** from the kernel or would-be Engine:
      step 4a, so `common.cpa` no longer depends on `api.*`.
 4. **CXF in the kernel:** `CachedEbMSAttachment` wraps `CachedOutputStream`, and the temp-file,
    memory-threshold and `cipherTransformation` behaviour lives there. Replacing it is behaviour-sensitive.
+   These are the last 6 frozen engine→infrastructure violations (step 5, open).
 5. **DOM as the domain message.** `EbMSDocument` flows through `server.message`, `client.delivery`,
    `client.transport`, `common.dao`, `common.security` and `server.security`. This is the deepest
    Engine↔SOAP coupling.
@@ -270,8 +273,35 @@ or `org.springframework.jdbc.*`.
        `classpath:/db/migration/<vendor>/`.
    - **Release cleanup (open):** drop the `plugin/db/*` modules. Each holds only a driver, a Flyway
      database module, `*Config`/`*PluginProvider` and `default.properties`.
-5. **Wire adapter:** `server.endpoint`, `client.transport` and the codec/crypto split. Replace
-   `CachedOutputStream` last, behind characterisation tests.
+5. **Wire adapter:**
+   - **Done: engine off the wire adapter.**
+     - The engine-owned port `client.client.EbMSClientFactory` (`getEbMSClient(alias)`) is implemented by
+       `client.transport.http.EbMSHttpClientFactory`. `DefaultDeliveryManager`, `DeliveryTaskHandler` and
+       their configs use the port. The `EbMSHttpClientFactory` bean is unchanged, so the JMS and Kafka
+       plugins, which inject the class, are unaffected. External subclasses of `DefaultDeliveryManager`
+       or callers of its builder with the class type keep compiling, but need a recompile.
+     - `EbMSResponseException` and `EbMSUnrecoverableResponseException` moved from
+       `client.transport.http` to `client.client`, next to the `EbMSClient` port that throws them. They're
+       stored as delivery errors by message, not stack trace, so only logs show the new package.
+     - `LoopbackUtils` (pure JDK address checks) moved from `server.endpoint.servlet.filters` to
+       `common.util`, so the management API's `CPAValidator` no longer depends on the servlet adapter.
+   - **Done: codec/crypto knot untangled.** Three edges pointed the wrong way:
+     - `common.util.LoggingUtils` → `common.message`: the one-line party-ID formatter is inlined.
+     - `common.util.SecurityUtils` → `common.security`: `SecurityUtils` moved to `common.security`.
+     - `common.cpa.CPAManager` → `common.security.EbMSKeyStore`: `CPAManager` now takes the port
+       `common.cpa.ClientCertificateAliases` (`getCertificateAlias`, `getDefaultAlias`), which
+       `EbMSKeyStore` implements. The `clientKeyStore` bean is unchanged.
+     - Result: `common.util` is a leaf and `cpa` → `message` → `security` is acyclic.
+   - **Done:** the ShedLock `lockProvider(DataSource)` bean moved from `DeliveryTaskHandlerConfig` to
+     `persistence.DAOConfig`, with the same name and `TaskHandlerActive` condition.
+   - Frozen violations: engine→wire 16 → **0**, api→wire 2 → **0**, engine→infrastructure 7 → 6,
+     package-group cycle edges 24 → 12.
+   - **Open: `CachedOutputStream`.** The last 6 engine→infrastructure violations are
+     `common.model.CachedEbMSAttachment` holding a CXF `CachedOutputStream`. CXF also backs
+     `EbMSAttachmentFactory`, `StreamingXmlEncrypter`/`StreamingXmlDecrypter` and the server module's
+     admin DAO. Options: hide it behind an engine-owned buffer interface with the CXF implementation in
+     an adapter (no behaviour change), or replace it with an own implementation behind
+     characterisation tests (temp-file spill-over, threshold, encrypted temp files, cleanup).
 6. **DOM out of the Engine (`EbMSDocument`):** long-term, after steps 1–5.
 
 Steps 0–2 change neither wiring nor contracts, so `smoke-test.sh` is unaffected.

@@ -25,6 +25,8 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+import nl.clockwork.ebms.client.client.EbMSResponseException;
+import nl.clockwork.ebms.client.client.EbMSUnrecoverableResponseException;
 import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.common.model.EbMSDocument;
 import nl.clockwork.ebms.common.protocol.Constants;

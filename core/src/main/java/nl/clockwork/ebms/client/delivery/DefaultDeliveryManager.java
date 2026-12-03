@@ -31,7 +31,7 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import nl.clockwork.ebms.client.client.DeliveryManager;
 import nl.clockwork.ebms.client.client.EbMSClient;
-import nl.clockwork.ebms.client.transport.http.EbMSHttpClientFactory;
+import nl.clockwork.ebms.client.client.EbMSClientFactory;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.exception.EbMSProcessingException;
 import nl.clockwork.ebms.common.exception.EbMSProcessorException;
@@ -52,13 +52,13 @@ public class DefaultDeliveryManager implements DeliveryManager
 	@NonNull
 	CPAManager cpaManager;
 	@NonNull
-	EbMSHttpClientFactory ebMSClientFactory;
+	EbMSClientFactory ebMSClientFactory;
 
 	@Builder
 	public DefaultDeliveryManager(
 			@NonNull MessageQueue<EbMSResponseMessage> messageQueue,
 			@NonNull CPAManager cpaManager,
-			@NonNull EbMSHttpClientFactory ebMSClientFactory)
+			@NonNull EbMSClientFactory ebMSClientFactory)
 	{
 		this.messageQueue = messageQueue;
 		this.cpaManager = cpaManager;
