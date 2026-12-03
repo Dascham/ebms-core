@@ -307,13 +307,27 @@ or `org.springframework.jdbc.*`.
      - `CachedEbMSAttachment`'s constructor now takes an `AttachmentBuffer` (`common.model` is plugin
        surface in practice; nothing in the repo besides the factory constructs it).
      - Frozen violations: engine→infrastructure 6 → **0**.
-     - `CachedEbMSAttachmentTest` characterises in-memory and spilled attachments. **Pre-existing
-       finding, pinned and not changed:** `getInputStream()` wraps CXF's stream in a
-       `CloseShieldInputStream`, and CXF deletes a spilled temp file on `close()` only once all its input
-       streams are closed. A spilled attachment that was read through `getInputStream()` therefore keeps
-       its temp file after `close()`. Production reads attachments that way when storing (`EbMSDAOImpl`),
-       sending (`MultipartBodyPublisher`), signing and encrypting/decrypting. Verified identical on
-       `d0b20ee`, before this change. Fixing it is a separate, deliberate behaviour change.
+     - **Temp-file leak fixed.** Spilled attachments (above `ebmsMessage.attachment.memoryTreshold`)
+       never had their temp file deleted while the process ran.
+       - Cause: nothing in production closes attachments. Even `close()` left the file, because
+         `getInputStream()` shielded CXF's stream from being closed. The shield is required: CXF deletes
+         the temp file as soon as its last open input stream closes, after which every re-read returns
+         nothing.
+       - Fix in `CachedOutputStreamBuffer`. Readers still get a non-closing stream, so re-reads keep
+         working. The buffer tracks CXF's streams and releases them in `close()`, which deletes the file.
+         A `java.lang.ref.Cleaner` does the same once the buffer is unreachable. Every handed-out stream
+         references the buffer, so cleanup can't happen while anyone can still read. That covers every
+         path without new close points, including MTOM responses that CXF streams after the handler
+         returns.
+       - `CachedEbMSAttachmentTest` covers re-reads after readers close, `close()` after reads, and
+         cleanup of an unreachable attachment. The two lifecycle tests fail on the code before the fix.
+       - Measured with two smoke adapters and 300 KB attachments, after 3 round trips (send both ways,
+         get, MTOM get) on adapter 1:
+         - before the fix: 9 temp files and 6 open file descriptors left (removed only at JVM exit, with
+           CXF's default temp directory; a configured `outputDirectory` keeps them);
+         - after the fix: 4 files and 9 descriptors pending until the next GC, then 0.
+       - Deletion is GC-driven. Closing attachments explicitly at the end of each flow would make it
+         immediate, but each new close point risks closing too early.
 6. **DOM out of the Engine (`EbMSDocument`):** long-term, after steps 1–5.
 
 Steps 0–2 change neither wiring nor contracts, so `smoke-test.sh` is unaffected.

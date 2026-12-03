@@ -15,45 +15,122 @@
  */
 package nl.clockwork.ebms.common.message;
 
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
+import java.lang.ref.Cleaner;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.NonNull;
-import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import nl.clockwork.ebms.common.model.AttachmentBuffer;
 import org.apache.cxf.io.CachedOutputStream;
 
-/** {@link AttachmentBuffer} on CXF's {@link CachedOutputStream}; threshold, temp directory and cipher are set by {@link EbMSAttachmentFactory#init}. */
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@AllArgsConstructor
-class CachedOutputStreamBuffer implements AttachmentBuffer
+/**
+ * {@link AttachmentBuffer} on CXF's {@link CachedOutputStream}; threshold, temp directory and cipher are set by {@link EbMSAttachmentFactory#init}.
+ * <p>
+ * Temp-file lifecycle: CXF deletes a spilled temp file as soon as the last input stream it handed out is closed, even while the buffer is still in use, after
+ * which every further read returns nothing. So the streams returned by {@link #getInputStream()} never close CXF's stream: closing them is a no-op, and the
+ * attachment can be read again. Instead this buffer tracks CXF's streams and releases them in {@link #close()}, which then lets CXF delete the temp file.
+ * Nothing in the engine closes attachments explicitly, so a {@link Cleaner} does the same once the buffer is unreachable. Every returned stream holds a strong
+ * reference to its buffer, so the cleaner cannot run while anyone can still read the attachment.
+ */
+@Slf4j
+final class CachedOutputStreamBuffer implements AttachmentBuffer
 {
-	@NonNull
-	CachedOutputStream content;
+	private static final Cleaner CLEANER = Cleaner.create();
+
+	private final Resources resources;
+	private final Cleaner.Cleanable cleanable;
+
+	CachedOutputStreamBuffer(@NonNull CachedOutputStream content)
+	{
+		resources = new Resources(content);
+		cleanable = CLEANER.register(this, resources);
+	}
 
 	@Override
 	public InputStream getInputStream() throws IOException
 	{
-		return content.getInputStream();
+		return new RetainingInputStream(resources.open(), this);
 	}
 
 	@Override
 	public OutputStream getOutputStream()
 	{
-		return content.getOut();
+		return resources.content.getOut();
 	}
 
 	@Override
 	public void writeTo(OutputStream outputStream) throws IOException
 	{
-		content.writeCacheTo(outputStream);
+		resources.content.writeCacheTo(outputStream);
 	}
 
+	/** Releases CXF's input streams and the {@link CachedOutputStream}, deleting a spilled temp file. Idempotent. */
 	@Override
-	public void close() throws IOException
+	public void close()
 	{
-		content.close();
+		cleanable.clean();
+	}
+
+	/** Cleaner state: must not reference the buffer, or the buffer would never become unreachable. */
+	private static final class Resources implements Runnable
+	{
+		private final CachedOutputStream content;
+		private final List<InputStream> opened = new ArrayList<>();
+
+		private Resources(CachedOutputStream content)
+		{
+			this.content = content;
+		}
+
+		private synchronized InputStream open() throws IOException
+		{
+			final InputStream result = content.getInputStream();
+			opened.add(result);
+			return result;
+		}
+
+		@Override
+		public synchronized void run()
+		{
+			for (final InputStream in : opened)
+				closeQuietly(in);
+			opened.clear();
+			closeQuietly(content);
+		}
+
+		private static void closeQuietly(AutoCloseable closeable)
+		{
+			try
+			{
+				closeable.close();
+			}
+			catch (Exception e)
+			{
+				log.debug("Error releasing cached attachment content", e);
+			}
+		}
+	}
+
+	/** Reads CXF's stream but never closes it (see the class comment), and keeps the buffer reachable while in use. */
+	private static final class RetainingInputStream extends FilterInputStream
+	{
+		@SuppressWarnings("unused")
+		private final CachedOutputStreamBuffer owner;
+
+		private RetainingInputStream(InputStream in, CachedOutputStreamBuffer owner)
+		{
+			super(in);
+			this.owner = owner;
+		}
+
+		@Override
+		public void close()
+		{
+			// intentionally not closing the underlying CXF stream: that would let CXF delete the temp file while the attachment is still in use
+		}
 	}
 }
