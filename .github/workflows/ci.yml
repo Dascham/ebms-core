@@ -47,14 +47,14 @@ jobs:
       # Docker-dependent integration tests. The ebms-e2e module is part of the
       # reactor but its tests are skipped without -De2e.
       - name: Build and test ebms-core
-        run: mvn -B -T 1C clean install -Ddependency-check.skip=true
+        run: mvn -B -T 1C clean install
 
       # Adapter 1 = the ebms-server jar built above, adapter 2 = the published
       # eluinstra/ebms-adapter-bin image; both run in Testcontainers on one
       # Docker network. Verifies health, CPA load, ping both ways, sendMessage
       # (both directions) and sendMessageMTOM with payloads.
       - name: Two-adapter end-to-end test (bidirectional EbMS messaging)
-        run: mvn -B -pl e2e verify -De2e -Ddependency-check.skip=true
+        run: mvn -B -pl e2e verify -De2e
 
       - name: Upload end-to-end test reports
         if: failure()

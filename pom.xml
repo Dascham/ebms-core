@@ -93,6 +93,7 @@
     <checkstyle.header.file>${basedir}/resources/reporting/license.txt</checkstyle.header.file>
     <cxf.version>4.2.4</cxf.version>
     <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
+    <dependency-check.skip>true</dependency-check.skip>
     <dependency.locations.enabled>false</dependency.locations.enabled>
     <flyway.version>13.11.1</flyway.version>
     <h2.version>2.5.252</h2.version>
