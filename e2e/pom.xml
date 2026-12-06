@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright 2011 - 2026 Clockwork
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>nl.clockwork.ebms</groupId>
+    <artifactId>ebms</artifactId>
+    <version>${revision}</version>
+  </parent>
+  <groupId>nl.clockwork.ebms.e2e</groupId>
+  <artifactId>ebms-e2e</artifactId>
+  <name>EbMS End-to-End Tests</name>
+  <description>Black-box two-adapter EbMS test: runs the packaged ebms-server jar and a peer adapter in Docker containers (Testcontainers). Skipped unless -De2e is given; produces no artifact.</description>
+  <properties>
+    <!-- E2E tests run only with -De2e (profile below) -->
+    <e2e.artifactsDir>${project.build.directory}/e2e-artifacts</e2e.artifactsDir>
+    <e2e.javaImage>eclipse-temurin:${jdk.version}-jre</e2e.javaImage>
+    <e2e.peerImage>eluinstra/ebms-adapter-bin:2.20.4</e2e.peerImage>
+    <!-- test-only module: never install, deploy, flatten or attach anything -->
+    <flatten.clean.skip>true</flatten.clean.skip>
+    <flatten.skip>true</flatten.skip>
+    <license.skipAddThirdParty>true</license.skipAddThirdParty>
+    <maven.deploy.skip>true</maven.deploy.skip>
+    <maven.install.skip>true</maven.install.skip>
+    <maven.javadoc.skip>true</maven.javadoc.skip>
+    <maven.source.skip>true</maven.source.skip>
+    <skipITs>true</skipITs>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!--
+      Build-order only: type=pom with every transitive dependency excluded puts nothing on the test
+      classpath but makes the reactor build (and package) the server and the H2 plugin first.
+      The jars themselves are copied by maven-dependency-plugin below and run inside containers.
+    -->
+    <dependency>
+      <groupId>nl.clockwork.ebms.plugin.db</groupId>
+      <artifactId>ebms-h2-db-plugin</artifactId>
+      <version>${project.version}</version>
+      <type>pom</type>
+      <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>*</groupId>
+          <artifactId>*</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>nl.clockwork.ebms.server</groupId>
+      <artifactId>ebms-server</artifactId>
+      <version>${project.version}</version>
+      <type>pom</type>
+      <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>*</groupId>
+          <artifactId>*</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>json-path</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-slf4j2-impl</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>testcontainers-junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <testResources>
+      <testResource>
+        <directory>src/test/resources</directory>
+      </testResource>
+      <!-- the CPA and TLS material both adapters share; copied, not duplicated in this module -->
+      <testResource>
+        <targetPath>e2e</targetPath>
+        <directory>${project.basedir}/../resources/CPAs</directory>
+        <includes>
+          <include>cpaStubEBF.rm.https.signed.xml</include>
+        </includes>
+      </testResource>
+      <testResource>
+        <targetPath>e2e</targetPath>
+        <directory>${project.basedir}/../core/src/main/resources/nl/clockwork/ebms</directory>
+        <includes>
+          <include>keystore.p12</include>
+          <include>truststore.p12</include>
+        </includes>
+      </testResource>
+    </testResources>
+    <plugins>
+      <plugin>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy-adapter-jars</id>
+            <goals>
+              <goal>copy</goal>
+            </goals>
+            <phase>pre-integration-test</phase>
+            <configuration>
+              <skip>${skipITs}</skip>
+              <outputDirectory>${e2e.artifactsDir}</outputDirectory>
+              <stripVersion>true</stripVersion>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>nl.clockwork.ebms.server</groupId>
+                  <artifactId>ebms-server</artifactId>
+                  <version>${project.version}</version>
+                </artifactItem>
+                <artifactItem>
+                  <groupId>nl.clockwork.ebms.plugin.db</groupId>
+                  <artifactId>ebms-h2-db-plugin</artifactId>
+                  <version>${project.version}</version>
+                </artifactItem>
+              </artifactItems>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <configuration>
+          <redirectTestOutputToFile>true</redirectTestOutputToFile>
+          <systemPropertyVariables combine.children="append">
+            <e2e.artifactsDir>${e2e.artifactsDir}</e2e.artifactsDir>
+            <e2e.javaImage>${e2e.javaImage}</e2e.javaImage>
+            <e2e.peerImage>${e2e.peerImage}</e2e.peerImage>
+            <!-- the shared test certificate is issued to "localhost"; the Docker host may not be -->
+            <jdk.internal.httpclient.disableHostnameVerification>true</jdk.internal.httpclient.disableHostnameVerification>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <skipIfEmpty>true</skipIfEmpty>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <profile>
+      <id>e2e</id>
+      <activation>
+        <property>
+          <name>e2e</name>
+        </property>
+      </activation>
+      <properties>
+        <skipITs>false</skipITs>
+      </properties>
+    </profile>
+  </profiles>
+</project>

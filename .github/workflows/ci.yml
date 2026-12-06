@@ -2,9 +2,9 @@ name: CI
 
 # ebms-core is a git submodule of the eluinstra/ebms parent; a PR opened directly
 # against this repository does NOT trigger the parent's CI. This workflow gives
-# ebms-core PRs their own build + the two-adapter smoke test (smoke-test.sh),
-# which verifies bidirectional EbMS messaging between a local ebms-core server
-# and a published docker adapter.
+# ebms-core PRs their own build + the two-adapter end-to-end test (ebms-e2e
+# module), which verifies bidirectional EbMS messaging between the ebms-server
+# jar built here and a published docker adapter, both in containers.
 on:
   pull_request:
     branches: [ dev, dev-*.x ]
@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-smoke-test:
-    name: Build + two-adapter smoke test
+  build-and-e2e-test:
+    name: Build + two-adapter end-to-end test
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -42,15 +42,24 @@ jobs:
             ${{ runner.os }}-maven-
 
       # Build the full reactor (common, core, server, plugins) and run its test
-      # suite, leaving the ebms-server jar and H2 db plugin jar in their target/
-      # dirs for the smoke test. Docker is available on GitHub-hosted runners for
-      # the Docker-dependent integration tests.
+      # suite, installing the ebms-server jar and H2 db plugin jar for the
+      # end-to-end test. Docker is available on GitHub-hosted runners for the
+      # Docker-dependent integration tests. The ebms-e2e module is part of the
+      # reactor but its tests are skipped without -De2e.
       - name: Build and test ebms-core
         run: mvn -B -T 1C clean install -Ddependency-check.skip=true
 
-      # Adapter 1 = the ebms-core server jar built above (local StartEmbedded,
-      # property-driven), adapter 2 = the published eluinstra/ebms-adapter-bin
-      # image from docker-compose.yml. Verifies health, CPA load, ping both
-      # ways, sendMessage (both directions) and sendMessageMTOM with payloads.
-      - name: Two-adapter smoke test (bidirectional EbMS messaging)
-        run: ./smoke-test.sh
+      # Adapter 1 = the ebms-server jar built above, adapter 2 = the published
+      # eluinstra/ebms-adapter-bin image; both run in Testcontainers on one
+      # Docker network. Verifies health, CPA load, ping both ways, sendMessage
+      # (both directions) and sendMessageMTOM with payloads.
+      - name: Two-adapter end-to-end test (bidirectional EbMS messaging)
+        run: mvn -B -pl e2e verify -De2e -Ddependency-check.skip=true
+
+      - name: Upload end-to-end test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ebms-e2e-reports
+          path: e2e/target/failsafe-reports
+          if-no-files-found: ignore

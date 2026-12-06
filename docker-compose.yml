@@ -18,8 +18,8 @@ services:
       ebms_verifyHostnames: "false"
       https_verifyHostnames: "false"
       ebms_jdbc_update: "true"
-      # Use the SAME keystore / truststore / password as adapter 1 (the local
-      # ebms-core build) so both adapters can validate each other's TLS certs
+      # Use the SAME keystore / truststore / password as a locally started
+      # ebms-server (adapter 1) so both adapters can validate each other's TLS certs
       # and find a signing cert matching the CPA. The published image ships an
       # older keystore (different CA / key size + password), which breaks the
       # handshake and the S/MIME signature ("No certificate found with subject
@@ -65,8 +65,8 @@ services:
     environment:
       CPA_FILE: cpa.xml
     volumes:
-      # same CPA the smoke test loads into adapter 1 (kept in sync with the
-      # keystore), instead of the older one previously fetched from GitHub
+      # same CPA the ebms-e2e test loads into both adapters (kept in sync with
+      # the keystore), instead of the older one previously fetched from GitHub
       - "./resources/CPAs/cpaStubEBF.rm.https.signed.xml:/cpa.xml:ro"
     entrypoint: /bin/sh -c
     command: |

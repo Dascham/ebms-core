@@ -28,12 +28,12 @@ name: Release
 #   1. Check out the tip of the release branch (dev-<major>.<minor>.x)
 #   2. Bump the <revision> in pom.xml to the target release version
 #   3. Build and test the reactor (same command as ci.yml)
-#   4. Smoke test (smoke-test.sh): adapter 1 = the just-built ebms-core server
-#      jar running locally (StartEmbedded SSL), adapter 2 = the published
-#      eluinstra/ebms-adapter-bin docker image; verifies bidirectional ping +
-#      message exchange (the release candidate must be able to message an
-#      already-deployed adapter). A failure aborts the release before any
-#      tag, push or GitHub release is created
+#   4. End-to-end test (ebms-e2e module, mvn -pl e2e verify -De2e): adapter 1 =
+#      the just-built ebms-server jar (StartEmbedded SSL) in a container,
+#      adapter 2 = the published eluinstra/ebms-adapter-bin docker image;
+#      verifies bidirectional ping + message exchange (the release candidate
+#      must be able to message an already-deployed adapter). A failure aborts
+#      the release before any tag, push or GitHub release is created
 #   5. Commit + tag + push (ebms-core-<v>)
 #   6. Create a GitHub release on the new tag, with the built JARs attached
 #      as assets (core jar, ebms-server shaded jar + all db/cache plugins)
@@ -50,7 +50,7 @@ name: Release
 #      green (pushes made with the job token do not trigger workflows, so the
 #      run is dispatched explicitly via the Actions API)
 #
-# Pre-release caveat: the smoke test messages the release candidate against the
+# Pre-release caveat: the end-to-end test messages the release candidate against the
 # published eluinstra/ebms-adapter-bin image, which is built from the last
 # stable release. A milestone whose behaviour intentionally diverges from that
 # image (incompatible wire format, CPA/policy changes) can legitimately fail
@@ -96,7 +96,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 60  # build + test + smoke test + up to 30 min CI wait
+    timeout-minutes: 60  # build + test + end-to-end test + up to 30 min CI wait
     # environment: release
     steps:
       - name: Checkout
@@ -181,23 +181,20 @@ jobs:
           done
           echo "ebms-core assets:"; ls dist/ebms-core
 
-      - name: Smoke test (two-adapter message exchange)
-        # adapter 1 = the just-built ebms-core server jar (local StartEmbedded,
-        # launched like the "Launch StartEmbedded SSL Server" VSCode config),
-        # adapter 2 = the published docker image from docker-compose.yml:
-        # ping + sendMessage (both directions) + sendMessageMTOM. On failure
-        # the script saves its workdir + the overheid container log to
-        # SMOKE_LOG_DIR, uploaded by the next step.
-        env:
-          SMOKE_LOG_DIR: ${{ runner.temp }}/ebms-smoke-logs
-        run: ./smoke-test.sh
+      - name: End-to-end test (two-adapter message exchange)
+        # adapter 1 = the just-built ebms-server jar (installed by the Build
+        # step), adapter 2 = the published eluinstra/ebms-adapter-bin image,
+        # both in containers on one Docker network: ping + sendMessage (both
+        # directions) + sendMessageMTOM. The container logs are part of the
+        # failsafe reports, uploaded by the next step on failure.
+        run: mvn -B -pl e2e verify -De2e -Ddependency-check.skip=true
 
-      - name: Upload smoke test logs
+      - name: Upload end-to-end test reports
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: ebms-smoke-logs
-          path: ${{ runner.temp }}/ebms-smoke-logs
+          name: ebms-e2e-reports
+          path: e2e/target/failsafe-reports
           if-no-files-found: ignore
 
       - name: Configure git

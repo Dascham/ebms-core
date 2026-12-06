@@ -50,6 +50,7 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
 | `core`                             | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                                                |
 | `server`                           | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`, its own `DataSourceConfig`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
 | `cli`                              | Property file tooling                                                                                                                                                                                                                                                  |
+| `e2e`                              | Opt-in (`-De2e`) black-box two-adapter test of the packaged server jar in Testcontainers; no artifact (replaced `smoke-test.sh`)                                                                                                                                       |
 | `plugin/db/*`                      | Driver + Flyway database module (see above); dropping them is a planned release cleanup                                                                                                                                                                                |
 | `plugin/cache/{ehcache,hazelcast}` | Cache provider config                                                                                                                                                                                                                                                  |
 | `plugin/messaging/{jms,kafka}`     | Delivery manager, delivery task handler and event listener implementations                                                                                                                                                                                             |
@@ -321,7 +322,7 @@ or `org.springframework.jdbc.*`.
          returns.
        - `CachedEbMSAttachmentTest` covers re-reads after readers close, `close()` after reads, and
          cleanup of an unreachable attachment. The two lifecycle tests fail on the code before the fix.
-       - Measured with two smoke adapters and 300 KB attachments, after 3 round trips (send both ways,
+       - Measured with the two smoke-test adapters and 300 KB attachments, after 3 round trips (send both ways,
          get, MTOM get) on adapter 1:
          - before the fix: 9 temp files and 6 open file descriptors left (removed only at JVM exit, with
            CXF's default temp directory; a configured `outputDirectory` keeps them);
@@ -330,11 +331,11 @@ or `org.springframework.jdbc.*`.
          immediate, but each new close point risks closing too early.
 6. **DOM out of the Engine (`EbMSDocument`):** long-term, after steps 1–5.
 
-Steps 0–2 change neither wiring nor contracts, so `smoke-test.sh` is unaffected.
+Steps 0–2 change neither wiring nor contracts, so the two-adapter end-to-end test (then `smoke-test.sh`) is unaffected.
 
 ## Verification gates per step
 
-- CI: `mvn -B -T 1C clean install -Ddependency-check.skip=true`, then `./smoke-test.sh` (22 passed).
+- CI: `mvn -B -T 1C clean install -Ddependency-check.skip=true`, then `mvn -B -pl e2e verify -De2e` (9 tests).
   `ArchitectureTest` runs as part of it.
 - Build or packaging changes: compare `dependency:list` per module and jar entries (name plus CRC)
   against the base commit.
@@ -343,7 +344,7 @@ Steps 0–2 change neither wiring nor contracts, so `smoke-test.sh` is unaffecte
 - Known test gaps:
   - The Maven suite sends no signed, HTTPS or encrypted message end-to-end.
   - DAO SQL only runs on PostgreSQL and H2.
-  - The smoke test uses H2 only, against the released 2.20.4 image.
+  - The end-to-end test uses H2 only, against the released 2.20.4 image.
 
   Add characterisation tests before touching those areas.
 

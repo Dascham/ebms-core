@@ -62,6 +62,7 @@
     <module>cli</module>
     <module>common</module>
     <module>core</module>
+    <module>e2e</module>
     <module>plugin/cache/ehcache</module>
     <module>plugin/cache/hazelcast</module>
     <module>plugin/db/db2</module>
@@ -632,6 +633,10 @@
   <build>
     <pluginManagement>
       <plugins>
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
         <plugin>
           <artifactId>maven-shade-plugin</artifactId>
           <version>3.6.2</version>

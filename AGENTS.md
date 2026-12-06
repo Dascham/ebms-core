@@ -38,7 +38,10 @@
 
 - `ebms-admin` no longer exists: it is `ebms-server` (module `server/`, mainClass `nl.clockwork.ebms.server.embedded.startup.StartEmbedded`). Do not reintroduce admin/raft references.
 
-## Smoke test
+## End-to-end test
 
-- `./smoke-test.sh` brings up two adapters (local shaded server + docker `eluinstra/ebms-adapter-bin`) and runs 22 REST/EbMS assertions; needs Docker running. Green = "22 passed, 0 failed".
+- Module `e2e/` (`ebms-e2e`, Testcontainers + JUnit 5) replaced `smoke-test.sh`. `TwoAdapterMessagingIT` runs the packaged `ebms-server` + H2 plugin jars in an `eclipse-temurin` container and the released `eluinstra/ebms-adapter-bin:2.20.4` peer (`-De2e.peerImage=...` to change) on one Docker network with mapped ports, then checks health, CPA and URL mappings, ping both ways, sendMessage both ways and sendMessageMTOM via the REST APIs. Needs Docker. Green = 9 tests passed.
+- Skipped unless `-De2e`. Run it with `mvn -B verify -De2e -pl e2e -am` (add `-Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=TwoAdapterMessagingIT -Dfailsafe.failIfNoSpecifiedTests=false` to skip the upstream tests), or `mvn -B -pl e2e verify -De2e` after an `install` (what CI does).
+- The module never installs, deploys, flattens or packages anything. Its dependencies on `ebms-server`/`ebms-h2-db-plugin` are `type=pom` with all transitives excluded, for reactor order only; `maven-dependency-plugin` copies the jars to `e2e/target/e2e-artifacts` at `pre-integration-test`.
+- Container output (both adapters) goes to `e2e/target/failsafe-reports/*-output.txt`.
 
