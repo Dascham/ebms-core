@@ -44,18 +44,33 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
 
 ## Modules
 
-|               Module               |                                                                                                                                  Owns                                                                                                                                  |
-|------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `common`                           | SPI only: `PluginProvider` (ServiceLoader), `ThrowingFunction`                                                                                                                                                                                                         |
-| `core`                             | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                                                |
-| `server`                           | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`, its own `DataSourceConfig`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
-| `cli`                              | Property file tooling                                                                                                                                                                                                                                                  |
-| `e2e`                              | Opt-in (`-De2e`) black-box two-adapter test of the packaged server jar in Testcontainers; no artifact (replaced `smoke-test.sh`)                                                                                                                                       |
-| `plugin/db/*`                      | Driver + Flyway database module (see above); dropping them is a planned release cleanup                                                                                                                                                                                |
-| `plugin/cache/{ehcache,hazelcast}` | Cache provider config                                                                                                                                                                                                                                                  |
-| `plugin/messaging/{jms,kafka}`     | Delivery manager, delivery task handler and event listener implementations                                                                                                                                                                                             |
+|               Module               |                                                                                                                    Owns                                                                                                                    |
+|------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `common`                           | SPI only: `PluginProvider` (ServiceLoader), `ThrowingFunction`                                                                                                                                                                             |
+| `core`                             | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                    |
+| `server`                           | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
+| `cli`                              | Property file tooling                                                                                                                                                                                                                      |
+| `e2e`                              | Opt-in (`-De2e`) black-box two-adapter test of the packaged server jar in Testcontainers; no artifact (replaced `smoke-test.sh`)                                                                                                           |
+| `plugin/db/*`                      | Driver + Flyway database module (see above); dropping them is a planned release cleanup                                                                                                                                                    |
+| `plugin/cache/{ehcache,hazelcast}` | Cache provider config                                                                                                                                                                                                                      |
+| `plugin/messaging/{jms,kafka}`     | Delivery manager, delivery task handler and event listener implementations                                                                                                                                                                 |
 
 There are no split packages across jars.
+
+### Per-module docs
+
+Every active module has a living doc under `docs/modules/`. Each one has the same five sections: role
+and artifact, dependency position, interfaces and ownership, internals and flow, and Spring
+configuration and properties (with coupling and quirks). They don't repeat this document.
+
+|                        Module                         |               Doc                |                                    Covers                                    |
+|-------------------------------------------------------|----------------------------------|------------------------------------------------------------------------------|
+| `common`                                              | [common.md](modules/common.md)   | The `PluginProvider` SPI                                                     |
+| `core`                                                | [core.md](modules/core.md)       | Engine, wire adapter, management API controllers, persistence and migrations |
+| `server`                                              | [server.md](modules/server.md)   | Jetty host, connectors, CXF bus, admin API, DB tools, property sources       |
+| `cli`                                                 | [cli.md](modules/cli.md)         | Interactive `ebms-server.properties` editor                                  |
+| `e2e`                                                 | [e2e.md](modules/e2e.md)         | Two-adapter Testcontainers test of the packaged server                       |
+| `plugin/messaging/*`, `plugin/cache/*`, `plugin/db/*` | [plugins.md](modules/plugins.md) | The plugin contract, then JMS, Kafka, EhCache, Hazelcast and the db plugins  |
 
 ## Core packages
 

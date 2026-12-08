@@ -12,6 +12,7 @@
 ## Architecture
 
 - Read `docs/architecture.md` before refactoring architecture, persistence, SOAP/transport or plugin APIs. It covers the package map, coupling hotspots, frozen plugin API surface and extraction order.
+- Per-module docs (role, reactor position, interfaces, flow, Spring config and property prefixes) live in `docs/modules/`, indexed in `docs/architecture.md` ("Per-module docs"). Update the module's doc when you change its boundaries, wiring or properties.
 - `ArchitectureTest` (core) freezes today's layering violations in `core/src/test/resources/archunit_store` and fails on new ones. Never refreeze (`-Darchunit.freeze.refreeze=true`) to make a refactor pass unless the user explicitly accepts the new dependency. When a refactor removes violations, commit the shrunken store. A *failing* run also deletes stored lines it couldn't match: restore the store from git (`git checkout -- core/src/test/resources/archunit_store`) before retrying.
 
 ## POM conventions
