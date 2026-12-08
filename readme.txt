@@ -6,9 +6,12 @@ Build from repository root:
 
 	mvn -f ebms-core/pom.xml -B clean install
 
-Run all tests in ebms-core:
+Run everything (unit tests, integration tests and the two-adapter end-to-end
+test; needs Docker; this is what CI runs):
 
-	mvn -f ebms-core/pom.xml -B verify
+	mvn -f ebms-core/pom.xml -B -T 1C clean verify -De2e
+
+Without -De2e the same command runs everything except the end-to-end test.
 
 Build only one module with dependencies:
 
@@ -17,31 +20,34 @@ Build only one module with dependencies:
 Examples:
 
 	mvn -f ebms-core/pom.xml -pl core -am -B test
-	mvn -f ebms-core/pom.xml -pl plugin/db -am -B verify
+	mvn -f ebms-core/pom.xml -pl plugin/db/h2 -am -B verify
 
 Notes:
 
 - API changes in core can impact the server, cli and plugin modules.
-- DB schema and SQL changes should be reflected in plugin/db and test resources
-	under core/resources/test.
+- DB schema changes are new Flyway scripts per vendor under
+	core/src/main/resources/db/migration/<vendor>/{default,strict}/; reflect SQL
+	changes in the test resources under core/resources/test.
 - For broader project docs, see https://eluinstra.github.io/ebms-admin/
 
 Dependency Vulnerability Check:
 
-Run dependency check to scan for known vulnerabilities in dependencies:
+The check is skipped by default (the root POM sets dependency-check.skip=true),
+so normal builds need no -Ddependency-check.skip=true. To scan for known
+vulnerabilities in dependencies, turn it on explicitly:
 
-	mvn -f ebms-core/pom.xml -B dependency-check:aggregate
+	mvn -f ebms-core/pom.xml -B dependency-check:aggregate -Ddependency-check.skip=false
 
 The check fails if any vulnerability with CVSS score >= 7 (HIGH) is found.
 
 Optional: Add NVD API key for faster updates (required for production CI/CD):
 
-	mvn -f ebms-core/pom.xml -B dependency-check:aggregate -Dnvd.apikey=YOUR_API_KEY
+	mvn -f ebms-core/pom.xml -B dependency-check:aggregate -Ddependency-check.skip=false -Dnvd.api.key=YOUR_API_KEY
 
 Configure API key in ~/.m2/settings.xml:
 
 	<settings>
 	  <properties>
-	    <nvd.apikey>YOUR_API_KEY</nvd.apikey>
+	    <nvd.api.key>YOUR_API_KEY</nvd.api.key>
 	  </properties>
 	</settings>

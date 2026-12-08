@@ -350,8 +350,10 @@ Steps 0–2 change neither wiring nor contracts, so the two-adapter end-to-end t
 
 ## Verification gates per step
 
-- CI: `mvn -B -T 1C clean install -Ddependency-check.skip=true`, then `mvn -B -pl e2e verify -De2e` (9 tests).
-  `ArchitectureTest` runs as part of it.
+- CI runs everything in one command: `mvn -B -T 1C clean verify -De2e` (needs Docker). That's the unit
+  tests (including `ArchitectureTest`), the integration tests and, last, the e2e test (9 tests).
+  The OWASP dependency-check is skipped by default (`dependency-check.skip=true` in the root POM); scan
+  with `-Ddependency-check.skip=false`.
 - Build or packaging changes: compare `dependency:list` per module and jar entries (name plus CRC)
   against the base commit.
 - Anything touching `api.*`: a diff of the generated WSDL and of the REST JSON.

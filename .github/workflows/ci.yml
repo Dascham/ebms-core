@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build-and-e2e-test:
-    name: Build + two-adapter end-to-end test
+    name: Build, tests + two-adapter end-to-end test
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -32,34 +32,27 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+          cache: maven
 
-      - name: Cache Maven
-        uses: actions/cache@v6
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
+      # One reactor build runs everything: unit tests (surefire), integration
+      # tests (failsafe, Docker-backed via Testcontainers) and, with -De2e, the
+      # ebms-e2e module. ebms-e2e takes the ebms-server and H2 plugin jars from
+      # this reactor, so nothing is installed into the (cached) local repository.
+      # Adapter 1 = the ebms-server jar built here, adapter 2 = the published
+      # eluinstra/ebms-adapter-bin image; both run on one Docker network.
+      # The OWASP dependency-check is skipped by default (root POM property
+      # dependency-check.skip=true).
+      - name: Build and run all tests, including the end-to-end test
+        run: mvn -B -T 1C clean verify -De2e
 
-      # Build the full reactor (common, core, server, plugins) and run its test
-      # suite, installing the ebms-server jar and H2 db plugin jar for the
-      # end-to-end test. Docker is available on GitHub-hosted runners for the
-      # Docker-dependent integration tests. The ebms-e2e module is part of the
-      # reactor but its tests are skipped without -De2e.
-      - name: Build and test ebms-core
-        run: mvn -B -T 1C clean install
-
-      # Adapter 1 = the ebms-server jar built above, adapter 2 = the published
-      # eluinstra/ebms-adapter-bin image; both run in Testcontainers on one
-      # Docker network. Verifies health, CPA load, ping both ways, sendMessage
-      # (both directions) and sendMessageMTOM with payloads.
-      - name: Two-adapter end-to-end test (bidirectional EbMS messaging)
-        run: mvn -B -pl e2e verify -De2e
-
-      - name: Upload end-to-end test reports
+      # surefire/failsafe reports of every module; the e2e failsafe reports also
+      # hold both adapter containers' output (*-output.txt)
+      - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: ebms-e2e-reports
-          path: e2e/target/failsafe-reports
+          name: test-reports
+          path: |
+            **/target/surefire-reports
+            **/target/failsafe-reports
           if-no-files-found: ignore

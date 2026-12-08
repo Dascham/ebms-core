@@ -2,8 +2,9 @@
 
 ## Build / test
 
-- CI command: `mvn -B -T 1C clean install -Ddependency-check.skip=true` (GitHub Actions, JDK 21 Temurin, Maven 3.10).
-- Fast unit-test loop: `mvn -o -B -pl core test -Dtest=SomeTest -Dsurefire.failIfNoSpecifiedTests=false -Ddependency-check.skip=true -Djapicmp.skip=true -Dlicense.skip=true -Dcheckstyle.skip=true -Denforcer.skip=true`.
+- Run everything (unit tests, integration tests and the e2e test; what CI runs): `mvn -B -T 1C clean verify -De2e` (GitHub Actions, JDK 21 Temurin, Maven 3.10). Needs Docker. Without `-De2e` the same command skips only the e2e test.
+- The OWASP dependency-check is skipped by default: the root POM sets `dependency-check.skip=true`, so no build command needs `-Ddependency-check.skip=true`. To scan, pass `-Ddependency-check.skip=false` (for example `mvn -B dependency-check:aggregate -Ddependency-check.skip=false -Dnvd.api.key=...`).
+- Fast unit-test loop: `mvn -o -B -pl core test -Dtest=SomeTest -Dsurefire.failIfNoSpecifiedTests=false -Djapicmp.skip=true -Dlicense.skip=true -Dcheckstyle.skip=true -Denforcer.skip=true`.
 - Integration tests (`*IT`) run under failsafe via `verify`, same skips plus `-Dfailsafe.failIfNoSpecifiedTests=false`.
 - GOTCHA: stale `target/` classes cause spurious `VerifyError`/`ClassFormatError` ("Invalid method Code length 0") in Lombok `@Builder` classes — always `clean` the module (or use `clean verify`) before trusting such failures; it is a build artifact issue, not a code issue.
 - Java sources in `core/` use **tabs** for indentation; whitespace-sensitive edits (str_replace/sed) must use tabs.
@@ -42,7 +43,7 @@
 ## End-to-end test
 
 - Module `e2e/` (`ebms-e2e`, Testcontainers + JUnit 5) is the end-to-end test. `TwoAdapterMessagingIT` runs the packaged `ebms-server` + H2 plugin jars in an `eclipse-temurin` container and the released `eluinstra/ebms-adapter-bin:2.20.4` peer (`-De2e.peerImage=...` to change) on one Docker network with mapped ports, then checks health, CPA and URL mappings, ping both ways, sendMessage both ways and sendMessageMTOM via the REST APIs. Needs Docker. Green = 9 tests passed.
-- Skipped unless `-De2e`. Run it with `mvn -B verify -De2e -pl e2e -am` (add `-Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=TwoAdapterMessagingIT -Dfailsafe.failIfNoSpecifiedTests=false` to skip the upstream tests), or `mvn -B -pl e2e verify -De2e` after an `install` (what CI does).
+- Skipped unless `-De2e`. The full build `mvn -B -T 1C clean verify -De2e` runs it last (what CI does). On its own: `mvn -B verify -De2e -pl e2e -am` (add `-Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=TwoAdapterMessagingIT -Dfailsafe.failIfNoSpecifiedTests=false` to skip the upstream tests), or `mvn -B -pl e2e verify -De2e` after an `install`.
 - The module never installs, deploys, flattens or packages anything. Its dependencies on `ebms-server`/`ebms-h2-db-plugin` are `type=pom` with all transitives excluded, for reactor order only; `maven-dependency-plugin` copies the jars to `e2e/target/e2e-artifacts` at `pre-integration-test`.
 - Container output (both adapters) goes to `e2e/target/failsafe-reports/*-output.txt`.
 
