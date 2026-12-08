@@ -31,9 +31,6 @@ public class HttpSection
 		properties.setHost(Prompts.input(prompter, "ebmsHost", "EbMS host", properties.getHost()));
 		properties.setPort(Prompts.number(prompter, "ebmsPort", "EbMS port", properties.getPort(), 1, 65535));
 		properties.setPath(Prompts.input(prompter, "ebmsPath", "EbMS context path", properties.getPath()));
-		properties.setChunkedStreamingMode(
-				Prompts.confirm(prompter, "chunkedStreamingMode", "Use chunked streaming for message attachments?", properties.isChunkedStreamingMode()));
-		properties.setBase64Writer(Prompts.confirm(prompter, "base64Writer", "Use base64 writer for attachments?", properties.isBase64Writer()));
 		properties.setSsl(Prompts.confirm(prompter, "ebmsSsl", "Enable SSL?", properties.isSsl()));
 		if (properties.isSsl())
 			SslSection.prompt(prompter, properties.getSslProperties());

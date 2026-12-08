@@ -46,7 +46,6 @@ class ServerPropertiesDefaultsTest
 		assertThat(model.getHttpProperties().getHost()).isEqualTo("0.0.0.0");
 		assertThat(model.getHttpProperties().getPort()).isEqualTo(8888);
 		assertThat(model.getHttpProperties().getPath()).isEqualTo("/ebms");
-		assertThat(model.getHttpProperties().isChunkedStreamingMode()).isTrue();
 		assertThat(model.getServerDatabase().isStart()).isTrue();
 		assertThat(model.getServerDatabase().getDir()).isEqualTo("./h2");
 		assertThat(model.getJdbcProperties().getDriver()).isEqualTo(JdbcDriver.H2);

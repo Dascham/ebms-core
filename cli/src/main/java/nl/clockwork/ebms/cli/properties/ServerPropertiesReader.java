@@ -121,8 +121,6 @@ public class ServerPropertiesReader
 		httpProperties.setHost(get("ebms.host", httpProperties.getHost()));
 		httpProperties.setPort(getInt("ebms.port", httpProperties.getPort()));
 		httpProperties.setPath(get("ebms.path", httpProperties.getPath()));
-		httpProperties.setChunkedStreamingMode(getBool("http.chunkedStreamingMode", httpProperties.isChunkedStreamingMode()));
-		httpProperties.setBase64Writer(getBool("http.base64Writer", httpProperties.isBase64Writer()));
 		httpProperties.setSsl(getBool("ebms.ssl", httpProperties.isSsl()));
 		if (httpProperties.isSsl())
 			read(httpProperties.getSslProperties());

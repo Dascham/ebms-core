@@ -19,8 +19,6 @@ import java.util.List;
 import java.util.ServiceLoader;
 import java.util.ServiceLoader.Provider;
 
-import nl.clockwork.ebms.server.model.embedded.web.MenuItem;
-
 public abstract class ExtensionProvider
 {
 	public static List<ExtensionProvider> get()
@@ -29,10 +27,4 @@ public abstract class ExtensionProvider
 	}
 
 	public abstract Class<?> getSpringConfigurationClass();
-
-	public abstract String getDbMigrationLocation();
-
-	public abstract String getName();
-
-	public abstract MenuItem createSubMenu(MenuItem parent, int index, String name);
 }

@@ -20,12 +20,6 @@ import nl.clockwork.ebms.PluginProvider;
 public class JmsMessagingPluginProvider extends PluginProvider
 {
 	@Override
-	public String getName()
-	{
-		return "EbMS JMS Messaging Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return JmsMessagingPluginConfig.class;

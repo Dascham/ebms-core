@@ -21,12 +21,6 @@ public class OraclePluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "Oracle Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return OracleConfig.class;

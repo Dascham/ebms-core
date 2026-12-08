@@ -26,7 +26,5 @@ public abstract class PluginProvider
 		return ServiceLoader.load(PluginProvider.class).stream().map(Provider::get).toList();
 	}
 
-	public abstract String getName();
-
 	public abstract Class<?> getSpringConfigurationClass();
 }

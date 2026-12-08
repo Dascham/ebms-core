@@ -21,12 +21,6 @@ public class HazelcastPluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "Hazelcast Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return HazelcastConfig.class;

@@ -31,8 +31,6 @@ public class HttpProperties
 	Integer port = DEFAULT_PORT;
 	@NonNull
 	String path = "/ebms";
-	boolean chunkedStreamingMode = true;
-	boolean base64Writer;
 	boolean ssl;
 	@NonNull
 	SslProperties sslProperties = new SslProperties();

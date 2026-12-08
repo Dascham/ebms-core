@@ -66,8 +66,6 @@ public class ServerPropertiesWriter
 		p.put("ebms.host", httpProperties.getHost());
 		p.put("ebms.port", Integer.toString(httpProperties.getPort()));
 		p.put("ebms.path", httpProperties.getPath());
-		p.put("http.chunkedStreamingMode", Boolean.toString(httpProperties.isChunkedStreamingMode()));
-		p.put("http.base64Writer", Boolean.toString(httpProperties.isBase64Writer()));
 		p.put("ebms.ssl", Boolean.toString(httpProperties.isSsl()));
 		if (httpProperties.isSsl())
 			write(p, httpProperties.getSslProperties());

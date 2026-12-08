@@ -21,12 +21,6 @@ public class PostgresPluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "Postgres Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return PostgresConfig.class;

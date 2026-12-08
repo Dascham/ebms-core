@@ -21,12 +21,6 @@ public class DB2PluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "DB2 Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return DB2Config.class;

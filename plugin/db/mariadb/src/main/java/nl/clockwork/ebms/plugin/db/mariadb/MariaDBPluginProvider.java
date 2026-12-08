@@ -21,12 +21,6 @@ public class MariaDBPluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "MariaDB Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return MariaDBConfig.class;

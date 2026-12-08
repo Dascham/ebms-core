@@ -21,12 +21,6 @@ public class HSQLDBPluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "HsqlDb Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return HSQLDBConfig.class;

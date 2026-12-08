@@ -21,12 +21,6 @@ public class MSSQLPluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "MSSQL Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return MSSQLConfig.class;

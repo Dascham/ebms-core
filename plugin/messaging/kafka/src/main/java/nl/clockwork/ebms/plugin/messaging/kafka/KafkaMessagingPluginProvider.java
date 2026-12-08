@@ -20,12 +20,6 @@ import nl.clockwork.ebms.PluginProvider;
 public class KafkaMessagingPluginProvider extends PluginProvider
 {
 	@Override
-	public String getName()
-	{
-		return "EbMS Kafka Messaging Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return KafkaMessagingPluginConfig.class;

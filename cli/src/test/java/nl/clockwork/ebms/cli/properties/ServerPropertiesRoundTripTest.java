@@ -55,7 +55,6 @@ class ServerPropertiesRoundTripTest
 		http.setHost("0.0.0.0");
 		http.setPort(8888);
 		http.setPath("/ebms");
-		http.setChunkedStreamingMode(true);
 		http.setSsl(false);
 		m.getServerDatabase().setStart(true);
 		m.getServerDatabase().setDir("./h2");
@@ -88,7 +87,6 @@ class ServerPropertiesRoundTripTest
 		assertThat(readBack.getHttpProperties().getHost()).isEqualTo("0.0.0.0");
 		assertThat(readBack.getHttpProperties().getPort()).isEqualTo(8888);
 		assertThat(readBack.getHttpProperties().getPath()).isEqualTo("/ebms");
-		assertThat(readBack.getHttpProperties().isChunkedStreamingMode()).isTrue();
 		assertThat(readBack.getHttpProperties().isSsl()).isFalse();
 		assertThat(readBack.getServerDatabase().isStart()).isTrue();
 		assertThat(readBack.getServerDatabase().getDir()).isEqualTo("./h2");

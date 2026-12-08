@@ -21,12 +21,6 @@ public class EhCachePluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "EhCache Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return EhCacheConfig.class;

@@ -21,12 +21,6 @@ public class H2PluginProvider extends PluginProvider
 {
 
 	@Override
-	public String getName()
-	{
-		return "H2 Plugin";
-	}
-
-	@Override
 	public Class<?> getSpringConfigurationClass()
 	{
 		return H2Config.class;
