@@ -8,7 +8,7 @@ run it, and the commands CI uses, are in `AGENTS.md` ("End-to-end test").
 - Module `e2e/`, artifact id `nl.clockwork.ebms.e2e:ebms-e2e`. It produces **no artifact**: install,
   deploy, flatten, source and javadoc are skipped, and the jar plugin has `skipIfEmpty`.
 - A black-box two-adapter test of the packaged `ebms-server` jar over real HTTPS, run on
-  Testcontainers. It replaced `smoke-test.sh`.
+  Testcontainers.
 - Test code only (`src/test/java/nl/clockwork/ebms/e2e`): `TwoAdapterMessagingIT` plus the helpers
   `Adapters` (container definitions), `RestClient` (JDK HTTP client trusting the test certificate) and
   `Resources`.
