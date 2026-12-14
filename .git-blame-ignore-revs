@@ -1,0 +1,2 @@
+# Bulk reformat to google-java-format (AOSP style) via mvn spotless:apply
+403cce8c6e3e7da0c85246a22f464ce97156316d
