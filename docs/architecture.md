@@ -12,7 +12,7 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
 ## Facts that correct common assumptions
 
 - **The EbMS wire path does not use CXF, and there are no CXF interceptors.**
-  - Inbound: `server.endpoint.servlet.EbMSServlet`/`EbMSMessageServlet` →
+  - Inbound: `server.endpoint.servlet.EbMSServlet` →
     `server.endpoint.http.EbMSHttpHandler`/`EbMSInputStreamHandler`.
   - Outbound: JDK `java.net.http` (`client.transport.http.EbMSHttpClient`, `MultipartBodyPublisher`).
   - SOAP/MIME: SAAJ, DOM and mime4j (`common.message.EbMSMessageReader`, `EbMSContentHandler`,
