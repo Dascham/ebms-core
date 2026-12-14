@@ -37,7 +37,6 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 public class DeliveryManagerConfig {
     public enum DeliveryManagerType {
         DEFAULT,
-        JMS,
         KAFKA;
     }
 

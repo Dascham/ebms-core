@@ -93,18 +93,16 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
   - persistence: `persistence.{DAOConfig, DataSourceConfig, TransactionManagerConfig}`.
 - **Implementation selectors** (`@Conditional` on properties):
 
-  |          Property           |                                          Values                                          |                    Default bean in core                    |
-  |-----------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------|
-  | `deliveryManager.type`      | `DEFAULT`, `JMS`, `KAFKA`                                                                | `DefaultDeliveryManager`                                   |
-  | `deliveryTaskHandler.type`  | `DEFAULT`, `JMS`, `KAFKA`                                                                | `DirectDeliveryTaskDispatcher`                             |
-  | `deliveryTaskHandler.start` | `true`/`false`                                                                           | gates the executor, dispatcher and ShedLock `lockProvider` |
-  | `eventListener.type`        | `DEFAULT`, `DAO`, `SIMPLE_JMS`, `JMS`, `JMS_TEXT`, `SIMPLE_KAFKA`, `KAFKA`, `KAFKA_TEXT` | logging listener (`DEFAULT`), DAO listener (`DAO`)         |
-  | `cache.type`                | `DEFAULT`, `PLUGIN`                                                                      | `simpleCacheManager` (`ConcurrentMapCache`) when `DEFAULT` |
-  | `database.start`            | `true`/`false`                                                                           | placeholder `databaseServer` bean when `false`             |
+  |          Property           |                         Values                          |                    Default bean in core                    |
+  |-----------------------------|---------------------------------------------------------|------------------------------------------------------------|
+  | `deliveryManager.type`      | `DEFAULT`, `KAFKA`                                      | `DefaultDeliveryManager`                                   |
+  | `deliveryTaskHandler.type`  | `DEFAULT`, `KAFKA`                                      | `DirectDeliveryTaskDispatcher`                             |
+  | `deliveryTaskHandler.start` | `true`/`false`                                          | gates the executor, dispatcher and ShedLock `lockProvider` |
+  | `eventListener.type`        | `DEFAULT`, `DAO`, `SIMPLE_KAFKA`, `KAFKA`, `KAFKA_TEXT` | logging listener (`DEFAULT`), DAO listener (`DAO`)         |
+  | `cache.type`                | `DEFAULT`, `PLUGIN`                                     | `simpleCacheManager` (`ConcurrentMapCache`) when `DEFAULT` |
+  | `database.start`            | `true`/`false`                                          | placeholder `databaseServer` bean when `false`             |
 
-  The `JMS`, `SIMPLE_JMS` and `JMS_TEXT` values are leftovers: nothing in this repo implements them since
-  the JMS plugin was removed, so selecting one leaves the context without that bean.
-  `cache.type=PLUGIN` likewise expects a `CacheManager` from an external plugin.
+  `cache.type=PLUGIN` expects a `CacheManager` from an external plugin.
 
 - **Property prefixes** (defaults in `src/main/resources/nl/clockwork/ebms/default.properties`):
 

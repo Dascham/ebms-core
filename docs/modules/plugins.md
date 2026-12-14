@@ -114,8 +114,7 @@ no vendor defaults any more.
   - The Kafka plugin injects core's concrete `EbMSHttpClientFactory`, not the
     `client.client.EbMSClientFactory` port, and its bean must keep its type.
   - The selector enums `DeliveryManagerType`, `DeliveryTaskHandlerType` and `EventListenerType` live in
-    core. They list the Kafka values and still list the JMS ones, which nothing implements any more. A new
-    messaging plugin type needs a core change.
+    core. They list the Kafka values. A new messaging plugin type needs a core change.
   - `StartEmbedded` sets `org.apache.activemq.SERIALIZABLE_PACKAGES=*`, a leftover from the removed
     JMS plugin.
   - Running Kafka for delivery doesn't replace the ShedLock gate: tasks are still read from the

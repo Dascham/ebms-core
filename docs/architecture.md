@@ -286,7 +286,7 @@ or `org.springframework.jdbc.*`.
        `classpath:/db/migration/<vendor>/`.
    - **Release cleanup (partly done):** the db modules for DB2, HSQLDB, MariaDB, MSSQL, Oracle and
      Postgres are gone, as are the cache plugins and the JMS plugin. `plugin/db/h2` stays until `e2e`
-     no longer needs it. Core's selector enums still list the JMS values; removing them is open.
+     no longer needs it.
 5. **Wire adapter:**
    - **Done: engine off the wire adapter.**
      - The engine-owned port `client.client.EbMSClientFactory` (`getEbMSClient(alias)`) is implemented by

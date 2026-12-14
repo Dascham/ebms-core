@@ -32,9 +32,6 @@ public class MessageEventListenerConfig {
     public enum EventListenerType {
         DEFAULT,
         DAO,
-        SIMPLE_JMS,
-        JMS,
-        JMS_TEXT,
         SIMPLE_KAFKA,
         KAFKA,
         KAFKA_TEXT

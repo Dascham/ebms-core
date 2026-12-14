@@ -54,7 +54,6 @@ public class DeliveryTaskHandlerConfig {
 
     public enum DeliveryTaskHandlerType {
         DEFAULT,
-        JMS,
         KAFKA;
     }
 
@@ -107,7 +106,7 @@ public class DeliveryTaskHandlerConfig {
                             + configuredTaskHandlerType
                             + "' for property '"
                             + DELIVERY_TASK_HANDLER_TYPE
-                            + "'. Supported values are DEFAULT (lock-gated DAO executor sending directly via HTTP), JMS (requires the JMS messaging plugin) and KAFKA (requires the Kafka messaging plugin).");
+                            + "'. Supported values are DEFAULT (lock-gated DAO executor sending directly via HTTP) and KAFKA (requires the Kafka messaging plugin).");
         }
     }
 
