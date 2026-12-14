@@ -38,13 +38,18 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse.BodyHandlers;
 import java.time.Duration;
 import java.util.List;
-import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.net.ssl.SSLParameters;
 import javax.xml.transform.TransformerException;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 class EbMSHttpClient implements EbMSClient {
+    private static final Duration IDLE_THREAD_TIMEOUT = Duration.ofSeconds(10);
+
     int readTimeout;
     EbMSProxy proxy;
     String uuidHeader;
@@ -69,12 +74,38 @@ class EbMSHttpClient implements EbMSClient {
         this.uuidHeader = uuidHeader;
         this.httpClient =
                 HttpClient.newBuilder()
-                        .executor(Executors.newFixedThreadPool(maxThreads))
+                        .executor(createExecutor(maxThreads, IDLE_THREAD_TIMEOUT))
                         .connectTimeout(Duration.ofMillis(connectTimeout))
                         .sslContext(sslFactoryManager.getSslContext())
                         .sslParameters(sslParameters)
                         .proxy(getProxy(proxy))
                         .build();
+    }
+
+    /**
+     * Fixed-size pool of daemon threads that end when idle, so it neither keeps the JVM alive nor
+     * outlives the application. It is deliberately not shut down with the Spring context: a
+     * delivery still finishing at that moment would get a send error and be recorded as failed.
+     */
+    static ThreadPoolExecutor createExecutor(int maxThreads, Duration idleTimeout) {
+        val threadNumber = new AtomicInteger();
+        val result =
+                new ThreadPoolExecutor(
+                        maxThreads,
+                        maxThreads,
+                        idleTimeout.toMillis(),
+                        TimeUnit.MILLISECONDS,
+                        new LinkedBlockingQueue<>(),
+                        r -> {
+                            val thread =
+                                    new Thread(
+                                            r,
+                                            "ebms-http-client-" + threadNumber.incrementAndGet());
+                            thread.setDaemon(true);
+                            return thread;
+                        });
+        result.allowCoreThreadTimeOut(true);
+        return result;
     }
 
     private ProxySelector getProxy(EbMSProxy proxy) {

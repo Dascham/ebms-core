@@ -16,39 +16,36 @@
 package nl.clockwork.ebms.client.delivery;
 
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
+import lombok.val;
 
 import java.util.LinkedHashMap;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
+/**
+ * Hands a message that arrives on one thread to the thread waiting for it, matched by correlation
+ * id. The waiting thread is never interrupted, so its interrupt status stays the caller's own.
+ */
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MessageQueue<T> {
-    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    @RequiredArgsConstructor
-    @Getter
-    private class QueueEntry<U> {
-        private Thread thread;
-        @NonFinal @Setter private U object;
-    }
-
     private static final float LOAD_FACTOR = .75F;
     int timeout;
-    @NonNull LinkedHashMap<String, QueueEntry<T>> queue;
+    @NonNull LinkedHashMap<String, CompletableFuture<T>> queue;
 
     public MessageQueue(int maxEntries, int timeout) {
         this.timeout = timeout;
         this.queue =
-                new LinkedHashMap<String, QueueEntry<T>>(maxEntries + 1, LOAD_FACTOR, true) {
+                new LinkedHashMap<String, CompletableFuture<T>>(maxEntries + 1, LOAD_FACTOR, true) {
                     private static final long serialVersionUID = 1L;
 
                     @Override
                     protected boolean removeEldestEntry(
-                            java.util.Map.Entry<String, QueueEntry<T>> eldest) {
+                            java.util.Map.Entry<String, CompletableFuture<T>> eldest) {
                         return size() > maxEntries;
                     }
                 };
@@ -58,7 +55,7 @@ public class MessageQueue<T> {
         synchronized (queue) {
             if (queue.containsKey(correlationId))
                 throw new IllegalStateException("key " + correlationId + " already exists!");
-            queue.put(correlationId, new QueueEntry<>(Thread.currentThread()));
+            queue.put(correlationId, new CompletableFuture<>());
         }
     }
 
@@ -66,27 +63,37 @@ public class MessageQueue<T> {
         return get(correlationId, timeout);
     }
 
+    /**
+     * Waits up to {@code timeout} milliseconds for the message and unregisters the correlation id.
+     * Returns empty on a timeout, when the id is not registered, and when the calling thread is
+     * interrupted (its interrupt status is then preserved).
+     */
     public Optional<T> get(String correlationId, int timeout) {
+        final CompletableFuture<T> entry;
+        synchronized (queue) {
+            entry = queue.get(correlationId);
+        }
+        if (entry == null) return Optional.empty();
         try {
-            Thread.sleep(timeout);
-            // Thread.currentThread().wait(timeout);
+            return Optional.ofNullable(entry.get(timeout, TimeUnit.MILLISECONDS));
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+            return Optional.empty();
+        } catch (TimeoutException e) {
+            return Optional.empty();
+        } catch (ExecutionException e) {
+            throw new IllegalStateException(e);
+        } finally {
+            synchronized (queue) {
+                queue.remove(correlationId, entry);
+            }
         }
-        synchronized (queue) {
-            if (queue.containsKey(correlationId))
-                return Optional.ofNullable(queue.remove(correlationId).getObject());
-        }
-        return Optional.empty();
     }
 
     public void put(String correlationId, T object) {
         synchronized (queue) {
-            if (queue.containsKey(correlationId)) {
-                queue.get(correlationId).setObject(object);
-                queue.get(correlationId).getThread().interrupt();
-                // queue.get(correlationId).thread.notify();
-            }
+            val entry = queue.get(correlationId);
+            if (entry != null) entry.complete(object);
         }
     }
 
