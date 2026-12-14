@@ -92,7 +92,6 @@ public class StartEmbedded extends Start {
     private void startEmbeddedService(String[] args) throws Exception {
         val options = createOptions();
         if (containsHelpOption(options, args)) printUsage(options);
-        setProperty("org.apache.activemq.SERIALIZABLE_PACKAGES", "*");
         if (isEbmsClientDisabled()) setProperty(DELIVERY_TASK_HANDLER_START_PROPERTY, FALSE);
         init();
         server.setHandler(handlerCollection);

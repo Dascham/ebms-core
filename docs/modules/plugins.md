@@ -27,7 +27,8 @@ one contract. The JMS, cache and other database plugins were removed.
 - Bundled versus host-supplied:
   - The H2 plugin bundles the H2 driver.
   - The Kafka plugin bundles almost nothing of its stack. `kafka-clients` and `spring-kafka` are
-    `provided` and must be on the runtime classpath separately.
+    `provided` and must be on the runtime classpath separately. `spring-messaging`, which `spring-kafka`
+    needs, comes from the server jar.
 
 ## Interfaces & ownership
 
@@ -115,8 +116,6 @@ no vendor defaults any more.
     `client.client.EbMSClientFactory` port, and its bean must keep its type.
   - The selector enums `DeliveryManagerType`, `DeliveryTaskHandlerType` and `EventListenerType` live in
     core. They list the Kafka values. A new messaging plugin type needs a core change.
-  - `StartEmbedded` sets `org.apache.activemq.SERIALIZABLE_PACKAGES=*`, a leftover from the removed
-    JMS plugin.
   - Running Kafka for delivery doesn't replace the ShedLock gate: tasks are still read from the
     database by one leader and only fanned out over the broker.
 

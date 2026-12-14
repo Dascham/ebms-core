@@ -30,6 +30,8 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
 - Adds the hosting stack core doesn't have: Jetty (server, servlet, security, JMX), the CXF Jetty
   transport, logging feature, CORS and OpenAPI, the Jackson JAX-RS provider, Swagger UI webjar, jline
   (interactive prompts), log4j2 and the LMAX disruptor (async logging).
+- Bundles `spring-messaging` for the Kafka plugin: `spring-kafka` needs it and the plugin jar leaves it
+  out. The server's own code doesn't use it.
 - Depended on by `e2e` only, as a build-order `type=pom` dependency.
 
 ## Interfaces & ownership
@@ -61,9 +63,7 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
 
 ## Internals & flow
 
-1. `StartEmbedded.main` sets `org.apache.activemq.SERIALIZABLE_PACKAGES=*` (a leftover from the
-   removed JMS plugin), and forces
-   `deliveryTaskHandler.start=false` when `ebms.client.disabled=true`.
+1. `StartEmbedded.main` forces `deliveryTaskHandler.start=false` when `ebms.client.disabled=true`.
 2. `Start.init()` copies `-Dapi.configDir` into `ebms.configDir`, the directory the property files are
    read from.
 3. When any HTTP endpoint is enabled, it creates an `AnnotationConfigWebApplicationContext`:

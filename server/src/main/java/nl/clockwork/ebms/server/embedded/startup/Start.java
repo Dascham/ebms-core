@@ -94,7 +94,6 @@ public class Start implements SystemInterface {
     private static final String DEFAULT_SSL_PORT = "8443";
     private static final String DEFAULT_PATH = "/";
     private static final String DEFAULT_HEALTH_PORT = "8008";
-    private static final String DEFAULT_JMS_PORT = "1999";
     private static final String DEFAULT_KEYSTORE_TYPE = KeyStoreType.PKCS12.name();
     private static final String DEFAULT_KEYSTORE_FILE = "nl/clockwork/ebms/keystore.p12";
     private static final int MIN_PASSWORD_LENGTH = 12;
