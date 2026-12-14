@@ -7,7 +7,7 @@
 - Fast unit-test loop: `mvn -o -B -pl core test -Dtest=SomeTest -Dsurefire.failIfNoSpecifiedTests=false -Djapicmp.skip=true -Dlicense.skip=true -Dcheckstyle.skip=true -Denforcer.skip=true`.
 - Integration tests (`*IT`) run under failsafe via `verify`, same skips plus `-Dfailsafe.failIfNoSpecifiedTests=false`.
 - GOTCHA: stale `target/` classes cause spurious `VerifyError`/`ClassFormatError` ("Invalid method Code length 0") in Lombok `@Builder` classes — always `clean` the module (or use `clean verify`) before trusting such failures; it is a build artifact issue, not a code issue.
-- Java sources in `core/` use **tabs** for indentation; whitespace-sensitive edits (str_replace/sed) must use tabs.
+- Java sources are formatted with google-java-format, AOSP style (**4 spaces**, 100 columns), via Spotless. `verify` runs `spotless:check` and fails on violations (Java, POM, markdown, JSON/YAML, properties); run `mvn spotless:apply` to fix. The bulk reformat commit is listed in `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).
 - `core/logs/`, `server/logs/` are log4j runtime output (gitignored); delete after test runs if created.
 
 ## Architecture
@@ -20,7 +20,7 @@
 
 - All dependency versions live in the root `pom.xml` (`<dependencyManagement>`, shared families via `*.version` properties); child POMs declare dependencies without `<version>`.
 - `maven-shade-plugin` is configured once in the root `pluginManagement`; a plugin module only overrides `artifactSet`/`filters` with `combine.self="override"` (ebms-server/cli append their main-class transformer).
-- Spotless `sortPom` rewrites POMs on every build (`process-resources`): keep them in its order or expect a dirty tree.
+- Spotless `sortPom` checks POM order in `verify`: keep POMs in its order, or run `mvn spotless:apply`.
 
 ## High availability (Gen3: ShedLock)
 

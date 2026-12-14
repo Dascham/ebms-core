@@ -1006,7 +1006,7 @@
       <plugin>
         <groupId>com.diffplug.spotless</groupId>
         <artifactId>spotless-maven-plugin</artifactId>
-        <version>3.10.4</version>
+        <version>3.12.0</version>
         <configuration>
           <formats>
             <format>
@@ -1036,11 +1036,13 @@
             </format>
           </formats>
           <java>
-            <eclipse>
-              <file>${session.executionRootDirectory}/.eclipse-formatter.xml</file>
-            </eclipse>
+            <googleJavaFormat>
+              <version>2.0.0</version>
+              <style>AOSP</style>
+              <reorderImports>true</reorderImports>
+            </googleJavaFormat>
+            <formatAnnotations/>
             <removeUnusedImports/>
-            <importOrder/>
             <licenseHeader>
               <file>${session.executionRootDirectory}/resources/license/java-header.txt</file>
             </licenseHeader>
@@ -1079,9 +1081,8 @@
           <execution>
             <id>spotless-check</id>
             <goals>
-              <goal>apply</goal>
+              <goal>check</goal>
             </goals>
-            <phase>process-resources</phase>
           </execution>
         </executions>
       </plugin>
