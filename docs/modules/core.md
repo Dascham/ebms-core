@@ -74,7 +74,8 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
 - **Message events:** `MessageEventListener` implementations are chosen by `eventListener.type`. The
   default logs, `DAO` stores events in the database for polling through the API.
 - **Caching:** `CPAManager` and the CPA, URL-mapping and certificate-mapping repositories are
-  `@Cacheable` over the caches `CPA`, `CPAManager`, `URLMapping` and `CertificateMapping`.
+  `@Cacheable` over the caches `CPA`, `CPAManager`, `URLMapping` and `CertificateMapping`, held in memory
+  per node by `common.cache.CacheConfig`.
 
 ## Spring configuration & properties
 
@@ -90,18 +91,13 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
     EncryptionConfig}`, `client.transport.http.EbMSClientConfig`;
   - management API: `api.{ebms,cpa,url,certificate}.soap.*ControllerConfig`;
   - persistence: `persistence.{DAOConfig, DataSourceConfig, TransactionManagerConfig}`.
-- **Implementation selectors** (`@Conditional` on properties):
+- **Conditional beans** (`@Conditional` on properties):
 
-  |          Property           |       Values        |                    Default bean in core                    |
-  |-----------------------------|---------------------|------------------------------------------------------------|
-  | `deliveryManager.type`      | `DEFAULT`           | `DefaultDeliveryManager`                                   |
-  | `deliveryTaskHandler.type`  | `DEFAULT`           | `DirectDeliveryTaskDispatcher`                             |
-  | `deliveryTaskHandler.start` | `true`/`false`      | gates the executor, dispatcher and ShedLock `lockProvider` |
-  | `eventListener.type`        | `DEFAULT`, `DAO`    | logging listener (`DEFAULT`), DAO listener (`DAO`)         |
-  | `cache.type`                | `DEFAULT`, `PLUGIN` | `simpleCacheManager` (`ConcurrentMapCache`) when `DEFAULT` |
-  | `database.start`            | `true`/`false`      | placeholder `databaseServer` bean; leave it `false`        |
-
-  `cache.type=PLUGIN` expects a `CacheManager` for those caches from the host application.
+  |          Property           |      Values      |                             Default bean in core                             |
+  |-----------------------------|------------------|------------------------------------------------------------------------------|
+  | `deliveryTaskHandler.start` | `true`/`false`   | gates the executor, dispatcher and ShedLock `lockProvider`                   |
+  | `eventListener.type`        | `DEFAULT`, `DAO` | logging listener (`DEFAULT`), DAO listener (`DAO`)                           |
+  | `keystores.type`            | unset            | `KeyStoreConfig`; any value leaves the key and trust store beans to the host |
 
 - **Property prefixes** (defaults in `src/main/resources/nl/clockwork/ebms/default.properties`):
 
@@ -113,16 +109,12 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
   - messages: `ebmsMessage.*` (attachment spill threshold, temp directory, cipher; content deletion);
   - persistence: `ebms.jdbc.*` (including `update`, `strict` and the optional `migrationBasePath`),
     `ebms.pool.*`;
-  - misc: `cache.*`, `eventListener.*`, `logging.mdc`, `ebms.serverId` (optional, recorded on delivery
+  - misc: `eventListener.*`, `logging.mdc`, `ebms.serverId` (optional, recorded on delivery
     tasks).
 - **Coupling and quirks:**
   - Core compiles against CXF and the JAX-WS/JAX-RS APIs, but owns no HTTP server: without the server
     module the `api.*` controllers and `EbMSServlet` are never exposed.
-  - `persistence.DataSourceConfig` runs Flyway on `ContextRefreshedEvent` when `ebms.jdbc.update=true`
-    and makes the pool `@DependsOn("databaseServer")`. Core registers a placeholder `databaseServer`
-    unless `database.start=true`. **Don't set that property:** nothing provides the real bean any more,
-    so startup fails with `No bean named 'databaseServer' available`. Both will be removed in a later
-    change.
+  - `persistence.DataSourceConfig` runs Flyway on `ContextRefreshedEvent` when `ebms.jdbc.update=true`.
   - `persistence.EbMSDAOImpl` implements three DAO interfaces, and the repositories each implement an
     `api.*` and an engine interface (see "Duplicate and role interfaces" in `architecture.md`).
   - The test classpath carries every JDBC driver and Testcontainers module for the per-vendor migration

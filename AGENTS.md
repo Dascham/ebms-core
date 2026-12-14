@@ -37,7 +37,7 @@
 - Flyway scripts live in core under `core/src/main/resources/db/migration/<vendor>/{default,strict}/` (vendors: db2, h2, hsqldb, mariadb, mssql, oracle, postgres); `persistence.MigrationLocation` picks the vendor from the JDBC URL, and a configured `ebms.jdbc.migrationBasePath` overrides it.
 - Never edit or rename an existing script: Flyway validates applied scripts by relative name and checksum. Add a new versioned script per vendor instead.
 - There are no database plugins. The server jar bundles the H2 driver (`runtime` scope) and defaults to `jdbc:h2:file:./h2/h2`; core defaults to in-memory H2, and the e2e test uses that too. For other databases, put the JDBC driver and the `flyway-database-*` module on the classpath (see "Databases" in `docs/modules/core.md`). Per-vendor migration ITs live in core (`persistence.migration`, see `docs/migration-tests.md`).
-- H2 limitations: stop the server before running `DBClean`/`DBExecute` on H2 (the file is locked while it runs; do not use `AUTO_SERVER=TRUE`), and `database.start=true` is no longer supported (startup fails with `No bean named 'databaseServer'`).
+- H2 limitation: stop the server before running `DBClean`/`DBExecute` on H2 (the file is locked while it runs; do not use `AUTO_SERVER=TRUE`).
 
 ## Naming
 

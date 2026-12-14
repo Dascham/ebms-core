@@ -113,8 +113,6 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
     working directory. One JVM at a time can open it: **stop the server before running `DBClean` or
     `DBExecute` on H2**, or they fail with "Database may be already in use". Other databases don't have
     this limit.
-  - `database.start=true` is no longer supported: there's no H2 TCP server, and startup fails with
-    `No bean named 'databaseServer' available`.
   - `server.embedded.config.EbMSKeyStore` is a separate loader for Jetty's TLS stores, not core's
     `common.security.EbMSKeyStore`.
   - Two SQL locations: core's DAOs and the admin `EbMSDAOImpl` (with its own `WithMessageFilter`).

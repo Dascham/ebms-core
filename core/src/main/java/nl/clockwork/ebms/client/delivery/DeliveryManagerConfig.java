@@ -25,20 +25,12 @@ import nl.clockwork.ebms.common.cpa.CPAManager;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Condition;
-import org.springframework.context.annotation.ConditionContext;
-import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class DeliveryManagerConfig {
-    public enum DeliveryManagerType {
-        DEFAULT;
-    }
-
     @Value("${deliveryManager.minThreads}")
     Integer minThreads;
 
@@ -62,7 +54,6 @@ public class DeliveryManagerConfig {
     }
 
     @Bean
-    @Conditional(DefaultDeliveryManagerType.class)
     public DeliveryManager defaultDeliveryManager(
             CPAManager cpaManager, EbMSClientFactory ebMSClientFactory) {
         return DefaultDeliveryManager.builder()
@@ -70,19 +61,5 @@ public class DeliveryManagerConfig {
                 .cpaManager(cpaManager)
                 .ebMSClientFactory(ebMSClientFactory)
                 .build();
-    }
-
-    public static class DefaultDeliveryManagerType implements Condition {
-        @Override
-        public boolean matches(
-                @org.jspecify.annotations.NonNull ConditionContext context,
-                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
-            return context.getEnvironment()
-                            .getProperty(
-                                    "deliveryManager.type",
-                                    DeliveryManagerType.class,
-                                    DeliveryManagerType.DEFAULT)
-                    == DeliveryManagerType.DEFAULT;
-        }
     }
 }

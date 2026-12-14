@@ -26,11 +26,7 @@ import org.springframework.cache.concurrent.ConcurrentMapCache;
 import org.springframework.cache.interceptor.KeyGenerator;
 import org.springframework.cache.support.SimpleCacheManager;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Condition;
-import org.springframework.context.annotation.ConditionContext;
-import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.type.AnnotatedTypeMetadata;
 
 import java.util.ArrayList;
 
@@ -38,10 +34,7 @@ import java.util.ArrayList;
 @EnableCaching
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CacheConfig {
-    private static final String CACHE_TYPE = "DEFAULT";
-
     @Bean
-    @Conditional(DefaultCacheType.class)
     public CacheManager simpleCacheManager() {
         val result = new SimpleCacheManager();
         result.setCaches(java.util.Objects.requireNonNull(createCaches()));
@@ -65,16 +58,5 @@ public class CacheConfig {
     @Bean("ebMSMessageHeaderKeyGenerator")
     public KeyGenerator messageHeaderKeyGenerator() {
         return new MessageHeaderKeyGenerator();
-    }
-
-    public static class DefaultCacheType implements Condition {
-        @Override
-        public boolean matches(
-                @org.jspecify.annotations.NonNull ConditionContext context,
-                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
-            return context.getEnvironment()
-                    .getProperty("cache.type", String.class, "")
-                    .equals(CACHE_TYPE);
-        }
     }
 }

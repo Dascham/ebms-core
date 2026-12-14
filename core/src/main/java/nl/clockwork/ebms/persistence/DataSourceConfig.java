@@ -25,15 +25,10 @@ import lombok.val;
 import org.flywaydb.core.Flyway;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Condition;
-import org.springframework.context.annotation.ConditionContext;
-import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.DependsOn;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.Order;
-import org.springframework.core.type.AnnotatedTypeMetadata;
 
 import javax.sql.DataSource;
 
@@ -83,7 +78,6 @@ public class DataSourceConfig {
     int maxPoolSize;
 
     @Bean(destroyMethod = "close")
-    @DependsOn("databaseServer")
     public DataSource hikariDataSource() {
         val config = new HikariConfig();
         config.setDriverClassName(driverClassName);
@@ -100,12 +94,6 @@ public class DataSourceConfig {
         return new HikariDataSource(config);
     }
 
-    @Bean(name = "databaseServer")
-    @Conditional(NotStartDatabaseServerType.class)
-    public Object startH2DBServer() {
-        return new Object();
-    }
-
     @EventListener(ContextRefreshedEvent.class)
     @Order(0)
     public void init() {
@@ -118,15 +106,6 @@ public class DataSourceConfig {
                             .ignoreMigrationPatterns("*:missing")
                             .outOfOrder(true);
             config.load().migrate();
-        }
-    }
-
-    public static class NotStartDatabaseServerType implements Condition {
-        @Override
-        public boolean matches(
-                @org.jspecify.annotations.NonNull ConditionContext context,
-                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
-            return !context.getEnvironment().getProperty("database.start", Boolean.class, false);
         }
     }
 }

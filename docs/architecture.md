@@ -33,8 +33,8 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
 - **Runtime SQL is already one portable dialect** in core: ANSI `offset 0 rows fetch first ? rows only`
   and `setBinaryStream`/`getBinaryStream`, with no dialect branching. ShedLock's `JdbcLockProvider`
   handles its own dialects. Dialect differences exist **only in the DDL migrations**.
-- **Wiring is Java `@Configuration`** (24 classes in core) plus property-driven
-  `@Conditional(*Type)` beans. There is no Spring XML.
+- **Wiring is Java `@Configuration`** (24 classes in core) plus a few property-driven
+  `@Conditional` beans. There is no Spring XML.
 
 ## Modules
 
@@ -133,16 +133,15 @@ Edges that point **upward** from the kernel or would-be Engine:
 - **Component scan:** `context.scan("nl.clockwork.ebms")` in `Start`/`StartEmbedded` registers every
   `@Configuration` under the root. Moves *within* `nl.clockwork.ebms` are picked up automatically.
   Leaving the root, or adding a config class, changes the context.
-- **Conditional beans:** implementations are chosen by `@Conditional(*Type)` on properties
-  (`deliveryManager.type`, `deliveryTaskHandler.type`, `eventListener.type`, `cache.type`, …).
-  Moving a config class must keep its condition. Beans supplied from outside core rely on the same mechanism.
+- **Conditional beans:** a few beans depend on `@Conditional` properties (`deliveryTaskHandler.start`,
+  `eventListener.type`, `keystores.type`). Moving a config class must keep its condition.
 - **ServiceLoader:**
   - JDBC drivers and Flyway database support (merged by the shade `ServicesResourceTransformer`) and CXF `META-INF/cxf/bus-extensions.txt` depend on shade merging.
   - `ExtensionProvider` (server module) has no implementations in this repo.
 - **Extension API surface, frozen in practice.** Nothing in this repo implements these, but host
   applications may:
   - `client.client.{DeliveryManager, DeliveryTask, DeliveryTaskDispatcher, EbMSClient}`
-  - `client.delivery.{EbMSDAO, DeliveryManagerConfig.DeliveryManagerType, handler.DeliveryTaskHandler}`
+  - `client.delivery.{EbMSDAO, handler.DeliveryTaskHandler}`
   - `client.transport.http.EbMSHttpClientFactory`
   - `common.event.*`, `common.model.*` and `common.exception.{EbMSProcessorException, EbMSProcessingException}`
 

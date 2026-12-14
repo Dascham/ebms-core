@@ -15,8 +15,6 @@
  */
 package nl.clockwork.ebms.client.delivery.handler;
 
-import jakarta.annotation.PostConstruct;
-
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -50,20 +48,12 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class DeliveryTaskHandlerConfig {
     private static final String DELIVERY_TASK_HANDLER_START = "deliveryTaskHandler.start";
-    private static final String DELIVERY_TASK_HANDLER_TYPE = "deliveryTaskHandler.type";
-
-    public enum DeliveryTaskHandlerType {
-        DEFAULT;
-    }
 
     @Value("${ebms.serverId:#{null}}")
     String serverId;
 
     @Value("${deliveryTaskHandler.start}")
     boolean startTaskHandler;
-
-    @Value("${deliveryTaskHandler.type:DEFAULT}")
-    String configuredTaskHandlerType;
 
     @Value("${deliveryTaskHandler.minThreads}")
     int minThreads;
@@ -95,20 +85,6 @@ public class DeliveryTaskHandlerConfig {
     @Value("${deliveryTaskHandler.default.lockAtMostForMillis:300000}")
     long lockAtMostForMillis;
 
-    @PostConstruct
-    public void validateConfiguration() {
-        try {
-            DeliveryTaskHandlerType.valueOf(configuredTaskHandlerType);
-        } catch (IllegalArgumentException e) {
-            throw new IllegalStateException(
-                    "Unsupported value '"
-                            + configuredTaskHandlerType
-                            + "' for property '"
-                            + DELIVERY_TASK_HANDLER_TYPE
-                            + "'. The only supported value is DEFAULT (lock-gated DAO executor sending directly via HTTP).");
-        }
-    }
-
     @Bean("deliveryTaskExecutor")
     @Conditional(TaskHandlerActive.class)
     public ThreadPoolTaskExecutor defaultTaskProcessor() {
@@ -121,7 +97,7 @@ public class DeliveryTaskHandlerConfig {
     }
 
     @Bean
-    @Conditional(DefaultTaskHandlerType.class)
+    @Conditional(TaskHandlerActive.class)
     public DeliveryTaskDispatcher directDispatcher(DeliveryTaskHandler deliveryTaskHandler) {
         return new DirectDeliveryTaskDispatcher(deliveryTaskHandler);
     }
@@ -170,18 +146,6 @@ public class DeliveryTaskHandlerConfig {
                 .uuidHeader(uuidHeader)
                 .deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
                 .build();
-    }
-
-    public static class DefaultTaskHandlerType implements Condition {
-        @Override
-        public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {
-            return context.getEnvironment()
-                            .getProperty(DELIVERY_TASK_HANDLER_START, Boolean.class, true)
-                    && "DEFAULT"
-                            .equalsIgnoreCase(
-                                    context.getEnvironment()
-                                            .getProperty(DELIVERY_TASK_HANDLER_TYPE, "DEFAULT"));
-        }
     }
 
     public static class TaskHandlerActive implements Condition {
