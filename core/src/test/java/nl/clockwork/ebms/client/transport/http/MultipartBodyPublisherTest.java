@@ -156,6 +156,15 @@ class MultipartBodyPublisherTest {
     @Test
     void testMultipartFormData() throws Exception {
         var httpd = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+        // read the whole request before answering: without a handler the server replies 404 and
+        // closes the connection, which can reset it while the client is still sending
+        httpd.createContext(
+                "/",
+                exchange -> {
+                    exchange.getRequestBody().readAllBytes();
+                    exchange.sendResponseHeaders(204, -1);
+                    exchange.close();
+                });
         new Thread(() -> httpd.start()).start();
         try {
             EbMSAttachmentFactory.init(null, 1024, null);
@@ -182,7 +191,8 @@ class MultipartBodyPublisherTest {
                             .header("Content-Type", publisher.contentType())
                             .POST(publisher)
                             .build();
-            client.send(request, BodyHandlers.discarding());
+            var response = client.send(request, BodyHandlers.discarding());
+            assertEquals(204, response.statusCode());
         } finally {
             httpd.stop(0);
         }
