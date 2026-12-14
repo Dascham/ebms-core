@@ -1137,9 +1137,9 @@
           <enableFilesSummary>true</enableFilesSummary>
           <enableRulesSummary>true</enableRulesSummary>
           <enableSeveritySummary>true</enableSeveritySummary>
-          <headerLocation>${basedir}/resources/reporting/license.txt</headerLocation>
+          <headerLocation>${maven.multiModuleProjectDirectory}/resources/reporting/license.txt</headerLocation>
           <linkXRef>true</linkXRef>
-          <configLocation>${basedir}/resources/reporting/checkstyle.xml</configLocation>
+          <configLocation>${maven.multiModuleProjectDirectory}/resources/reporting/checkstyle.xml</configLocation>
         </configuration>
         <reportSets>
           <reportSet>
@@ -1156,6 +1156,21 @@
           <source>${jdk.version}</source>
           <doclint>none</doclint>
         </configuration>
+        <reportSets>
+          <reportSet>
+            <id>aggregate</id>
+            <reports>
+              <report>aggregate</report>
+            </reports>
+            <inherited>false</inherited>
+          </reportSet>
+          <reportSet>
+            <id>default</id>
+            <reports>
+              <report>javadoc-no-fork</report>
+            </reports>
+          </reportSet>
+        </reportSets>
       </plugin>
       <plugin>
         <artifactId>maven-jxr-plugin</artifactId>
@@ -1170,8 +1185,8 @@
         </configuration>
       </plugin>
       <plugin>
-        <artifactId>maven-site-plugin</artifactId>
-        <version>3.21.0</version>
+        <artifactId>maven-project-info-reports-plugin</artifactId>
+        <version>3.9.0</version>
       </plugin>
       <plugin>
         <artifactId>maven-surefire-report-plugin</artifactId>
@@ -1188,7 +1203,7 @@
           <effort>Max</effort>
           <threshold>Low</threshold>
           <failOnError>true</failOnError>
-          <includeFilterFile>${session.executionRootDirectory}/resources/reporting/spotbugs-security-include.xml</includeFilterFile>
+          <includeFilterFile>${maven.multiModuleProjectDirectory}/resources/reporting/spotbugs-security-include.xml</includeFilterFile>
           <plugins>
             <plugin>
               <groupId>com.h3xstream.findsecbugs</groupId>
