@@ -1017,7 +1017,7 @@
               <trimTrailingWhitespace/>
               <endWithNewline/>
               <indent>
-                <tabs>true</tabs>
+                <spaces>true</spaces>
                 <spacesPerTab>2</spacesPerTab>
               </indent>
             </format>
@@ -1044,7 +1044,7 @@
             <formatAnnotations/>
             <removeUnusedImports/>
             <licenseHeader>
-              <file>${session.executionRootDirectory}/resources/license/java-header.txt</file>
+              <file>${maven.multiModuleProjectDirectory}/resources/license/java-header.txt</file>
             </licenseHeader>
           </java>
           <markdown>

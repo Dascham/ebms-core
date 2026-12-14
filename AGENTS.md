@@ -4,10 +4,10 @@
 
 - Run everything (unit tests, integration tests and the e2e test; what CI runs): `mvn -B -T 1C clean verify -De2e` (GitHub Actions, JDK 21 Temurin, Maven 3.10). Needs Docker. Without `-De2e` the same command skips only the e2e test.
 - The OWASP dependency-check is skipped by default: the root POM sets `dependency-check.skip=true`, so no build command needs `-Ddependency-check.skip=true`. To scan, pass `-Ddependency-check.skip=false` (for example `mvn -B dependency-check:aggregate -Ddependency-check.skip=false -Dnvd.api.key=...`).
-- Fast unit-test loop: `mvn -o -B -pl core test -Dtest=SomeTest -Dsurefire.failIfNoSpecifiedTests=false -Djapicmp.skip=true -Dlicense.skip=true -Dcheckstyle.skip=true -Denforcer.skip=true`.
+- Fast unit-test loop: `mvn -o -B -pl core test -Dtest=SomeTest -Dsurefire.failIfNoSpecifiedTests=false -Dlicense.skip=true -Dcheckstyle.skip=true -Denforcer.skip=true`.
 - Integration tests (`*IT`) run under failsafe via `verify`, same skips plus `-Dfailsafe.failIfNoSpecifiedTests=false`.
 - GOTCHA: stale `target/` classes cause spurious `VerifyError`/`ClassFormatError` ("Invalid method Code length 0") in Lombok `@Builder` classes — always `clean` the module (or use `clean verify`) before trusting such failures; it is a build artifact issue, not a code issue.
-- Java sources are formatted with google-java-format, AOSP style (**4 spaces**, 100 columns), via Spotless. `verify` runs `spotless:check` and fails on violations (Java, POM, markdown, JSON/YAML, properties); run `mvn spotless:apply` to fix. The bulk reformat commit is listed in `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).
+- Java sources are formatted with google-java-format, AOSP style (**4 spaces**, 100 columns), via Spotless. `verify` runs `spotless:check` and fails on violations (Java, POM, markdown, JSON/YAML, properties); run `mvn spotless:apply` to fix. `.editorconfig` mirrors these rules for editors; change both together. The bulk reformat commit is listed in `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).
 - `core/logs/`, `server/logs/` are log4j runtime output (gitignored); delete after test runs if created.
 
 ## Architecture
