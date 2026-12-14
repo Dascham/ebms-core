@@ -15,23 +15,27 @@
  */
 package nl.clockwork.ebms.client.delivery.task;
 
-import java.time.Instant;
-import java.util.List;
-
 import nl.clockwork.ebms.client.client.DeliveryTask;
 import nl.clockwork.ebms.client.client.DeliveryTaskStatus;
 
-public interface DeliveryTaskDAO
-{
-	List<DeliveryTask> getTasksBefore(Instant timestamp, String serverId);
+import java.time.Instant;
+import java.util.List;
 
-	List<DeliveryTask> getTasksBefore(Instant timestamp, String serverId, int maxNr);
+public interface DeliveryTaskDAO {
+    List<DeliveryTask> getTasksBefore(Instant timestamp, String serverId);
 
-	String insertTask(DeliveryTask task, String serverId);
+    List<DeliveryTask> getTasksBefore(Instant timestamp, String serverId, int maxNr);
 
-	void insertLog(String messageId, Instant timestamp, String uri, DeliveryTaskStatus status, String errorMessage);
+    String insertTask(DeliveryTask task, String serverId);
 
-	int updateTask(DeliveryTask task);
+    void insertLog(
+            String messageId,
+            Instant timestamp,
+            String uri,
+            DeliveryTaskStatus status,
+            String errorMessage);
 
-	int deleteTask(String messageId);
+    int updateTask(DeliveryTask task);
+
+    int deleteTask(String messageId);
 }

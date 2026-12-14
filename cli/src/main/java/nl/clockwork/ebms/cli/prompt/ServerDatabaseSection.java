@@ -15,19 +15,28 @@
  */
 package nl.clockwork.ebms.cli.prompt;
 
-import java.io.IOException;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+
 import nl.clockwork.ebms.cli.properties.ServerDatabase;
+
 import org.jline.prompt.Prompter;
 import org.jline.reader.UserInterruptException;
 
+import java.io.IOException;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class ServerDatabaseSection
-{
-	public static void prompt(Prompter prompter, ServerDatabase properties) throws UserInterruptException, IOException
-	{
-		properties.setStart(Prompts.confirm(prompter, "databaseStart", "Start in-process H2 database server?", properties.isStart()));
-		properties.setDir(Prompts.input(prompter, "databaseDir", "Database data directory", properties.getDir()));
-	}
+public class ServerDatabaseSection {
+    public static void prompt(Prompter prompter, ServerDatabase properties)
+            throws UserInterruptException, IOException {
+        properties.setStart(
+                Prompts.confirm(
+                        prompter,
+                        "databaseStart",
+                        "Start in-process H2 database server?",
+                        properties.isStart()));
+        properties.setDir(
+                Prompts.input(
+                        prompter, "databaseDir", "Database data directory", properties.getDir()));
+    }
 }

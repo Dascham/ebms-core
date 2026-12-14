@@ -20,11 +20,10 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class ProxyProperties
-{
-	String host;
-	Integer port;
-	String nonProxyHosts;
-	String username;
-	String password;
+public class ProxyProperties {
+    String host;
+    Integer port;
+    String nonProxyHosts;
+    String username;
+    String password;
 }

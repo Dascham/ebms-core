@@ -15,41 +15,36 @@
  */
 package nl.clockwork.ebms.client.transport.ssl;
 
-import javax.net.ssl.SSLParameters;
 import lombok.AccessLevel;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.springframework.beans.factory.FactoryBean;
 
+import javax.net.ssl.SSLParameters;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SSLParametersFactory implements FactoryBean<SSLParameters>
-{
-	@NonNull
-	String[] enabledProtocols;
-	@NonNull
-	String[] enabledCipherSuites;
+public class SSLParametersFactory implements FactoryBean<SSLParameters> {
+    @NonNull String[] enabledProtocols;
+    @NonNull String[] enabledCipherSuites;
 
-	public SSLParametersFactory(String[] enabledProtocols, String[] enabledCipherSuites)
-	{
-		this.enabledProtocols = enabledProtocols == null ? new String[]{} : enabledProtocols;
-		this.enabledCipherSuites = enabledCipherSuites == null ? new String[]{} : enabledCipherSuites;
-	}
+    public SSLParametersFactory(String[] enabledProtocols, String[] enabledCipherSuites) {
+        this.enabledProtocols = enabledProtocols == null ? new String[] {} : enabledProtocols;
+        this.enabledCipherSuites =
+                enabledCipherSuites == null ? new String[] {} : enabledCipherSuites;
+    }
 
-	@Override
-	public SSLParameters getObject()
-	{
-		val result = new SSLParameters();
-		if (enabledProtocols.length > 0)
-			result.setProtocols(enabledProtocols);
-		if (enabledCipherSuites.length > 0)
-			result.setCipherSuites(enabledCipherSuites);
-		return result;
-	}
+    @Override
+    public SSLParameters getObject() {
+        val result = new SSLParameters();
+        if (enabledProtocols.length > 0) result.setProtocols(enabledProtocols);
+        if (enabledCipherSuites.length > 0) result.setCipherSuites(enabledCipherSuites);
+        return result;
+    }
 
-	@Override
-	public Class<?> getObjectType()
-	{
-		return SSLParameters.class;
-	}
+    @Override
+    public Class<?> getObjectType() {
+        return SSLParameters.class;
+    }
 }

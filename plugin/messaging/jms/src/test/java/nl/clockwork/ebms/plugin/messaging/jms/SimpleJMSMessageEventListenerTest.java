@@ -23,76 +23,77 @@ import static org.mockito.Mockito.when;
 import jakarta.jms.Destination;
 import jakarta.jms.Message;
 import jakarta.jms.Session;
-import java.util.Map;
+
 import nl.clockwork.ebms.common.event.MessageEventType;
+
 import org.apache.activemq.command.ActiveMQQueue;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.jms.core.MessageCreator;
 
-class SimpleJMSMessageEventListenerTest
-{
-	private static Map<String, Destination> queueDestinations()
-	{
-		return Map.of(
-				MessageEventType.RECEIVED.name(),
-				new ActiveMQQueue(MessageEventType.RECEIVED.name()),
-				MessageEventType.DELIVERED.name(),
-				new ActiveMQQueue(MessageEventType.DELIVERED.name()),
-				MessageEventType.FAILED.name(),
-				new ActiveMQQueue(MessageEventType.FAILED.name()),
-				MessageEventType.EXPIRED.name(),
-				new ActiveMQQueue(MessageEventType.EXPIRED.name()));
-	}
+import java.util.Map;
 
-	@Test
-	void onMessageReceivedSendsToReceivedDestinationWithMessageIdProperty() throws Exception
-	{
-		assertSendsToDestination(MessageEventType.RECEIVED, (l, id) -> l.onMessageReceived(id));
-	}
+class SimpleJMSMessageEventListenerTest {
+    private static Map<String, Destination> queueDestinations() {
+        return Map.of(
+                MessageEventType.RECEIVED.name(),
+                new ActiveMQQueue(MessageEventType.RECEIVED.name()),
+                MessageEventType.DELIVERED.name(),
+                new ActiveMQQueue(MessageEventType.DELIVERED.name()),
+                MessageEventType.FAILED.name(),
+                new ActiveMQQueue(MessageEventType.FAILED.name()),
+                MessageEventType.EXPIRED.name(),
+                new ActiveMQQueue(MessageEventType.EXPIRED.name()));
+    }
 
-	@Test
-	void onMessageDeliveredSendsToDeliveredDestination() throws Exception
-	{
-		assertSendsToDestination(MessageEventType.DELIVERED, (l, id) -> l.onMessageDelivered(id));
-	}
+    @Test
+    void onMessageReceivedSendsToReceivedDestinationWithMessageIdProperty() throws Exception {
+        assertSendsToDestination(MessageEventType.RECEIVED, (l, id) -> l.onMessageReceived(id));
+    }
 
-	@Test
-	void onMessageFailedSendsToFailedDestination() throws Exception
-	{
-		assertSendsToDestination(MessageEventType.FAILED, (l, id) -> l.onMessageFailed(id));
-	}
+    @Test
+    void onMessageDeliveredSendsToDeliveredDestination() throws Exception {
+        assertSendsToDestination(MessageEventType.DELIVERED, (l, id) -> l.onMessageDelivered(id));
+    }
 
-	@Test
-	void onMessageExpiredSendsToExpiredDestination() throws Exception
-	{
-		assertSendsToDestination(MessageEventType.EXPIRED, (l, id) -> l.onMessageExpired(id));
-	}
+    @Test
+    void onMessageFailedSendsToFailedDestination() throws Exception {
+        assertSendsToDestination(MessageEventType.FAILED, (l, id) -> l.onMessageFailed(id));
+    }
 
-	@FunctionalInterface
-	private interface ListenerInvocation
-	{
-		void invoke(SimpleJMSMessageEventListener listener, String messageId) throws Exception;
-	}
+    @Test
+    void onMessageExpiredSendsToExpiredDestination() throws Exception {
+        assertSendsToDestination(MessageEventType.EXPIRED, (l, id) -> l.onMessageExpired(id));
+    }
 
-	private static void assertSendsToDestination(MessageEventType type, ListenerInvocation invocation) throws Exception
-	{
-		final JmsTemplate template = mock(JmsTemplate.class);
-		final Map<String, Destination> destinations = queueDestinations();
-		final SimpleJMSMessageEventListener listener = new SimpleJMSMessageEventListener(template, destinations);
+    @FunctionalInterface
+    private interface ListenerInvocation {
+        void invoke(SimpleJMSMessageEventListener listener, String messageId) throws Exception;
+    }
 
-		invocation.invoke(listener, "msg-evt-1");
+    private static void assertSendsToDestination(
+            MessageEventType type, ListenerInvocation invocation) throws Exception {
+        final JmsTemplate template = mock(JmsTemplate.class);
+        final Map<String, Destination> destinations = queueDestinations();
+        final SimpleJMSMessageEventListener listener =
+                new SimpleJMSMessageEventListener(template, destinations);
 
-		final ArgumentCaptor<MessageCreator> creatorCaptor = ArgumentCaptor.forClass(MessageCreator.class);
-		verify(template).send(org.mockito.ArgumentMatchers.eq(destinations.get(type.name())), creatorCaptor.capture());
+        invocation.invoke(listener, "msg-evt-1");
 
-		final Session session = mock(Session.class);
-		final Message message = mock(Message.class);
-		when(session.createMessage()).thenReturn(message);
-		creatorCaptor.getValue().createMessage(session);
-		verify(message).setStringProperty("messageId", "msg-evt-1");
-		verify(session).createMessage();
-		verify(message, org.mockito.Mockito.times(1)).setStringProperty(any(), any());
-	}
+        final ArgumentCaptor<MessageCreator> creatorCaptor =
+                ArgumentCaptor.forClass(MessageCreator.class);
+        verify(template)
+                .send(
+                        org.mockito.ArgumentMatchers.eq(destinations.get(type.name())),
+                        creatorCaptor.capture());
+
+        final Session session = mock(Session.class);
+        final Message message = mock(Message.class);
+        when(session.createMessage()).thenReturn(message);
+        creatorCaptor.getValue().createMessage(session);
+        verify(message).setStringProperty("messageId", "msg-evt-1");
+        verify(session).createMessage();
+        verify(message, org.mockito.Mockito.times(1)).setStringProperty(any(), any());
+    }
 }

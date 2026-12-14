@@ -15,31 +15,25 @@
  */
 package nl.clockwork.ebms.cli.properties;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
- * Model of an ebms-server properties file. All sections are present in every file; which sections are written depends on the {@link PropertiesType}.
+ * Model of an ebms-server properties file. All sections are present in every file; which sections
+ * are written depends on the {@link PropertiesType}.
  */
 @Data
 @NoArgsConstructor
-public class ServerProperties
-{
-	@NonNull
-	CoreProperties coreProperties = new CoreProperties();
-	@NonNull
-	HttpProperties httpProperties = new HttpProperties();
-	@NonNull
-	ServerDatabase serverDatabase = new ServerDatabase();
-	@NonNull
-	JdbcProperties jdbcProperties = new JdbcProperties();
-	@NonNull
-	SignatureProperties signatureProperties = new SignatureProperties();
-	@NonNull
-	EncryptionProperties encryptionProperties = new EncryptionProperties();
-	@NonNull
-	Map<String, String> additionalProperties = new LinkedHashMap<>();
+public class ServerProperties {
+    @NonNull CoreProperties coreProperties = new CoreProperties();
+    @NonNull HttpProperties httpProperties = new HttpProperties();
+    @NonNull ServerDatabase serverDatabase = new ServerDatabase();
+    @NonNull JdbcProperties jdbcProperties = new JdbcProperties();
+    @NonNull SignatureProperties signatureProperties = new SignatureProperties();
+    @NonNull EncryptionProperties encryptionProperties = new EncryptionProperties();
+    @NonNull Map<String, String> additionalProperties = new LinkedHashMap<>();
 }

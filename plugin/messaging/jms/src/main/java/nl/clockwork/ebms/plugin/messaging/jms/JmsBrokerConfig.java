@@ -16,10 +16,12 @@
 package nl.clockwork.ebms.plugin.messaging.jms;
 
 import jakarta.jms.ConnectionFactory;
+
 import lombok.AccessLevel;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.apache.activemq.pool.PooledConnectionFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -30,35 +32,35 @@ import org.springframework.transaction.PlatformTransactionManager;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class JmsBrokerConfig
-{
-	@Value("${jms.broker.start}")
-	boolean jmsBrokerStart;
-	@Value("${jms.broker.config}")
-	String jmsBrokerConfig;
-	@Value("${jms.brokerURL}")
-	String jmsBrokerUrl;
-	@Value("${jms.pool.maxPoolSize}")
-	int maxPoolSize;
+public class JmsBrokerConfig {
+    @Value("${jms.broker.start}")
+    boolean jmsBrokerStart;
 
-	@Bean(name = "brokerFactory", destroyMethod = "destroy")
-	public EbMSBrokerFactoryBean brokerFactory() throws Exception
-	{
-		return new EbMSBrokerFactoryBean(jmsBrokerStart, jmsBrokerConfig);
-	}
+    @Value("${jms.broker.config}")
+    String jmsBrokerConfig;
 
-	@Bean
-	@DependsOn("brokerFactory")
-	public ConnectionFactory pooledConnectionFactory() throws Exception
-	{
-		val result = new PooledConnectionFactory(jmsBrokerUrl);
-		result.setMaxConnections(maxPoolSize);
-		return result;
-	}
+    @Value("${jms.brokerURL}")
+    String jmsBrokerUrl;
 
-	@Bean("jmsTransactionManager")
-	public PlatformTransactionManager jmsTransactionManager(@NonNull ConnectionFactory connectionFactory)
-	{
-		return new JmsTransactionManager(connectionFactory);
-	}
+    @Value("${jms.pool.maxPoolSize}")
+    int maxPoolSize;
+
+    @Bean(name = "brokerFactory", destroyMethod = "destroy")
+    public EbMSBrokerFactoryBean brokerFactory() throws Exception {
+        return new EbMSBrokerFactoryBean(jmsBrokerStart, jmsBrokerConfig);
+    }
+
+    @Bean
+    @DependsOn("brokerFactory")
+    public ConnectionFactory pooledConnectionFactory() throws Exception {
+        val result = new PooledConnectionFactory(jmsBrokerUrl);
+        result.setMaxConnections(maxPoolSize);
+        return result;
+    }
+
+    @Bean("jmsTransactionManager")
+    public PlatformTransactionManager jmsTransactionManager(
+            @NonNull ConnectionFactory connectionFactory) {
+        return new JmsTransactionManager(connectionFactory);
+    }
 }

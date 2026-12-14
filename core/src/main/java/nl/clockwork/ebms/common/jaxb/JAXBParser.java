@@ -19,18 +19,12 @@ import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBElement;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Marshaller;
-import java.io.StringReader;
-import java.io.StringWriter;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.parsers.SAXParserFactory;
-import javax.xml.transform.sax.SAXSource;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.apache.commons.lang3.StringUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -39,101 +33,102 @@ import org.xml.sax.SAXException;
 import org.xml.sax.SAXNotRecognizedException;
 import org.xml.sax.SAXNotSupportedException;
 
+import java.io.StringReader;
+import java.io.StringWriter;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.parsers.SAXParserFactory;
+import javax.xml.transform.sax.SAXSource;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public class JAXBParser<T>
-{
-	private static final HashMap<List<Class<?>>, JAXBParser<?>> xmlHandlers = new HashMap<>();
-	private static final SAXParserFactory saxParserFactory = initializeSaxParserFactory();
-	JAXBContext context;
+public class JAXBParser<T> {
+    private static final HashMap<List<Class<?>>, JAXBParser<?>> xmlHandlers = new HashMap<>();
+    private static final SAXParserFactory saxParserFactory = initializeSaxParserFactory();
+    JAXBContext context;
 
-	private static SAXParserFactory initializeSaxParserFactory()
-	{
-		try
-		{
-			val parserFactory = SAXParserFactory.newInstance();
-			parserFactory.setNamespaceAware(true);
-			parserFactory.setXIncludeAware(false);
-			parserFactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-			parserFactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-			parserFactory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-			parserFactory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
-			return parserFactory;
-		}
-		catch (SAXNotRecognizedException | SAXNotSupportedException | ParserConfigurationException e)
-		{
-			throw new IllegalStateException(e);
-		}
-	}
+    private static SAXParserFactory initializeSaxParserFactory() {
+        try {
+            val parserFactory = SAXParserFactory.newInstance();
+            parserFactory.setNamespaceAware(true);
+            parserFactory.setXIncludeAware(false);
+            parserFactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            parserFactory.setFeature(
+                    "http://xml.org/sax/features/external-general-entities", false);
+            parserFactory.setFeature(
+                    "http://xml.org/sax/features/external-parameter-entities", false);
+            parserFactory.setFeature(
+                    "http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+            return parserFactory;
+        } catch (SAXNotRecognizedException
+                | SAXNotSupportedException
+                | ParserConfigurationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
 
-	@SuppressWarnings("unchecked")
-	public T handle(Node n) throws JAXBException
-	{
-		if (n == null)
-			return null;
+    @SuppressWarnings("unchecked")
+    public T handle(Node n) throws JAXBException {
+        if (n == null) return null;
 
-		Document document = n.getNodeType() == Node.DOCUMENT_NODE ? (Document)n : n.getOwnerDocument();
-		if (document != null && document.getDoctype() != null)
-			throw new JAXBException("Unsafe XML parsing is not allowed");
+        Document document =
+                n.getNodeType() == Node.DOCUMENT_NODE ? (Document) n : n.getOwnerDocument();
+        if (document != null && document.getDoctype() != null)
+            throw new JAXBException("Unsafe XML parsing is not allowed");
 
-		val unmarshaller = context.createUnmarshaller();
-		val o = unmarshaller.unmarshal(n);
-		return o instanceof JAXBElement<?> ? ((JAXBElement<T>)o).getValue() : (T)o;
-	}
+        val unmarshaller = context.createUnmarshaller();
+        val o = unmarshaller.unmarshal(n);
+        return o instanceof JAXBElement<?> ? ((JAXBElement<T>) o).getValue() : (T) o;
+    }
 
-	@SuppressWarnings("unchecked")
-	public T handle(String xml) throws JAXBException, SAXException, ParserConfigurationException
-	{
-		if (StringUtils.isEmpty(xml))
-			return null;
-		val parser = saxParserFactory.newSAXParser();
-		val is = new InputSource(new StringReader(xml));
-		val s = new SAXSource(parser.getXMLReader(), is);
-		val unmarshaller = context.createUnmarshaller();
-		val o = unmarshaller.unmarshal(s);
-		return o instanceof JAXBElement<?> ? ((JAXBElement<T>)o).getValue() : (T)o;
-	}
+    @SuppressWarnings("unchecked")
+    public T handle(String xml) throws JAXBException, SAXException, ParserConfigurationException {
+        if (StringUtils.isEmpty(xml)) return null;
+        val parser = saxParserFactory.newSAXParser();
+        val is = new InputSource(new StringReader(xml));
+        val s = new SAXSource(parser.getXMLReader(), is);
+        val unmarshaller = context.createUnmarshaller();
+        val o = unmarshaller.unmarshal(s);
+        return o instanceof JAXBElement<?> ? ((JAXBElement<T>) o).getValue() : (T) o;
+    }
 
-	public String handle(JAXBElement<T> e) throws JAXBException
-	{
-		if (e == null)
-			return null;
-		val result = new StringWriter();
-		val marshaller = context.createMarshaller();
-		marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
-		marshaller.marshal(e, result);
-		result.flush();
-		return result.toString();
-	}
+    public String handle(JAXBElement<T> e) throws JAXBException {
+        if (e == null) return null;
+        val result = new StringWriter();
+        val marshaller = context.createMarshaller();
+        marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
+        marshaller.marshal(e, result);
+        result.flush();
+        return result.toString();
+    }
 
-	public String handle(T object) throws JAXBException
-	{
-		if (object == null)
-			return null;
-		val result = new StringWriter();
-		val marshaller = context.createMarshaller();
-		marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
-		marshaller.marshal(object, result);
-		result.flush();
-		return result.toString();
-	}
+    public String handle(T object) throws JAXBException {
+        if (object == null) return null;
+        val result = new StringWriter();
+        val marshaller = context.createMarshaller();
+        marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
+        marshaller.marshal(object, result);
+        result.flush();
+        return result.toString();
+    }
 
-	@SuppressWarnings("unchecked")
-	public static synchronized <L> JAXBParser<L> getInstance(Class<L> clazz) throws JAXBException
-	{
-		val key = List.<Class<?>>of(clazz);
-		if (!xmlHandlers.containsKey(key))
-			xmlHandlers.put(key, new JAXBParser<>(JAXBContext.newInstance(clazz)));
-		return (JAXBParser<L>)xmlHandlers.get(key);
-	}
+    @SuppressWarnings("unchecked")
+    public static synchronized <L> JAXBParser<L> getInstance(Class<L> clazz) throws JAXBException {
+        val key = List.<Class<?>>of(clazz);
+        if (!xmlHandlers.containsKey(key))
+            xmlHandlers.put(key, new JAXBParser<>(JAXBContext.newInstance(clazz)));
+        return (JAXBParser<L>) xmlHandlers.get(key);
+    }
 
-	@SuppressWarnings("unchecked")
-	public static synchronized <L> JAXBParser<L> getInstance(Class<L> clazz, Class<?>...clazzes) throws JAXBException
-	{
-		val key = Arrays.asList(clazzes);
-		if (!xmlHandlers.containsKey(key))
-			xmlHandlers.put(key, new JAXBParser<>(JAXBContext.newInstance(clazzes)));
-		return (JAXBParser<L>)xmlHandlers.get(key);
-	}
-
+    @SuppressWarnings("unchecked")
+    public static synchronized <L> JAXBParser<L> getInstance(Class<L> clazz, Class<?>... clazzes)
+            throws JAXBException {
+        val key = Arrays.asList(clazzes);
+        if (!xmlHandlers.containsKey(key))
+            xmlHandlers.put(key, new JAXBParser<>(JAXBContext.newInstance(clazzes)));
+        return (JAXBParser<L>) xmlHandlers.get(key);
+    }
 }

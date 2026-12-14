@@ -17,37 +17,30 @@ package nl.clockwork.ebms.common.message;
 
 import java.util.UUID;
 
-public class EbMSIdGenerator
-{
-	public String generateConversationId()
-	{
-		return UUID.randomUUID().toString();
-	}
+public class EbMSIdGenerator {
+    public String generateConversationId() {
+        return UUID.randomUUID().toString();
+    }
 
-	public String generateMessageId(String hostname)
-	{
-		return UUID.randomUUID().toString() + "@" + hostname;
-	}
+    public String generateMessageId(String hostname) {
+        return UUID.randomUUID().toString() + "@" + hostname;
+    }
 
-	public String createMessageId(String hostname, String conversationId)
-	{
-		return conversationId + "@" + hostname;
-	}
+    public String createMessageId(String hostname, String conversationId) {
+        return conversationId + "@" + hostname;
+    }
 
-	public String createMessageId(String hostname, String conversationId, String messageId)
-	{
-		String resolvedMessageId = messageId != null ? messageId : resolveConversationId(conversationId);
-		return resolvedMessageId + "@" + hostname;
-	}
+    public String createMessageId(String hostname, String conversationId, String messageId) {
+        String resolvedMessageId =
+                messageId != null ? messageId : resolveConversationId(conversationId);
+        return resolvedMessageId + "@" + hostname;
+    }
 
-	private String resolveConversationId(String conversationId)
-	{
-		return conversationId != null ? conversationId : generateConversationId();
-	}
+    private String resolveConversationId(String conversationId) {
+        return conversationId != null ? conversationId : generateConversationId();
+    }
 
-	public String generateContentId()
-	{
-		return UUID.randomUUID().toString();
-	}
-
+    public String generateContentId() {
+        return UUID.randomUUID().toString();
+    }
 }

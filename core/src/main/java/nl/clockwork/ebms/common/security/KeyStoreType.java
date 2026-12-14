@@ -15,7 +15,10 @@
  */
 package nl.clockwork.ebms.common.security;
 
-public enum KeyStoreType
-{
-	JCEKS, JKS, DKS, PKCS11, PKCS12
+public enum KeyStoreType {
+    JCEKS,
+    JKS,
+    DKS,
+    PKCS11,
+    PKCS12
 }

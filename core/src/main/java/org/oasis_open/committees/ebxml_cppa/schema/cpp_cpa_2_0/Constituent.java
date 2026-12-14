@@ -23,15 +23,15 @@ import jakarta.xml.bind.annotation.XmlIDREF;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.math.BigInteger;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -50,154 +50,154 @@ import java.math.BigInteger;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"signatureTransforms", "encryptionTransforms"})
+@XmlType(
+        name = "",
+        propOrder = {"signatureTransforms", "encryptionTransforms"})
 @XmlRootElement(name = "Constituent")
-public class Constituent implements Serializable
-{
+public class Constituent implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "SignatureTransforms")
-	protected SignatureTransforms signatureTransforms;
-	@XmlElement(name = "EncryptionTransforms")
-	protected EncryptionTransforms encryptionTransforms;
-	@XmlAttribute(name = "idref", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlIDREF
-	@XmlSchemaType(name = "IDREF")
-	protected Object idref;
-	@XmlAttribute(name = "excludedFromSignature", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected Boolean excludedFromSignature;
-	@XmlAttribute(name = "minOccurs", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	@XmlSchemaType(name = "nonNegativeInteger")
-	protected BigInteger minOccurs;
-	@XmlAttribute(name = "maxOccurs", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	@XmlSchemaType(name = "nonNegativeInteger")
-	protected BigInteger maxOccurs;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the signatureTransforms property.
-	 * 
-	 * @return possible object is {@link SignatureTransforms }
-	 */
-	public SignatureTransforms getSignatureTransforms()
-	{
-		return signatureTransforms;
-	}
+    @XmlElement(name = "SignatureTransforms")
+    protected SignatureTransforms signatureTransforms;
 
-	/**
-	 * Sets the value of the signatureTransforms property.
-	 * 
-	 * @param value allowed object is {@link SignatureTransforms }
-	 */
-	public void setSignatureTransforms(SignatureTransforms value)
-	{
-		this.signatureTransforms = value;
-	}
+    @XmlElement(name = "EncryptionTransforms")
+    protected EncryptionTransforms encryptionTransforms;
 
-	/**
-	 * Gets the value of the encryptionTransforms property.
-	 * 
-	 * @return possible object is {@link EncryptionTransforms }
-	 */
-	public EncryptionTransforms getEncryptionTransforms()
-	{
-		return encryptionTransforms;
-	}
+    @XmlAttribute(
+            name = "idref",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlIDREF
+    @XmlSchemaType(name = "IDREF")
+    protected Object idref;
 
-	/**
-	 * Sets the value of the encryptionTransforms property.
-	 * 
-	 * @param value allowed object is {@link EncryptionTransforms }
-	 */
-	public void setEncryptionTransforms(EncryptionTransforms value)
-	{
-		this.encryptionTransforms = value;
-	}
+    @XmlAttribute(
+            name = "excludedFromSignature",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected Boolean excludedFromSignature;
 
-	/**
-	 * Gets the value of the idref property.
-	 * 
-	 * @return possible object is {@link Object }
-	 */
-	public Object getIdref()
-	{
-		return idref;
-	}
+    @XmlAttribute(
+            name = "minOccurs",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    @XmlSchemaType(name = "nonNegativeInteger")
+    protected BigInteger minOccurs;
 
-	/**
-	 * Sets the value of the idref property.
-	 * 
-	 * @param value allowed object is {@link Object }
-	 */
-	public void setIdref(Object value)
-	{
-		this.idref = value;
-	}
+    @XmlAttribute(
+            name = "maxOccurs",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    @XmlSchemaType(name = "nonNegativeInteger")
+    protected BigInteger maxOccurs;
 
-	/**
-	 * Gets the value of the excludedFromSignature property.
-	 * 
-	 * @return possible object is {@link Boolean }
-	 */
-	public boolean isExcludedFromSignature()
-	{
-		if (excludedFromSignature == null)
-		{
-			return false;
-		}
-		else
-		{
-			return excludedFromSignature;
-		}
-	}
+    /**
+     * Gets the value of the signatureTransforms property.
+     *
+     * @return possible object is {@link SignatureTransforms }
+     */
+    public SignatureTransforms getSignatureTransforms() {
+        return signatureTransforms;
+    }
 
-	/**
-	 * Sets the value of the excludedFromSignature property.
-	 * 
-	 * @param value allowed object is {@link Boolean }
-	 */
-	public void setExcludedFromSignature(Boolean value)
-	{
-		this.excludedFromSignature = value;
-	}
+    /**
+     * Sets the value of the signatureTransforms property.
+     *
+     * @param value allowed object is {@link SignatureTransforms }
+     */
+    public void setSignatureTransforms(SignatureTransforms value) {
+        this.signatureTransforms = value;
+    }
 
-	/**
-	 * Gets the value of the minOccurs property.
-	 * 
-	 * @return possible object is {@link BigInteger }
-	 */
-	public BigInteger getMinOccurs()
-	{
-		return minOccurs;
-	}
+    /**
+     * Gets the value of the encryptionTransforms property.
+     *
+     * @return possible object is {@link EncryptionTransforms }
+     */
+    public EncryptionTransforms getEncryptionTransforms() {
+        return encryptionTransforms;
+    }
 
-	/**
-	 * Sets the value of the minOccurs property.
-	 * 
-	 * @param value allowed object is {@link BigInteger }
-	 */
-	public void setMinOccurs(BigInteger value)
-	{
-		this.minOccurs = value;
-	}
+    /**
+     * Sets the value of the encryptionTransforms property.
+     *
+     * @param value allowed object is {@link EncryptionTransforms }
+     */
+    public void setEncryptionTransforms(EncryptionTransforms value) {
+        this.encryptionTransforms = value;
+    }
 
-	/**
-	 * Gets the value of the maxOccurs property.
-	 * 
-	 * @return possible object is {@link BigInteger }
-	 */
-	public BigInteger getMaxOccurs()
-	{
-		return maxOccurs;
-	}
+    /**
+     * Gets the value of the idref property.
+     *
+     * @return possible object is {@link Object }
+     */
+    public Object getIdref() {
+        return idref;
+    }
 
-	/**
-	 * Sets the value of the maxOccurs property.
-	 * 
-	 * @param value allowed object is {@link BigInteger }
-	 */
-	public void setMaxOccurs(BigInteger value)
-	{
-		this.maxOccurs = value;
-	}
+    /**
+     * Sets the value of the idref property.
+     *
+     * @param value allowed object is {@link Object }
+     */
+    public void setIdref(Object value) {
+        this.idref = value;
+    }
 
+    /**
+     * Gets the value of the excludedFromSignature property.
+     *
+     * @return possible object is {@link Boolean }
+     */
+    public boolean isExcludedFromSignature() {
+        if (excludedFromSignature == null) {
+            return false;
+        } else {
+            return excludedFromSignature;
+        }
+    }
+
+    /**
+     * Sets the value of the excludedFromSignature property.
+     *
+     * @param value allowed object is {@link Boolean }
+     */
+    public void setExcludedFromSignature(Boolean value) {
+        this.excludedFromSignature = value;
+    }
+
+    /**
+     * Gets the value of the minOccurs property.
+     *
+     * @return possible object is {@link BigInteger }
+     */
+    public BigInteger getMinOccurs() {
+        return minOccurs;
+    }
+
+    /**
+     * Sets the value of the minOccurs property.
+     *
+     * @param value allowed object is {@link BigInteger }
+     */
+    public void setMinOccurs(BigInteger value) {
+        this.minOccurs = value;
+    }
+
+    /**
+     * Gets the value of the maxOccurs property.
+     *
+     * @return possible object is {@link BigInteger }
+     */
+    public BigInteger getMaxOccurs() {
+        return maxOccurs;
+    }
+
+    /**
+     * Sets the value of the maxOccurs property.
+     *
+     * @param value allowed object is {@link BigInteger }
+     */
+    public void setMaxOccurs(BigInteger value) {
+        this.maxOccurs = value;
+    }
 }

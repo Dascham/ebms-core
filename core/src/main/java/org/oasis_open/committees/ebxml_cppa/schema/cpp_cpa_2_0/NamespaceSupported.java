@@ -22,14 +22,14 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.XmlValue;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;simpleContent>
@@ -42,79 +42,81 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"value"})
+@XmlType(
+        name = "",
+        propOrder = {"value"})
 @XmlRootElement(name = "NamespaceSupported")
-public class NamespaceSupported implements Serializable
-{
+public class NamespaceSupported implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlValue
-	@XmlSchemaType(name = "anyURI")
-	protected String value;
-	@XmlAttribute(name = "location", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlSchemaType(name = "anyURI")
-	protected String location;
-	@XmlAttribute(name = "version", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected String version;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getValue()
-	{
-		return value;
-	}
+    @XmlValue
+    @XmlSchemaType(name = "anyURI")
+    protected String value;
 
-	/**
-	 * Sets the value of the value property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setValue(String value)
-	{
-		this.value = value;
-	}
+    @XmlAttribute(
+            name = "location",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlSchemaType(name = "anyURI")
+    protected String location;
 
-	/**
-	 * Gets the value of the location property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getLocation()
-	{
-		return location;
-	}
+    @XmlAttribute(
+            name = "version",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected String version;
 
-	/**
-	 * Sets the value of the location property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setLocation(String value)
-	{
-		this.location = value;
-	}
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getValue() {
+        return value;
+    }
 
-	/**
-	 * Gets the value of the version property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getVersion()
-	{
-		return version;
-	}
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
 
-	/**
-	 * Sets the value of the version property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setVersion(String value)
-	{
-		this.version = value;
-	}
+    /**
+     * Gets the value of the location property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getLocation() {
+        return location;
+    }
 
+    /**
+     * Sets the value of the location property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setLocation(String value) {
+        this.location = value;
+    }
+
+    /**
+     * Gets the value of the version property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getVersion() {
+        return version;
+    }
+
+    /**
+     * Sets the value of the version property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setVersion(String value) {
+        this.version = value;
+    }
 }

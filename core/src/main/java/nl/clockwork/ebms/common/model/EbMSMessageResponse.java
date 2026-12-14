@@ -18,12 +18,10 @@ package nl.clockwork.ebms.common.model;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
 import org.w3._2000._09.xmldsig.SignatureType;
 
-public abstract class EbMSMessageResponse extends EbMSResponseMessage
-{
-	private static final long serialVersionUID = 1L;
+public abstract class EbMSMessageResponse extends EbMSResponseMessage {
+    private static final long serialVersionUID = 1L;
 
-	protected EbMSMessageResponse(MessageHeader messageHeader, SignatureType signature)
-	{
-		super(messageHeader, signature);
-	}
+    protected EbMSMessageResponse(MessageHeader messageHeader, SignatureType signature) {
+        super(messageHeader, signature);
+    }
 }

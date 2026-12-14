@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.db.h2;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class H2PluginProvider extends PluginProvider
-{
+public class H2PluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return H2Config.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return H2Config.class;
+    }
 }

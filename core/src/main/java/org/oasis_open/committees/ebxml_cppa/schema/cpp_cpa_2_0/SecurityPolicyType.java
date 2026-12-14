@@ -18,14 +18,14 @@ package org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for SecurityPolicy.type complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="SecurityPolicy.type">
  *   &lt;complexContent>
@@ -37,9 +37,7 @@ import java.io.Serializable;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SecurityPolicy.type")
-public class SecurityPolicyType implements Serializable
-{
+public class SecurityPolicyType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-
+    private static final long serialVersionUID = 1L;
 }

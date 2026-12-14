@@ -15,20 +15,28 @@
  */
 package nl.clockwork.ebms.cli.prompt;
 
-import java.io.IOException;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+
 import nl.clockwork.ebms.cli.properties.EncryptionProperties;
+
 import org.jline.prompt.Prompter;
 import org.jline.reader.UserInterruptException;
 
+import java.io.IOException;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class EncryptionSection
-{
-	public static void prompt(Prompter prompter, EncryptionProperties properties) throws UserInterruptException, IOException
-	{
-		properties.setEncryption(Prompts.confirm(prompter, "encryption", "Encrypt messages?", properties.isEncryption()));
-		if (properties.isEncryption())
-			SslSection.keystore(prompter, properties.getKeystoreProperties(), "encryptionKeystore", "Encryption keystore");
-	}
+public class EncryptionSection {
+    public static void prompt(Prompter prompter, EncryptionProperties properties)
+            throws UserInterruptException, IOException {
+        properties.setEncryption(
+                Prompts.confirm(
+                        prompter, "encryption", "Encrypt messages?", properties.isEncryption()));
+        if (properties.isEncryption())
+            SslSection.keystore(
+                    prompter,
+                    properties.getKeystoreProperties(),
+                    "encryptionKeystore",
+                    "Encryption keystore");
+    }
 }

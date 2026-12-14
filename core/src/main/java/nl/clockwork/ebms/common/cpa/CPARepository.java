@@ -15,14 +15,13 @@
  */
 package nl.clockwork.ebms.common.cpa;
 
-import java.util.Optional;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.CollaborationProtocolAgreement;
 
-public interface CPARepository
-{
+import java.util.Optional;
 
-	boolean existsCPA(String cpaId);
+public interface CPARepository {
 
-	Optional<CollaborationProtocolAgreement> getCPA(String cpaId);
+    boolean existsCPA(String cpaId);
 
+    Optional<CollaborationProtocolAgreement> getCPA(String cpaId);
 }

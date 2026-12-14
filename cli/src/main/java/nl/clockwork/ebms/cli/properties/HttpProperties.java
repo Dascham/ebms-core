@@ -21,25 +21,18 @@ import lombok.NonNull;
 
 @Data
 @NoArgsConstructor
-public class HttpProperties
-{
-	public static final int DEFAULT_PORT = 8888;
+public class HttpProperties {
+    public static final int DEFAULT_PORT = 8888;
 
-	@NonNull
-	String host = "0.0.0.0";
-	@NonNull
-	Integer port = DEFAULT_PORT;
-	@NonNull
-	String path = "/ebms";
-	boolean ssl;
-	@NonNull
-	SslProperties sslProperties = new SslProperties();
-	boolean proxy;
-	@NonNull
-	ProxyProperties proxyProperties = new ProxyProperties();
+    @NonNull String host = "0.0.0.0";
+    @NonNull Integer port = DEFAULT_PORT;
+    @NonNull String path = "/ebms";
+    boolean ssl;
+    @NonNull SslProperties sslProperties = new SslProperties();
+    boolean proxy;
+    @NonNull ProxyProperties proxyProperties = new ProxyProperties();
 
-	public String getUrl()
-	{
-		return (ssl ? "https://" : "http://") + host + (port == null ? "" : ":" + port) + path;
-	}
+    public String getUrl() {
+        return (ssl ? "https://" : "http://") + host + (port == null ? "" : ":" + port) + path;
+    }
 }

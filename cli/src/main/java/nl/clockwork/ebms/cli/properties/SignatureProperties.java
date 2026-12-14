@@ -21,9 +21,7 @@ import lombok.NonNull;
 
 @Data
 @NoArgsConstructor
-public class SignatureProperties
-{
-	boolean signing;
-	@NonNull
-	KeystoreProperties keystoreProperties = new KeystoreProperties();
+public class SignatureProperties {
+    boolean signing;
+    @NonNull KeystoreProperties keystoreProperties = new KeystoreProperties();
 }

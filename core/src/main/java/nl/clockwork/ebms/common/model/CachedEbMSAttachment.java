@@ -15,60 +15,48 @@
  */
 package nl.clockwork.ebms.common.model;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import org.apache.commons.io.input.CloseShieldInputStream;
 import org.apache.commons.io.output.CloseShieldOutputStream;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class CachedEbMSAttachment implements EbMSAttachment
-{
-	@Getter
-	String name;
-	@NonNull
-	@Getter
-	String contentId;
-	@NonNull
-	@Getter
-	String contentType;
-	@NonNull
-	AttachmentBuffer content;
+public class CachedEbMSAttachment implements EbMSAttachment {
+    @Getter String name;
+    @NonNull @Getter String contentId;
+    @NonNull @Getter String contentType;
+    @NonNull AttachmentBuffer content;
 
-	@Override
-	public InputStream getInputStream() throws IOException
-	{
-		return CloseShieldInputStream.wrap(content.getInputStream());
-	}
+    @Override
+    public InputStream getInputStream() throws IOException {
+        return CloseShieldInputStream.wrap(content.getInputStream());
+    }
 
-	@Override
-	public OutputStream getOutputStream() throws IOException
-	{
-		return CloseShieldOutputStream.wrap(content.getOutputStream());
-	}
+    @Override
+    public OutputStream getOutputStream() throws IOException {
+        return CloseShieldOutputStream.wrap(content.getOutputStream());
+    }
 
-	@Override
-	public void writeTo(OutputStream outputStream) throws IOException
-	{
-		content.writeTo(outputStream);
-	}
+    @Override
+    public void writeTo(OutputStream outputStream) throws IOException {
+        content.writeTo(outputStream);
+    }
 
-	@Override
-	public void close()
-	{
-		try
-		{
-			content.close();
-		}
-		catch (IOException e)
-		{
-			// do nothing
-		}
-	}
+    @Override
+    public void close() {
+        try {
+            content.close();
+        } catch (IOException e) {
+            // do nothing
+        }
+    }
 }

@@ -18,6 +18,7 @@ package nl.clockwork.ebms.server.embedded.config;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.api.certificate.soap.CertificateMappingControllerConfig;
 import nl.clockwork.ebms.api.cpa.soap.CPAControllerConfig;
 import nl.clockwork.ebms.api.ebms.soap.EbMSControllerConfig;
@@ -41,6 +42,7 @@ import nl.clockwork.ebms.persistence.TransactionManagerConfig;
 import nl.clockwork.ebms.server.config.EbMSServerConfig;
 import nl.clockwork.ebms.server.embedded.dao.AdminDAOConfig;
 import nl.clockwork.ebms.server.embedded.web.EmbeddedWebConfig;
+
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.PropertySource;
@@ -49,35 +51,63 @@ import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 
 @Configuration
-@Import({AdminDAOConfig.class, CertificateMappingConfig.class, CertificateMappingControllerConfig.class, CacheConfig.class, CommonConfig.class, CPAConfig.class,
-		CPAControllerConfig.class, DAOConfig.class, DataSourceConfig.class, DeliveryManagerConfig.class, DeliveryTaskManagerConfig.class,
-		DeliveryTaskHandlerConfig.class, EbMSClientConfig.class, EbMSControllerConfig.class, nl.clockwork.ebms.server.config.EbMSMessageProcessorConfig.class,
-		EbMSServerConfig.class, nl.clockwork.ebms.server.message.processor.message.EbMSMessageProcessorConfig.class, EmbeddedWebConfig.class,
-		EncryptionConfig.class, KeyStoreConfig.class, MessageEventListenerConfig.class, SigningConfig.class, TransactionManagerConfig.class, URLMappingConfig.class,
-		URLMappingControllerConfig.class, nl.clockwork.ebms.server.security.certificate.ValidationConfig.class})
+@Import({
+    AdminDAOConfig.class,
+    CertificateMappingConfig.class,
+    CertificateMappingControllerConfig.class,
+    CacheConfig.class,
+    CommonConfig.class,
+    CPAConfig.class,
+    CPAControllerConfig.class,
+    DAOConfig.class,
+    DataSourceConfig.class,
+    DeliveryManagerConfig.class,
+    DeliveryTaskManagerConfig.class,
+    DeliveryTaskHandlerConfig.class,
+    EbMSClientConfig.class,
+    EbMSControllerConfig.class,
+    nl.clockwork.ebms.server.config.EbMSMessageProcessorConfig.class,
+    EbMSServerConfig.class,
+    nl.clockwork.ebms.server.message.processor.message.EbMSMessageProcessorConfig.class,
+    EmbeddedWebConfig.class,
+    EncryptionConfig.class,
+    KeyStoreConfig.class,
+    MessageEventListenerConfig.class,
+    SigningConfig.class,
+    TransactionManagerConfig.class,
+    URLMappingConfig.class,
+    URLMappingControllerConfig.class,
+    nl.clockwork.ebms.server.security.certificate.ValidationConfig.class
+})
 @PropertySource(
-		value = {"classpath:nl/clockwork/ebms/default.properties", "classpath:nl/clockwork/ebms/server/default.properties",
-				"file:${ebms.configDir}ebms-server.advanced.properties", "file:${ebms.configDir}ebms-server.properties"},
-		ignoreResourceNotFound = true)
+        value = {
+            "classpath:nl/clockwork/ebms/default.properties",
+            "classpath:nl/clockwork/ebms/server/default.properties",
+            "file:${ebms.configDir}ebms-server.advanced.properties",
+            "file:${ebms.configDir}ebms-server.properties"
+        },
+        ignoreResourceNotFound = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EmbeddedAppConfig
-{
-	public static final EbMSPropertySourcesPlaceholderConfigurer PROPERTY_SOURCE = propertySourcesPlaceholderConfigurer();
+public class EmbeddedAppConfig {
+    public static final EbMSPropertySourcesPlaceholderConfigurer PROPERTY_SOURCE =
+            propertySourcesPlaceholderConfigurer();
 
-	EmbeddedAppConfig()
-	{
-		// do nothing
-	}
+    EmbeddedAppConfig() {
+        // do nothing
+    }
 
-	private static EbMSPropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer()
-	{
-		val result = new EbMSPropertySourcesPlaceholderConfigurer();
-		val configDir = System.getProperty("ebms.configDir");
-		val resources =
-				new Resource[]{new ClassPathResource("nl/clockwork/ebms/default.properties"), new ClassPathResource("nl/clockwork/ebms/server/default.properties"),
-						new FileSystemResource(configDir + "ebms-server.advanced.properties"), new FileSystemResource(configDir + "ebms-server.properties")};
-		result.setLocations(resources);
-		result.setIgnoreResourceNotFound(true);
-		return result;
-	}
+    private static EbMSPropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {
+        val result = new EbMSPropertySourcesPlaceholderConfigurer();
+        val configDir = System.getProperty("ebms.configDir");
+        val resources =
+                new Resource[] {
+                    new ClassPathResource("nl/clockwork/ebms/default.properties"),
+                    new ClassPathResource("nl/clockwork/ebms/server/default.properties"),
+                    new FileSystemResource(configDir + "ebms-server.advanced.properties"),
+                    new FileSystemResource(configDir + "ebms-server.properties")
+                };
+        result.setLocations(resources);
+        result.setIgnoreResourceNotFound(true);
+        return result;
+    }
 }

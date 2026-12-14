@@ -19,48 +19,50 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import jakarta.jms.ConnectionFactory;
 import jakarta.jms.ObjectMessage;
-import java.time.Instant;
+
 import nl.clockwork.ebms.client.client.DeliveryTask;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.jms.connection.SingleConnectionFactory;
 import org.springframework.jms.core.JmsTemplate;
 
-class JMSDeliveryTaskDispatcherIT
-{
-	@Test
-	void dispatchedTaskIsReceivedFromQueueWithMatchingCorrelationId() throws Exception
-	{
-		final String destination = "DELIVERY_TASK";
-		final ConnectionFactory rawFactory = JmsTestSupport.newConnectionFactory(JmsTestSupport.randomBrokerName("dispatcher-it"));
-		final SingleConnectionFactory factory = new SingleConnectionFactory(rawFactory);
-		try
-		{
-			final JmsTemplate template = JmsTestSupport.newJmsTemplate(factory);
-			final JMSDeliveryTaskDispatcher dispatcher = new JMSDeliveryTaskDispatcher(template, destination);
+import java.time.Instant;
 
-			final DeliveryTask task = DeliveryTask.builder()
-					.cpaId("cpa-it")
-					.receiveDeliveryChannelId("rcv")
-					.messageId("msg-it-dispatch")
-					.timestamp(Instant.parse("2026-01-01T00:00:00Z"))
-					.build();
+class JMSDeliveryTaskDispatcherIT {
+    @Test
+    void dispatchedTaskIsReceivedFromQueueWithMatchingCorrelationId() throws Exception {
+        final String destination = "DELIVERY_TASK";
+        final ConnectionFactory rawFactory =
+                JmsTestSupport.newConnectionFactory(
+                        JmsTestSupport.randomBrokerName("dispatcher-it"));
+        final SingleConnectionFactory factory = new SingleConnectionFactory(rawFactory);
+        try {
+            final JmsTemplate template = JmsTestSupport.newJmsTemplate(factory);
+            final JMSDeliveryTaskDispatcher dispatcher =
+                    new JMSDeliveryTaskDispatcher(template, destination);
 
-			assertThat(dispatcher.dispatch(task).get()).isNull();
+            final DeliveryTask task =
+                    DeliveryTask.builder()
+                            .cpaId("cpa-it")
+                            .receiveDeliveryChannelId("rcv")
+                            .messageId("msg-it-dispatch")
+                            .timestamp(Instant.parse("2026-01-01T00:00:00Z"))
+                            .build();
 
-			final var received = template.receive(destination);
-			assertThat(received).isInstanceOf(ObjectMessage.class);
-			final ObjectMessage objectMessage = (ObjectMessage)received;
-			assertThat(objectMessage).isNotNull();
-			assertThat(objectMessage.getJMSCorrelationID()).isEqualTo("msg-it-dispatch");
-			final Object payload = objectMessage.getObject();
-			assertThat(payload).isInstanceOf(DeliveryTask.class);
-			final DeliveryTask receivedTask = (DeliveryTask)payload;
-			assertThat(receivedTask.getMessageId()).isEqualTo("msg-it-dispatch");
-			assertThat(receivedTask.getCpaId()).isEqualTo("cpa-it");
-		}
-		finally
-		{
-			factory.destroy();
-		}
-	}
+            assertThat(dispatcher.dispatch(task).get()).isNull();
+
+            final var received = template.receive(destination);
+            assertThat(received).isInstanceOf(ObjectMessage.class);
+            final ObjectMessage objectMessage = (ObjectMessage) received;
+            assertThat(objectMessage).isNotNull();
+            assertThat(objectMessage.getJMSCorrelationID()).isEqualTo("msg-it-dispatch");
+            final Object payload = objectMessage.getObject();
+            assertThat(payload).isInstanceOf(DeliveryTask.class);
+            final DeliveryTask receivedTask = (DeliveryTask) payload;
+            assertThat(receivedTask.getMessageId()).isEqualTo("msg-it-dispatch");
+            assertThat(receivedTask.getCpaId()).isEqualTo("cpa-it");
+        } finally {
+            factory.destroy();
+        }
+    }
 }

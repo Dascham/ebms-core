@@ -17,6 +17,7 @@ package nl.clockwork.ebms.common.event;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Condition;
 import org.springframework.context.annotation.ConditionContext;
@@ -27,51 +28,60 @@ import org.springframework.core.type.AnnotatedTypeMetadata;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class MessageEventListenerConfig
-{
-	public enum EventListenerType
-	{
-		DEFAULT, DAO, SIMPLE_JMS, JMS, JMS_TEXT, SIMPLE_KAFKA, KAFKA, KAFKA_TEXT
-	}
+public class MessageEventListenerConfig {
+    public enum EventListenerType {
+        DEFAULT,
+        DAO,
+        SIMPLE_JMS,
+        JMS,
+        JMS_TEXT,
+        SIMPLE_KAFKA,
+        KAFKA,
+        KAFKA_TEXT
+    }
 
-	@Bean
-	@Conditional(DefaultEventListenerType.class)
-	public MessageEventListener defaultMessageEventListener()
-	{
-		return new LoggingMessageEventListener();
-	}
+    @Bean
+    @Conditional(DefaultEventListenerType.class)
+    public MessageEventListener defaultMessageEventListener() {
+        return new LoggingMessageEventListener();
+    }
 
-	@Bean
-	@Conditional(DaoEventListenerType.class)
-	public MessageEventListener daoMessageEventListener(MessageEventDAO messageEventDAO)
-	{
-		return new DAOMessageEventListener(messageEventDAO);
-	}
+    @Bean
+    @Conditional(DaoEventListenerType.class)
+    public MessageEventListener daoMessageEventListener(MessageEventDAO messageEventDAO) {
+        return new DAOMessageEventListener(messageEventDAO);
+    }
 
-	// Static so Spring does not instantiate this configuration class (and inject its fields) just to
-	// obtain the BeanPostProcessor: a non-static factory method creates the processor before @Value
-	// resolution runs, leaving the filter property as the raw placeholder string.
-	@Bean
-	public static MessageEventListenerFilterProcessor messageEventListenerFilterProcessor(Environment environment)
-	{
-		return new MessageEventListenerFilterProcessor(environment.getProperty("eventListener.filter", ""));
-	}
+    // Static so Spring does not instantiate this configuration class (and inject its fields) just
+    // to
+    // obtain the BeanPostProcessor: a non-static factory method creates the processor before @Value
+    // resolution runs, leaving the filter property as the raw placeholder string.
+    @Bean
+    public static MessageEventListenerFilterProcessor messageEventListenerFilterProcessor(
+            Environment environment) {
+        return new MessageEventListenerFilterProcessor(
+                environment.getProperty("eventListener.filter", ""));
+    }
 
-	public static class DefaultEventListenerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return "DEFAULT".equalsIgnoreCase(context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
-		}
-	}
+    public static class DefaultEventListenerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return "DEFAULT"
+                    .equalsIgnoreCase(
+                            context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
+        }
+    }
 
-	public static class DaoEventListenerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return "DAO".equalsIgnoreCase(context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
-		}
-	}
+    public static class DaoEventListenerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return "DAO"
+                    .equalsIgnoreCase(
+                            context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
+        }
+    }
 }

@@ -24,17 +24,18 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+import org.w3._2000._09.xmldsig.ReferenceType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import org.w3._2000._09.xmldsig.ReferenceType;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -52,156 +53,156 @@ import org.w3._2000._09.xmldsig.ReferenceType;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"reference"})
+@XmlType(
+        name = "",
+        propOrder = {"reference"})
 @XmlRootElement(name = "ProcessSpecification")
-public class ProcessSpecification implements Serializable
-{
+public class ProcessSpecification implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "Reference", namespace = "http://www.w3.org/2000/09/xmldsig#")
-	protected List<ReferenceType> reference;
-	@XmlAttribute(name = "name", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String name;
-	@XmlAttribute(name = "version", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String version;
-	@XmlAttribute(name = "uuid", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	@XmlSchemaType(name = "anyURI")
-	protected String uuid;
-	@XmlAttribute(name = "type", namespace = "http://www.w3.org/1999/xlink")
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	protected String xLinkType;
-	@XmlAttribute(name = "href", namespace = "http://www.w3.org/1999/xlink", required = true)
-	@XmlSchemaType(name = "anyURI")
-	protected String xLinkHRef;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the reference property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the reference property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getReference().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link ReferenceType }
-	 */
-	public List<ReferenceType> getReference()
-	{
-		if (reference == null)
-		{
-			reference = new ArrayList<ReferenceType>();
-		}
-		return this.reference;
-	}
+    @XmlElement(name = "Reference", namespace = "http://www.w3.org/2000/09/xmldsig#")
+    protected List<ReferenceType> reference;
 
-	/**
-	 * Gets the value of the name property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getName()
-	{
-		return name;
-	}
+    @XmlAttribute(
+            name = "name",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String name;
 
-	/**
-	 * Sets the value of the name property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setName(String value)
-	{
-		this.name = value;
-	}
+    @XmlAttribute(
+            name = "version",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String version;
 
-	/**
-	 * Gets the value of the version property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getVersion()
-	{
-		return version;
-	}
+    @XmlAttribute(
+            name = "uuid",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    @XmlSchemaType(name = "anyURI")
+    protected String uuid;
 
-	/**
-	 * Sets the value of the version property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setVersion(String value)
-	{
-		this.version = value;
-	}
+    @XmlAttribute(name = "type", namespace = "http://www.w3.org/1999/xlink")
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    protected String xLinkType;
 
-	/**
-	 * Gets the value of the uuid property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getUuid()
-	{
-		return uuid;
-	}
+    @XmlAttribute(name = "href", namespace = "http://www.w3.org/1999/xlink", required = true)
+    @XmlSchemaType(name = "anyURI")
+    protected String xLinkHRef;
 
-	/**
-	 * Sets the value of the uuid property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setUuid(String value)
-	{
-		this.uuid = value;
-	}
+    /**
+     * Gets the value of the reference property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the reference property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getReference().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link ReferenceType }
+     */
+    public List<ReferenceType> getReference() {
+        if (reference == null) {
+            reference = new ArrayList<ReferenceType>();
+        }
+        return this.reference;
+    }
 
-	/**
-	 * Gets the value of the xLinkType property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getXLinkType()
-	{
-		if (xLinkType == null)
-		{
-			return "simple";
-		}
-		else
-		{
-			return xLinkType;
-		}
-	}
+    /**
+     * Gets the value of the name property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getName() {
+        return name;
+    }
 
-	/**
-	 * Sets the value of the xLinkType property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setXLinkType(String value)
-	{
-		this.xLinkType = value;
-	}
+    /**
+     * Sets the value of the name property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setName(String value) {
+        this.name = value;
+    }
 
-	/**
-	 * Gets the value of the xLinkHRef property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getXLinkHRef()
-	{
-		return xLinkHRef;
-	}
+    /**
+     * Gets the value of the version property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getVersion() {
+        return version;
+    }
 
-	/**
-	 * Sets the value of the xLinkHRef property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setXLinkHRef(String value)
-	{
-		this.xLinkHRef = value;
-	}
+    /**
+     * Sets the value of the version property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setVersion(String value) {
+        this.version = value;
+    }
 
+    /**
+     * Gets the value of the uuid property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getUuid() {
+        return uuid;
+    }
+
+    /**
+     * Sets the value of the uuid property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setUuid(String value) {
+        this.uuid = value;
+    }
+
+    /**
+     * Gets the value of the xLinkType property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getXLinkType() {
+        if (xLinkType == null) {
+            return "simple";
+        } else {
+            return xLinkType;
+        }
+    }
+
+    /**
+     * Sets the value of the xLinkType property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setXLinkType(String value) {
+        this.xLinkType = value;
+    }
+
+    /**
+     * Gets the value of the xLinkHRef property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getXLinkHRef() {
+        return xLinkHRef;
+    }
+
+    /**
+     * Sets the value of the xLinkHRef property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setXLinkHRef(String value) {
+        this.xLinkHRef = value;
+    }
 }

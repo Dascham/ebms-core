@@ -17,18 +17,14 @@ package nl.clockwork.ebms.client.client;
 
 import java.net.http.HttpResponse;
 
-public class EbMSUnrecoverableResponseException extends EbMSResponseException
-{
-	private static final long serialVersionUID = 1L;
+public class EbMSUnrecoverableResponseException extends EbMSResponseException {
+    private static final long serialVersionUID = 1L;
 
-	public EbMSUnrecoverableResponseException(HttpResponse<String> response)
-	{
-		super(response);
-	}
+    public EbMSUnrecoverableResponseException(HttpResponse<String> response) {
+        super(response);
+    }
 
-	public EbMSUnrecoverableResponseException(HttpResponse<String> response, String message)
-	{
-		super(response, message);
-	}
-
+    public EbMSUnrecoverableResponseException(HttpResponse<String> response, String message) {
+        super(response, message);
+    }
 }

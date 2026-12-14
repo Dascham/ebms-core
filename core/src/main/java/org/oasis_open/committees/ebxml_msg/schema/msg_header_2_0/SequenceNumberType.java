@@ -21,15 +21,15 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.XmlValue;
+
 import java.io.Serializable;
 import java.math.BigInteger;
 
 /**
- * <p>
  * Java class for sequenceNumber.type complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="sequenceNumber.type">
  *   &lt;simpleContent>
@@ -41,62 +41,59 @@ import java.math.BigInteger;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "sequenceNumber.type", propOrder = {"value"})
-public class SequenceNumberType implements Serializable
-{
+@XmlType(
+        name = "sequenceNumber.type",
+        propOrder = {"value"})
+public class SequenceNumberType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlValue
-	@XmlSchemaType(name = "nonNegativeInteger")
-	protected BigInteger value;
-	@XmlAttribute(name = "status", namespace = "http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd")
-	protected StatusType status;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is {@link BigInteger }
-	 */
-	public BigInteger getValue()
-	{
-		return value;
-	}
+    @XmlValue
+    @XmlSchemaType(name = "nonNegativeInteger")
+    protected BigInteger value;
 
-	/**
-	 * Sets the value of the value property.
-	 * 
-	 * @param value allowed object is {@link BigInteger }
-	 */
-	public void setValue(BigInteger value)
-	{
-		this.value = value;
-	}
+    @XmlAttribute(
+            name = "status",
+            namespace = "http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd")
+    protected StatusType status;
 
-	/**
-	 * Gets the value of the status property.
-	 * 
-	 * @return possible object is {@link StatusType }
-	 */
-	public StatusType getStatus()
-	{
-		if (status == null)
-		{
-			return StatusType.CONTINUE;
-		}
-		else
-		{
-			return status;
-		}
-	}
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is {@link BigInteger }
+     */
+    public BigInteger getValue() {
+        return value;
+    }
 
-	/**
-	 * Sets the value of the status property.
-	 * 
-	 * @param value allowed object is {@link StatusType }
-	 */
-	public void setStatus(StatusType value)
-	{
-		this.status = value;
-	}
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is {@link BigInteger }
+     */
+    public void setValue(BigInteger value) {
+        this.value = value;
+    }
 
+    /**
+     * Gets the value of the status property.
+     *
+     * @return possible object is {@link StatusType }
+     */
+    public StatusType getStatus() {
+        if (status == null) {
+            return StatusType.CONTINUE;
+        } else {
+            return status;
+        }
+    }
+
+    /**
+     * Sets the value of the status property.
+     *
+     * @param value allowed object is {@link StatusType }
+     */
+    public void setStatus(StatusType value) {
+        this.status = value;
+    }
 }

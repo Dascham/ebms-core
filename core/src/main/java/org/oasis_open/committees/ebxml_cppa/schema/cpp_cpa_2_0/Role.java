@@ -23,14 +23,14 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -45,84 +45,79 @@ import java.io.Serializable;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "")
 @XmlRootElement(name = "Role")
-public class Role implements Serializable
-{
+public class Role implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "name", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String name;
-	@XmlAttribute(name = "type", namespace = "http://www.w3.org/1999/xlink")
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	protected String xLinkType;
-	@XmlAttribute(name = "href", namespace = "http://www.w3.org/1999/xlink", required = true)
-	@XmlSchemaType(name = "anyURI")
-	protected String xLinkHRef;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the name property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getName()
-	{
-		return name;
-	}
+    @XmlAttribute(
+            name = "name",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String name;
 
-	/**
-	 * Sets the value of the name property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setName(String value)
-	{
-		this.name = value;
-	}
+    @XmlAttribute(name = "type", namespace = "http://www.w3.org/1999/xlink")
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    protected String xLinkType;
 
-	/**
-	 * Gets the value of the xLinkType property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getXLinkType()
-	{
-		if (xLinkType == null)
-		{
-			return "simple";
-		}
-		else
-		{
-			return xLinkType;
-		}
-	}
+    @XmlAttribute(name = "href", namespace = "http://www.w3.org/1999/xlink", required = true)
+    @XmlSchemaType(name = "anyURI")
+    protected String xLinkHRef;
 
-	/**
-	 * Sets the value of the xLinkType property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setXLinkType(String value)
-	{
-		this.xLinkType = value;
-	}
+    /**
+     * Gets the value of the name property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getName() {
+        return name;
+    }
 
-	/**
-	 * Gets the value of the xLinkHRef property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getXLinkHRef()
-	{
-		return xLinkHRef;
-	}
+    /**
+     * Sets the value of the name property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setName(String value) {
+        this.name = value;
+    }
 
-	/**
-	 * Sets the value of the xLinkHRef property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setXLinkHRef(String value)
-	{
-		this.xLinkHRef = value;
-	}
+    /**
+     * Gets the value of the xLinkType property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getXLinkType() {
+        if (xLinkType == null) {
+            return "simple";
+        } else {
+            return xLinkType;
+        }
+    }
 
+    /**
+     * Sets the value of the xLinkType property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setXLinkType(String value) {
+        this.xLinkType = value;
+    }
+
+    /**
+     * Gets the value of the xLinkHRef property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getXLinkHRef() {
+        return xLinkHRef;
+    }
+
+    /**
+     * Sets the value of the xLinkHRef property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setXLinkHRef(String value) {
+        this.xLinkHRef = value;
+    }
 }

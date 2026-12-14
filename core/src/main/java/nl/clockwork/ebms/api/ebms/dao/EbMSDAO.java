@@ -15,9 +15,6 @@
  */
 package nl.clockwork.ebms.api.ebms.dao;
 
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 import nl.clockwork.ebms.api.ebms.model.MTOMMessage;
 import nl.clockwork.ebms.api.ebms.model.Message;
 import nl.clockwork.ebms.common.model.EbMSAttachment;
@@ -25,29 +22,33 @@ import nl.clockwork.ebms.common.model.EbMSBaseMessage;
 import nl.clockwork.ebms.common.model.EbMSMessageProperties;
 import nl.clockwork.ebms.common.model.MessageQuery;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
+
 import org.w3c.dom.Document;
 
-public interface EbMSDAO
-{
-	Optional<EbMSMessageProperties> getEbMSMessageProperties(String messageId);
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 
-	Optional<Message> getMessage(String messageId);
+public interface EbMSDAO {
+    Optional<EbMSMessageProperties> getEbMSMessageProperties(String messageId);
 
-	Optional<MTOMMessage> getMTOMMessage(String messageId);
+    Optional<Message> getMessage(String messageId);
 
-	List<String> getMessageIds(MessageQuery messageFilter, EbMSMessageStatus status);
+    Optional<MTOMMessage> getMTOMMessage(String messageId);
 
-	List<String> getMessageIds(MessageQuery messageFilter, EbMSMessageStatus status, int maxNr);
+    List<String> getMessageIds(MessageQuery messageFilter, EbMSMessageStatus status);
 
-	String insertMessage(
-			Instant timestamp,
-			Instant persistTime,
-			Document document,
-			EbMSBaseMessage message,
-			List<EbMSAttachment> attachments,
-			EbMSMessageStatus status);
+    List<String> getMessageIds(MessageQuery messageFilter, EbMSMessageStatus status, int maxNr);
 
-	int updateMessage(String messageId, EbMSMessageStatus oldStatus, EbMSMessageStatus newStatus);
+    String insertMessage(
+            Instant timestamp,
+            Instant persistTime,
+            Document document,
+            EbMSBaseMessage message,
+            List<EbMSAttachment> attachments,
+            EbMSMessageStatus status);
 
-	int deleteAttachments(String messageId);
+    int updateMessage(String messageId, EbMSMessageStatus oldStatus, EbMSMessageStatus newStatus);
+
+    int deleteAttachments(String messageId);
 }

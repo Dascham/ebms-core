@@ -17,16 +17,15 @@ package nl.clockwork.ebms.common.model;
 
 import lombok.Builder;
 import lombok.NonNull;
+
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
 import org.w3._2000._09.xmldsig.SignatureType;
 
-public class EbMSPong extends EbMSResponseMessage
-{
-	private static final long serialVersionUID = 1L;
+public class EbMSPong extends EbMSResponseMessage {
+    private static final long serialVersionUID = 1L;
 
-	@Builder
-	public EbMSPong(@NonNull MessageHeader messageHeader, SignatureType signature)
-	{
-		super(messageHeader, signature);
-	}
+    @Builder
+    public EbMSPong(@NonNull MessageHeader messageHeader, SignatureType signature) {
+        super(messageHeader, signature);
+    }
 }

@@ -17,71 +17,70 @@ package nl.clockwork.ebms.cli.properties;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import lombok.val;
+
+import nl.clockwork.ebms.common.event.MessageEventListenerConfig.EventListenerType;
+import nl.clockwork.ebms.common.security.KeyStoreType;
+
+import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayInputStream;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
-import lombok.val;
-import nl.clockwork.ebms.common.event.MessageEventListenerConfig.EventListenerType;
-import nl.clockwork.ebms.common.security.KeyStoreType;
-import org.junit.jupiter.api.Test;
 
-class ServerPropertiesDefaultsTest
-{
-	private ServerProperties read(String content) throws Exception
-	{
-		try (val in = new ByteArrayInputStream(content.getBytes(StandardCharsets.ISO_8859_1)))
-		{
-			return new ServerPropertiesReader(in).read();
-		}
-	}
+class ServerPropertiesDefaultsTest {
+    private ServerProperties read(String content) throws Exception {
+        try (val in = new ByteArrayInputStream(content.getBytes(StandardCharsets.ISO_8859_1))) {
+            return new ServerPropertiesReader(in).read();
+        }
+    }
 
-	@Test
-	void shouldUseDefaultsForEmptyFile() throws Exception
-	{
-		val model = read("");
+    @Test
+    void shouldUseDefaultsForEmptyFile() throws Exception {
+        val model = read("");
 
-		assertThat(model.getCoreProperties().getEventListener()).isEqualTo(EventListenerType.DEFAULT);
-		assertThat(model.getHttpProperties().getHost()).isEqualTo("0.0.0.0");
-		assertThat(model.getHttpProperties().getPort()).isEqualTo(8888);
-		assertThat(model.getHttpProperties().getPath()).isEqualTo("/ebms");
-		assertThat(model.getServerDatabase().isStart()).isTrue();
-		assertThat(model.getServerDatabase().getDir()).isEqualTo("./h2");
-		assertThat(model.getJdbcProperties().getDriver()).isEqualTo(JdbcDriver.H2);
-		assertThat(model.getJdbcProperties().getUsername()).isEqualTo("sa");
-		assertThat(model.getJdbcProperties().getJdbcUrl().getHost()).isEqualTo("localhost");
-		assertThat(model.getJdbcProperties().getJdbcUrl().getDatabase()).isEqualTo("ebms");
-		assertThat(model.getSignatureProperties().isSigning()).isFalse();
-		assertThat(model.getEncryptionProperties().isEncryption()).isFalse();
-	}
+        assertThat(model.getCoreProperties().getEventListener())
+                .isEqualTo(EventListenerType.DEFAULT);
+        assertThat(model.getHttpProperties().getHost()).isEqualTo("0.0.0.0");
+        assertThat(model.getHttpProperties().getPort()).isEqualTo(8888);
+        assertThat(model.getHttpProperties().getPath()).isEqualTo("/ebms");
+        assertThat(model.getServerDatabase().isStart()).isTrue();
+        assertThat(model.getServerDatabase().getDir()).isEqualTo("./h2");
+        assertThat(model.getJdbcProperties().getDriver()).isEqualTo(JdbcDriver.H2);
+        assertThat(model.getJdbcProperties().getUsername()).isEqualTo("sa");
+        assertThat(model.getJdbcProperties().getJdbcUrl().getHost()).isEqualTo("localhost");
+        assertThat(model.getJdbcProperties().getJdbcUrl().getDatabase()).isEqualTo("ebms");
+        assertThat(model.getSignatureProperties().isSigning()).isFalse();
+        assertThat(model.getEncryptionProperties().isEncryption()).isFalse();
+    }
 
-	@Test
-	void shouldParseKeystoreTypeCaseInsensitive() throws Exception
-	{
-		val content = "ebms.ssl=true\nkeystore.type=jks\nkeystore.path=/keystore.jks\n";
-		val model = read(content);
-		assertThat(model.getHttpProperties().isSsl()).isTrue();
-		assertThat(model.getHttpProperties().getSslProperties().getKeystoreProperties().getType()).isEqualTo(KeyStoreType.JKS);
-	}
+    @Test
+    void shouldParseKeystoreTypeCaseInsensitive() throws Exception {
+        val content = "ebms.ssl=true\nkeystore.type=jks\nkeystore.path=/keystore.jks\n";
+        val model = read(content);
+        assertThat(model.getHttpProperties().isSsl()).isTrue();
+        assertThat(model.getHttpProperties().getSslProperties().getKeystoreProperties().getType())
+                .isEqualTo(KeyStoreType.JKS);
+    }
 
-	@Test
-	void shouldNotCrashOnUnknownEventListenerTypeAndKeepDefault() throws Exception
-	{
-		val model = read("eventListener.type=BOGUS\n");
-		assertThat(model.getCoreProperties().getEventListener()).isEqualTo(EventListenerType.DEFAULT);
-	}
+    @Test
+    void shouldNotCrashOnUnknownEventListenerTypeAndKeepDefault() throws Exception {
+        val model = read("eventListener.type=BOGUS\n");
+        assertThat(model.getCoreProperties().getEventListener())
+                .isEqualTo(EventListenerType.DEFAULT);
+    }
 
-	@Test
-	void shouldWriteStableOutputForDefaults() throws Exception
-	{
-		val model = read("");
-		val out = new StringWriter();
-		new ServerPropertiesWriter(out).write(model);
-		val props = new Properties();
-		props.load(new StringReader(out.toString()));
-		assertThat(props.getProperty("eventListener.type")).isEqualTo("DEFAULT");
-		assertThat(props.getProperty("ebms.port")).isEqualTo("8888");
-		assertThat(props.getProperty("ebms.jdbc.driverClassName")).isEqualTo("org.h2.Driver");
-	}
+    @Test
+    void shouldWriteStableOutputForDefaults() throws Exception {
+        val model = read("");
+        val out = new StringWriter();
+        new ServerPropertiesWriter(out).write(model);
+        val props = new Properties();
+        props.load(new StringReader(out.toString()));
+        assertThat(props.getProperty("eventListener.type")).isEqualTo("DEFAULT");
+        assertThat(props.getProperty("ebms.port")).isEqualTo("8888");
+        assertThat(props.getProperty("ebms.jdbc.driverClassName")).isEqualTo("org.h2.Driver");
+    }
 }

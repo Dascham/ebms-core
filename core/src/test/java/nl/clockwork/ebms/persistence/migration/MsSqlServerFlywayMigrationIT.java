@@ -28,29 +28,37 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
 
 /**
- * Validates the Flyway migrations under {@code db/migration/mssql/<variant>} (in ebms-core) by applying them to a real SQL Server container, using the latest
- * official {@code mcr.microsoft.com/mssql/server} image. Gated to amd64 hosts because Microsoft does not publish an arm64 build of this image; on arm64 the
- * companion {@link MsSqlFlywayMigrationIT} runs against the multi-arch {@code azure-sql-edge} substitute instead.
+ * Validates the Flyway migrations under {@code db/migration/mssql/<variant>} (in ebms-core) by
+ * applying them to a real SQL Server container, using the latest official {@code
+ * mcr.microsoft.com/mssql/server} image. Gated to amd64 hosts because Microsoft does not publish an
+ * arm64 build of this image; on arm64 the companion {@link MsSqlFlywayMigrationIT} runs against the
+ * multi-arch {@code azure-sql-edge} substitute instead.
  */
 @EnabledIfSystemProperty(named = "os.arch", matches = "amd64|x86_64")
 @Testcontainers
-class MsSqlServerFlywayMigrationIT
-{
-	@Container
-	static final MSSQLServerContainer<?> MSSQL = new MSSQLServerContainer<>(DockerImageName.parse("mcr.microsoft.com/mssql/server:latest")).acceptLicense();
+class MsSqlServerFlywayMigrationIT {
+    @Container
+    static final MSSQLServerContainer<?> MSSQL =
+            new MSSQLServerContainer<>(
+                            DockerImageName.parse("mcr.microsoft.com/mssql/server:latest"))
+                    .acceptLicense();
 
-	@ParameterizedTest(name = "mssql (official) migrations apply cleanly: {0}")
-	@ValueSource(strings = {"default"})
-	void migrationsApplyCleanly(String variant)
-	{
-		Flyway flyway = Flyway.configure()
-				.dataSource(MSSQL.getJdbcUrl(), MSSQL.getUsername(), MSSQL.getPassword())
-				.locations("classpath:db/migration/mssql/" + variant)
-				.cleanDisabled(false)
-				.load();
-		flyway.clean();
-		MigrateResult result = flyway.migrate();
-		assertThat(result.success).as("flyway.migrate() success for variant '%s'", variant).isTrue();
-		assertThat(result.migrationsExecuted).as("migrations executed for variant '%s'", variant).isPositive();
-	}
+    @ParameterizedTest(name = "mssql (official) migrations apply cleanly: {0}")
+    @ValueSource(strings = {"default"})
+    void migrationsApplyCleanly(String variant) {
+        Flyway flyway =
+                Flyway.configure()
+                        .dataSource(MSSQL.getJdbcUrl(), MSSQL.getUsername(), MSSQL.getPassword())
+                        .locations("classpath:db/migration/mssql/" + variant)
+                        .cleanDisabled(false)
+                        .load();
+        flyway.clean();
+        MigrateResult result = flyway.migrate();
+        assertThat(result.success)
+                .as("flyway.migrate() success for variant '%s'", variant)
+                .isTrue();
+        assertThat(result.migrationsExecuted)
+                .as("migrations executed for variant '%s'", variant)
+                .isPositive();
+    }
 }

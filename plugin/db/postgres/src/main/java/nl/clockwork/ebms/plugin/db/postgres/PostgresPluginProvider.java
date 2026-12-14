@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.db.postgres;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class PostgresPluginProvider extends PluginProvider
-{
+public class PostgresPluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return PostgresConfig.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return PostgresConfig.class;
+    }
 }

@@ -15,8 +15,6 @@
  */
 package nl.clockwork.ebms.common.model;
 
-import java.util.Collections;
-import java.util.List;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,18 +22,18 @@ import lombok.Builder.Default;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import org.w3c.dom.Document;
+
+import java.util.Collections;
+import java.util.List;
 
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-public class EbMSDocument
-{
-	String contentId;
-	@NonNull
-	Document message;
-	@NonNull
-	@Default
-	List<EbMSAttachment> attachments = Collections.emptyList();
+public class EbMSDocument {
+    String contentId;
+    @NonNull Document message;
+    @NonNull @Default List<EbMSAttachment> attachments = Collections.emptyList();
 }

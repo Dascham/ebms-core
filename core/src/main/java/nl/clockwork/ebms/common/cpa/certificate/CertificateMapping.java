@@ -20,56 +20,64 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
-import java.io.Serializable;
-import java.security.cert.X509Certificate;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
+import java.io.Serializable;
+import java.security.cert.X509Certificate;
+
 @XmlAccessorType(XmlAccessType.FIELD)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CertificateMapping implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	@XmlElement(required = true)
-	@XmlJavaTypeAdapter(X509CertificateAdapter.class)
-	@XmlSchemaType(name = "base64Binary")
-	@NonNull
-	X509Certificate source;
-	@XmlElement(required = true)
-	@XmlJavaTypeAdapter(X509CertificateAdapter.class)
-	@XmlSchemaType(name = "base64Binary")
-	@NonNull
-	X509Certificate destination;
-	@XmlElement
-	String cpaId;
+public class CertificateMapping implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-	public static String getCertificateId(@NonNull final X509Certificate c)
-	{
-		return "issuer=" + c.getIssuerX500Principal().getName() + "; serialNr=" + c.getSerialNumber().toString();
-	}
+    @XmlElement(required = true)
+    @XmlJavaTypeAdapter(X509CertificateAdapter.class)
+    @XmlSchemaType(name = "base64Binary")
+    @NonNull X509Certificate source;
 
-	public String getId()
-	{
-		return getCertificateId(source);
-	}
+    @XmlElement(required = true)
+    @XmlJavaTypeAdapter(X509CertificateAdapter.class)
+    @XmlSchemaType(name = "base64Binary")
+    @NonNull X509Certificate destination;
 
-	@Override
-	public String toString()
-	{
-		return this.getClass().getSimpleName() + "(" + printSource() + ", " + printDestination() + ")";
-	}
+    @XmlElement String cpaId;
 
-	private String printSource()
-	{
-		return "source=" + source.getSubjectX500Principal() + "(" + getCertificateId(source) + ")";
-	}
+    public static String getCertificateId(@NonNull final X509Certificate c) {
+        return "issuer="
+                + c.getIssuerX500Principal().getName()
+                + "; serialNr="
+                + c.getSerialNumber().toString();
+    }
 
-	private String printDestination()
-	{
-		return "destination=" + destination.getSubjectX500Principal() + "(" + getCertificateId(destination) + ")";
-	}
+    public String getId() {
+        return getCertificateId(source);
+    }
+
+    @Override
+    public String toString() {
+        return this.getClass().getSimpleName()
+                + "("
+                + printSource()
+                + ", "
+                + printDestination()
+                + ")";
+    }
+
+    private String printSource() {
+        return "source=" + source.getSubjectX500Principal() + "(" + getCertificateId(source) + ")";
+    }
+
+    private String printDestination() {
+        return "destination="
+                + destination.getSubjectX500Principal()
+                + "("
+                + getCertificateId(destination)
+                + ")";
+    }
 }

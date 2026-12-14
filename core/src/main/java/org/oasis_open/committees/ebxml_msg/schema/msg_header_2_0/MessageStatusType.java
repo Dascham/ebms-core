@@ -20,12 +20,12 @@ import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
  * Java class for messageStatus.type.
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * <p>
- * 
+ *
  * <pre>
  * &lt;simpleType name="messageStatus.type">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}NMTOKEN">
@@ -40,38 +40,34 @@ import jakarta.xml.bind.annotation.XmlType;
  */
 @XmlType(name = "messageStatus.type")
 @XmlEnum
-public enum MessageStatusType
-{
+public enum MessageStatusType {
+    @XmlEnumValue("UnAuthorized")
+    UN_AUTHORIZED("UnAuthorized"),
+    @XmlEnumValue("NotRecognized")
+    NOT_RECOGNIZED("NotRecognized"),
+    @XmlEnumValue("Received")
+    RECEIVED("Received"),
+    @XmlEnumValue("Processed")
+    PROCESSED("Processed"),
+    @XmlEnumValue("Forwarded")
+    FORWARDED("Forwarded");
 
-	@XmlEnumValue("UnAuthorized")
-	UN_AUTHORIZED("UnAuthorized"), @XmlEnumValue("NotRecognized")
-	NOT_RECOGNIZED("NotRecognized"), @XmlEnumValue("Received")
-	RECEIVED("Received"), @XmlEnumValue("Processed")
-	PROCESSED("Processed"), @XmlEnumValue("Forwarded")
-	FORWARDED("Forwarded");
+    private final String value;
 
-	private final String value;
+    MessageStatusType(String v) {
+        value = v;
+    }
 
-	MessageStatusType(String v)
-	{
-		value = v;
-	}
+    public String value() {
+        return value;
+    }
 
-	public String value()
-	{
-		return value;
-	}
-
-	public static MessageStatusType fromValue(String v)
-	{
-		for (MessageStatusType c : MessageStatusType.values())
-		{
-			if (c.value.equals(v))
-			{
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v);
-	}
-
+    public static MessageStatusType fromValue(String v) {
+        for (MessageStatusType c : MessageStatusType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
 }

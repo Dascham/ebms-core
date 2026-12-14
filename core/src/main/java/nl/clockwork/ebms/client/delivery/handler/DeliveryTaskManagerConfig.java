@@ -17,29 +17,33 @@ package nl.clockwork.ebms.client.delivery.handler;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.client.client.DeliveryTaskManager;
 import nl.clockwork.ebms.client.delivery.EbMSDAO;
 import nl.clockwork.ebms.client.delivery.task.DAODeliveryTaskManager;
 import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAO;
 import nl.clockwork.ebms.common.cpa.CPAManager;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class DeliveryTaskManagerConfig
-{
-	@Value("${ebms.serverId:#{null}}")
-	String serverId;
-	@Value("${deliveryTaskManager.nrAutoRetries}")
-	int nrAutoRetries;
-	@Value("${deliveryTaskManager.autoRetryInterval}")
-	long autoRetryInterval;
+public class DeliveryTaskManagerConfig {
+    @Value("${ebms.serverId:#{null}}")
+    String serverId;
 
-	@Bean
-	public DeliveryTaskManager deliveryTaskManager(DeliveryTaskDAO deliveryTaskDAO, EbMSDAO ebMSDAO, CPAManager cpaManager)
-	{
-		return new DAODeliveryTaskManager(ebMSDAO, deliveryTaskDAO, cpaManager, serverId, nrAutoRetries, autoRetryInterval);
-	}
+    @Value("${deliveryTaskManager.nrAutoRetries}")
+    int nrAutoRetries;
+
+    @Value("${deliveryTaskManager.autoRetryInterval}")
+    long autoRetryInterval;
+
+    @Bean
+    public DeliveryTaskManager deliveryTaskManager(
+            DeliveryTaskDAO deliveryTaskDAO, EbMSDAO ebMSDAO, CPAManager cpaManager) {
+        return new DAODeliveryTaskManager(
+                ebMSDAO, deliveryTaskDAO, cpaManager, serverId, nrAutoRetries, autoRetryInterval);
+    }
 }

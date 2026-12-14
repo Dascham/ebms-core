@@ -16,12 +16,15 @@
 package nl.clockwork.ebms.plugin.messaging.jms;
 
 import jakarta.jms.ConnectionFactory;
+
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.client.client.DeliveryManager;
 import nl.clockwork.ebms.client.delivery.DeliveryManagerConfig.DeliveryManagerType;
 import nl.clockwork.ebms.client.transport.http.EbMSHttpClientFactory;
 import nl.clockwork.ebms.common.cpa.CPAManager;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Condition;
@@ -34,30 +37,33 @@ import org.springframework.transaction.PlatformTransactionManager;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class JmsDeliveryManagerConfig
-{
-	@Bean
-	@Conditional(JmsDeliveryManagerType.class)
-	public DeliveryManager jmsDeliveryManager(
-			@org.jspecify.annotations.NonNull ConnectionFactory connectionFactory,
-			CPAManager cpaManager,
-			EbMSHttpClientFactory ebMSClientFactory,
-			@Qualifier("jmsTransactionManager") PlatformTransactionManager transactionManager)
-	{
-		return JMSDeliveryManager.jmsDeliveryManagerBuilder()
-				.cpaManager(cpaManager)
-				.ebMSClientFactory(ebMSClientFactory)
-				.transactionManager(transactionManager)
-				.jmsTemplate(new JmsTemplate(connectionFactory))
-				.build();
-	}
+public class JmsDeliveryManagerConfig {
+    @Bean
+    @Conditional(JmsDeliveryManagerType.class)
+    public DeliveryManager jmsDeliveryManager(
+            @org.jspecify.annotations.NonNull ConnectionFactory connectionFactory,
+            CPAManager cpaManager,
+            EbMSHttpClientFactory ebMSClientFactory,
+            @Qualifier("jmsTransactionManager") PlatformTransactionManager transactionManager) {
+        return JMSDeliveryManager.jmsDeliveryManagerBuilder()
+                .cpaManager(cpaManager)
+                .ebMSClientFactory(ebMSClientFactory)
+                .transactionManager(transactionManager)
+                .jmsTemplate(new JmsTemplate(connectionFactory))
+                .build();
+    }
 
-	public static class JmsDeliveryManagerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return context.getEnvironment().getProperty("deliveryManager.type", DeliveryManagerType.class, DeliveryManagerType.DEFAULT) == DeliveryManagerType.JMS;
-		}
-	}
+    public static class JmsDeliveryManagerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return context.getEnvironment()
+                            .getProperty(
+                                    "deliveryManager.type",
+                                    DeliveryManagerType.class,
+                                    DeliveryManagerType.DEFAULT)
+                    == DeliveryManagerType.JMS;
+        }
+    }
 }

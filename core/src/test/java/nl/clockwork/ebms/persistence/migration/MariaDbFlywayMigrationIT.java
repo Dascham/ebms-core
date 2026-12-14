@@ -23,23 +23,32 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * Validates the Flyway migrations under {@code db/migration/mariadb/<variant>} (in ebms-core) by applying them to a real MariaDB container started on demand
- * via Testcontainers' JDBC URL support ({@code jdbc:tc:mariadb:...}). Replaces the former {@code validate-migrations.sh} harness for this plugin.
+ * Validates the Flyway migrations under {@code db/migration/mariadb/<variant>} (in ebms-core) by
+ * applying them to a real MariaDB container started on demand via Testcontainers' JDBC URL support
+ * ({@code jdbc:tc:mariadb:...}). Replaces the former {@code validate-migrations.sh} harness for
+ * this plugin.
  */
-class MariaDbFlywayMigrationIT
-{
-	private static final String JDBC_URL = "jdbc:tc:mariadb:11:///ebms";
-	private static final String USER = "test";
-	private static final String PASSWORD = "test";
+class MariaDbFlywayMigrationIT {
+    private static final String JDBC_URL = "jdbc:tc:mariadb:11:///ebms";
+    private static final String USER = "test";
+    private static final String PASSWORD = "test";
 
-	@ParameterizedTest(name = "mariadb migrations apply cleanly: {0}")
-	@ValueSource(strings = {"default"})
-	void migrationsApplyCleanly(String variant)
-	{
-		Flyway flyway = Flyway.configure().dataSource(JDBC_URL, USER, PASSWORD).locations("classpath:db/migration/mariadb/" + variant).cleanDisabled(false).load();
-		flyway.clean();
-		MigrateResult result = flyway.migrate();
-		assertThat(result.success).as("flyway.migrate() success for variant '%s'", variant).isTrue();
-		assertThat(result.migrationsExecuted).as("migrations executed for variant '%s'", variant).isPositive();
-	}
+    @ParameterizedTest(name = "mariadb migrations apply cleanly: {0}")
+    @ValueSource(strings = {"default"})
+    void migrationsApplyCleanly(String variant) {
+        Flyway flyway =
+                Flyway.configure()
+                        .dataSource(JDBC_URL, USER, PASSWORD)
+                        .locations("classpath:db/migration/mariadb/" + variant)
+                        .cleanDisabled(false)
+                        .load();
+        flyway.clean();
+        MigrateResult result = flyway.migrate();
+        assertThat(result.success)
+                .as("flyway.migrate() success for variant '%s'", variant)
+                .isTrue();
+        assertThat(result.migrationsExecuted)
+                .as("migrations executed for variant '%s'", variant)
+                .isPositive();
+    }
 }

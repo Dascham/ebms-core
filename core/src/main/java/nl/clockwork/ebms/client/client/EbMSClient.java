@@ -18,7 +18,6 @@ package nl.clockwork.ebms.client.client;
 import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.common.model.EbMSDocument;
 
-public interface EbMSClient
-{
-	EbMSDocument sendMessage(String uri, EbMSDocument message) throws EbMSProcessorException;
+public interface EbMSClient {
+    EbMSDocument sendMessage(String uri, EbMSDocument message) throws EbMSProcessorException;
 }

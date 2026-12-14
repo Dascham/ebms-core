@@ -15,44 +15,39 @@
  */
 package nl.clockwork.ebms.client.client;
 
-import java.io.Serializable;
-import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
 
+import java.io.Serializable;
+import java.time.Instant;
+
 @Builder
 @Data
 @AllArgsConstructor
-public class DeliveryTask implements Serializable
-{
-	private static final long serialVersionUID = 1L;
+public class DeliveryTask implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-	@NonNull
-	String cpaId;
-	String sendDeliveryChannelId;
-	@NonNull
-	String receiveDeliveryChannelId;
-	@NonNull
-	String messageId;
-	Instant timeToLive;
-	@NonNull
-	Instant timestamp;
-	boolean confidential;
-	int retries;
+    @NonNull String cpaId;
+    String sendDeliveryChannelId;
+    @NonNull String receiveDeliveryChannelId;
+    @NonNull String messageId;
+    Instant timeToLive;
+    @NonNull Instant timestamp;
+    boolean confidential;
+    int retries;
 
-	public DeliveryTask createNextTask(Instant timestamp)
-	{
-		return DeliveryTask.builder()
-				.cpaId(cpaId)
-				.sendDeliveryChannelId(sendDeliveryChannelId)
-				.receiveDeliveryChannelId(receiveDeliveryChannelId)
-				.messageId(messageId)
-				.timeToLive(timeToLive)
-				.timestamp(timestamp)
-				.confidential(confidential)
-				.retries(retries + 1)
-				.build();
-	}
+    public DeliveryTask createNextTask(Instant timestamp) {
+        return DeliveryTask.builder()
+                .cpaId(cpaId)
+                .sendDeliveryChannelId(sendDeliveryChannelId)
+                .receiveDeliveryChannelId(receiveDeliveryChannelId)
+                .messageId(messageId)
+                .timeToLive(timeToLive)
+                .timestamp(timestamp)
+                .confidential(confidential)
+                .retries(retries + 1)
+                .build();
+    }
 }

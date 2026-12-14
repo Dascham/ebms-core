@@ -17,7 +17,7 @@ package nl.clockwork.ebms.api.ebms.model;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
-import java.io.Serializable;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,21 +25,22 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+import java.io.Serializable;
+
 @XmlAccessorType(XmlAccessType.FIELD)
 @Builder
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @NoArgsConstructor
 @AllArgsConstructor
-public class MessageFilter implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	String cpaId;
-	Party fromParty;
-	Party toParty;
-	String service;
-	String action;
-	String conversationId;
-	String messageId;
-	String refToMessageId;
+public class MessageFilter implements Serializable {
+    private static final long serialVersionUID = 1L;
+    String cpaId;
+    Party fromParty;
+    Party toParty;
+    String service;
+    String action;
+    String conversationId;
+    String messageId;
+    String refToMessageId;
 }

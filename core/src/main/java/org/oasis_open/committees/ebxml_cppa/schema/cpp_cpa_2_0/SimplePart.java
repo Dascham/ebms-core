@@ -25,16 +25,16 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -50,128 +50,132 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"namespaceSupported"})
+@XmlType(
+        name = "",
+        propOrder = {"namespaceSupported"})
 @XmlRootElement(name = "SimplePart")
-public class SimplePart implements Serializable
-{
+public class SimplePart implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "NamespaceSupported")
-	protected List<NamespaceSupported> namespaceSupported;
-	@XmlAttribute(name = "role", namespace = "http://www.w3.org/1999/xlink")
-	@XmlSchemaType(name = "anyURI")
-	protected String role;
-	@XmlAttribute(name = "id", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlID
-	@XmlSchemaType(name = "ID")
-	protected String id;
-	@XmlAttribute(name = "mimetype", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String mimetype;
-	@XmlAttribute(name = "mimeparameters", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected String mimeparameters;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the namespaceSupported property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the namespaceSupported property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getNamespaceSupported().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link NamespaceSupported }
-	 */
-	public List<NamespaceSupported> getNamespaceSupported()
-	{
-		if (namespaceSupported == null)
-		{
-			namespaceSupported = new ArrayList<NamespaceSupported>();
-		}
-		return this.namespaceSupported;
-	}
+    @XmlElement(name = "NamespaceSupported")
+    protected List<NamespaceSupported> namespaceSupported;
 
-	/**
-	 * Gets the value of the role property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getRole()
-	{
-		return role;
-	}
+    @XmlAttribute(name = "role", namespace = "http://www.w3.org/1999/xlink")
+    @XmlSchemaType(name = "anyURI")
+    protected String role;
 
-	/**
-	 * Sets the value of the role property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setRole(String value)
-	{
-		this.role = value;
-	}
+    @XmlAttribute(
+            name = "id",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlID
+    @XmlSchemaType(name = "ID")
+    protected String id;
 
-	/**
-	 * Gets the value of the id property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getId()
-	{
-		return id;
-	}
+    @XmlAttribute(
+            name = "mimetype",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String mimetype;
 
-	/**
-	 * Sets the value of the id property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setId(String value)
-	{
-		this.id = value;
-	}
+    @XmlAttribute(
+            name = "mimeparameters",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected String mimeparameters;
 
-	/**
-	 * Gets the value of the mimetype property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getMimetype()
-	{
-		return mimetype;
-	}
+    /**
+     * Gets the value of the namespaceSupported property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the namespaceSupported property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getNamespaceSupported().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link NamespaceSupported }
+     */
+    public List<NamespaceSupported> getNamespaceSupported() {
+        if (namespaceSupported == null) {
+            namespaceSupported = new ArrayList<NamespaceSupported>();
+        }
+        return this.namespaceSupported;
+    }
 
-	/**
-	 * Sets the value of the mimetype property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setMimetype(String value)
-	{
-		this.mimetype = value;
-	}
+    /**
+     * Gets the value of the role property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getRole() {
+        return role;
+    }
 
-	/**
-	 * Gets the value of the mimeparameters property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getMimeparameters()
-	{
-		return mimeparameters;
-	}
+    /**
+     * Sets the value of the role property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setRole(String value) {
+        this.role = value;
+    }
 
-	/**
-	 * Sets the value of the mimeparameters property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setMimeparameters(String value)
-	{
-		this.mimeparameters = value;
-	}
+    /**
+     * Gets the value of the id property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getId() {
+        return id;
+    }
 
+    /**
+     * Sets the value of the id property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setId(String value) {
+        this.id = value;
+    }
+
+    /**
+     * Gets the value of the mimetype property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getMimetype() {
+        return mimetype;
+    }
+
+    /**
+     * Sets the value of the mimetype property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setMimetype(String value) {
+        this.mimetype = value;
+    }
+
+    /**
+     * Gets the value of the mimeparameters property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getMimeparameters() {
+        return mimeparameters;
+    }
+
+    /**
+     * Sets the value of the mimeparameters property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setMimeparameters(String value) {
+        this.mimeparameters = value;
+    }
 }

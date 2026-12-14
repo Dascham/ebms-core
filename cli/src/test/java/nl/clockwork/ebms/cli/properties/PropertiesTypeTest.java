@@ -20,25 +20,24 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
-class PropertiesTypeTest
-{
-	@Test
-	void shouldFindTypeByFileName()
-	{
-		assertThat(PropertiesType.getPropertiesType("ebms-server.properties")).contains(PropertiesType.EBMS_SERVER);
-		assertThat(PropertiesType.getPropertiesType("ebms-admin.properties")).isEmpty();
-		assertThat(PropertiesType.getPropertiesType("other.properties")).isEmpty();
-	}
+class PropertiesTypeTest {
+    @Test
+    void shouldFindTypeByFileName() {
+        assertThat(PropertiesType.getPropertiesType("ebms-server.properties"))
+                .contains(PropertiesType.EBMS_SERVER);
+        assertThat(PropertiesType.getPropertiesType("ebms-admin.properties")).isEmpty();
+        assertThat(PropertiesType.getPropertiesType("other.properties")).isEmpty();
+    }
 
-	@Test
-	void shouldFailOnUnknownType()
-	{
-		assertThatThrownBy(() -> PropertiesType.getPropertiesTypeOrFail("unknown.properties")).isInstanceOf(IllegalArgumentException.class);
-	}
+    @Test
+    void shouldFailOnUnknownType() {
+        assertThatThrownBy(() -> PropertiesType.getPropertiesTypeOrFail("unknown.properties"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
-	@Test
-	void shouldExposePropertiesFileName()
-	{
-		assertThat(PropertiesType.EBMS_SERVER.getPropertiesFile()).isEqualTo("ebms-server.properties");
-	}
+    @Test
+    void shouldExposePropertiesFileName() {
+        assertThat(PropertiesType.EBMS_SERVER.getPropertiesFile())
+                .isEqualTo("ebms-server.properties");
+    }
 }

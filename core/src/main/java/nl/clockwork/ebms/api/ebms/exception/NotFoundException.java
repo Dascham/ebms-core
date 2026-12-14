@@ -17,18 +17,14 @@ package nl.clockwork.ebms.api.ebms.exception;
 
 import nl.clockwork.ebms.common.exception.EbMSProcessingException;
 
-public class NotFoundException extends EbMSProcessingException
-{
-	private static final long serialVersionUID = 1L;
+public class NotFoundException extends EbMSProcessingException {
+    private static final long serialVersionUID = 1L;
 
-	public NotFoundException()
-	{
-		super("Not found");
-	}
+    public NotFoundException() {
+        super("Not found");
+    }
 
-	public NotFoundException(String message)
-	{
-		super(message);
-	}
-
+    public NotFoundException(String message) {
+        super(message);
+    }
 }

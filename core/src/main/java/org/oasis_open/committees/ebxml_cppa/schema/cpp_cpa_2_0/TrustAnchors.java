@@ -20,16 +20,16 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -43,36 +43,36 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"anchorCertificateRef"})
+@XmlType(
+        name = "",
+        propOrder = {"anchorCertificateRef"})
 @XmlRootElement(name = "TrustAnchors")
-public class TrustAnchors implements Serializable
-{
+public class TrustAnchors implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "AnchorCertificateRef", required = true)
-	protected List<CertificateRefType> anchorCertificateRef;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the anchorCertificateRef property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the anchorCertificateRef property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getAnchorCertificateRef().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link CertificateRefType }
-	 */
-	public List<CertificateRefType> getAnchorCertificateRef()
-	{
-		if (anchorCertificateRef == null)
-		{
-			anchorCertificateRef = new ArrayList<CertificateRefType>();
-		}
-		return this.anchorCertificateRef;
-	}
+    @XmlElement(name = "AnchorCertificateRef", required = true)
+    protected List<CertificateRefType> anchorCertificateRef;
 
+    /**
+     * Gets the value of the anchorCertificateRef property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the anchorCertificateRef property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getAnchorCertificateRef().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link CertificateRefType }
+     */
+    public List<CertificateRefType> getAnchorCertificateRef() {
+        if (anchorCertificateRef == null) {
+            anchorCertificateRef = new ArrayList<CertificateRefType>();
+        }
+        return this.anchorCertificateRef;
+    }
 }

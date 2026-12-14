@@ -15,39 +15,47 @@
  */
 package nl.clockwork.ebms.cli.prompt;
 
-import java.io.IOException;
-import java.util.Map;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.val;
+
 import org.apache.commons.lang3.StringUtils;
 import org.jline.prompt.Prompter;
 import org.jline.reader.UserInterruptException;
 
+import java.io.IOException;
+import java.util.Map;
+
 /**
- * Free-form key/value pairs for properties that are not (yet) modeled as their own prompt. Every existing key that is not covered by the curated sections is
- * preserved by default; re-enter a key to change or remove its value, and add new keys on the fly.
+ * Free-form key/value pairs for properties that are not (yet) modeled as their own prompt. Every
+ * existing key that is not covered by the curated sections is preserved by default; re-enter a key
+ * to change or remove its value, and add new keys on the fly.
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class AdditionalSection
-{
-	public static void prompt(Prompter prompter, Map<String, String> additionalProperties) throws UserInterruptException, IOException
-	{
-		if (!additionalProperties.isEmpty())
-		{
-			System.out.println("Additional properties (preserved unless re-entered):");
-			additionalProperties.forEach((key, value) -> System.out.println("  " + key + " = " + value));
-		}
-		while (true)
-		{
-			val key = Prompts.input(prompter, "additionalKey", "Property key to add/change (empty to finish)", "");
-			if (StringUtils.isBlank(key))
-				break;
-			val value = Prompts.input(prompter, "additionalValue", "Value for " + key + " (empty to remove)", additionalProperties.get(key));
-			if (StringUtils.isBlank(value))
-				additionalProperties.remove(key);
-			else
-				additionalProperties.put(key, value);
-		}
-	}
+public class AdditionalSection {
+    public static void prompt(Prompter prompter, Map<String, String> additionalProperties)
+            throws UserInterruptException, IOException {
+        if (!additionalProperties.isEmpty()) {
+            System.out.println("Additional properties (preserved unless re-entered):");
+            additionalProperties.forEach(
+                    (key, value) -> System.out.println("  " + key + " = " + value));
+        }
+        while (true) {
+            val key =
+                    Prompts.input(
+                            prompter,
+                            "additionalKey",
+                            "Property key to add/change (empty to finish)",
+                            "");
+            if (StringUtils.isBlank(key)) break;
+            val value =
+                    Prompts.input(
+                            prompter,
+                            "additionalValue",
+                            "Value for " + key + " (empty to remove)",
+                            additionalProperties.get(key));
+            if (StringUtils.isBlank(value)) additionalProperties.remove(key);
+            else additionalProperties.put(key, value);
+        }
+    }
 }

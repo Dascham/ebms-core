@@ -20,16 +20,16 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -44,58 +44,57 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"partyId", "role"})
+@XmlType(
+        name = "",
+        propOrder = {"partyId", "role"})
 @XmlRootElement(name = "From")
-public class From implements Serializable
-{
+public class From implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "PartyId", required = true)
-	protected List<PartyId> partyId;
-	@XmlElement(name = "Role")
-	protected String role;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the partyId property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the partyId property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getPartyId().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link PartyId }
-	 */
-	public List<PartyId> getPartyId()
-	{
-		if (partyId == null)
-		{
-			partyId = new ArrayList<PartyId>();
-		}
-		return this.partyId;
-	}
+    @XmlElement(name = "PartyId", required = true)
+    protected List<PartyId> partyId;
 
-	/**
-	 * Gets the value of the role property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getRole()
-	{
-		return role;
-	}
+    @XmlElement(name = "Role")
+    protected String role;
 
-	/**
-	 * Sets the value of the role property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setRole(String value)
-	{
-		this.role = value;
-	}
+    /**
+     * Gets the value of the partyId property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the partyId property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getPartyId().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link PartyId }
+     */
+    public List<PartyId> getPartyId() {
+        if (partyId == null) {
+            partyId = new ArrayList<PartyId>();
+        }
+        return this.partyId;
+    }
 
+    /**
+     * Gets the value of the role property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getRole() {
+        return role;
+    }
+
+    /**
+     * Sets the value of the role property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setRole(String value) {
+        this.role = value;
+    }
 }

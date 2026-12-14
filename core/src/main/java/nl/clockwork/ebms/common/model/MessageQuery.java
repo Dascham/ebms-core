@@ -19,21 +19,21 @@ import lombok.Builder;
 import lombok.Value;
 
 /**
- * Engine-owned selection of stored messages or message events. Every field is optional; a null field does not restrict the result. The management API maps its
- * {@code MessageFilter} DTO onto this type at its edge.
+ * Engine-owned selection of stored messages or message events. Every field is optional; a null
+ * field does not restrict the result. The management API maps its {@code MessageFilter} DTO onto
+ * this type at its edge.
  */
 @Value
 @Builder
-public class MessageQuery
-{
-	String cpaId;
-	String fromPartyId;
-	String fromRole;
-	String toPartyId;
-	String toRole;
-	String service;
-	String action;
-	String conversationId;
-	String messageId;
-	String refToMessageId;
+public class MessageQuery {
+    String cpaId;
+    String fromPartyId;
+    String fromRole;
+    String toPartyId;
+    String toRole;
+    String service;
+    String action;
+    String conversationId;
+    String messageId;
+    String refToMessageId;
 }

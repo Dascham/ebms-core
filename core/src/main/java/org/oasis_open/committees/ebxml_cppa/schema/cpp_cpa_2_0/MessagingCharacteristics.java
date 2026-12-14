@@ -20,14 +20,14 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -45,147 +45,138 @@ import java.io.Serializable;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "")
 @XmlRootElement(name = "MessagingCharacteristics")
-public class MessagingCharacteristics implements Serializable
-{
+public class MessagingCharacteristics implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "syncReplyMode", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected SyncReplyModeType syncReplyMode;
-	@XmlAttribute(name = "ackRequested", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected PerMessageCharacteristicsType ackRequested;
-	@XmlAttribute(name = "ackSignatureRequested", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected PerMessageCharacteristicsType ackSignatureRequested;
-	@XmlAttribute(name = "duplicateElimination", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected PerMessageCharacteristicsType duplicateElimination;
-	@XmlAttribute(name = "actor", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected ActorType actor;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the syncReplyMode property.
-	 * 
-	 * @return possible object is {@link SyncReplyModeType }
-	 */
-	public SyncReplyModeType getSyncReplyMode()
-	{
-		if (syncReplyMode == null)
-		{
-			return SyncReplyModeType.NONE;
-		}
-		else
-		{
-			return syncReplyMode;
-		}
-	}
+    @XmlAttribute(
+            name = "syncReplyMode",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected SyncReplyModeType syncReplyMode;
 
-	/**
-	 * Sets the value of the syncReplyMode property.
-	 * 
-	 * @param value allowed object is {@link SyncReplyModeType }
-	 */
-	public void setSyncReplyMode(SyncReplyModeType value)
-	{
-		this.syncReplyMode = value;
-	}
+    @XmlAttribute(
+            name = "ackRequested",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected PerMessageCharacteristicsType ackRequested;
 
-	/**
-	 * Gets the value of the ackRequested property.
-	 * 
-	 * @return possible object is {@link PerMessageCharacteristicsType }
-	 */
-	public PerMessageCharacteristicsType getAckRequested()
-	{
-		if (ackRequested == null)
-		{
-			return PerMessageCharacteristicsType.PER_MESSAGE;
-		}
-		else
-		{
-			return ackRequested;
-		}
-	}
+    @XmlAttribute(
+            name = "ackSignatureRequested",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected PerMessageCharacteristicsType ackSignatureRequested;
 
-	/**
-	 * Sets the value of the ackRequested property.
-	 * 
-	 * @param value allowed object is {@link PerMessageCharacteristicsType }
-	 */
-	public void setAckRequested(PerMessageCharacteristicsType value)
-	{
-		this.ackRequested = value;
-	}
+    @XmlAttribute(
+            name = "duplicateElimination",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected PerMessageCharacteristicsType duplicateElimination;
 
-	/**
-	 * Gets the value of the ackSignatureRequested property.
-	 * 
-	 * @return possible object is {@link PerMessageCharacteristicsType }
-	 */
-	public PerMessageCharacteristicsType getAckSignatureRequested()
-	{
-		if (ackSignatureRequested == null)
-		{
-			return PerMessageCharacteristicsType.PER_MESSAGE;
-		}
-		else
-		{
-			return ackSignatureRequested;
-		}
-	}
+    @XmlAttribute(
+            name = "actor",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected ActorType actor;
 
-	/**
-	 * Sets the value of the ackSignatureRequested property.
-	 * 
-	 * @param value allowed object is {@link PerMessageCharacteristicsType }
-	 */
-	public void setAckSignatureRequested(PerMessageCharacteristicsType value)
-	{
-		this.ackSignatureRequested = value;
-	}
+    /**
+     * Gets the value of the syncReplyMode property.
+     *
+     * @return possible object is {@link SyncReplyModeType }
+     */
+    public SyncReplyModeType getSyncReplyMode() {
+        if (syncReplyMode == null) {
+            return SyncReplyModeType.NONE;
+        } else {
+            return syncReplyMode;
+        }
+    }
 
-	/**
-	 * Gets the value of the duplicateElimination property.
-	 * 
-	 * @return possible object is {@link PerMessageCharacteristicsType }
-	 */
-	public PerMessageCharacteristicsType getDuplicateElimination()
-	{
-		if (duplicateElimination == null)
-		{
-			return PerMessageCharacteristicsType.PER_MESSAGE;
-		}
-		else
-		{
-			return duplicateElimination;
-		}
-	}
+    /**
+     * Sets the value of the syncReplyMode property.
+     *
+     * @param value allowed object is {@link SyncReplyModeType }
+     */
+    public void setSyncReplyMode(SyncReplyModeType value) {
+        this.syncReplyMode = value;
+    }
 
-	/**
-	 * Sets the value of the duplicateElimination property.
-	 * 
-	 * @param value allowed object is {@link PerMessageCharacteristicsType }
-	 */
-	public void setDuplicateElimination(PerMessageCharacteristicsType value)
-	{
-		this.duplicateElimination = value;
-	}
+    /**
+     * Gets the value of the ackRequested property.
+     *
+     * @return possible object is {@link PerMessageCharacteristicsType }
+     */
+    public PerMessageCharacteristicsType getAckRequested() {
+        if (ackRequested == null) {
+            return PerMessageCharacteristicsType.PER_MESSAGE;
+        } else {
+            return ackRequested;
+        }
+    }
 
-	/**
-	 * Gets the value of the actor property.
-	 * 
-	 * @return possible object is {@link ActorType }
-	 */
-	public ActorType getActor()
-	{
-		return actor;
-	}
+    /**
+     * Sets the value of the ackRequested property.
+     *
+     * @param value allowed object is {@link PerMessageCharacteristicsType }
+     */
+    public void setAckRequested(PerMessageCharacteristicsType value) {
+        this.ackRequested = value;
+    }
 
-	/**
-	 * Sets the value of the actor property.
-	 * 
-	 * @param value allowed object is {@link ActorType }
-	 */
-	public void setActor(ActorType value)
-	{
-		this.actor = value;
-	}
+    /**
+     * Gets the value of the ackSignatureRequested property.
+     *
+     * @return possible object is {@link PerMessageCharacteristicsType }
+     */
+    public PerMessageCharacteristicsType getAckSignatureRequested() {
+        if (ackSignatureRequested == null) {
+            return PerMessageCharacteristicsType.PER_MESSAGE;
+        } else {
+            return ackSignatureRequested;
+        }
+    }
 
+    /**
+     * Sets the value of the ackSignatureRequested property.
+     *
+     * @param value allowed object is {@link PerMessageCharacteristicsType }
+     */
+    public void setAckSignatureRequested(PerMessageCharacteristicsType value) {
+        this.ackSignatureRequested = value;
+    }
+
+    /**
+     * Gets the value of the duplicateElimination property.
+     *
+     * @return possible object is {@link PerMessageCharacteristicsType }
+     */
+    public PerMessageCharacteristicsType getDuplicateElimination() {
+        if (duplicateElimination == null) {
+            return PerMessageCharacteristicsType.PER_MESSAGE;
+        } else {
+            return duplicateElimination;
+        }
+    }
+
+    /**
+     * Sets the value of the duplicateElimination property.
+     *
+     * @param value allowed object is {@link PerMessageCharacteristicsType }
+     */
+    public void setDuplicateElimination(PerMessageCharacteristicsType value) {
+        this.duplicateElimination = value;
+    }
+
+    /**
+     * Gets the value of the actor property.
+     *
+     * @return possible object is {@link ActorType }
+     */
+    public ActorType getActor() {
+        return actor;
+    }
+
+    /**
+     * Sets the value of the actor property.
+     *
+     * @param value allowed object is {@link ActorType }
+     */
+    public void setActor(ActorType value) {
+        this.actor = value;
+    }
 }

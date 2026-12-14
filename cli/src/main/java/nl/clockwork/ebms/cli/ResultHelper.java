@@ -15,9 +15,8 @@
  */
 package nl.clockwork.ebms.cli;
 
-import java.util.Map;
-import java.util.Set;
 import lombok.NoArgsConstructor;
+
 import org.jline.prompt.CheckboxResult;
 import org.jline.prompt.ConfirmResult;
 import org.jline.prompt.EditorResult;
@@ -29,47 +28,49 @@ import org.jline.prompt.PromptResult;
 import org.jline.prompt.SearchResult;
 import org.jline.prompt.ToggleResult;
 
+import java.util.Map;
+import java.util.Set;
+
 @NoArgsConstructor
-public class ResultHelper
-{
+public class ResultHelper {
 
-	public static Set<String> getCheckbox(final Map<String, ? extends PromptResult<? extends Prompt>> results, String key)
-	{
-		return ((CheckboxResult)results.get(key)).getSelectedIds();
-	}
+    public static Set<String> getCheckbox(
+            final Map<String, ? extends PromptResult<? extends Prompt>> results, String key) {
+        return ((CheckboxResult) results.get(key)).getSelectedIds();
+    }
 
-	public static boolean getConfirm(final Map<String, ? extends PromptResult<? extends Prompt>> results, String key)
-	{
-		return ((ConfirmResult)results.get(key)).isConfirmed();
-	}
+    public static boolean getConfirm(
+            final Map<String, ? extends PromptResult<? extends Prompt>> results, String key) {
+        return ((ConfirmResult) results.get(key)).isConfirmed();
+    }
 
-	public static String getEditor(final Map<String, ? extends PromptResult<? extends Prompt>> results, String key)
-	{
-		return ((EditorResult)results.get(key)).getText();
-	}
+    public static String getEditor(
+            final Map<String, ? extends PromptResult<? extends Prompt>> results, String key) {
+        return ((EditorResult) results.get(key)).getText();
+    }
 
-	public static String getInput(final Map<String, ? extends PromptResult<? extends Prompt>> results, String key)
-	{
-		return ((InputResult)results.get(key)).getInput();
-	}
+    public static String getInput(
+            final Map<String, ? extends PromptResult<? extends Prompt>> results, String key) {
+        return ((InputResult) results.get(key)).getInput();
+    }
 
-	public static String getKeypress(final Map<String, ? extends PromptResult<? extends Prompt>> results, String key)
-	{
-		return ((KeyPressResult)results.get(key)).getKey();
-	}
+    public static String getKeypress(
+            final Map<String, ? extends PromptResult<? extends Prompt>> results, String key) {
+        return ((KeyPressResult) results.get(key)).getKey();
+    }
 
-	public static String getList(final Map<String, ? extends PromptResult<? extends Prompt>> results, String key)
-	{
-		return ((ListResult)results.get(key)).getSelectedId();
-	}
+    public static String getList(
+            final Map<String, ? extends PromptResult<? extends Prompt>> results, String key) {
+        return ((ListResult) results.get(key)).getSelectedId();
+    }
 
-	public static String getSearch(final Map<String, ? extends PromptResult<? extends Prompt>> results, String key)
-	{
-		return ((SearchResult)results.get(key)).getSelectedValue();
-	}
+    public static String getSearch(
+            final Map<String, ? extends PromptResult<? extends Prompt>> results, String key) {
+        return ((SearchResult) results.get(key)).getSelectedValue();
+    }
 
-	public static boolean getToggle(final Map<String, ? extends PromptResult<? extends Prompt>> results, String key)
-	{
-		return ((ToggleResult)results.get(key)).isActive();
-	}
+    public static boolean getToggle(
+            final Map<String, ? extends PromptResult<? extends Prompt>> results, String key) {
+        return ((ToggleResult) results.get(key)).isActive();
+    }
 }

@@ -16,19 +16,17 @@
 package nl.clockwork.ebms.common.cpa.certificate;
 
 import jakarta.xml.bind.annotation.adapters.XmlAdapter;
+
 import java.security.cert.X509Certificate;
 
-public class X509CertificateAdapter extends XmlAdapter<byte[], X509Certificate>
-{
-	@Override
-	public X509Certificate unmarshal(byte[] v) throws Exception
-	{
-		return X509CertificateConverter.parseCertificate(v);
-	}
+public class X509CertificateAdapter extends XmlAdapter<byte[], X509Certificate> {
+    @Override
+    public X509Certificate unmarshal(byte[] v) throws Exception {
+        return X509CertificateConverter.parseCertificate(v);
+    }
 
-	@Override
-	public byte[] marshal(X509Certificate v) throws Exception
-	{
-		return X509CertificateConverter.printCertificate(v);
-	}
+    @Override
+    public byte[] marshal(X509Certificate v) throws Exception {
+        return X509CertificateConverter.printCertificate(v);
+    }
 }

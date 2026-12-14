@@ -16,51 +16,46 @@
 package nl.clockwork.ebms.api.certificate.model;
 
 import static nl.clockwork.ebms.common.cpa.certificate.X509CertificateConverter.parseCertificate;
+
 import static org.apache.commons.codec.binary.Base64.decodeBase64;
 import static org.apache.commons.codec.binary.Base64.encodeBase64String;
 
-import java.security.cert.CertificateEncodingException;
-import java.security.cert.CertificateException;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
+import java.security.cert.CertificateEncodingException;
+import java.security.cert.CertificateException;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CertificateMapping
-{
-	@NonNull
-	String source;
-	@NonNull
-	String destination;
-	String cpaId;
+public class CertificateMapping {
+    @NonNull String source;
+    @NonNull String destination;
+    String cpaId;
 
-	public static CertificateMapping of(nl.clockwork.ebms.common.cpa.certificate.CertificateMapping m)
-	{
-		try
-		{
-			return new CertificateMapping(encodeBase64String(m.getSource().getEncoded()), encodeBase64String(m.getDestination().getEncoded()), m.getCpaId());
-		}
-		catch (CertificateEncodingException e)
-		{
-			throw new IllegalStateException(e);
-		}
-	}
+    public static CertificateMapping of(
+            nl.clockwork.ebms.common.cpa.certificate.CertificateMapping m) {
+        try {
+            return new CertificateMapping(
+                    encodeBase64String(m.getSource().getEncoded()),
+                    encodeBase64String(m.getDestination().getEncoded()),
+                    m.getCpaId());
+        } catch (CertificateEncodingException e) {
+            throw new IllegalStateException(e);
+        }
+    }
 
-	public nl.clockwork.ebms.common.cpa.certificate.CertificateMapping toCertificateMapping()
-	{
-		try
-		{
-			return new nl.clockwork.ebms.common.cpa.certificate.CertificateMapping(
-					parseCertificate(decodeBase64(source)),
-					parseCertificate(decodeBase64(destination)),
-					cpaId);
-		}
-		catch (CertificateException e)
-		{
-			throw new IllegalStateException(e);
-		}
-	}
+    public nl.clockwork.ebms.common.cpa.certificate.CertificateMapping toCertificateMapping() {
+        try {
+            return new nl.clockwork.ebms.common.cpa.certificate.CertificateMapping(
+                    parseCertificate(decodeBase64(source)),
+                    parseCertificate(decodeBase64(destination)),
+                    cpaId);
+        } catch (CertificateException e) {
+            throw new IllegalStateException(e);
+        }
+    }
 }

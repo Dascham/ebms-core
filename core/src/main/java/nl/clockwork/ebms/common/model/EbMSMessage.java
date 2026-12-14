@@ -15,13 +15,12 @@
  */
 package nl.clockwork.ebms.common.model;
 
-import java.util.Collections;
-import java.util.List;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.AckRequested;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.Manifest;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
@@ -29,37 +28,35 @@ import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageOrder;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.SyncReply;
 import org.w3._2000._09.xmldsig.SignatureType;
 
+import java.util.Collections;
+import java.util.List;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Getter
-public class EbMSMessage extends EbMSRequestMessage
-{
-	private static final long serialVersionUID = 1L;
-	MessageOrder messageOrder;
-	AckRequested ackRequested;
-	Manifest manifest;
-	@NonNull
-	List<EbMSAttachment> attachments;
+public class EbMSMessage extends EbMSRequestMessage {
+    private static final long serialVersionUID = 1L;
+    MessageOrder messageOrder;
+    AckRequested ackRequested;
+    Manifest manifest;
+    @NonNull List<EbMSAttachment> attachments;
 
-	@Builder
-	public EbMSMessage(
-			@NonNull MessageHeader messageHeader,
-			SignatureType signature,
-			SyncReply syncReply,
-			MessageOrder messageOrder,
-			AckRequested ackRequested,
-			Manifest manifest,
-			List<EbMSAttachment> attachments)
-	{
-		super(messageHeader, signature, syncReply);
-		this.messageOrder = messageOrder;
-		this.ackRequested = ackRequested;
-		this.manifest = manifest;
-		this.attachments = attachments == null ? Collections.emptyList() : attachments;
-	}
+    @Builder
+    public EbMSMessage(
+            @NonNull MessageHeader messageHeader,
+            SignatureType signature,
+            SyncReply syncReply,
+            MessageOrder messageOrder,
+            AckRequested ackRequested,
+            Manifest manifest,
+            List<EbMSAttachment> attachments) {
+        super(messageHeader, signature, syncReply);
+        this.messageOrder = messageOrder;
+        this.ackRequested = ackRequested;
+        this.manifest = manifest;
+        this.attachments = attachments == null ? Collections.emptyList() : attachments;
+    }
 
-	public String getContentId()
-	{
-		return getMessageHeader().getMessageData().getMessageId();
-	}
-
+    public String getContentId() {
+        return getMessageHeader().getMessageData().getMessageId();
+    }
 }

@@ -15,17 +15,18 @@
  */
 package nl.clockwork.ebms.persistence;
 
-import java.util.Objects;
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import net.javacrumbs.shedlock.core.LockProvider;
 import net.javacrumbs.shedlock.provider.jdbc.JdbcLockProvider;
+
 import nl.clockwork.ebms.client.delivery.handler.DeliveryTaskHandlerConfig;
 import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAO;
 import nl.clockwork.ebms.common.event.MessageEventDAO;
 import nl.clockwork.ebms.common.transaction.UnitOfWork;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
@@ -34,61 +35,64 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.util.Objects;
+
+import javax.sql.DataSource;
+
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class DAOConfig
-{
-	@Bean
-	public EbMSDAOImpl ebMSDAO(DataSource dataSource)
-	{
-		val jdbcTemplate = new JdbcTemplate(Objects.requireNonNull(dataSource));
-		return new EbMSDAOImpl(jdbcTemplate);
-	}
+public class DAOConfig {
+    @Bean
+    public EbMSDAOImpl ebMSDAO(DataSource dataSource) {
+        val jdbcTemplate = new JdbcTemplate(Objects.requireNonNull(dataSource));
+        return new EbMSDAOImpl(jdbcTemplate);
+    }
 
-	@Bean
-	public UnitOfWork unitOfWork(@Qualifier("dataSourceTransactionManager") PlatformTransactionManager dataSourceTransactionManager)
-	{
-		return new TransactionTemplateUnitOfWork(new TransactionTemplate(Objects.requireNonNull(dataSourceTransactionManager)));
-	}
+    @Bean
+    public UnitOfWork unitOfWork(
+            @Qualifier("dataSourceTransactionManager") PlatformTransactionManager dataSourceTransactionManager) {
+        return new TransactionTemplateUnitOfWork(
+                new TransactionTemplate(Objects.requireNonNull(dataSourceTransactionManager)));
+    }
 
-	@Bean
-	public MessageEventDAO messageEventDAO(DataSource dataSource)
-	{
-		return new MessageEventDAOImpl(new JdbcTemplate(Objects.requireNonNull(dataSource)));
-	}
+    @Bean
+    public MessageEventDAO messageEventDAO(DataSource dataSource) {
+        return new MessageEventDAOImpl(new JdbcTemplate(Objects.requireNonNull(dataSource)));
+    }
 
-	@Bean
-	public DeliveryTaskDAO deliveryTaskDAO(@org.jspecify.annotations.NonNull DataSource dataSource)
-	{
-		return new DeliveryTaskDAOImpl(new JdbcTemplate(dataSource));
-	}
+    @Bean
+    public DeliveryTaskDAO deliveryTaskDAO(
+            @org.jspecify.annotations.NonNull DataSource dataSource) {
+        return new DeliveryTaskDAOImpl(new JdbcTemplate(dataSource));
+    }
 
-	@Bean
-	public CPARepositoryImpl cpaRepository(DataSource dataSource)
-	{
-		val jdbcTemplate = new JdbcTemplate(Objects.requireNonNull(dataSource));
-		return new CPARepositoryImpl(jdbcTemplate);
-	}
+    @Bean
+    public CPARepositoryImpl cpaRepository(DataSource dataSource) {
+        val jdbcTemplate = new JdbcTemplate(Objects.requireNonNull(dataSource));
+        return new CPARepositoryImpl(jdbcTemplate);
+    }
 
-	@Bean
-	public URLMappingRepositoryImpl urlMappingRepository(@org.jspecify.annotations.NonNull DataSource dataSource)
-	{
-		val jdbcTemplate = new JdbcTemplate(dataSource);
-		return new URLMappingRepositoryImpl(jdbcTemplate);
-	}
+    @Bean
+    public URLMappingRepositoryImpl urlMappingRepository(
+            @org.jspecify.annotations.NonNull DataSource dataSource) {
+        val jdbcTemplate = new JdbcTemplate(dataSource);
+        return new URLMappingRepositoryImpl(jdbcTemplate);
+    }
 
-	@Bean
-	public CertificateMappingRepositoryImpl certificateMappingRepository(@org.jspecify.annotations.NonNull DataSource dataSource)
-	{
-		val jdbcTemplate = new JdbcTemplate(dataSource);
-		return new CertificateMappingRepositoryImpl(jdbcTemplate);
-	}
+    @Bean
+    public CertificateMappingRepositoryImpl certificateMappingRepository(
+            @org.jspecify.annotations.NonNull DataSource dataSource) {
+        val jdbcTemplate = new JdbcTemplate(dataSource);
+        return new CertificateMappingRepositoryImpl(jdbcTemplate);
+    }
 
-	/** ShedLock's JDBC gate for the delivery-task executor (table {@code shedlock}); only when the task handler runs. */
-	@Bean
-	@Conditional(DeliveryTaskHandlerConfig.TaskHandlerActive.class)
-	public LockProvider lockProvider(DataSource dataSource)
-	{
-		return new JdbcLockProvider(dataSource);
-	}
+    /**
+     * ShedLock's JDBC gate for the delivery-task executor (table {@code shedlock}); only when the
+     * task handler runs.
+     */
+    @Bean
+    @Conditional(DeliveryTaskHandlerConfig.TaskHandlerActive.class)
+    public LockProvider lockProvider(DataSource dataSource) {
+        return new JdbcLockProvider(dataSource);
+    }
 }

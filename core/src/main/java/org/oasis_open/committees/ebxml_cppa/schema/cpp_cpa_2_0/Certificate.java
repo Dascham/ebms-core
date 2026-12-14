@@ -25,15 +25,16 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
-import java.io.Serializable;
+
 import org.w3._2000._09.xmldsig.KeyInfoType;
 
+import java.io.Serializable;
+
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -48,58 +49,59 @@ import org.w3._2000._09.xmldsig.KeyInfoType;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"keyInfo"})
+@XmlType(
+        name = "",
+        propOrder = {"keyInfo"})
 @XmlRootElement(name = "Certificate")
-public class Certificate implements Serializable
-{
+public class Certificate implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "KeyInfo", namespace = "http://www.w3.org/2000/09/xmldsig#", required = true)
-	protected KeyInfoType keyInfo;
-	@XmlAttribute(name = "certId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlID
-	@XmlSchemaType(name = "ID")
-	protected String certId;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the keyInfo property.
-	 * 
-	 * @return possible object is {@link KeyInfoType }
-	 */
-	public KeyInfoType getKeyInfo()
-	{
-		return keyInfo;
-	}
+    @XmlElement(name = "KeyInfo", namespace = "http://www.w3.org/2000/09/xmldsig#", required = true)
+    protected KeyInfoType keyInfo;
 
-	/**
-	 * Sets the value of the keyInfo property.
-	 * 
-	 * @param value allowed object is {@link KeyInfoType }
-	 */
-	public void setKeyInfo(KeyInfoType value)
-	{
-		this.keyInfo = value;
-	}
+    @XmlAttribute(
+            name = "certId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlID
+    @XmlSchemaType(name = "ID")
+    protected String certId;
 
-	/**
-	 * Gets the value of the certId property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getCertId()
-	{
-		return certId;
-	}
+    /**
+     * Gets the value of the keyInfo property.
+     *
+     * @return possible object is {@link KeyInfoType }
+     */
+    public KeyInfoType getKeyInfo() {
+        return keyInfo;
+    }
 
-	/**
-	 * Sets the value of the certId property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setCertId(String value)
-	{
-		this.certId = value;
-	}
+    /**
+     * Sets the value of the keyInfo property.
+     *
+     * @param value allowed object is {@link KeyInfoType }
+     */
+    public void setKeyInfo(KeyInfoType value) {
+        this.keyInfo = value;
+    }
 
+    /**
+     * Gets the value of the certId property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getCertId() {
+        return certId;
+    }
+
+    /**
+     * Sets the value of the certId property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setCertId(String value) {
+        this.certId = value;
+    }
 }

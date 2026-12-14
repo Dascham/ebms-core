@@ -20,16 +20,16 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -47,124 +47,126 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"processSpecification", "role", "applicationCertificateRef", "applicationSecurityDetailsRef", "serviceBinding"})
+@XmlType(
+        name = "",
+        propOrder = {
+            "processSpecification",
+            "role",
+            "applicationCertificateRef",
+            "applicationSecurityDetailsRef",
+            "serviceBinding"
+        })
 @XmlRootElement(name = "CollaborationRole")
-public class CollaborationRole implements Serializable
-{
+public class CollaborationRole implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "ProcessSpecification", required = true)
-	protected ProcessSpecification processSpecification;
-	@XmlElement(name = "Role", required = true)
-	protected Role role;
-	@XmlElement(name = "ApplicationCertificateRef")
-	protected List<CertificateRefType> applicationCertificateRef;
-	@XmlElement(name = "ApplicationSecurityDetailsRef")
-	protected SecurityDetailsRefType applicationSecurityDetailsRef;
-	@XmlElement(name = "ServiceBinding", required = true)
-	protected ServiceBinding serviceBinding;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the processSpecification property.
-	 * 
-	 * @return possible object is {@link ProcessSpecification }
-	 */
-	public ProcessSpecification getProcessSpecification()
-	{
-		return processSpecification;
-	}
+    @XmlElement(name = "ProcessSpecification", required = true)
+    protected ProcessSpecification processSpecification;
 
-	/**
-	 * Sets the value of the processSpecification property.
-	 * 
-	 * @param value allowed object is {@link ProcessSpecification }
-	 */
-	public void setProcessSpecification(ProcessSpecification value)
-	{
-		this.processSpecification = value;
-	}
+    @XmlElement(name = "Role", required = true)
+    protected Role role;
 
-	/**
-	 * Gets the value of the role property.
-	 * 
-	 * @return possible object is {@link Role }
-	 */
-	public Role getRole()
-	{
-		return role;
-	}
+    @XmlElement(name = "ApplicationCertificateRef")
+    protected List<CertificateRefType> applicationCertificateRef;
 
-	/**
-	 * Sets the value of the role property.
-	 * 
-	 * @param value allowed object is {@link Role }
-	 */
-	public void setRole(Role value)
-	{
-		this.role = value;
-	}
+    @XmlElement(name = "ApplicationSecurityDetailsRef")
+    protected SecurityDetailsRefType applicationSecurityDetailsRef;
 
-	/**
-	 * Gets the value of the applicationCertificateRef property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the applicationCertificateRef property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getApplicationCertificateRef().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link CertificateRefType }
-	 */
-	public List<CertificateRefType> getApplicationCertificateRef()
-	{
-		if (applicationCertificateRef == null)
-		{
-			applicationCertificateRef = new ArrayList<CertificateRefType>();
-		}
-		return this.applicationCertificateRef;
-	}
+    @XmlElement(name = "ServiceBinding", required = true)
+    protected ServiceBinding serviceBinding;
 
-	/**
-	 * Gets the value of the applicationSecurityDetailsRef property.
-	 * 
-	 * @return possible object is {@link SecurityDetailsRefType }
-	 */
-	public SecurityDetailsRefType getApplicationSecurityDetailsRef()
-	{
-		return applicationSecurityDetailsRef;
-	}
+    /**
+     * Gets the value of the processSpecification property.
+     *
+     * @return possible object is {@link ProcessSpecification }
+     */
+    public ProcessSpecification getProcessSpecification() {
+        return processSpecification;
+    }
 
-	/**
-	 * Sets the value of the applicationSecurityDetailsRef property.
-	 * 
-	 * @param value allowed object is {@link SecurityDetailsRefType }
-	 */
-	public void setApplicationSecurityDetailsRef(SecurityDetailsRefType value)
-	{
-		this.applicationSecurityDetailsRef = value;
-	}
+    /**
+     * Sets the value of the processSpecification property.
+     *
+     * @param value allowed object is {@link ProcessSpecification }
+     */
+    public void setProcessSpecification(ProcessSpecification value) {
+        this.processSpecification = value;
+    }
 
-	/**
-	 * Gets the value of the serviceBinding property.
-	 * 
-	 * @return possible object is {@link ServiceBinding }
-	 */
-	public ServiceBinding getServiceBinding()
-	{
-		return serviceBinding;
-	}
+    /**
+     * Gets the value of the role property.
+     *
+     * @return possible object is {@link Role }
+     */
+    public Role getRole() {
+        return role;
+    }
 
-	/**
-	 * Sets the value of the serviceBinding property.
-	 * 
-	 * @param value allowed object is {@link ServiceBinding }
-	 */
-	public void setServiceBinding(ServiceBinding value)
-	{
-		this.serviceBinding = value;
-	}
+    /**
+     * Sets the value of the role property.
+     *
+     * @param value allowed object is {@link Role }
+     */
+    public void setRole(Role value) {
+        this.role = value;
+    }
 
+    /**
+     * Gets the value of the applicationCertificateRef property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the applicationCertificateRef property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getApplicationCertificateRef().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link CertificateRefType }
+     */
+    public List<CertificateRefType> getApplicationCertificateRef() {
+        if (applicationCertificateRef == null) {
+            applicationCertificateRef = new ArrayList<CertificateRefType>();
+        }
+        return this.applicationCertificateRef;
+    }
+
+    /**
+     * Gets the value of the applicationSecurityDetailsRef property.
+     *
+     * @return possible object is {@link SecurityDetailsRefType }
+     */
+    public SecurityDetailsRefType getApplicationSecurityDetailsRef() {
+        return applicationSecurityDetailsRef;
+    }
+
+    /**
+     * Sets the value of the applicationSecurityDetailsRef property.
+     *
+     * @param value allowed object is {@link SecurityDetailsRefType }
+     */
+    public void setApplicationSecurityDetailsRef(SecurityDetailsRefType value) {
+        this.applicationSecurityDetailsRef = value;
+    }
+
+    /**
+     * Gets the value of the serviceBinding property.
+     *
+     * @return possible object is {@link ServiceBinding }
+     */
+    public ServiceBinding getServiceBinding() {
+        return serviceBinding;
+    }
+
+    /**
+     * Sets the value of the serviceBinding property.
+     *
+     * @param value allowed object is {@link ServiceBinding }
+     */
+    public void setServiceBinding(ServiceBinding value) {
+        this.serviceBinding = value;
+    }
 }

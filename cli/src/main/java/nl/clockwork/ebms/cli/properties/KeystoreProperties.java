@@ -18,15 +18,14 @@ package nl.clockwork.ebms.cli.properties;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+
 import nl.clockwork.ebms.common.security.KeyStoreType;
 
 @Data
 @NoArgsConstructor
-public class KeystoreProperties
-{
-	@NonNull
-	KeyStoreType type = KeyStoreType.PKCS12;
-	String uri;
-	String password;
-	String defaultAlias;
+public class KeystoreProperties {
+    @NonNull KeyStoreType type = KeyStoreType.PKCS12;
+    String uri;
+    String password;
+    String defaultAlias;
 }

@@ -15,32 +15,30 @@
  */
 package nl.clockwork.ebms.common.cpa.certificate;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+import lombok.val;
+
 import java.io.ByteArrayInputStream;
 import java.security.cert.CertificateEncodingException;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
-import lombok.val;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class X509CertificateConverter
-{
-	public static X509Certificate parseCertificate(byte[] certificate) throws CertificateException
-	{
-		return decode(certificate);
-	}
+public class X509CertificateConverter {
+    public static X509Certificate parseCertificate(byte[] certificate) throws CertificateException {
+        return decode(certificate);
+    }
 
-	public static byte[] printCertificate(X509Certificate certificate) throws CertificateEncodingException
-	{
-		return certificate.getEncoded();
-	}
+    public static byte[] printCertificate(X509Certificate certificate)
+            throws CertificateEncodingException {
+        return certificate.getEncoded();
+    }
 
-	private static X509Certificate decode(byte[] certificate) throws CertificateException
-	{
-		val c = new ByteArrayInputStream(certificate);
-		val cf = CertificateFactory.getInstance("X509");
-		return (X509Certificate)cf.generateCertificate(c);
-	}
+    private static X509Certificate decode(byte[] certificate) throws CertificateException {
+        val c = new ByteArrayInputStream(certificate);
+        val cf = CertificateFactory.getInstance("X509");
+        return (X509Certificate) cf.generateCertificate(c);
+    }
 }

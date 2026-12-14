@@ -17,10 +17,8 @@ package nl.clockwork.ebms.plugin.messaging.kafka;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
-import java.util.Collections;
 import nl.clockwork.ebms.common.event.MessageEventType;
+
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.junit.jupiter.api.Test;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -28,32 +26,38 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.kafka.KafkaContainer;
 
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.Collections;
+
 @Testcontainers
-class KafkaMessageEventListenerIT
-{
-	@Container
-	static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka-native:3.8.0");
+class KafkaMessageEventListenerIT {
+    @Container static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka-native:3.8.0");
 
-	@Test
-	void simpleListenerEmitsMessageIdKeyedRecordWithHeader() throws Exception
-	{
-		final KafkaTemplate<String, Object> template = KafkaTestSupport.newTemplate(KAFKA.getBootstrapServers());
-		final KafkaEventTopicMapper mapper = new KafkaEventTopicMapper("ebms-event-");
-		final SimpleKafkaMessageEventListener listener = new SimpleKafkaMessageEventListener(template, mapper);
+    @Test
+    void simpleListenerEmitsMessageIdKeyedRecordWithHeader() throws Exception {
+        final KafkaTemplate<String, Object> template =
+                KafkaTestSupport.newTemplate(KAFKA.getBootstrapServers());
+        final KafkaEventTopicMapper mapper = new KafkaEventTopicMapper("ebms-event-");
+        final SimpleKafkaMessageEventListener listener =
+                new SimpleKafkaMessageEventListener(template, mapper);
 
-		listener.onMessageReceived("msg-evt-1");
-		template.flush();
+        listener.onMessageReceived("msg-evt-1");
+        template.flush();
 
-		try (KafkaConsumer<String, Object> consumer =
-				new KafkaConsumer<>(KafkaTestSupport.consumerProps(KAFKA.getBootstrapServers(), KafkaTestSupport.randomGroupId("it-evt"))))
-		{
-			consumer.subscribe(Collections.singletonList("ebms-event-" + MessageEventType.RECEIVED.name()));
-			final var record = KafkaTestSupport.awaitOne(consumer, Duration.ofSeconds(30));
-			assertThat(record.key()).isEqualTo("msg-evt-1");
-			assertThat(record.value()).isEqualTo("msg-evt-1");
-			final var header = record.headers().lastHeader("messageId");
-			assertThat(header).isNotNull();
-			assertThat(new String(header.value(), StandardCharsets.UTF_8)).isEqualTo("msg-evt-1");
-		}
-	}
+        try (KafkaConsumer<String, Object> consumer =
+                new KafkaConsumer<>(
+                        KafkaTestSupport.consumerProps(
+                                KAFKA.getBootstrapServers(),
+                                KafkaTestSupport.randomGroupId("it-evt")))) {
+            consumer.subscribe(
+                    Collections.singletonList("ebms-event-" + MessageEventType.RECEIVED.name()));
+            final var record = KafkaTestSupport.awaitOne(consumer, Duration.ofSeconds(30));
+            assertThat(record.key()).isEqualTo("msg-evt-1");
+            assertThat(record.value()).isEqualTo("msg-evt-1");
+            final var header = record.headers().lastHeader("messageId");
+            assertThat(header).isNotNull();
+            assertThat(new String(header.value(), StandardCharsets.UTF_8)).isEqualTo("msg-evt-1");
+        }
+    }
 }

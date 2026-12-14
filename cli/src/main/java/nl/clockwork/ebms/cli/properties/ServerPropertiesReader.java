@@ -15,225 +15,214 @@
  */
 package nl.clockwork.ebms.cli.properties;
 
+import lombok.extern.slf4j.Slf4j;
+import lombok.val;
+
+import nl.clockwork.ebms.common.event.MessageEventListenerConfig.EventListenerType;
+import nl.clockwork.ebms.common.security.KeyStoreType;
+
+import org.apache.commons.lang3.StringUtils;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Properties;
-import lombok.extern.slf4j.Slf4j;
-import lombok.val;
-import nl.clockwork.ebms.common.event.MessageEventListenerConfig.EventListenerType;
-import nl.clockwork.ebms.common.security.KeyStoreType;
-import org.apache.commons.lang3.StringUtils;
 
 /**
- * Reads an ebms-server properties file into a {@link ServerProperties} model. Missing keys fall back to the defaults of the model; keys that are not modeled
- * are collected in {@link ServerProperties#getAdditionalProperties()}.
+ * Reads an ebms-server properties file into a {@link ServerProperties} model. Missing keys fall
+ * back to the defaults of the model; keys that are not modeled are collected in {@link
+ * ServerProperties#getAdditionalProperties()}.
  */
 @Slf4j
-public class ServerPropertiesReader
-{
-	private final Properties properties;
-	private final List<String> knownKeys = new ArrayList<>();
+public class ServerPropertiesReader {
+    private final Properties properties;
+    private final List<String> knownKeys = new ArrayList<>();
 
-	public ServerPropertiesReader(Properties properties)
-	{
-		this.properties = properties;
-	}
+    public ServerPropertiesReader(Properties properties) {
+        this.properties = properties;
+    }
 
-	public ServerPropertiesReader(InputStream inputStream) throws IOException
-	{
-		this.properties = new Properties();
-		properties.load(inputStream);
-	}
+    public ServerPropertiesReader(InputStream inputStream) throws IOException {
+        this.properties = new Properties();
+        properties.load(inputStream);
+    }
 
-	public ServerProperties read()
-	{
-		val result = new ServerProperties();
-		read(result.getCoreProperties());
-		read(result.getHttpProperties());
-		read(result.getServerDatabase());
-		read(result.getJdbcProperties());
-		read(result.getSignatureProperties());
-		read(result.getEncryptionProperties());
-		readAdditional(result);
-		return result;
-	}
+    public ServerProperties read() {
+        val result = new ServerProperties();
+        read(result.getCoreProperties());
+        read(result.getHttpProperties());
+        read(result.getServerDatabase());
+        read(result.getJdbcProperties());
+        read(result.getSignatureProperties());
+        read(result.getEncryptionProperties());
+        readAdditional(result);
+        return result;
+    }
 
-	private void known(String key)
-	{
-		knownKeys.add(key);
-	}
+    private void known(String key) {
+        knownKeys.add(key);
+    }
 
-	private String get(String key, String defaultValue)
-	{
-		known(key);
-		return StringUtils.defaultIfEmpty(properties.getProperty(key), defaultValue);
-	}
+    private String get(String key, String defaultValue) {
+        known(key);
+        return StringUtils.defaultIfEmpty(properties.getProperty(key), defaultValue);
+    }
 
-	private int getInt(String key, int defaultValue)
-	{
-		known(key);
-		return Integer.parseInt(get(key, Integer.toString(defaultValue)));
-	}
+    private int getInt(String key, int defaultValue) {
+        known(key);
+        return Integer.parseInt(get(key, Integer.toString(defaultValue)));
+    }
 
-	private boolean getBool(String key, boolean defaultValue)
-	{
-		known(key);
-		return Boolean.parseBoolean(get(key, Boolean.toString(defaultValue)));
-	}
+    private boolean getBool(String key, boolean defaultValue) {
+        known(key);
+        return Boolean.parseBoolean(get(key, Boolean.toString(defaultValue)));
+    }
 
-	private List<String> getList(String key)
-	{
-		known(key);
-		val value = properties.getProperty(key);
-		val result = new ArrayList<String>();
-		if (StringUtils.isNotBlank(value))
-			result.addAll(List.of(value.split(",")));
-		return result.stream().map(String::trim).toList();
-	}
+    private List<String> getList(String key) {
+        known(key);
+        val value = properties.getProperty(key);
+        val result = new ArrayList<String>();
+        if (StringUtils.isNotBlank(value)) result.addAll(List.of(value.split(",")));
+        return result.stream().map(String::trim).toList();
+    }
 
-	private void read(CoreProperties coreProperties)
-	{
-		known("eventListener.type");
-		val eventListener = properties.getProperty("eventListener.type");
-		if (StringUtils.isNotBlank(eventListener))
-		{
-			try
-			{
-				coreProperties.setEventListener(EventListenerType.valueOf(eventListener.trim()));
-			}
-			catch (IllegalArgumentException e)
-			{
-				log.warn("Unknown eventListener.type '{}', using default", eventListener);
-			}
-		}
-		coreProperties.setJmsBrokerUrl(get("jms.brokerURL", coreProperties.getJmsBrokerUrl()));
-		coreProperties.setJmsVirtualTopics(getBool("jms.virtualTopics", coreProperties.isJmsVirtualTopics()));
-		coreProperties.setStartEmbeddedBroker(getBool("jms.broker.start", coreProperties.isStartEmbeddedBroker()));
-		coreProperties.setActiveMQConfigFile(get("jms.broker.config", coreProperties.getActiveMQConfigFile()));
-		coreProperties.setDeleteMessageContentOnProcessed(getBool("ebmsMessage.deleteContentOnProcessed", coreProperties.isDeleteMessageContentOnProcessed()));
-	}
+    private void read(CoreProperties coreProperties) {
+        known("eventListener.type");
+        val eventListener = properties.getProperty("eventListener.type");
+        if (StringUtils.isNotBlank(eventListener)) {
+            try {
+                coreProperties.setEventListener(EventListenerType.valueOf(eventListener.trim()));
+            } catch (IllegalArgumentException e) {
+                log.warn("Unknown eventListener.type '{}', using default", eventListener);
+            }
+        }
+        coreProperties.setJmsBrokerUrl(get("jms.brokerURL", coreProperties.getJmsBrokerUrl()));
+        coreProperties.setJmsVirtualTopics(
+                getBool("jms.virtualTopics", coreProperties.isJmsVirtualTopics()));
+        coreProperties.setStartEmbeddedBroker(
+                getBool("jms.broker.start", coreProperties.isStartEmbeddedBroker()));
+        coreProperties.setActiveMQConfigFile(
+                get("jms.broker.config", coreProperties.getActiveMQConfigFile()));
+        coreProperties.setDeleteMessageContentOnProcessed(
+                getBool(
+                        "ebmsMessage.deleteContentOnProcessed",
+                        coreProperties.isDeleteMessageContentOnProcessed()));
+    }
 
-	private void read(HttpProperties httpProperties)
-	{
-		httpProperties.setHost(get("ebms.host", httpProperties.getHost()));
-		httpProperties.setPort(getInt("ebms.port", httpProperties.getPort()));
-		httpProperties.setPath(get("ebms.path", httpProperties.getPath()));
-		httpProperties.setSsl(getBool("ebms.ssl", httpProperties.isSsl()));
-		if (httpProperties.isSsl())
-			read(httpProperties.getSslProperties());
-		known("http.proxy.host");
-		httpProperties.setProxy(StringUtils.isNotBlank(properties.getProperty("http.proxy.host")));
-		if (httpProperties.isProxy())
-			read(httpProperties.getProxyProperties());
-	}
+    private void read(HttpProperties httpProperties) {
+        httpProperties.setHost(get("ebms.host", httpProperties.getHost()));
+        httpProperties.setPort(getInt("ebms.port", httpProperties.getPort()));
+        httpProperties.setPath(get("ebms.path", httpProperties.getPath()));
+        httpProperties.setSsl(getBool("ebms.ssl", httpProperties.isSsl()));
+        if (httpProperties.isSsl()) read(httpProperties.getSslProperties());
+        known("http.proxy.host");
+        httpProperties.setProxy(StringUtils.isNotBlank(properties.getProperty("http.proxy.host")));
+        if (httpProperties.isProxy()) read(httpProperties.getProxyProperties());
+    }
 
-	private void read(SslProperties sslProperties)
-	{
-		sslProperties.setEnabledProtocols(getList("https.protocols"));
-		sslProperties.setEnabledCipherSuites(getList("https.cipherSuites"));
-		sslProperties.setRequireClientAuthentication(getBool("https.requireClientAuthentication", sslProperties.isRequireClientAuthentication()));
-		sslProperties.setVerifyHostnames(getBool("https.verifyHostnames", sslProperties.isVerifyHostnames()));
-		read(sslProperties.getKeystoreProperties(), "keystore");
-		read(sslProperties.getClientKeystoreProperties(), "client.keystore");
-		read(sslProperties.getTruststoreProperties(), "truststore");
-	}
+    private void read(SslProperties sslProperties) {
+        sslProperties.setEnabledProtocols(getList("https.protocols"));
+        sslProperties.setEnabledCipherSuites(getList("https.cipherSuites"));
+        sslProperties.setRequireClientAuthentication(
+                getBool(
+                        "https.requireClientAuthentication",
+                        sslProperties.isRequireClientAuthentication()));
+        sslProperties.setVerifyHostnames(
+                getBool("https.verifyHostnames", sslProperties.isVerifyHostnames()));
+        read(sslProperties.getKeystoreProperties(), "keystore");
+        read(sslProperties.getClientKeystoreProperties(), "client.keystore");
+        read(sslProperties.getTruststoreProperties(), "truststore");
+    }
 
-	private void read(KeystoreProperties keystoreProperties, String prefix)
-	{
-		known(prefix + ".type");
-		val type = properties.getProperty(prefix + ".type", keystoreProperties.getType().name());
-		try
-		{
-			keystoreProperties.setType(KeyStoreType.valueOf(type.trim().toUpperCase()));
-		}
-		catch (IllegalArgumentException e)
-		{
-			log.warn("Unknown {} type '{}', using default", prefix, type);
-		}
-		keystoreProperties.setUri(get(prefix + ".path", keystoreProperties.getUri()));
-		keystoreProperties.setPassword(get(prefix + ".password", keystoreProperties.getPassword()));
-		keystoreProperties.setDefaultAlias(get(prefix + ".defaultAlias", keystoreProperties.getDefaultAlias()));
-	}
+    private void read(KeystoreProperties keystoreProperties, String prefix) {
+        known(prefix + ".type");
+        val type = properties.getProperty(prefix + ".type", keystoreProperties.getType().name());
+        try {
+            keystoreProperties.setType(KeyStoreType.valueOf(type.trim().toUpperCase()));
+        } catch (IllegalArgumentException e) {
+            log.warn("Unknown {} type '{}', using default", prefix, type);
+        }
+        keystoreProperties.setUri(get(prefix + ".path", keystoreProperties.getUri()));
+        keystoreProperties.setPassword(get(prefix + ".password", keystoreProperties.getPassword()));
+        keystoreProperties.setDefaultAlias(
+                get(prefix + ".defaultAlias", keystoreProperties.getDefaultAlias()));
+    }
 
-	private void read(ProxyProperties proxyProperties)
-	{
-		proxyProperties.setHost(get("http.proxy.host", proxyProperties.getHost()));
-		known("http.proxy.port");
-		val port = properties.getProperty("http.proxy.port");
-		proxyProperties.setPort(StringUtils.isBlank(port) ? proxyProperties.getPort() : Integer.parseInt(port));
-		proxyProperties.setNonProxyHosts(get("http.proxy.nonProxyHosts", proxyProperties.getNonProxyHosts()));
-		proxyProperties.setUsername(get("http.proxy.username", proxyProperties.getUsername()));
-		proxyProperties.setPassword(get("http.proxy.password", proxyProperties.getPassword()));
-	}
+    private void read(ProxyProperties proxyProperties) {
+        proxyProperties.setHost(get("http.proxy.host", proxyProperties.getHost()));
+        known("http.proxy.port");
+        val port = properties.getProperty("http.proxy.port");
+        proxyProperties.setPort(
+                StringUtils.isBlank(port) ? proxyProperties.getPort() : Integer.parseInt(port));
+        proxyProperties.setNonProxyHosts(
+                get("http.proxy.nonProxyHosts", proxyProperties.getNonProxyHosts()));
+        proxyProperties.setUsername(get("http.proxy.username", proxyProperties.getUsername()));
+        proxyProperties.setPassword(get("http.proxy.password", proxyProperties.getPassword()));
+    }
 
-	private void read(ServerDatabase serverDatabase)
-	{
-		serverDatabase.setStart(getBool("database.start", serverDatabase.isStart()));
-		serverDatabase.setDir(get("database.dir", serverDatabase.getDir()));
-	}
+    private void read(ServerDatabase serverDatabase) {
+        serverDatabase.setStart(getBool("database.start", serverDatabase.isStart()));
+        serverDatabase.setDir(get("database.dir", serverDatabase.getDir()));
+    }
 
-	private void read(SignatureProperties signatureProperties)
-	{
-		signatureProperties.setSigning(hasKeystore("signature.keystore"));
-		if (signatureProperties.isSigning())
-			read(signatureProperties.getKeystoreProperties(), "signature.keystore");
-	}
+    private void read(SignatureProperties signatureProperties) {
+        signatureProperties.setSigning(hasKeystore("signature.keystore"));
+        if (signatureProperties.isSigning())
+            read(signatureProperties.getKeystoreProperties(), "signature.keystore");
+    }
 
-	private void read(EncryptionProperties encryptionProperties)
-	{
-		encryptionProperties.setEncryption(hasKeystore("encryption.keystore"));
-		if (encryptionProperties.isEncryption())
-			read(encryptionProperties.getKeystoreProperties(), "encryption.keystore");
-	}
+    private void read(EncryptionProperties encryptionProperties) {
+        encryptionProperties.setEncryption(hasKeystore("encryption.keystore"));
+        if (encryptionProperties.isEncryption())
+            read(encryptionProperties.getKeystoreProperties(), "encryption.keystore");
+    }
 
-	/**
-	 * The core has no boolean to switch signing/encryption on and off: it reads the keystore keys directly. A section is therefore considered active when any of
-	 * its keys is present.
-	 */
-	private boolean hasKeystore(String prefix)
-	{
-		for (String suffix : new String[]{".path", ".type", ".password", ".defaultAlias"})
-		{
-			String value = properties.getProperty(prefix + suffix);
-			if (StringUtils.isNotBlank(value))
-			{
-				known(prefix + suffix);
-				return true;
-			}
-		}
-		return false;
-	}
+    /**
+     * The core has no boolean to switch signing/encryption on and off: it reads the keystore keys
+     * directly. A section is therefore considered active when any of its keys is present.
+     */
+    private boolean hasKeystore(String prefix) {
+        for (String suffix : new String[] {".path", ".type", ".password", ".defaultAlias"}) {
+            String value = properties.getProperty(prefix + suffix);
+            if (StringUtils.isNotBlank(value)) {
+                known(prefix + suffix);
+                return true;
+            }
+        }
+        return false;
+    }
 
-	private void read(JdbcProperties jdbcProperties)
-	{
-		known("ebms.jdbc.driverClassName");
-		val driverClassName = properties.getProperty("ebms.jdbc.driverClassName");
-		if (StringUtils.isNotBlank(driverClassName))
-		{
-			JdbcDriver.getJdbcDriver(driverClassName)
-					.ifPresentOrElse(jdbcProperties::setDriver, () -> log.warn("Unknown ebms.jdbc.driverClassName '{}', using default", driverClassName));
-		}
-		known("ebms.jdbc.url");
-		val url = properties.getProperty("ebms.jdbc.url");
-		JdbcUrl.parse(url).ifPresentOrElse(parsed ->
-		{
-			jdbcProperties.setJdbcUrl(parsed);
-		}, () -> log.warn("Cannot parse ebms.jdbc.url '{}', using default", url));
-		jdbcProperties.setUsername(get("ebms.jdbc.username", jdbcProperties.getUsername()));
-		jdbcProperties.setPassword(get("ebms.jdbc.password", jdbcProperties.getPassword()));
-	}
+    private void read(JdbcProperties jdbcProperties) {
+        known("ebms.jdbc.driverClassName");
+        val driverClassName = properties.getProperty("ebms.jdbc.driverClassName");
+        if (StringUtils.isNotBlank(driverClassName)) {
+            JdbcDriver.getJdbcDriver(driverClassName)
+                    .ifPresentOrElse(
+                            jdbcProperties::setDriver,
+                            () ->
+                                    log.warn(
+                                            "Unknown ebms.jdbc.driverClassName '{}', using default",
+                                            driverClassName));
+        }
+        known("ebms.jdbc.url");
+        val url = properties.getProperty("ebms.jdbc.url");
+        JdbcUrl.parse(url)
+                .ifPresentOrElse(
+                        parsed -> {
+                            jdbcProperties.setJdbcUrl(parsed);
+                        },
+                        () -> log.warn("Cannot parse ebms.jdbc.url '{}', using default", url));
+        jdbcProperties.setUsername(get("ebms.jdbc.username", jdbcProperties.getUsername()));
+        jdbcProperties.setPassword(get("ebms.jdbc.password", jdbcProperties.getPassword()));
+    }
 
-	private void readAdditional(ServerProperties result)
-	{
-		val additional = new LinkedHashMap<String, String>();
-		for (val name : properties.stringPropertyNames())
-		{
-			if (!knownKeys.contains(name))
-				additional.put(name, properties.getProperty(name));
-		}
-		result.getAdditionalProperties().putAll(additional);
-	}
+    private void readAdditional(ServerProperties result) {
+        val additional = new LinkedHashMap<String, String>();
+        for (val name : properties.stringPropertyNames()) {
+            if (!knownKeys.contains(name)) additional.put(name, properties.getProperty(name));
+        }
+        result.getAdditionalProperties().putAll(additional);
+    }
 }

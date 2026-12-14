@@ -22,30 +22,34 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
+
+import lombok.extern.slf4j.Slf4j;
+
+import org.slf4j.MDC;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
-import lombok.extern.slf4j.Slf4j;
-import org.slf4j.MDC;
 
 @Slf4j
-public class MDCServletFilter implements Filter
-{
-	private List<String> headerNames = new ArrayList<>();
+public class MDCServletFilter implements Filter {
+    private List<String> headerNames = new ArrayList<>();
 
-	@Override
-	public void init(FilterConfig filterConfig) throws ServletException
-	{
-		headerNames = Stream.of(filterConfig.getInitParameter("headerNames").split(",")).map(String::trim).filter(s -> !"".equals(s)).toList();
-	}
+    @Override
+    public void init(FilterConfig filterConfig) throws ServletException {
+        headerNames =
+                Stream.of(filterConfig.getInitParameter("headerNames").split(","))
+                        .map(String::trim)
+                        .filter(s -> !"".equals(s))
+                        .toList();
+    }
 
-	@Override
-	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException
-	{
-		headerNames.forEach(name -> MDC.put(name, ((HttpServletRequest)request).getHeader(name)));
-		chain.doFilter(request, response);
-		headerNames.forEach(MDC::remove);
-	}
-
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+        headerNames.forEach(name -> MDC.put(name, ((HttpServletRequest) request).getHeader(name)));
+        chain.doFilter(request, response);
+        headerNames.forEach(MDC::remove);
+    }
 }

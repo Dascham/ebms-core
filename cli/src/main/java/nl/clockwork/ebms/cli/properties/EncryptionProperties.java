@@ -21,9 +21,7 @@ import lombok.NonNull;
 
 @Data
 @NoArgsConstructor
-public class EncryptionProperties
-{
-	boolean encryption;
-	@NonNull
-	KeystoreProperties keystoreProperties = new KeystoreProperties();
+public class EncryptionProperties {
+    boolean encryption;
+    @NonNull KeystoreProperties keystoreProperties = new KeystoreProperties();
 }

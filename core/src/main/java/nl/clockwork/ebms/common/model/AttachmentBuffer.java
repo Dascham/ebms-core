@@ -20,16 +20,17 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * Engine-owned storage of an attachment's bytes, read back any number of times. Implemented by the codec ({@code common.message.CachedOutputStreamBuffer},
- * backed by CXF's {@code CachedOutputStream}: in memory up to a threshold, then a temp file, optionally encrypted, deleted on close).
+ * Engine-owned storage of an attachment's bytes, read back any number of times. Implemented by the
+ * codec ({@code common.message.CachedOutputStreamBuffer}, backed by CXF's {@code
+ * CachedOutputStream}: in memory up to a threshold, then a temp file, optionally encrypted, deleted
+ * on close).
  */
-public interface AttachmentBuffer
-{
-	InputStream getInputStream() throws IOException;
+public interface AttachmentBuffer {
+    InputStream getInputStream() throws IOException;
 
-	OutputStream getOutputStream() throws IOException;
+    OutputStream getOutputStream() throws IOException;
 
-	void writeTo(OutputStream outputStream) throws IOException;
+    void writeTo(OutputStream outputStream) throws IOException;
 
-	void close() throws IOException;
+    void close() throws IOException;
 }

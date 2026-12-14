@@ -20,26 +20,27 @@ import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+
 import nl.clockwork.ebms.client.client.DeliveryTask;
 import nl.clockwork.ebms.client.delivery.handler.DeliveryTaskHandler;
+
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.kafka.listener.MessageListener;
 
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class KafkaDeliveryTaskListener implements MessageListener<String, Object>
-{
-	@NonNull
-	DeliveryTaskHandler deliveryTaskHandler;
+public class KafkaDeliveryTaskListener implements MessageListener<String, Object> {
+    @NonNull DeliveryTaskHandler deliveryTaskHandler;
 
-	@Override
-	public void onMessage(ConsumerRecord<String, Object> record)
-	{
-		final Object value = record.value();
-		if (value instanceof DeliveryTask task)
-			deliveryTaskHandler.handle(task);
-		else
-			log.warn("Ignoring Kafka record on topic {} with unexpected payload type {}", record.topic(), value == null ? "null" : value.getClass().getName());
-	}
+    @Override
+    public void onMessage(ConsumerRecord<String, Object> record) {
+        final Object value = record.value();
+        if (value instanceof DeliveryTask task) deliveryTaskHandler.handle(task);
+        else
+            log.warn(
+                    "Ignoring Kafka record on topic {} with unexpected payload type {}",
+                    record.topic(),
+                    value == null ? "null" : value.getClass().getName());
+    }
 }

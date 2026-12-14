@@ -20,12 +20,12 @@ import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
  * Java class for endpointType.type.
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * <p>
- * 
+ *
  * <pre>
  * &lt;simpleType name="endpointType.type">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}NMTOKEN">
@@ -40,38 +40,34 @@ import jakarta.xml.bind.annotation.XmlType;
  */
 @XmlType(name = "endpointType.type")
 @XmlEnum
-public enum EndpointTypeType
-{
+public enum EndpointTypeType {
+    @XmlEnumValue("login")
+    LOGIN("login"),
+    @XmlEnumValue("request")
+    REQUEST("request"),
+    @XmlEnumValue("response")
+    RESPONSE("response"),
+    @XmlEnumValue("error")
+    ERROR("error"),
+    @XmlEnumValue("allPurpose")
+    ALL_PURPOSE("allPurpose");
 
-	@XmlEnumValue("login")
-	LOGIN("login"), @XmlEnumValue("request")
-	REQUEST("request"), @XmlEnumValue("response")
-	RESPONSE("response"), @XmlEnumValue("error")
-	ERROR("error"), @XmlEnumValue("allPurpose")
-	ALL_PURPOSE("allPurpose");
+    private final String value;
 
-	private final String value;
+    EndpointTypeType(String v) {
+        value = v;
+    }
 
-	EndpointTypeType(String v)
-	{
-		value = v;
-	}
+    public String value() {
+        return value;
+    }
 
-	public String value()
-	{
-		return value;
-	}
-
-	public static EndpointTypeType fromValue(String v)
-	{
-		for (EndpointTypeType c : EndpointTypeType.values())
-		{
-			if (c.value.equals(v))
-			{
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v);
-	}
-
+    public static EndpointTypeType fromValue(String v) {
+        for (EndpointTypeType c : EndpointTypeType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
 }

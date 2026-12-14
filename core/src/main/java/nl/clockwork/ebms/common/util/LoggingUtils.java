@@ -15,76 +15,83 @@
  */
 package nl.clockwork.ebms.common.util;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.val;
+
 import nl.clockwork.ebms.common.model.EbMSMessageProperties;
+
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class LoggingUtils
-{
-	public enum Status
-	{
-		DISABLED, ENABLED;
-	}
+public class LoggingUtils {
+    public enum Status {
+        DISABLED,
+        ENABLED;
+    }
 
-	@SuppressWarnings({"java:S1104", "java:S1444"})
-	public static Status mdc;
+    @SuppressWarnings({"java:S1104", "java:S1444"})
+    public static Status mdc;
 
-	public static void setMdc(Status status)
-	{
-		mdc = status;
-	}
+    public static void setMdc(Status status) {
+        mdc = status;
+    }
 
-	public static Map<String, String> getPropertyMap(MessageHeader header)
-	{
-		val result = new HashMap<String, String>();
-		if (header != null)
-		{
-			result.put("cpaId", header.getCPAId());
-			result.put("fromPartyId", firstPartyId(header.getFrom().getPartyId()));
-			result.put("fromRole", header.getFrom().getRole());
-			result.put("toPartyId", firstPartyId(header.getTo().getPartyId()));
-			result.put("toRole", header.getTo().getRole());
-			result.put("service", header.getService().toString());
-			result.put("action", header.getAction());
-			result.put("messageId", header.getMessageData().getMessageId());
-			result.put("conversationId", header.getConversationId());
-			result.put("refToMessageId", header.getMessageData().getRefToMessageId());
-		}
-		return result;
-	}
+    public static Map<String, String> getPropertyMap(MessageHeader header) {
+        val result = new HashMap<String, String>();
+        if (header != null) {
+            result.put("cpaId", header.getCPAId());
+            result.put("fromPartyId", firstPartyId(header.getFrom().getPartyId()));
+            result.put("fromRole", header.getFrom().getRole());
+            result.put("toPartyId", firstPartyId(header.getTo().getPartyId()));
+            result.put("toRole", header.getTo().getRole());
+            result.put("service", header.getService().toString());
+            result.put("action", header.getAction());
+            result.put("messageId", header.getMessageData().getMessageId());
+            result.put("conversationId", header.getConversationId());
+            result.put("refToMessageId", header.getMessageData().getRefToMessageId());
+        }
+        return result;
+    }
 
-	public static Map<String, String> getPropertyMap(EbMSMessageProperties properties)
-	{
-		val result = new HashMap<String, String>();
-		if (properties != null)
-		{
-			result.put("cpaId", properties.getCpaId());
-			result.put("fromPartyId", properties.getFromParty().getPartyId());
-			result.put("fromRole", properties.getFromParty().getRole());
-			result.put("toPartyId", properties.getToParty().getPartyId());
-			result.put("toRole", properties.getToParty().getRole());
-			result.put("service", properties.getService());
-			result.put("action", properties.getAction());
-			result.put("messageId", properties.getMessageId());
-			result.put("conversationId", properties.getConversationId());
-			result.put("refToMessageId", properties.getRefToMessageId());
-		}
-		return result;
-	}
+    public static Map<String, String> getPropertyMap(EbMSMessageProperties properties) {
+        val result = new HashMap<String, String>();
+        if (properties != null) {
+            result.put("cpaId", properties.getCpaId());
+            result.put("fromPartyId", properties.getFromParty().getPartyId());
+            result.put("fromRole", properties.getFromParty().getRole());
+            result.put("toPartyId", properties.getToParty().getPartyId());
+            result.put("toRole", properties.getToParty().getRole());
+            result.put("service", properties.getService());
+            result.put("action", properties.getAction());
+            result.put("messageId", properties.getMessageId());
+            result.put("conversationId", properties.getConversationId());
+            result.put("refToMessageId", properties.getRefToMessageId());
+        }
+        return result;
+    }
 
-	public static List<String> getProperties()
-	{
-		return List.of("cpaId", "fromPartyId", "fromRole", "toPartyId", "toRole", "service", "action", "messageId", "conversationId", "refToMessageId");
-	}
+    public static List<String> getProperties() {
+        return List.of(
+                "cpaId",
+                "fromPartyId",
+                "fromRole",
+                "toPartyId",
+                "toRole",
+                "service",
+                "action",
+                "messageId",
+                "conversationId",
+                "refToMessageId");
+    }
 
-	private static String firstPartyId(java.util.List<org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.PartyId> partyIds)
-	{
-		return partyIds.stream().map(Object::toString).findFirst().orElse(null);
-	}
+    private static String firstPartyId(
+            java.util.List<org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.PartyId>
+                    partyIds) {
+        return partyIds.stream().map(Object::toString).findFirst().orElse(null);
+    }
 }

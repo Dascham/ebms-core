@@ -19,10 +19,11 @@ import com.hazelcast.config.Config;
 import com.hazelcast.core.Hazelcast;
 import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.spring.cache.HazelcastCacheManager;
-import java.io.IOException;
+
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
@@ -31,25 +32,27 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.io.Resource;
 
+import java.io.IOException;
+
 @Configuration
 @EnableCaching(proxyTargetClass = true)
 @PropertySource(value = {"classpath:nl/clockwork/ebms/plugin/cache/hazelcast/default.properties"})
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class HazelcastConfig
-{
-	@Value("${cache.configLocation}")
-	Resource configLocation;
+public class HazelcastConfig {
+    @Value("${cache.configLocation}")
+    Resource configLocation;
 
-	@Bean
-	public HazelcastInstance hazelcastInstance() throws IOException
-	{
-		val config = configLocation == null ? Config.load() : Config.loadFromFile(configLocation.getFile());
-		return Hazelcast.newHazelcastInstance(config);
-	}
+    @Bean
+    public HazelcastInstance hazelcastInstance() throws IOException {
+        val config =
+                configLocation == null
+                        ? Config.load()
+                        : Config.loadFromFile(configLocation.getFile());
+        return Hazelcast.newHazelcastInstance(config);
+    }
 
-	@Bean
-	public CacheManager cacheManager(HazelcastInstance hazelcastInstance)
-	{
-		return new HazelcastCacheManager(hazelcastInstance);
-	}
+    @Bean
+    public CacheManager cacheManager(HazelcastInstance hazelcastInstance) {
+        return new HazelcastCacheManager(hazelcastInstance);
+    }
 }

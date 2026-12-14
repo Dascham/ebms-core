@@ -22,17 +22,18 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+import nl.clockwork.ebms.common.jaxb.DurationAdapter;
+
 import java.io.Serializable;
 import java.math.BigInteger;
 import java.time.Duration;
-import nl.clockwork.ebms.common.jaxb.DurationAdapter;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -48,79 +49,76 @@ import nl.clockwork.ebms.common.jaxb.DurationAdapter;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"retries", "retryInterval", "messageOrderSemantics"})
+@XmlType(
+        name = "",
+        propOrder = {"retries", "retryInterval", "messageOrderSemantics"})
 @XmlRootElement(name = "ReliableMessaging")
-public class ReliableMessaging implements Serializable
-{
+public class ReliableMessaging implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "Retries")
-	protected BigInteger retries;
-	@XmlElement(name = "RetryInterval", type = String.class)
-	@XmlJavaTypeAdapter(DurationAdapter.class)
-	@XmlSchemaType(name = "duration")
-	protected Duration retryInterval;
-	@XmlElement(name = "MessageOrderSemantics", required = true)
-	protected MessageOrderSemanticsType messageOrderSemantics;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the retries property.
-	 * 
-	 * @return possible object is {@link BigInteger }
-	 */
-	public BigInteger getRetries()
-	{
-		return retries;
-	}
+    @XmlElement(name = "Retries")
+    protected BigInteger retries;
 
-	/**
-	 * Sets the value of the retries property.
-	 * 
-	 * @param value allowed object is {@link BigInteger }
-	 */
-	public void setRetries(BigInteger value)
-	{
-		this.retries = value;
-	}
+    @XmlElement(name = "RetryInterval", type = String.class)
+    @XmlJavaTypeAdapter(DurationAdapter.class)
+    @XmlSchemaType(name = "duration")
+    protected Duration retryInterval;
 
-	/**
-	 * Gets the value of the retryInterval property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public Duration getRetryInterval()
-	{
-		return retryInterval;
-	}
+    @XmlElement(name = "MessageOrderSemantics", required = true)
+    protected MessageOrderSemanticsType messageOrderSemantics;
 
-	/**
-	 * Sets the value of the retryInterval property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setRetryInterval(Duration value)
-	{
-		this.retryInterval = value;
-	}
+    /**
+     * Gets the value of the retries property.
+     *
+     * @return possible object is {@link BigInteger }
+     */
+    public BigInteger getRetries() {
+        return retries;
+    }
 
-	/**
-	 * Gets the value of the messageOrderSemantics property.
-	 * 
-	 * @return possible object is {@link MessageOrderSemanticsType }
-	 */
-	public MessageOrderSemanticsType getMessageOrderSemantics()
-	{
-		return messageOrderSemantics;
-	}
+    /**
+     * Sets the value of the retries property.
+     *
+     * @param value allowed object is {@link BigInteger }
+     */
+    public void setRetries(BigInteger value) {
+        this.retries = value;
+    }
 
-	/**
-	 * Sets the value of the messageOrderSemantics property.
-	 * 
-	 * @param value allowed object is {@link MessageOrderSemanticsType }
-	 */
-	public void setMessageOrderSemantics(MessageOrderSemanticsType value)
-	{
-		this.messageOrderSemantics = value;
-	}
+    /**
+     * Gets the value of the retryInterval property.
+     *
+     * @return possible object is {@link String }
+     */
+    public Duration getRetryInterval() {
+        return retryInterval;
+    }
 
+    /**
+     * Sets the value of the retryInterval property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setRetryInterval(Duration value) {
+        this.retryInterval = value;
+    }
+
+    /**
+     * Gets the value of the messageOrderSemantics property.
+     *
+     * @return possible object is {@link MessageOrderSemanticsType }
+     */
+    public MessageOrderSemanticsType getMessageOrderSemantics() {
+        return messageOrderSemantics;
+    }
+
+    /**
+     * Sets the value of the messageOrderSemantics property.
+     *
+     * @param value allowed object is {@link MessageOrderSemanticsType }
+     */
+    public void setMessageOrderSemantics(MessageOrderSemanticsType value) {
+        this.messageOrderSemantics = value;
+    }
 }

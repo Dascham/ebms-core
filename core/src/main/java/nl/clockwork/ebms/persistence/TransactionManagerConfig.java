@@ -15,23 +15,24 @@
  */
 package nl.clockwork.ebms.persistence;
 
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
+import javax.sql.DataSource;
+
 @Configuration
 @EnableTransactionManagement
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class TransactionManagerConfig
-{
-	@Bean("dataSourceTransactionManager")
-	public PlatformTransactionManager dataSourceTransactionManager(@org.jspecify.annotations.NonNull DataSource dataSource)
-	{
-		return new DataSourceTransactionManager(dataSource);
-	}
+public class TransactionManagerConfig {
+    @Bean("dataSourceTransactionManager")
+    public PlatformTransactionManager dataSourceTransactionManager(
+            @org.jspecify.annotations.NonNull DataSource dataSource) {
+        return new DataSourceTransactionManager(dataSource);
+    }
 }

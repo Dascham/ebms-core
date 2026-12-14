@@ -23,23 +23,32 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * Validates the Flyway migrations under {@code db/migration/postgres/<variant>} (in ebms-core) by applying them to a real PostgreSQL container started on
- * demand via Testcontainers' JDBC URL support ({@code jdbc:tc:postgresql:...}). Replaces the former {@code validate-migrations.sh} harness for this plugin.
+ * Validates the Flyway migrations under {@code db/migration/postgres/<variant>} (in ebms-core) by
+ * applying them to a real PostgreSQL container started on demand via Testcontainers' JDBC URL
+ * support ({@code jdbc:tc:postgresql:...}). Replaces the former {@code validate-migrations.sh}
+ * harness for this plugin.
  */
-class PostgresFlywayMigrationIT
-{
-	private static final String JDBC_URL = "jdbc:tc:postgresql:16-alpine:///ebms";
-	private static final String USER = "ebms";
-	private static final String PASSWORD = "ebms";
+class PostgresFlywayMigrationIT {
+    private static final String JDBC_URL = "jdbc:tc:postgresql:16-alpine:///ebms";
+    private static final String USER = "ebms";
+    private static final String PASSWORD = "ebms";
 
-	@ParameterizedTest(name = "postgres migrations apply cleanly: {0}")
-	@ValueSource(strings = {"default", "strict"})
-	void migrationsApplyCleanly(String variant)
-	{
-		Flyway flyway = Flyway.configure().dataSource(JDBC_URL, USER, PASSWORD).locations("classpath:db/migration/postgres/" + variant).cleanDisabled(false).load();
-		flyway.clean();
-		MigrateResult result = flyway.migrate();
-		assertThat(result.success).as("flyway.migrate() success for variant '%s'", variant).isTrue();
-		assertThat(result.migrationsExecuted).as("migrations executed for variant '%s'", variant).isPositive();
-	}
+    @ParameterizedTest(name = "postgres migrations apply cleanly: {0}")
+    @ValueSource(strings = {"default", "strict"})
+    void migrationsApplyCleanly(String variant) {
+        Flyway flyway =
+                Flyway.configure()
+                        .dataSource(JDBC_URL, USER, PASSWORD)
+                        .locations("classpath:db/migration/postgres/" + variant)
+                        .cleanDisabled(false)
+                        .load();
+        flyway.clean();
+        MigrateResult result = flyway.migrate();
+        assertThat(result.success)
+                .as("flyway.migrate() success for variant '%s'", variant)
+                .isTrue();
+        assertThat(result.migrationsExecuted)
+                .as("migrations executed for variant '%s'", variant)
+                .isPositive();
+    }
 }

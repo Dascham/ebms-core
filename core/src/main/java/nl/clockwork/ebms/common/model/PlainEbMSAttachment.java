@@ -16,59 +16,52 @@
 package nl.clockwork.ebms.common.model;
 
 import jakarta.activation.DataSource;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import org.apache.commons.io.IOUtils;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class PlainEbMSAttachment implements EbMSAttachment
-{
-	@Getter
-	String contentId;
-	@NonNull
-	DataSource dataSource;
+public class PlainEbMSAttachment implements EbMSAttachment {
+    @Getter String contentId;
+    @NonNull DataSource dataSource;
 
-	@Override
-	public String getContentType()
-	{
-		return dataSource.getContentType();
-	}
+    @Override
+    public String getContentType() {
+        return dataSource.getContentType();
+    }
 
-	@Override
-	public InputStream getInputStream() throws IOException
-	{
-		return dataSource.getInputStream();
-	}
+    @Override
+    public InputStream getInputStream() throws IOException {
+        return dataSource.getInputStream();
+    }
 
-	@Override
-	public String getName()
-	{
-		return dataSource.getName();
-	}
+    @Override
+    public String getName() {
+        return dataSource.getName();
+    }
 
-	@Override
-	public OutputStream getOutputStream() throws IOException
-	{
-		return dataSource.getOutputStream();
-	}
+    @Override
+    public OutputStream getOutputStream() throws IOException {
+        return dataSource.getOutputStream();
+    }
 
-	@Override
-	public void writeTo(OutputStream outputStream) throws IOException
-	{
-		IOUtils.copy(getInputStream(), outputStream);
-	}
+    @Override
+    public void writeTo(OutputStream outputStream) throws IOException {
+        IOUtils.copy(getInputStream(), outputStream);
+    }
 
-	@Override
-	public void close()
-	{
-		// do nothing
-	}
-
+    @Override
+    public void close() {
+        // do nothing
+    }
 }

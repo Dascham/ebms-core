@@ -15,29 +15,30 @@
  */
 package nl.clockwork.ebms.common.event;
 
-import java.util.Optional;
-import java.util.stream.Stream;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Optional;
+import java.util.stream.Stream;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-public enum MessageEventType
-{
-	RECEIVED(0), DELIVERED(1), FAILED(2), EXPIRED(3);
+public enum MessageEventType {
+    RECEIVED(0),
+    DELIVERED(1),
+    FAILED(2),
+    EXPIRED(3);
 
-	int id;
+    int id;
 
-	public static Stream<MessageEventType> stream()
-	{
-		return Stream.of(values());
-	}
+    public static Stream<MessageEventType> stream() {
+        return Stream.of(values());
+    }
 
-	public static Optional<MessageEventType> get(int id)
-	{
-		return stream().filter(s -> s.getId() == id).findFirst();
-	}
+    public static Optional<MessageEventType> get(int id) {
+        return stream().filter(s -> s.getId() == id).findFirst();
+    }
 }

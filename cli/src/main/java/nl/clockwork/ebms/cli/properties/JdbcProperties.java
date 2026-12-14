@@ -21,23 +21,17 @@ import lombok.NonNull;
 
 @Data
 @NoArgsConstructor
-public class JdbcProperties
-{
-	@NonNull
-	JdbcDriver driver = JdbcDriver.H2;
-	@NonNull
-	JdbcUrl jdbcUrl = new JdbcUrl();
-	@NonNull
-	String username = "sa";
-	String password;
+public class JdbcProperties {
+    @NonNull JdbcDriver driver = JdbcDriver.H2;
+    @NonNull JdbcUrl jdbcUrl = new JdbcUrl();
+    @NonNull String username = "sa";
+    String password;
 
-	public String getDriverClassName()
-	{
-		return driver.getDriverClassName();
-	}
+    public String getDriverClassName() {
+        return driver.getDriverClassName();
+    }
 
-	public String getUrl()
-	{
-		return driver.createJdbcURL(jdbcUrl.getHost(), jdbcUrl.getPort(), jdbcUrl.getDatabase());
-	}
+    public String getUrl() {
+        return driver.createJdbcURL(jdbcUrl.getHost(), jdbcUrl.getPort(), jdbcUrl.getDatabase());
+    }
 }

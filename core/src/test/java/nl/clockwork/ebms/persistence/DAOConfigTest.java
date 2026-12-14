@@ -19,13 +19,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-class DAOConfigTest
-{
-	@Test
-	void testDAOConfig()
-	{
-		// Test that DAOConfig creates EbMSDAOImpl with proper dependencies
-		// This is a configuration test, so we just verify the class exists and can be instantiated
-		assertThat(EbMSDAOImpl.class).isNotNull();
-	}
+class DAOConfigTest {
+    @Test
+    void testDAOConfig() {
+        // Test that DAOConfig creates EbMSDAOImpl with proper dependencies
+        // This is a configuration test, so we just verify the class exists and can be instantiated
+        assertThat(EbMSDAOImpl.class).isNotNull();
+    }
 }

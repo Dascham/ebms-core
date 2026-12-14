@@ -18,56 +18,78 @@ package nl.clockwork.ebms.common.cache;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.params.provider.Arguments.of;
 
-import java.lang.reflect.Method;
-import java.util.List;
-import java.util.Objects;
-import java.util.stream.Stream;
 import nl.clockwork.ebms.common.model.Party;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.PartyId;
 
-class EbMSKeyGeneratorTest
-{
+import java.lang.reflect.Method;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
 
-	EbMSKeyGenerator keyGenerator = new EbMSKeyGenerator();
+class EbMSKeyGeneratorTest {
 
-	@ParameterizedTest
-	@MethodSource("validInput")
-	void testKeyGenerator(Method method, Object[] params, String expected)
-	{
-		assertEquals(expected, keyGenerator.generate(this, Objects.requireNonNull(method), Objects.requireNonNull(params)));
-	}
+    EbMSKeyGenerator keyGenerator = new EbMSKeyGenerator();
 
-	public static Stream<Arguments> validInput() throws NoSuchMethodException, SecurityException
-	{
-		var method = Object.class.getMethod("toString");
-		return Stream.of(
-				of(method, new Object[]{}, "toString[]"),
-				of(method, new Object[]{null}, "toString[]"),
-				of(method, new Object[]{"1"}, "toString[1]"),
-				of(method, new Object[]{null, "1"}, "toString[,1]"),
-				of(method, new Object[]{"1", null}, "toString[1,]"),
-				of(method, new Object[]{"1", "2"}, "toString[1,2]"),
-				of(method, new Object[]{"1", Party.of("1", "role")}, "toString[1,Party(partyId=1, role=role)]"),
-				of(method, new Object[]{"1", "2", "3"}, "toString[1,2,3]"),
-				of(method, new Object[]{"1", Party.of("1", "role"), "3"}, "toString[1,Party(partyId=1, role=role),3]"),
-				of(method, new Object[]{List.of("1", "2", "3")}, "toString[[1, 2, 3]]"),
-				of(method, new Object[]{"1", List.of(Party.of("1", "role")), "3"}, "toString[1,[Party(partyId=1, role=role)],3]"),
-				of(
-						method,
-						new Object[]{"1", List.of(Party.of("1", "role"), Party.of("2", "role")), "3"},
-						"toString[1,[Party(partyId=1, role=role), Party(partyId=2, role=role)],3]"),
-				of(method, new Object[]{"1", List.of(createPartyId("1", "type")), "3"}, "toString[1,[type:1],3]"),
-				of(method, new Object[]{"1", List.of(createPartyId("1", "type"), createPartyId("2", "type")), "3"}, "toString[1,[type:1, type:2],3]"));
-	}
+    @ParameterizedTest
+    @MethodSource("validInput")
+    void testKeyGenerator(Method method, Object[] params, String expected) {
+        assertEquals(
+                expected,
+                keyGenerator.generate(
+                        this, Objects.requireNonNull(method), Objects.requireNonNull(params)));
+    }
 
-	private static PartyId createPartyId(String value, String type)
-	{
-		var partyId = new PartyId();
-		partyId.setValue(value);
-		partyId.setType(type);
-		return partyId;
-	}
+    public static Stream<Arguments> validInput() throws NoSuchMethodException, SecurityException {
+        var method = Object.class.getMethod("toString");
+        return Stream.of(
+                of(method, new Object[] {}, "toString[]"),
+                of(method, new Object[] {null}, "toString[]"),
+                of(method, new Object[] {"1"}, "toString[1]"),
+                of(method, new Object[] {null, "1"}, "toString[,1]"),
+                of(method, new Object[] {"1", null}, "toString[1,]"),
+                of(method, new Object[] {"1", "2"}, "toString[1,2]"),
+                of(
+                        method,
+                        new Object[] {"1", Party.of("1", "role")},
+                        "toString[1,Party(partyId=1, role=role)]"),
+                of(method, new Object[] {"1", "2", "3"}, "toString[1,2,3]"),
+                of(
+                        method,
+                        new Object[] {"1", Party.of("1", "role"), "3"},
+                        "toString[1,Party(partyId=1, role=role),3]"),
+                of(method, new Object[] {List.of("1", "2", "3")}, "toString[[1, 2, 3]]"),
+                of(
+                        method,
+                        new Object[] {"1", List.of(Party.of("1", "role")), "3"},
+                        "toString[1,[Party(partyId=1, role=role)],3]"),
+                of(
+                        method,
+                        new Object[] {
+                            "1", List.of(Party.of("1", "role"), Party.of("2", "role")), "3"
+                        },
+                        "toString[1,[Party(partyId=1, role=role), Party(partyId=2, role=role)],3]"),
+                of(
+                        method,
+                        new Object[] {"1", List.of(createPartyId("1", "type")), "3"},
+                        "toString[1,[type:1],3]"),
+                of(
+                        method,
+                        new Object[] {
+                            "1",
+                            List.of(createPartyId("1", "type"), createPartyId("2", "type")),
+                            "3"
+                        },
+                        "toString[1,[type:1, type:2],3]"));
+    }
+
+    private static PartyId createPartyId(String value, String type) {
+        var partyId = new PartyId();
+        partyId.setValue(value);
+        partyId.setType(type);
+        return partyId;
+    }
 }

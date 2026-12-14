@@ -20,22 +20,23 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.Acknowledgment;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
 import org.w3._2000._09.xmldsig.SignatureType;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Getter
-public class EbMSAcknowledgment extends EbMSMessageResponse
-{
-	private static final long serialVersionUID = 1L;
-	@NonNull
-	Acknowledgment acknowledgment;
+public class EbMSAcknowledgment extends EbMSMessageResponse {
+    private static final long serialVersionUID = 1L;
+    @NonNull Acknowledgment acknowledgment;
 
-	@Builder
-	public EbMSAcknowledgment(MessageHeader messageHeader, SignatureType signature, @NonNull Acknowledgment acknowledgment)
-	{
-		super(messageHeader, signature);
-		this.acknowledgment = acknowledgment;
-	}
+    @Builder
+    public EbMSAcknowledgment(
+            MessageHeader messageHeader,
+            SignatureType signature,
+            @NonNull Acknowledgment acknowledgment) {
+        super(messageHeader, signature);
+        this.acknowledgment = acknowledgment;
+    }
 }

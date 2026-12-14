@@ -21,14 +21,14 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlIDREF;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for SecurityDetailsRef.type complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="SecurityDetailsRef.type">
  *   &lt;complexContent>
@@ -41,33 +41,33 @@ import java.io.Serializable;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SecurityDetailsRef.type")
-public class SecurityDetailsRefType implements Serializable
-{
+public class SecurityDetailsRefType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "securityId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlIDREF
-	@XmlSchemaType(name = "IDREF")
-	protected Object securityId;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the securityId property.
-	 * 
-	 * @return possible object is {@link Object }
-	 */
-	public Object getSecurityId()
-	{
-		return securityId;
-	}
+    @XmlAttribute(
+            name = "securityId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlIDREF
+    @XmlSchemaType(name = "IDREF")
+    protected Object securityId;
 
-	/**
-	 * Sets the value of the securityId property.
-	 * 
-	 * @param value allowed object is {@link Object }
-	 */
-	public void setSecurityId(Object value)
-	{
-		this.securityId = value;
-	}
+    /**
+     * Gets the value of the securityId property.
+     *
+     * @return possible object is {@link Object }
+     */
+    public Object getSecurityId() {
+        return securityId;
+    }
 
+    /**
+     * Sets the value of the securityId property.
+     *
+     * @param value allowed object is {@link Object }
+     */
+    public void setSecurityId(Object value) {
+        this.securityId = value;
+    }
 }

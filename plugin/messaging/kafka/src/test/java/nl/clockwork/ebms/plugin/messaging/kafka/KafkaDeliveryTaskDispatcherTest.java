@@ -21,23 +21,29 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
-import java.time.Instant;
 import nl.clockwork.ebms.client.client.DeliveryTask;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.kafka.core.KafkaTemplate;
 
-class KafkaDeliveryTaskDispatcherTest
-{
-	@Test
-	@SuppressWarnings("unchecked")
-	void dispatchesTaskKeyedByMessageIdToConfiguredTopic() throws Exception
-	{
-		final KafkaTemplate<String, Object> template = mock(KafkaTemplate.class);
-		final KafkaDeliveryTaskDispatcher dispatcher = new KafkaDeliveryTaskDispatcher(template, "ebms-delivery-task");
-		final DeliveryTask task =
-				DeliveryTask.builder().cpaId("cpa-1").receiveDeliveryChannelId("rcv").messageId("msg-42").timestamp(Instant.parse("2026-01-01T00:00:00Z")).build();
+import java.time.Instant;
 
-		assertThat(dispatcher.dispatch(task).get()).isNull();
-		verify(template).send(eq("ebms-delivery-task"), eq("msg-42"), any(DeliveryTask.class));
-	}
+class KafkaDeliveryTaskDispatcherTest {
+    @Test
+    @SuppressWarnings("unchecked")
+    void dispatchesTaskKeyedByMessageIdToConfiguredTopic() throws Exception {
+        final KafkaTemplate<String, Object> template = mock(KafkaTemplate.class);
+        final KafkaDeliveryTaskDispatcher dispatcher =
+                new KafkaDeliveryTaskDispatcher(template, "ebms-delivery-task");
+        final DeliveryTask task =
+                DeliveryTask.builder()
+                        .cpaId("cpa-1")
+                        .receiveDeliveryChannelId("rcv")
+                        .messageId("msg-42")
+                        .timestamp(Instant.parse("2026-01-01T00:00:00Z"))
+                        .build();
+
+        assertThat(dispatcher.dispatch(task).get()).isNull();
+        verify(template).send(eq("ebms-delivery-task"), eq("msg-42"), any(DeliveryTask.class));
+    }
 }

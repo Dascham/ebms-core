@@ -18,24 +18,26 @@ package nl.clockwork.ebms.api.ebms.model;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
-import java.io.Serializable;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
+
 import nl.clockwork.ebms.common.event.MessageEventType;
+
+import java.io.Serializable;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @Builder
 @Data
 @AllArgsConstructor
-public class MessageEvent implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	@XmlElement(required = true)
-	@NonNull
-	String messageId;
-	@XmlElement(required = true)
-	@NonNull
-	MessageEventType type;
+public class MessageEvent implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @XmlElement(required = true)
+    @NonNull String messageId;
+
+    @XmlElement(required = true)
+    @NonNull MessageEventType type;
 }

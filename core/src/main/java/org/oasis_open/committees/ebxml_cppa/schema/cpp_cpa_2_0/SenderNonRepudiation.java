@@ -20,16 +20,16 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -46,102 +46,104 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"nonRepudiationProtocol", "hashFunction", "signatureAlgorithm", "signingCertificateRef"})
+@XmlType(
+        name = "",
+        propOrder = {
+            "nonRepudiationProtocol",
+            "hashFunction",
+            "signatureAlgorithm",
+            "signingCertificateRef"
+        })
 @XmlRootElement(name = "SenderNonRepudiation")
-public class SenderNonRepudiation implements Serializable
-{
+public class SenderNonRepudiation implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "NonRepudiationProtocol", required = true)
-	protected ProtocolType nonRepudiationProtocol;
-	@XmlElement(name = "HashFunction", required = true)
-	protected String hashFunction;
-	@XmlElement(name = "SignatureAlgorithm", required = true)
-	protected List<SignatureAlgorithm> signatureAlgorithm;
-	@XmlElement(name = "SigningCertificateRef", required = true)
-	protected CertificateRefType signingCertificateRef;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the nonRepudiationProtocol property.
-	 * 
-	 * @return possible object is {@link ProtocolType }
-	 */
-	public ProtocolType getNonRepudiationProtocol()
-	{
-		return nonRepudiationProtocol;
-	}
+    @XmlElement(name = "NonRepudiationProtocol", required = true)
+    protected ProtocolType nonRepudiationProtocol;
 
-	/**
-	 * Sets the value of the nonRepudiationProtocol property.
-	 * 
-	 * @param value allowed object is {@link ProtocolType }
-	 */
-	public void setNonRepudiationProtocol(ProtocolType value)
-	{
-		this.nonRepudiationProtocol = value;
-	}
+    @XmlElement(name = "HashFunction", required = true)
+    protected String hashFunction;
 
-	/**
-	 * Gets the value of the hashFunction property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getHashFunction()
-	{
-		return hashFunction;
-	}
+    @XmlElement(name = "SignatureAlgorithm", required = true)
+    protected List<SignatureAlgorithm> signatureAlgorithm;
 
-	/**
-	 * Sets the value of the hashFunction property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setHashFunction(String value)
-	{
-		this.hashFunction = value;
-	}
+    @XmlElement(name = "SigningCertificateRef", required = true)
+    protected CertificateRefType signingCertificateRef;
 
-	/**
-	 * Gets the value of the signatureAlgorithm property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the signatureAlgorithm property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getSignatureAlgorithm().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link SignatureAlgorithm }
-	 */
-	public List<SignatureAlgorithm> getSignatureAlgorithm()
-	{
-		if (signatureAlgorithm == null)
-		{
-			signatureAlgorithm = new ArrayList<SignatureAlgorithm>();
-		}
-		return this.signatureAlgorithm;
-	}
+    /**
+     * Gets the value of the nonRepudiationProtocol property.
+     *
+     * @return possible object is {@link ProtocolType }
+     */
+    public ProtocolType getNonRepudiationProtocol() {
+        return nonRepudiationProtocol;
+    }
 
-	/**
-	 * Gets the value of the signingCertificateRef property.
-	 * 
-	 * @return possible object is {@link CertificateRefType }
-	 */
-	public CertificateRefType getSigningCertificateRef()
-	{
-		return signingCertificateRef;
-	}
+    /**
+     * Sets the value of the nonRepudiationProtocol property.
+     *
+     * @param value allowed object is {@link ProtocolType }
+     */
+    public void setNonRepudiationProtocol(ProtocolType value) {
+        this.nonRepudiationProtocol = value;
+    }
 
-	/**
-	 * Sets the value of the signingCertificateRef property.
-	 * 
-	 * @param value allowed object is {@link CertificateRefType }
-	 */
-	public void setSigningCertificateRef(CertificateRefType value)
-	{
-		this.signingCertificateRef = value;
-	}
+    /**
+     * Gets the value of the hashFunction property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getHashFunction() {
+        return hashFunction;
+    }
 
+    /**
+     * Sets the value of the hashFunction property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setHashFunction(String value) {
+        this.hashFunction = value;
+    }
+
+    /**
+     * Gets the value of the signatureAlgorithm property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the signatureAlgorithm property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getSignatureAlgorithm().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link SignatureAlgorithm }
+     */
+    public List<SignatureAlgorithm> getSignatureAlgorithm() {
+        if (signatureAlgorithm == null) {
+            signatureAlgorithm = new ArrayList<SignatureAlgorithm>();
+        }
+        return this.signatureAlgorithm;
+    }
+
+    /**
+     * Gets the value of the signingCertificateRef property.
+     *
+     * @return possible object is {@link CertificateRefType }
+     */
+    public CertificateRefType getSigningCertificateRef() {
+        return signingCertificateRef;
+    }
+
+    /**
+     * Sets the value of the signingCertificateRef property.
+     *
+     * @param value allowed object is {@link CertificateRefType }
+     */
+    public void setSigningCertificateRef(CertificateRefType value) {
+        this.signingCertificateRef = value;
+    }
 }

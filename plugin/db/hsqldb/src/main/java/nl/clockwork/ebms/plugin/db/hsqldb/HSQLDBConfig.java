@@ -17,13 +17,11 @@ package nl.clockwork.ebms.plugin.db.hsqldb;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 
 @Configuration
 @PropertySource(value = {"classpath:nl/clockwork/ebms/plugin/db/hsqldb/default.properties"})
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class HSQLDBConfig
-{
-
-}
+public class HSQLDBConfig {}

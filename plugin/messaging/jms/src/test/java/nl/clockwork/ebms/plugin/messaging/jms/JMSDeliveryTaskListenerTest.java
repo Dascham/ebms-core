@@ -23,67 +23,66 @@ import static org.mockito.Mockito.when;
 
 import jakarta.jms.ObjectMessage;
 import jakarta.jms.TextMessage;
-import java.time.Instant;
+
 import nl.clockwork.ebms.client.client.DeliveryTask;
 import nl.clockwork.ebms.client.delivery.handler.DeliveryTaskHandler;
+
 import org.junit.jupiter.api.Test;
 
-class JMSDeliveryTaskListenerTest
-{
-	@Test
-	void onMessageInvokesHandlerWhenPayloadIsDeliveryTask() throws Exception
-	{
-		final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
-		final JMSDeliveryTaskListener listener = new JMSDeliveryTaskListener(handler);
-		final DeliveryTask task = DeliveryTask.builder()
-				.cpaId("cpa-1")
-				.receiveDeliveryChannelId("rcv")
-				.messageId("msg-listener-1")
-				.timestamp(Instant.parse("2026-01-01T00:00:00Z"))
-				.build();
-		final ObjectMessage objectMessage = mock(ObjectMessage.class);
-		when(objectMessage.getObject()).thenReturn(task);
+import java.time.Instant;
 
-		listener.onMessage(objectMessage);
+class JMSDeliveryTaskListenerTest {
+    @Test
+    void onMessageInvokesHandlerWhenPayloadIsDeliveryTask() throws Exception {
+        final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
+        final JMSDeliveryTaskListener listener = new JMSDeliveryTaskListener(handler);
+        final DeliveryTask task =
+                DeliveryTask.builder()
+                        .cpaId("cpa-1")
+                        .receiveDeliveryChannelId("rcv")
+                        .messageId("msg-listener-1")
+                        .timestamp(Instant.parse("2026-01-01T00:00:00Z"))
+                        .build();
+        final ObjectMessage objectMessage = mock(ObjectMessage.class);
+        when(objectMessage.getObject()).thenReturn(task);
 
-		verify(handler).handle(task);
-	}
+        listener.onMessage(objectMessage);
 
-	@Test
-	void onMessageIgnoresNonObjectMessage()
-	{
-		final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
-		final JMSDeliveryTaskListener listener = new JMSDeliveryTaskListener(handler);
-		final TextMessage textMessage = mock(TextMessage.class);
+        verify(handler).handle(task);
+    }
 
-		listener.onMessage(textMessage);
+    @Test
+    void onMessageIgnoresNonObjectMessage() {
+        final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
+        final JMSDeliveryTaskListener listener = new JMSDeliveryTaskListener(handler);
+        final TextMessage textMessage = mock(TextMessage.class);
 
-		verifyNoInteractions(handler);
-	}
+        listener.onMessage(textMessage);
 
-	@Test
-	void onMessageIgnoresObjectMessageWithUnexpectedPayload() throws Exception
-	{
-		final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
-		final JMSDeliveryTaskListener listener = new JMSDeliveryTaskListener(handler);
-		final ObjectMessage objectMessage = mock(ObjectMessage.class);
-		when(objectMessage.getObject()).thenReturn("not-a-delivery-task");
+        verifyNoInteractions(handler);
+    }
 
-		listener.onMessage(objectMessage);
+    @Test
+    void onMessageIgnoresObjectMessageWithUnexpectedPayload() throws Exception {
+        final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
+        final JMSDeliveryTaskListener listener = new JMSDeliveryTaskListener(handler);
+        final ObjectMessage objectMessage = mock(ObjectMessage.class);
+        when(objectMessage.getObject()).thenReturn("not-a-delivery-task");
 
-		verify(handler, never()).handle(org.mockito.ArgumentMatchers.any());
-	}
+        listener.onMessage(objectMessage);
 
-	@Test
-	void onMessageIgnoresObjectMessageWithNullPayload() throws Exception
-	{
-		final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
-		final JMSDeliveryTaskListener listener = new JMSDeliveryTaskListener(handler);
-		final ObjectMessage objectMessage = mock(ObjectMessage.class);
-		when(objectMessage.getObject()).thenReturn(null);
+        verify(handler, never()).handle(org.mockito.ArgumentMatchers.any());
+    }
 
-		listener.onMessage(objectMessage);
+    @Test
+    void onMessageIgnoresObjectMessageWithNullPayload() throws Exception {
+        final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
+        final JMSDeliveryTaskListener listener = new JMSDeliveryTaskListener(handler);
+        final ObjectMessage objectMessage = mock(ObjectMessage.class);
+        when(objectMessage.getObject()).thenReturn(null);
 
-		verifyNoInteractions(handler);
-	}
+        listener.onMessage(objectMessage);
+
+        verifyNoInteractions(handler);
+    }
 }

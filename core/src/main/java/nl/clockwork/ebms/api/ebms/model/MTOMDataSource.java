@@ -21,7 +21,7 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlMimeType;
 import jakarta.xml.bind.annotation.XmlType;
-import java.io.Serializable;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -31,6 +31,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 
+import java.io.Serializable;
+
 @XmlType(name = "DataSource")
 @XmlAccessorType(XmlAccessType.FIELD)
 @Data
@@ -38,13 +40,12 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @RequiredArgsConstructor
-public class MTOMDataSource implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	String contentId;
-	@XmlMimeType("application/octet-stream")
-	@XmlElement(required = true)
-	@NonNull
-	@ToString.Exclude
-	DataHandler attachment;
+public class MTOMDataSource implements Serializable {
+    private static final long serialVersionUID = 1L;
+    String contentId;
+
+    @XmlMimeType("application/octet-stream")
+    @XmlElement(required = true)
+    @NonNull @ToString.Exclude
+    DataHandler attachment;
 }

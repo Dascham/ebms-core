@@ -15,41 +15,40 @@
  */
 package nl.clockwork.ebms.client.transport.http;
 
-import java.util.Set;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.FactoryBean;
+
+import java.util.Set;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Getter
 @AllArgsConstructor
-class EbMSProxyFactory implements FactoryBean<EbMSProxy>
-{
-	String host;
-	int port;
-	String username;
-	String password;
-	Set<String> nonProxyHosts;
+class EbMSProxyFactory implements FactoryBean<EbMSProxy> {
+    String host;
+    int port;
+    String username;
+    String password;
+    Set<String> nonProxyHosts;
 
-	@Override
-	public EbMSProxy getObject()
-	{
-		return StringUtils.isNotBlank(host) ? EbMSProxy.of(host, port, username, password, nonProxyHosts) : null;
-	}
+    @Override
+    public EbMSProxy getObject() {
+        return StringUtils.isNotBlank(host)
+                ? EbMSProxy.of(host, port, username, password, nonProxyHosts)
+                : null;
+    }
 
-	@Override
-	public Class<?> getObjectType()
-	{
-		return EbMSProxy.class;
-	}
+    @Override
+    public Class<?> getObjectType() {
+        return EbMSProxy.class;
+    }
 
-	@Override
-	public boolean isSingleton()
-	{
-		return true;
-	}
-
+    @Override
+    public boolean isSingleton() {
+        return true;
+    }
 }

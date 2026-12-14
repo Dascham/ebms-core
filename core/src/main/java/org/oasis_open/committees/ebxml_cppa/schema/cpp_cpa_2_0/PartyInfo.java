@@ -23,16 +23,16 @@ import jakarta.xml.bind.annotation.XmlIDREF;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -58,308 +58,321 @@ import java.util.List;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(
-		name = "",
-		propOrder = {"partyId", "partyRef", "collaborationRole", "certificate", "securityDetails", "deliveryChannel", "transport", "docExchange",
-				"overrideMshActionBinding"})
+        name = "",
+        propOrder = {
+            "partyId",
+            "partyRef",
+            "collaborationRole",
+            "certificate",
+            "securityDetails",
+            "deliveryChannel",
+            "transport",
+            "docExchange",
+            "overrideMshActionBinding"
+        })
 @XmlRootElement(name = "PartyInfo")
-public class PartyInfo implements Serializable
-{
+public class PartyInfo implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "PartyId", required = true)
-	protected List<PartyId> partyId;
-	@XmlElement(name = "PartyRef", required = true)
-	protected List<PartyRef> partyRef;
-	@XmlElement(name = "CollaborationRole", required = true)
-	protected List<CollaborationRole> collaborationRole;
-	@XmlElement(name = "Certificate")
-	protected List<Certificate> certificate;
-	@XmlElement(name = "SecurityDetails")
-	protected List<SecurityDetails> securityDetails;
-	@XmlElement(name = "DeliveryChannel", required = true)
-	protected List<DeliveryChannel> deliveryChannel;
-	@XmlElement(name = "Transport", required = true)
-	protected List<Transport> transport;
-	@XmlElement(name = "DocExchange", required = true)
-	protected List<DocExchange> docExchange;
-	@XmlElement(name = "OverrideMshActionBinding")
-	protected List<OverrideMshActionBinding> overrideMshActionBinding;
-	@XmlAttribute(name = "partyName", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String partyName;
-	@XmlAttribute(name = "defaultMshChannelId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlIDREF
-	@XmlSchemaType(name = "IDREF")
-	protected Object defaultMshChannelId;
-	@XmlAttribute(name = "defaultMshPackageId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlIDREF
-	@XmlSchemaType(name = "IDREF")
-	protected Object defaultMshPackageId;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the partyId property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the partyId property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getPartyId().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link PartyId }
-	 */
-	public List<PartyId> getPartyId()
-	{
-		if (partyId == null)
-		{
-			partyId = new ArrayList<PartyId>();
-		}
-		return this.partyId;
-	}
+    @XmlElement(name = "PartyId", required = true)
+    protected List<PartyId> partyId;
 
-	/**
-	 * Gets the value of the partyRef property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the partyRef property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getPartyRef().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link PartyRef }
-	 */
-	public List<PartyRef> getPartyRef()
-	{
-		if (partyRef == null)
-		{
-			partyRef = new ArrayList<PartyRef>();
-		}
-		return this.partyRef;
-	}
+    @XmlElement(name = "PartyRef", required = true)
+    protected List<PartyRef> partyRef;
 
-	/**
-	 * Gets the value of the collaborationRole property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the collaborationRole property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getCollaborationRole().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link CollaborationRole }
-	 */
-	public List<CollaborationRole> getCollaborationRole()
-	{
-		if (collaborationRole == null)
-		{
-			collaborationRole = new ArrayList<CollaborationRole>();
-		}
-		return this.collaborationRole;
-	}
+    @XmlElement(name = "CollaborationRole", required = true)
+    protected List<CollaborationRole> collaborationRole;
 
-	/**
-	 * Gets the value of the certificate property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the certificate property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getCertificate().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link Certificate }
-	 */
-	public List<Certificate> getCertificate()
-	{
-		if (certificate == null)
-		{
-			certificate = new ArrayList<Certificate>();
-		}
-		return this.certificate;
-	}
+    @XmlElement(name = "Certificate")
+    protected List<Certificate> certificate;
 
-	/**
-	 * Gets the value of the securityDetails property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the securityDetails property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getSecurityDetails().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link SecurityDetails }
-	 */
-	public List<SecurityDetails> getSecurityDetails()
-	{
-		if (securityDetails == null)
-		{
-			securityDetails = new ArrayList<SecurityDetails>();
-		}
-		return this.securityDetails;
-	}
+    @XmlElement(name = "SecurityDetails")
+    protected List<SecurityDetails> securityDetails;
 
-	/**
-	 * Gets the value of the deliveryChannel property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the deliveryChannel property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getDeliveryChannel().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link DeliveryChannel }
-	 */
-	public List<DeliveryChannel> getDeliveryChannel()
-	{
-		if (deliveryChannel == null)
-		{
-			deliveryChannel = new ArrayList<DeliveryChannel>();
-		}
-		return this.deliveryChannel;
-	}
+    @XmlElement(name = "DeliveryChannel", required = true)
+    protected List<DeliveryChannel> deliveryChannel;
 
-	/**
-	 * Gets the value of the transport property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the transport property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getTransport().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link Transport }
-	 */
-	public List<Transport> getTransport()
-	{
-		if (transport == null)
-		{
-			transport = new ArrayList<Transport>();
-		}
-		return this.transport;
-	}
+    @XmlElement(name = "Transport", required = true)
+    protected List<Transport> transport;
 
-	/**
-	 * Gets the value of the docExchange property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the docExchange property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getDocExchange().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link DocExchange }
-	 */
-	public List<DocExchange> getDocExchange()
-	{
-		if (docExchange == null)
-		{
-			docExchange = new ArrayList<DocExchange>();
-		}
-		return this.docExchange;
-	}
+    @XmlElement(name = "DocExchange", required = true)
+    protected List<DocExchange> docExchange;
 
-	/**
-	 * Gets the value of the overrideMshActionBinding property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the overrideMshActionBinding property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getOverrideMshActionBinding().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link OverrideMshActionBinding }
-	 */
-	public List<OverrideMshActionBinding> getOverrideMshActionBinding()
-	{
-		if (overrideMshActionBinding == null)
-		{
-			overrideMshActionBinding = new ArrayList<OverrideMshActionBinding>();
-		}
-		return this.overrideMshActionBinding;
-	}
+    @XmlElement(name = "OverrideMshActionBinding")
+    protected List<OverrideMshActionBinding> overrideMshActionBinding;
 
-	/**
-	 * Gets the value of the partyName property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getPartyName()
-	{
-		return partyName;
-	}
+    @XmlAttribute(
+            name = "partyName",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String partyName;
 
-	/**
-	 * Sets the value of the partyName property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setPartyName(String value)
-	{
-		this.partyName = value;
-	}
+    @XmlAttribute(
+            name = "defaultMshChannelId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlIDREF
+    @XmlSchemaType(name = "IDREF")
+    protected Object defaultMshChannelId;
 
-	/**
-	 * Gets the value of the defaultMshChannelId property.
-	 * 
-	 * @return possible object is {@link Object }
-	 */
-	public Object getDefaultMshChannelId()
-	{
-		return defaultMshChannelId;
-	}
+    @XmlAttribute(
+            name = "defaultMshPackageId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlIDREF
+    @XmlSchemaType(name = "IDREF")
+    protected Object defaultMshPackageId;
 
-	/**
-	 * Sets the value of the defaultMshChannelId property.
-	 * 
-	 * @param value allowed object is {@link Object }
-	 */
-	public void setDefaultMshChannelId(Object value)
-	{
-		this.defaultMshChannelId = value;
-	}
+    /**
+     * Gets the value of the partyId property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the partyId property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getPartyId().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link PartyId }
+     */
+    public List<PartyId> getPartyId() {
+        if (partyId == null) {
+            partyId = new ArrayList<PartyId>();
+        }
+        return this.partyId;
+    }
 
-	/**
-	 * Gets the value of the defaultMshPackageId property.
-	 * 
-	 * @return possible object is {@link Object }
-	 */
-	public Object getDefaultMshPackageId()
-	{
-		return defaultMshPackageId;
-	}
+    /**
+     * Gets the value of the partyRef property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the partyRef property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getPartyRef().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link PartyRef }
+     */
+    public List<PartyRef> getPartyRef() {
+        if (partyRef == null) {
+            partyRef = new ArrayList<PartyRef>();
+        }
+        return this.partyRef;
+    }
 
-	/**
-	 * Sets the value of the defaultMshPackageId property.
-	 * 
-	 * @param value allowed object is {@link Object }
-	 */
-	public void setDefaultMshPackageId(Object value)
-	{
-		this.defaultMshPackageId = value;
-	}
+    /**
+     * Gets the value of the collaborationRole property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the collaborationRole property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getCollaborationRole().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link CollaborationRole }
+     */
+    public List<CollaborationRole> getCollaborationRole() {
+        if (collaborationRole == null) {
+            collaborationRole = new ArrayList<CollaborationRole>();
+        }
+        return this.collaborationRole;
+    }
 
+    /**
+     * Gets the value of the certificate property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the certificate property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getCertificate().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link Certificate }
+     */
+    public List<Certificate> getCertificate() {
+        if (certificate == null) {
+            certificate = new ArrayList<Certificate>();
+        }
+        return this.certificate;
+    }
+
+    /**
+     * Gets the value of the securityDetails property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the securityDetails property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getSecurityDetails().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link SecurityDetails }
+     */
+    public List<SecurityDetails> getSecurityDetails() {
+        if (securityDetails == null) {
+            securityDetails = new ArrayList<SecurityDetails>();
+        }
+        return this.securityDetails;
+    }
+
+    /**
+     * Gets the value of the deliveryChannel property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the deliveryChannel property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getDeliveryChannel().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link DeliveryChannel }
+     */
+    public List<DeliveryChannel> getDeliveryChannel() {
+        if (deliveryChannel == null) {
+            deliveryChannel = new ArrayList<DeliveryChannel>();
+        }
+        return this.deliveryChannel;
+    }
+
+    /**
+     * Gets the value of the transport property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the transport property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getTransport().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link Transport }
+     */
+    public List<Transport> getTransport() {
+        if (transport == null) {
+            transport = new ArrayList<Transport>();
+        }
+        return this.transport;
+    }
+
+    /**
+     * Gets the value of the docExchange property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the docExchange property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getDocExchange().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link DocExchange }
+     */
+    public List<DocExchange> getDocExchange() {
+        if (docExchange == null) {
+            docExchange = new ArrayList<DocExchange>();
+        }
+        return this.docExchange;
+    }
+
+    /**
+     * Gets the value of the overrideMshActionBinding property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the overrideMshActionBinding property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getOverrideMshActionBinding().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link OverrideMshActionBinding }
+     */
+    public List<OverrideMshActionBinding> getOverrideMshActionBinding() {
+        if (overrideMshActionBinding == null) {
+            overrideMshActionBinding = new ArrayList<OverrideMshActionBinding>();
+        }
+        return this.overrideMshActionBinding;
+    }
+
+    /**
+     * Gets the value of the partyName property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getPartyName() {
+        return partyName;
+    }
+
+    /**
+     * Sets the value of the partyName property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setPartyName(String value) {
+        this.partyName = value;
+    }
+
+    /**
+     * Gets the value of the defaultMshChannelId property.
+     *
+     * @return possible object is {@link Object }
+     */
+    public Object getDefaultMshChannelId() {
+        return defaultMshChannelId;
+    }
+
+    /**
+     * Sets the value of the defaultMshChannelId property.
+     *
+     * @param value allowed object is {@link Object }
+     */
+    public void setDefaultMshChannelId(Object value) {
+        this.defaultMshChannelId = value;
+    }
+
+    /**
+     * Gets the value of the defaultMshPackageId property.
+     *
+     * @return possible object is {@link Object }
+     */
+    public Object getDefaultMshPackageId() {
+        return defaultMshPackageId;
+    }
+
+    /**
+     * Sets the value of the defaultMshPackageId property.
+     *
+     * @param value allowed object is {@link Object }
+     */
+    public void setDefaultMshPackageId(Object value) {
+        this.defaultMshPackageId = value;
+    }
 }

@@ -20,12 +20,12 @@ import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
  * Java class for accessAuthentication.type.
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * <p>
- * 
+ *
  * <pre>
  * &lt;simpleType name="accessAuthentication.type">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}NMTOKEN">
@@ -37,35 +37,28 @@ import jakarta.xml.bind.annotation.XmlType;
  */
 @XmlType(name = "accessAuthentication.type")
 @XmlEnum
-public enum AccessAuthenticationType
-{
+public enum AccessAuthenticationType {
+    @XmlEnumValue("basic")
+    BASIC("basic"),
+    @XmlEnumValue("digest")
+    DIGEST("digest");
 
-	@XmlEnumValue("basic")
-	BASIC("basic"), @XmlEnumValue("digest")
-	DIGEST("digest");
+    private final String value;
 
-	private final String value;
+    AccessAuthenticationType(String v) {
+        value = v;
+    }
 
-	AccessAuthenticationType(String v)
-	{
-		value = v;
-	}
+    public String value() {
+        return value;
+    }
 
-	public String value()
-	{
-		return value;
-	}
-
-	public static AccessAuthenticationType fromValue(String v)
-	{
-		for (AccessAuthenticationType c : AccessAuthenticationType.values())
-		{
-			if (c.value.equals(v))
-			{
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v);
-	}
-
+    public static AccessAuthenticationType fromValue(String v) {
+        for (AccessAuthenticationType c : AccessAuthenticationType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
 }

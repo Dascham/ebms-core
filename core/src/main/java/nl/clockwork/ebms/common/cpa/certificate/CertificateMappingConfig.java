@@ -17,22 +17,26 @@ package nl.clockwork.ebms.common.cpa.certificate;
 
 import static nl.clockwork.ebms.common.cpa.certificate.CertificateMapping.getCertificateId;
 
-import java.security.cert.X509Certificate;
-import java.util.function.BiFunction;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.security.cert.X509Certificate;
+import java.util.function.BiFunction;
+
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CertificateMappingConfig
-{
-	@Bean
-	public BiFunction<String, X509Certificate, X509Certificate> certificateOverrideLoader(CertificateMappingRepository certificateMappingRepository)
-	{
-		return (cpaId, certificate) -> certificate != null
-				? certificateMappingRepository.getCertificateMapping(getCertificateId(certificate), cpaId, false).orElse(certificate)
-				: null;
-	}
+public class CertificateMappingConfig {
+    @Bean
+    public BiFunction<String, X509Certificate, X509Certificate> certificateOverrideLoader(
+            CertificateMappingRepository certificateMappingRepository) {
+        return (cpaId, certificate) ->
+                certificate != null
+                        ? certificateMappingRepository
+                                .getCertificateMapping(getCertificateId(certificate), cpaId, false)
+                                .orElse(certificate)
+                        : null;
+    }
 }

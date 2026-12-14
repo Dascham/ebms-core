@@ -19,42 +19,38 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-class EbMSMessageStatusTest
-{
-	@Test
-	void testEbMSMessageStatusValues()
-	{
-		assertThat(EbMSMessageStatus.UNAUTHORIZED.getId()).isEqualTo(0);
-		assertThat(EbMSMessageStatus.NOT_RECOGNIZED.getId()).isEqualTo(1);
-		assertThat(EbMSMessageStatus.RECEIVED.getId()).isEqualTo(2);
-		assertThat(EbMSMessageStatus.PROCESSED.getId()).isEqualTo(3);
-		assertThat(EbMSMessageStatus.FORWARDED.getId()).isEqualTo(4);
-		assertThat(EbMSMessageStatus.FAILED.getId()).isEqualTo(5);
-		assertThat(EbMSMessageStatus.CREATED.getId()).isEqualTo(10);
-		assertThat(EbMSMessageStatus.DELIVERY_FAILED.getId()).isEqualTo(11);
-		assertThat(EbMSMessageStatus.DELIVERED.getId()).isEqualTo(12);
-		assertThat(EbMSMessageStatus.EXPIRED.getId()).isEqualTo(13);
-	}
+class EbMSMessageStatusTest {
+    @Test
+    void testEbMSMessageStatusValues() {
+        assertThat(EbMSMessageStatus.UNAUTHORIZED.getId()).isEqualTo(0);
+        assertThat(EbMSMessageStatus.NOT_RECOGNIZED.getId()).isEqualTo(1);
+        assertThat(EbMSMessageStatus.RECEIVED.getId()).isEqualTo(2);
+        assertThat(EbMSMessageStatus.PROCESSED.getId()).isEqualTo(3);
+        assertThat(EbMSMessageStatus.FORWARDED.getId()).isEqualTo(4);
+        assertThat(EbMSMessageStatus.FAILED.getId()).isEqualTo(5);
+        assertThat(EbMSMessageStatus.CREATED.getId()).isEqualTo(10);
+        assertThat(EbMSMessageStatus.DELIVERY_FAILED.getId()).isEqualTo(11);
+        assertThat(EbMSMessageStatus.DELIVERED.getId()).isEqualTo(12);
+        assertThat(EbMSMessageStatus.EXPIRED.getId()).isEqualTo(13);
+    }
 
-	@Test
-	void testReceiveStatus()
-	{
-		// Test that receive status values are correct
-		assertThat(EbMSMessageStatus.UNAUTHORIZED.getId()).isEqualTo(0);
-		assertThat(EbMSMessageStatus.NOT_RECOGNIZED.getId()).isEqualTo(1);
-		assertThat(EbMSMessageStatus.RECEIVED.getId()).isEqualTo(2);
-		assertThat(EbMSMessageStatus.PROCESSED.getId()).isEqualTo(3);
-		assertThat(EbMSMessageStatus.FORWARDED.getId()).isEqualTo(4);
-		assertThat(EbMSMessageStatus.FAILED.getId()).isEqualTo(5);
-	}
+    @Test
+    void testReceiveStatus() {
+        // Test that receive status values are correct
+        assertThat(EbMSMessageStatus.UNAUTHORIZED.getId()).isEqualTo(0);
+        assertThat(EbMSMessageStatus.NOT_RECOGNIZED.getId()).isEqualTo(1);
+        assertThat(EbMSMessageStatus.RECEIVED.getId()).isEqualTo(2);
+        assertThat(EbMSMessageStatus.PROCESSED.getId()).isEqualTo(3);
+        assertThat(EbMSMessageStatus.FORWARDED.getId()).isEqualTo(4);
+        assertThat(EbMSMessageStatus.FAILED.getId()).isEqualTo(5);
+    }
 
-	@Test
-	void testSendStatus()
-	{
-		// Test that send status values are correct
-		assertThat(EbMSMessageStatus.CREATED.getId()).isEqualTo(10);
-		assertThat(EbMSMessageStatus.DELIVERY_FAILED.getId()).isEqualTo(11);
-		assertThat(EbMSMessageStatus.DELIVERED.getId()).isEqualTo(12);
-		assertThat(EbMSMessageStatus.EXPIRED.getId()).isEqualTo(13);
-	}
+    @Test
+    void testSendStatus() {
+        // Test that send status values are correct
+        assertThat(EbMSMessageStatus.CREATED.getId()).isEqualTo(10);
+        assertThat(EbMSMessageStatus.DELIVERY_FAILED.getId()).isEqualTo(11);
+        assertThat(EbMSMessageStatus.DELIVERED.getId()).isEqualTo(12);
+        assertThat(EbMSMessageStatus.EXPIRED.getId()).isEqualTo(13);
+    }
 }

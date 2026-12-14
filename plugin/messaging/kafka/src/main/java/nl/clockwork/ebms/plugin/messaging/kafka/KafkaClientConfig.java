@@ -15,10 +15,9 @@
  */
 package nl.clockwork.ebms.plugin.messaging.kafka;
 
-import java.util.HashMap;
-import java.util.Map;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -32,69 +31,74 @@ import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.core.ProducerFactory;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class KafkaClientConfig
-{
-	@Value("${kafka.bootstrapServers}")
-	String bootstrapServers;
-	@Value("${kafka.clientId}")
-	String clientId;
-	@Value("${kafka.consumer.groupIdPrefix}")
-	String consumerGroupIdPrefix;
-	@Value("${kafka.consumer.autoOffsetReset}")
-	String consumerAutoOffsetReset;
-	@Value("${kafka.producer.acks}")
-	String producerAcks;
-	@Value("${kafka.producer.enableIdempotence}")
-	boolean producerEnableIdempotence;
+public class KafkaClientConfig {
+    @Value("${kafka.bootstrapServers}")
+    String bootstrapServers;
 
-	@Bean("ebmsKafkaProducerProperties")
-	public Map<String, Object> producerProperties()
-	{
-		final Map<String, Object> props = new HashMap<>();
-		props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
-		props.put(ProducerConfig.CLIENT_ID_CONFIG, clientId + "-producer");
-		props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
-		props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, JdkSerializationSerializer.class.getName());
-		props.put(ProducerConfig.ACKS_CONFIG, producerAcks);
-		props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, producerEnableIdempotence);
-		return props;
-	}
+    @Value("${kafka.clientId}")
+    String clientId;
 
-	@Bean("ebmsKafkaConsumerProperties")
-	public Map<String, Object> consumerProperties()
-	{
-		final Map<String, Object> props = new HashMap<>();
-		props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
-		props.put(ConsumerConfig.CLIENT_ID_CONFIG, clientId + "-consumer");
-		props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
-		props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, JdkSerializationDeserializer.class.getName());
-		props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, consumerAutoOffsetReset);
-		props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
-		return props;
-	}
+    @Value("${kafka.consumer.groupIdPrefix}")
+    String consumerGroupIdPrefix;
 
-	@Bean("ebmsKafkaProducerFactory")
-	public ProducerFactory<String, Object> producerFactory()
-	{
-		return new DefaultKafkaProducerFactory<>(producerProperties());
-	}
+    @Value("${kafka.consumer.autoOffsetReset}")
+    String consumerAutoOffsetReset;
 
-	@Bean("ebmsKafkaTemplate")
-	public KafkaTemplate<String, Object> kafkaTemplate()
-	{
-		return new KafkaTemplate<>(producerFactory());
-	}
+    @Value("${kafka.producer.acks}")
+    String producerAcks;
 
-	@Bean("ebmsKafkaConsumerFactory")
-	public ConsumerFactory<String, Object> consumerFactory()
-	{
-		return new DefaultKafkaConsumerFactory<>(consumerProperties());
-	}
+    @Value("${kafka.producer.enableIdempotence}")
+    boolean producerEnableIdempotence;
 
-	public String getConsumerGroupIdPrefix()
-	{
-		return consumerGroupIdPrefix;
-	}
+    @Bean("ebmsKafkaProducerProperties")
+    public Map<String, Object> producerProperties() {
+        final Map<String, Object> props = new HashMap<>();
+        props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+        props.put(ProducerConfig.CLIENT_ID_CONFIG, clientId + "-producer");
+        props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+        props.put(
+                ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG,
+                JdkSerializationSerializer.class.getName());
+        props.put(ProducerConfig.ACKS_CONFIG, producerAcks);
+        props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, producerEnableIdempotence);
+        return props;
+    }
+
+    @Bean("ebmsKafkaConsumerProperties")
+    public Map<String, Object> consumerProperties() {
+        final Map<String, Object> props = new HashMap<>();
+        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+        props.put(ConsumerConfig.CLIENT_ID_CONFIG, clientId + "-consumer");
+        props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+        props.put(
+                ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG,
+                JdkSerializationDeserializer.class.getName());
+        props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, consumerAutoOffsetReset);
+        props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
+        return props;
+    }
+
+    @Bean("ebmsKafkaProducerFactory")
+    public ProducerFactory<String, Object> producerFactory() {
+        return new DefaultKafkaProducerFactory<>(producerProperties());
+    }
+
+    @Bean("ebmsKafkaTemplate")
+    public KafkaTemplate<String, Object> kafkaTemplate() {
+        return new KafkaTemplate<>(producerFactory());
+    }
+
+    @Bean("ebmsKafkaConsumerFactory")
+    public ConsumerFactory<String, Object> consumerFactory() {
+        return new DefaultKafkaConsumerFactory<>(consumerProperties());
+    }
+
+    public String getConsumerGroupIdPrefix() {
+        return consumerGroupIdPrefix;
+    }
 }

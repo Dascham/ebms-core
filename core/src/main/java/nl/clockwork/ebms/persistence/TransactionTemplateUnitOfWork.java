@@ -19,20 +19,22 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.transaction.UnitOfWork;
+
 import org.springframework.transaction.support.TransactionTemplate;
 
-/** {@link UnitOfWork} on a Spring {@link TransactionTemplate} (default settings: propagation REQUIRED, so nested work joins the running transaction). */
+/**
+ * {@link UnitOfWork} on a Spring {@link TransactionTemplate} (default settings: propagation
+ * REQUIRED, so nested work joins the running transaction).
+ */
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-class TransactionTemplateUnitOfWork implements UnitOfWork
-{
-	@NonNull
-	TransactionTemplate transactionTemplate;
+class TransactionTemplateUnitOfWork implements UnitOfWork {
+    @NonNull TransactionTemplate transactionTemplate;
 
-	@Override
-	public void execute(Runnable work)
-	{
-		transactionTemplate.executeWithoutResult(t -> work.run());
-	}
+    @Override
+    public void execute(Runnable work) {
+        transactionTemplate.executeWithoutResult(t -> work.run());
+    }
 }

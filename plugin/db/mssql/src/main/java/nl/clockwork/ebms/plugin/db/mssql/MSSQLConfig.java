@@ -17,13 +17,11 @@ package nl.clockwork.ebms.plugin.db.mssql;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 
 @Configuration
 @PropertySource(value = {"classpath:nl/clockwork/ebms/plugin/db/mssql/default.properties"})
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class MSSQLConfig
-{
-
-}
+public class MSSQLConfig {}

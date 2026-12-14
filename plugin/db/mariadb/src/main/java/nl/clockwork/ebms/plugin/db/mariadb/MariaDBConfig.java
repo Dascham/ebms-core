@@ -17,13 +17,11 @@ package nl.clockwork.ebms.plugin.db.mariadb;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 
 @Configuration
 @PropertySource(value = {"classpath:nl/clockwork/ebms/plugin/db/mariadb/default.properties"})
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class MariaDBConfig
-{
-
-}
+public class MariaDBConfig {}

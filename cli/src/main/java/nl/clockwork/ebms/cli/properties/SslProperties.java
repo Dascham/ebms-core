@@ -15,37 +15,31 @@
  */
 package nl.clockwork.ebms.cli.properties;
 
-import java.util.ArrayList;
-import java.util.List;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
-public class SslProperties
-{
-	@NonNull
-	List<String> enabledProtocols = new ArrayList<>();
-	@NonNull
-	List<String> enabledCipherSuites = new ArrayList<>();
-	boolean requireClientAuthentication;
-	boolean verifyHostnames;
-	@NonNull
-	KeystoreProperties keystoreProperties = new KeystoreProperties();
-	@NonNull
-	KeystoreProperties clientKeystoreProperties = new KeystoreProperties();
-	@NonNull
-	KeystoreProperties truststoreProperties = new KeystoreProperties();
+public class SslProperties {
+    @NonNull List<String> enabledProtocols = new ArrayList<>();
+    @NonNull List<String> enabledCipherSuites = new ArrayList<>();
+    boolean requireClientAuthentication;
+    boolean verifyHostnames;
+    @NonNull KeystoreProperties keystoreProperties = new KeystoreProperties();
+    @NonNull KeystoreProperties clientKeystoreProperties = new KeystoreProperties();
+    @NonNull KeystoreProperties truststoreProperties = new KeystoreProperties();
 
-	public String getProtocols()
-	{
-		return StringUtils.join(enabledProtocols, ',');
-	}
+    public String getProtocols() {
+        return StringUtils.join(enabledProtocols, ',');
+    }
 
-	public String getCipherSuites()
-	{
-		return StringUtils.join(enabledCipherSuites, ',');
-	}
+    public String getCipherSuites() {
+        return StringUtils.join(enabledCipherSuites, ',');
+    }
 }

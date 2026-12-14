@@ -15,21 +15,20 @@
  */
 package nl.clockwork.ebms.api.url.repository;
 
-import java.util.List;
 import nl.clockwork.ebms.common.cpa.url.URLMapping;
 
-public interface URLMappingRepository
-{
-	void clearCache();
+import java.util.List;
 
-	boolean existsURLMapping(String source);
+public interface URLMappingRepository {
+    void clearCache();
 
-	List<URLMapping> getURLMappings();
+    boolean existsURLMapping(String source);
 
-	String insertURLMapping(URLMapping urlMapping);
+    List<URLMapping> getURLMappings();
 
-	int updateURLMapping(URLMapping urlMapping);
+    String insertURLMapping(URLMapping urlMapping);
 
-	int deleteURLMapping(String source);
+    int updateURLMapping(URLMapping urlMapping);
 
+    int deleteURLMapping(String source);
 }

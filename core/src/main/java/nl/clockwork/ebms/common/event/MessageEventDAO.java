@@ -15,16 +15,18 @@
  */
 package nl.clockwork.ebms.common.event;
 
-import java.util.List;
 import nl.clockwork.ebms.common.model.MessageQuery;
 
-public interface MessageEventDAO
-{
-	List<StoredMessageEvent> getEbMSMessageEvents(MessageQuery messageFilter, MessageEventType[] types);
+import java.util.List;
 
-	List<StoredMessageEvent> getEbMSMessageEvents(MessageQuery messageFilter, MessageEventType[] types, int maxNr);
+public interface MessageEventDAO {
+    List<StoredMessageEvent> getEbMSMessageEvents(
+            MessageQuery messageFilter, MessageEventType[] types);
 
-	String insertEbMSMessageEvent(String messageId, MessageEventType eventType);
+    List<StoredMessageEvent> getEbMSMessageEvents(
+            MessageQuery messageFilter, MessageEventType[] types, int maxNr);
 
-	int processEbMSMessageEvent(String messageId);
+    String insertEbMSMessageEvent(String messageId, MessageEventType eventType);
+
+    int processEbMSMessageEvent(String messageId);
 }

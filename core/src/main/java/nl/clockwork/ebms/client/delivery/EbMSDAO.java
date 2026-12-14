@@ -15,22 +15,21 @@
  */
 package nl.clockwork.ebms.client.delivery;
 
-import java.util.Optional;
 import nl.clockwork.ebms.common.model.EbMSDocument;
 import nl.clockwork.ebms.common.model.EbMSMessageProperties;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 
-public interface EbMSDAO
-{
-	Optional<EbMSMessageProperties> getEbMSMessageProperties(String messageId);
+import java.util.Optional;
 
-	Optional<EbMSDocument> getEbMSDocumentIfUnsent(String messageId);
+public interface EbMSDAO {
+    Optional<EbMSMessageProperties> getEbMSMessageProperties(String messageId);
 
-	Optional<EbMSAction> getMessageAction(String messageId);
+    Optional<EbMSDocument> getEbMSDocumentIfUnsent(String messageId);
 
-	int updateMessage(String messageId, EbMSMessageStatus oldStatus, EbMSMessageStatus newStatus);
+    Optional<EbMSAction> getMessageAction(String messageId);
 
-	int deleteAttachments(String messageId);
+    int updateMessage(String messageId, EbMSMessageStatus oldStatus, EbMSMessageStatus newStatus);
 
+    int deleteAttachments(String messageId);
 }

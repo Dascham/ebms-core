@@ -23,23 +23,31 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * Validates the Flyway migrations under {@code db/migration/h2/<variant>} (in ebms-core) by applying them to an embedded in-memory H2 database (no container
- * required). Replaces the former {@code validate-migrations.sh} harness for this plugin.
+ * Validates the Flyway migrations under {@code db/migration/h2/<variant>} (in ebms-core) by
+ * applying them to an embedded in-memory H2 database (no container required). Replaces the former
+ * {@code validate-migrations.sh} harness for this plugin.
  */
-class H2FlywayMigrationIT
-{
-	private static final String JDBC_URL = "jdbc:h2:mem:ebms;DB_CLOSE_DELAY=-1;MODE=LEGACY";
-	private static final String USER = "sa";
-	private static final String PASSWORD = "";
+class H2FlywayMigrationIT {
+    private static final String JDBC_URL = "jdbc:h2:mem:ebms;DB_CLOSE_DELAY=-1;MODE=LEGACY";
+    private static final String USER = "sa";
+    private static final String PASSWORD = "";
 
-	@ParameterizedTest(name = "h2 migrations apply cleanly: {0}")
-	@ValueSource(strings = {"default"})
-	void migrationsApplyCleanly(String variant)
-	{
-		Flyway flyway = Flyway.configure().dataSource(JDBC_URL, USER, PASSWORD).locations("classpath:db/migration/h2/" + variant).cleanDisabled(false).load();
-		flyway.clean();
-		MigrateResult result = flyway.migrate();
-		assertThat(result.success).as("flyway.migrate() success for variant '%s'", variant).isTrue();
-		assertThat(result.migrationsExecuted).as("migrations executed for variant '%s'", variant).isPositive();
-	}
+    @ParameterizedTest(name = "h2 migrations apply cleanly: {0}")
+    @ValueSource(strings = {"default"})
+    void migrationsApplyCleanly(String variant) {
+        Flyway flyway =
+                Flyway.configure()
+                        .dataSource(JDBC_URL, USER, PASSWORD)
+                        .locations("classpath:db/migration/h2/" + variant)
+                        .cleanDisabled(false)
+                        .load();
+        flyway.clean();
+        MigrateResult result = flyway.migrate();
+        assertThat(result.success)
+                .as("flyway.migrate() success for variant '%s'", variant)
+                .isTrue();
+        assertThat(result.migrationsExecuted)
+                .as("migrations executed for variant '%s'", variant)
+                .isPositive();
+    }
 }

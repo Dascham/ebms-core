@@ -15,19 +15,19 @@
  */
 package nl.clockwork.ebms.common.cpa.url;
 
-import java.util.function.UnaryOperator;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.function.UnaryOperator;
+
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class URLMappingConfig
-{
-	@Bean
-	public UnaryOperator<String> overrideURL(URLMappingRepository urlMappingRepository)
-	{
-		return urlMappingRepository::getURL;
-	}
+public class URLMappingConfig {
+    @Bean
+    public UnaryOperator<String> overrideURL(URLMappingRepository urlMappingRepository) {
+        return urlMappingRepository::getURL;
+    }
 }

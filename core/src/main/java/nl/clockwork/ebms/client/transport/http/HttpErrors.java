@@ -15,69 +15,64 @@
  */
 package nl.clockwork.ebms.client.transport.http;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-class HttpErrors
-{
-	@NonNull
-	List<Integer> recoverableHttpErrors;
-	@NonNull
-	List<Integer> unrecoverableHttpErrors;
+class HttpErrors {
+    @NonNull List<Integer> recoverableHttpErrors;
+    @NonNull List<Integer> unrecoverableHttpErrors;
 
-	public HttpErrors(
-			String recoverableInformationalHttpErrors,
-			String recoverableRedirectionHttpErrors,
-			String recoverableClientHttpErrors,
-			String unrecoverableServerHttpErrors)
-	{
-		this(
-				getIntegerList(recoverableInformationalHttpErrors),
-				getIntegerList(recoverableRedirectionHttpErrors),
-				getIntegerList(recoverableClientHttpErrors),
-				getIntegerList(unrecoverableServerHttpErrors));
-	}
+    public HttpErrors(
+            String recoverableInformationalHttpErrors,
+            String recoverableRedirectionHttpErrors,
+            String recoverableClientHttpErrors,
+            String unrecoverableServerHttpErrors) {
+        this(
+                getIntegerList(recoverableInformationalHttpErrors),
+                getIntegerList(recoverableRedirectionHttpErrors),
+                getIntegerList(recoverableClientHttpErrors),
+                getIntegerList(unrecoverableServerHttpErrors));
+    }
 
-	public HttpErrors(
-			@NonNull List<Integer> recoverableInformationalHttpErrors,
-			@NonNull List<Integer> recoverableRedirectionHttpErrors,
-			@NonNull List<Integer> recoverableClientHttpErrors,
-			@NonNull List<Integer> unrecoverableServerHttpErrors)
-	{
-		val recoverableCodes = new ArrayList<Integer>();
-		recoverableCodes.addAll(recoverableInformationalHttpErrors);
-		recoverableCodes.addAll(recoverableRedirectionHttpErrors);
-		recoverableCodes.addAll(recoverableClientHttpErrors);
-		this.recoverableHttpErrors = Collections.unmodifiableList(recoverableCodes);
-		this.unrecoverableHttpErrors = Collections.unmodifiableList(unrecoverableServerHttpErrors);
-	}
+    public HttpErrors(
+            @NonNull List<Integer> recoverableInformationalHttpErrors,
+            @NonNull List<Integer> recoverableRedirectionHttpErrors,
+            @NonNull List<Integer> recoverableClientHttpErrors,
+            @NonNull List<Integer> unrecoverableServerHttpErrors) {
+        val recoverableCodes = new ArrayList<Integer>();
+        recoverableCodes.addAll(recoverableInformationalHttpErrors);
+        recoverableCodes.addAll(recoverableRedirectionHttpErrors);
+        recoverableCodes.addAll(recoverableClientHttpErrors);
+        this.recoverableHttpErrors = Collections.unmodifiableList(recoverableCodes);
+        this.unrecoverableHttpErrors = Collections.unmodifiableList(unrecoverableServerHttpErrors);
+    }
 
-	private static List<Integer> getIntegerList(String input)
-	{
-		if (StringUtils.isBlank(input))
-			return Collections.emptyList();
-		return Arrays.stream(StringUtils.split(input, ',')).map(String::trim).filter(s -> !s.isEmpty()).map(s ->
-		{
-			try
-			{
-				return Integer.parseInt(s);
-			}
-			catch (NumberFormatException e)
-			{
-				throw new IllegalArgumentException("Invalid HTTP error code: " + s, e);
-			}
-		}).toList();
-	}
+    private static List<Integer> getIntegerList(String input) {
+        if (StringUtils.isBlank(input)) return Collections.emptyList();
+        return Arrays.stream(StringUtils.split(input, ','))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .map(s -> {
+                    try {
+                        return Integer.parseInt(s);
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Invalid HTTP error code: " + s, e);
+                    }
+                })
+                .toList();
+    }
 }

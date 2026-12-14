@@ -21,14 +21,14 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -43,54 +43,55 @@ import java.io.Serializable;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "")
 @XmlRootElement(name = "Schema")
-public class Schema implements Serializable
-{
+public class Schema implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "location", namespace = "http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd", required = true)
-	@XmlSchemaType(name = "anyURI")
-	protected String location;
-	@XmlAttribute(name = "version", namespace = "http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd")
-	protected String version;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the location property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getLocation()
-	{
-		return location;
-	}
+    @XmlAttribute(
+            name = "location",
+            namespace = "http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd",
+            required = true)
+    @XmlSchemaType(name = "anyURI")
+    protected String location;
 
-	/**
-	 * Sets the value of the location property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setLocation(String value)
-	{
-		this.location = value;
-	}
+    @XmlAttribute(
+            name = "version",
+            namespace = "http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd")
+    protected String version;
 
-	/**
-	 * Gets the value of the version property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getVersion()
-	{
-		return version;
-	}
+    /**
+     * Gets the value of the location property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getLocation() {
+        return location;
+    }
 
-	/**
-	 * Sets the value of the version property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setVersion(String value)
-	{
-		this.version = value;
-	}
+    /**
+     * Sets the value of the location property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setLocation(String value) {
+        this.location = value;
+    }
 
+    /**
+     * Gets the value of the version property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getVersion() {
+        return version;
+    }
+
+    /**
+     * Sets the value of the version property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setVersion(String value) {
+        this.version = value;
+    }
 }

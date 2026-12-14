@@ -17,8 +17,10 @@ package nl.clockwork.ebms.plugin.messaging.kafka;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.client.delivery.EbMSDAO;
 import nl.clockwork.ebms.common.event.MessageEventListener;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -31,69 +33,71 @@ import org.springframework.kafka.core.KafkaTemplate;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class KafkaMessageEventListenerConfig
-{
-	@Value("${kafka.topic.eventPrefix}")
-	String eventTopicPrefix;
+public class KafkaMessageEventListenerConfig {
+    @Value("${kafka.topic.eventPrefix}")
+    String eventTopicPrefix;
 
-	@Bean
-	public KafkaEventTopicMapper kafkaEventTopicMapper()
-	{
-		return new KafkaEventTopicMapper(eventTopicPrefix);
-	}
+    @Bean
+    public KafkaEventTopicMapper kafkaEventTopicMapper() {
+        return new KafkaEventTopicMapper(eventTopicPrefix);
+    }
 
-	@Bean
-	@Conditional(SimpleKafkaEventListenerType.class)
-	public
-			MessageEventListener
-			simpleKafkaMessageEventListener(@Qualifier("ebmsKafkaTemplate") KafkaTemplate<String, Object> kafkaTemplate, KafkaEventTopicMapper topicMapper)
-	{
-		return new SimpleKafkaMessageEventListener(kafkaTemplate, topicMapper);
-	}
+    @Bean
+    @Conditional(SimpleKafkaEventListenerType.class)
+    public MessageEventListener simpleKafkaMessageEventListener(
+            @Qualifier("ebmsKafkaTemplate") KafkaTemplate<String, Object> kafkaTemplate,
+            KafkaEventTopicMapper topicMapper) {
+        return new SimpleKafkaMessageEventListener(kafkaTemplate, topicMapper);
+    }
 
-	@Bean
-	@Conditional(KafkaEventListenerType.class)
-	public
-			MessageEventListener
-			kafkaMessageEventListener(@Qualifier("ebmsKafkaTemplate") KafkaTemplate<String, Object> kafkaTemplate, KafkaEventTopicMapper topicMapper, EbMSDAO ebMSDAO)
-	{
-		return new KafkaMessageEventListener(ebMSDAO, kafkaTemplate, topicMapper);
-	}
+    @Bean
+    @Conditional(KafkaEventListenerType.class)
+    public MessageEventListener kafkaMessageEventListener(
+            @Qualifier("ebmsKafkaTemplate") KafkaTemplate<String, Object> kafkaTemplate,
+            KafkaEventTopicMapper topicMapper,
+            EbMSDAO ebMSDAO) {
+        return new KafkaMessageEventListener(ebMSDAO, kafkaTemplate, topicMapper);
+    }
 
-	@Bean
-	@Conditional(KafkaTextEventListenerType.class)
-	public MessageEventListener kafkaTextMessageEventListener(
-			@Qualifier("ebmsKafkaTemplate") KafkaTemplate<String, Object> kafkaTemplate,
-			KafkaEventTopicMapper topicMapper,
-			EbMSDAO ebMSDAO)
-	{
-		return new KafkaTextMessageEventListener(ebMSDAO, kafkaTemplate, topicMapper);
-	}
+    @Bean
+    @Conditional(KafkaTextEventListenerType.class)
+    public MessageEventListener kafkaTextMessageEventListener(
+            @Qualifier("ebmsKafkaTemplate") KafkaTemplate<String, Object> kafkaTemplate,
+            KafkaEventTopicMapper topicMapper,
+            EbMSDAO ebMSDAO) {
+        return new KafkaTextMessageEventListener(ebMSDAO, kafkaTemplate, topicMapper);
+    }
 
-	public static class SimpleKafkaEventListenerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return "SIMPLE_KAFKA".equalsIgnoreCase(context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
-		}
-	}
+    public static class SimpleKafkaEventListenerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return "SIMPLE_KAFKA"
+                    .equalsIgnoreCase(
+                            context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
+        }
+    }
 
-	public static class KafkaEventListenerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return "KAFKA".equalsIgnoreCase(context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
-		}
-	}
+    public static class KafkaEventListenerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return "KAFKA"
+                    .equalsIgnoreCase(
+                            context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
+        }
+    }
 
-	public static class KafkaTextEventListenerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return "KAFKA_TEXT".equalsIgnoreCase(context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
-		}
-	}
+    public static class KafkaTextEventListenerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return "KAFKA_TEXT"
+                    .equalsIgnoreCase(
+                            context.getEnvironment().getProperty("eventListener.type", "DEFAULT"));
+        }
+    }
 }

@@ -17,28 +17,25 @@ package nl.clockwork.ebms;
 
 import io.restassured.internal.multipart.MultiPartSpecificationImpl;
 import io.restassured.specification.MultiPartSpecification;
+
 import java.util.Map;
 
-public interface WithRestAssured
-{
+public interface WithRestAssured {
 
-	default MultiPartSpecification createEbMSPart(String content)
-	{
-		var result = new MultiPartSpecificationImpl();
-		result.setHeaders(Map.of());
-		result.setMimeType("text/xml");
-		result.setContent(content);
-		return result;
-	}
+    default MultiPartSpecification createEbMSPart(String content) {
+        var result = new MultiPartSpecificationImpl();
+        result.setHeaders(Map.of());
+        result.setMimeType("text/xml");
+        result.setContent(content);
+        return result;
+    }
 
-	default MultiPartSpecification createAfleverberichtAttachment(String cid, String content)
-	{
-		var result = new MultiPartSpecificationImpl();
-		result.setHeaders(Map.of());
-		result.setControlName(cid);
-		result.setMimeType("text/xml");
-		result.setContent(content);
-		return result;
-	}
-
+    default MultiPartSpecification createAfleverberichtAttachment(String cid, String content) {
+        var result = new MultiPartSpecificationImpl();
+        result.setHeaders(Map.of());
+        result.setControlName(cid);
+        result.setMimeType("text/xml");
+        result.setContent(content);
+        return result;
+    }
 }

@@ -20,12 +20,12 @@ import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
  * Java class for persistenceLevel.type.
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * <p>
- * 
+ *
  * <pre>
  * &lt;simpleType name="persistenceLevel.type">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}Name">
@@ -39,37 +39,32 @@ import jakarta.xml.bind.annotation.XmlType;
  */
 @XmlType(name = "persistenceLevel.type")
 @XmlEnum
-public enum PersistenceLevelType
-{
+public enum PersistenceLevelType {
+    @XmlEnumValue("none")
+    NONE("none"),
+    @XmlEnumValue("transient")
+    TRANSIENT("transient"),
+    @XmlEnumValue("persistent")
+    PERSISTENT("persistent"),
+    @XmlEnumValue("transient-and-persistent")
+    TRANSIENT_AND_PERSISTENT("transient-and-persistent");
 
-	@XmlEnumValue("none")
-	NONE("none"), @XmlEnumValue("transient")
-	TRANSIENT("transient"), @XmlEnumValue("persistent")
-	PERSISTENT("persistent"), @XmlEnumValue("transient-and-persistent")
-	TRANSIENT_AND_PERSISTENT("transient-and-persistent");
+    private final String value;
 
-	private final String value;
+    PersistenceLevelType(String v) {
+        value = v;
+    }
 
-	PersistenceLevelType(String v)
-	{
-		value = v;
-	}
+    public String value() {
+        return value;
+    }
 
-	public String value()
-	{
-		return value;
-	}
-
-	public static PersistenceLevelType fromValue(String v)
-	{
-		for (PersistenceLevelType c : PersistenceLevelType.values())
-		{
-			if (c.value.equals(v))
-			{
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v);
-	}
-
+    public static PersistenceLevelType fromValue(String v) {
+        for (PersistenceLevelType c : PersistenceLevelType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
 }

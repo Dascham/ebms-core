@@ -17,19 +17,14 @@ package nl.clockwork.ebms.server.message.processor.message;
 
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.soap.SOAPException;
-import java.io.IOException;
-import java.time.Instant;
-import javax.xml.datatype.DatatypeConfigurationException;
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.transform.TransformerException;
-import javax.xml.transform.TransformerFactoryConfigurationError;
-import javax.xml.xpath.XPathExpressionException;
+
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.dao.EbMSDAO;
 import nl.clockwork.ebms.common.event.MessageEventListener;
@@ -54,242 +49,299 @@ import nl.clockwork.ebms.server.message.processor.duplicate.DuplicateMessageHand
 import nl.clockwork.ebms.server.message.processor.error.MessageErrorProcessor;
 import nl.clockwork.ebms.server.security.certificate.DuplicateMessageException;
 import nl.clockwork.ebms.server.security.certificate.EbMSMessageValidator;
+
 import org.slf4j.MDC;
 import org.xml.sax.SAXException;
 
+import java.io.IOException;
+import java.time.Instant;
+
+import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactoryConfigurationError;
+import javax.xml.xpath.XPathExpressionException;
+
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EbMSMessageProcessor
-{
-	@NonNull
-	MessageEventListener messageEventListener;
-	@NonNull
-	EbMSDAO ebMSDAO;
-	@NonNull
-	UnitOfWork unitOfWork;
-	@NonNull
-	CPAManager cpaManager;
-	@NonNull
-	EbMSMessageValidator messageValidator;
-	@NonNull
-	DuplicateMessageHandler duplicateMessageHandler;
-	boolean deleteEbMSAttachmentsOnMessageProcessed;
-	XSDValidator xsdValidator = new XSDValidator("/nl/clockwork/ebms/xsd/msg-header-2_0.xsd");
-	@NonNull
-	MessageErrorProcessor messageErrorProcessor;
-	@NonNull
-	AcknowledgmentProcessor acknowledgmentProcessor;
+public class EbMSMessageProcessor {
+    @NonNull MessageEventListener messageEventListener;
+    @NonNull EbMSDAO ebMSDAO;
+    @NonNull UnitOfWork unitOfWork;
+    @NonNull CPAManager cpaManager;
+    @NonNull EbMSMessageValidator messageValidator;
+    @NonNull DuplicateMessageHandler duplicateMessageHandler;
+    boolean deleteEbMSAttachmentsOnMessageProcessed;
+    XSDValidator xsdValidator = new XSDValidator("/nl/clockwork/ebms/xsd/msg-header-2_0.xsd");
+    @NonNull MessageErrorProcessor messageErrorProcessor;
+    @NonNull AcknowledgmentProcessor acknowledgmentProcessor;
 
-	@Builder
-	public EbMSMessageProcessor(
-			@NonNull MessageEventListener messageEventListener,
-			@NonNull EbMSDAO ebMSDAO,
-			@NonNull UnitOfWork unitOfWork,
-			@NonNull CPAManager cpaManager,
-			@NonNull EbMSMessageValidator messageValidator,
-			@NonNull DuplicateMessageHandler duplicateMessageHandler,
-			boolean deleteEbMSAttachmentsOnMessageProcessed,
-			MessageErrorProcessor messageErrorProcessor,
-			AcknowledgmentProcessor acknowledgmentProcessor)
-	{
-		super();
-		this.messageEventListener = messageEventListener;
-		this.ebMSDAO = ebMSDAO;
-		this.unitOfWork = unitOfWork;
-		this.cpaManager = cpaManager;
-		this.messageValidator = messageValidator;
-		this.duplicateMessageHandler = duplicateMessageHandler;
-		this.deleteEbMSAttachmentsOnMessageProcessed = deleteEbMSAttachmentsOnMessageProcessed;
-		this.messageErrorProcessor = messageErrorProcessor;
-		this.acknowledgmentProcessor = acknowledgmentProcessor;
-	}
+    @Builder
+    public EbMSMessageProcessor(
+            @NonNull MessageEventListener messageEventListener,
+            @NonNull EbMSDAO ebMSDAO,
+            @NonNull UnitOfWork unitOfWork,
+            @NonNull CPAManager cpaManager,
+            @NonNull EbMSMessageValidator messageValidator,
+            @NonNull DuplicateMessageHandler duplicateMessageHandler,
+            boolean deleteEbMSAttachmentsOnMessageProcessed,
+            MessageErrorProcessor messageErrorProcessor,
+            AcknowledgmentProcessor acknowledgmentProcessor) {
+        super();
+        this.messageEventListener = messageEventListener;
+        this.ebMSDAO = ebMSDAO;
+        this.unitOfWork = unitOfWork;
+        this.cpaManager = cpaManager;
+        this.messageValidator = messageValidator;
+        this.duplicateMessageHandler = duplicateMessageHandler;
+        this.deleteEbMSAttachmentsOnMessageProcessed = deleteEbMSAttachmentsOnMessageProcessed;
+        this.messageErrorProcessor = messageErrorProcessor;
+        this.acknowledgmentProcessor = acknowledgmentProcessor;
+    }
 
-	public EbMSDocument processRequest(Instant timestamp, EbMSDocument document, EbMSMessage message)
-			throws ValidatorException, DatatypeConfigurationException, JAXBException, SOAPException, ParserConfigurationException, SAXException, IOException,
-			TransformerFactoryConfigurationError, TransformerException, XPathExpressionException, EbMSProcessorException
-	{
-		try
-		{
-			xsdValidator.validate(document.getMessage());
-			if (LoggingUtils.mdc == Status.ENABLED)
-				LoggingUtils.getPropertyMap(message.getMessageHeader()).forEach(MDC::put);
-			val cpaId = message.getMessageHeader().getCPAId();
-			if (!cpaManager.existsCPA(cpaId))
-				throw new ValidationException("CPA " + cpaId + " not found!");
-			return processMessage(timestamp, document, message);
-		}
-		catch (JAXBException | SAXException | IOException | SOAPException | TransformerException e)
-		{
-			throw new EbMSProcessingException(e);
-		}
-		catch (XPathExpressionException | ParserConfigurationException | DatatypeConfigurationException | TransformerFactoryConfigurationError e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-		finally
-		{
-			if (LoggingUtils.mdc == Status.ENABLED)
-				LoggingUtils.getProperties().forEach(MDC::remove);
-		}
-	}
+    public EbMSDocument processRequest(
+            Instant timestamp, EbMSDocument document, EbMSMessage message)
+            throws ValidatorException,
+                    DatatypeConfigurationException,
+                    JAXBException,
+                    SOAPException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException,
+                    TransformerFactoryConfigurationError,
+                    TransformerException,
+                    XPathExpressionException,
+                    EbMSProcessorException {
+        try {
+            xsdValidator.validate(document.getMessage());
+            if (LoggingUtils.mdc == Status.ENABLED)
+                LoggingUtils.getPropertyMap(message.getMessageHeader()).forEach(MDC::put);
+            val cpaId = message.getMessageHeader().getCPAId();
+            if (!cpaManager.existsCPA(cpaId))
+                throw new ValidationException("CPA " + cpaId + " not found!");
+            return processMessage(timestamp, document, message);
+        } catch (JAXBException
+                | SAXException
+                | IOException
+                | SOAPException
+                | TransformerException e) {
+            throw new EbMSProcessingException(e);
+        } catch (XPathExpressionException
+                | ParserConfigurationException
+                | DatatypeConfigurationException
+                | TransformerFactoryConfigurationError e) {
+            throw new EbMSProcessorException(e);
+        } finally {
+            if (LoggingUtils.mdc == Status.ENABLED)
+                LoggingUtils.getProperties().forEach(MDC::remove);
+        }
+    }
 
-	public void processResponse(EbMSDocument request, EbMSDocument response) throws EbMSProcessorException
-	{
-		try
-		{
-			val message = EbMSMessageUtils.getEbMSMessage(request);
-			val requestMessageHeader = message.getMessageHeader();
-			if (!(message instanceof EbMSMessage requestMessage))
-			{
-				if (response != null)
-					throwUnexpectedResponse(requestMessageHeader.getMessageData().getMessageId());
-				return;
-			}
+    public void processResponse(EbMSDocument request, EbMSDocument response)
+            throws EbMSProcessorException {
+        try {
+            val message = EbMSMessageUtils.getEbMSMessage(request);
+            val requestMessageHeader = message.getMessageHeader();
+            if (!(message instanceof EbMSMessage requestMessage)) {
+                if (response != null)
+                    throwUnexpectedResponse(requestMessageHeader.getMessageData().getMessageId());
+                return;
+            }
 
-			validateExpectedResponse(requestMessage, requestMessageHeader.getMessageData().getMessageId(), response);
-			if (response == null)
-			{
-				handleNoResponse(requestMessage);
-				return;
-			}
+            validateExpectedResponse(
+                    requestMessage, requestMessageHeader.getMessageData().getMessageId(), response);
+            if (response == null) {
+                handleNoResponse(requestMessage);
+                return;
+            }
 
-			processSyncResponse(requestMessage, response);
-		}
-		catch (ValidationException | JAXBException | SAXException | IOException | TransformerException e)
-		{
-			throw new EbMSProcessingException(e);
-		}
-		catch (XPathExpressionException | ParserConfigurationException e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-	}
+            processSyncResponse(requestMessage, response);
+        } catch (ValidationException
+                | JAXBException
+                | SAXException
+                | IOException
+                | TransformerException e) {
+            throw new EbMSProcessingException(e);
+        } catch (XPathExpressionException | ParserConfigurationException e) {
+            throw new EbMSProcessorException(e);
+        }
+    }
 
-	private void validateExpectedResponse(EbMSMessage requestMessage, String messageId, EbMSDocument response)
-	{
-		if (requestMessage.getAckRequested() != null && requestMessage.getSyncReply() != null && response == null)
-			throw new EbMSProcessingException("No response received for message " + messageId);
-	}
+    private void validateExpectedResponse(
+            EbMSMessage requestMessage, String messageId, EbMSDocument response) {
+        if (requestMessage.getAckRequested() != null
+                && requestMessage.getSyncReply() != null
+                && response == null)
+            throw new EbMSProcessingException("No response received for message " + messageId);
+    }
 
-	private void handleNoResponse(EbMSMessage requestMessage)
-	{
-		if (requestMessage.getAckRequested() == null && requestMessage.getSyncReply() != null)
-			processMessage(requestMessage);
-	}
+    private void handleNoResponse(EbMSMessage requestMessage) {
+        if (requestMessage.getAckRequested() == null && requestMessage.getSyncReply() != null)
+            processMessage(requestMessage);
+    }
 
-	private void processSyncResponse(EbMSMessage requestMessage, EbMSDocument response)
-			throws ValidationException, JAXBException, SAXException, IOException, TransformerException, XPathExpressionException, ParserConfigurationException
-	{
-		xsdValidator.validate(response.getMessage());
-		val timestamp = Instant.now();
-		val responseMessage = EbMSMessageUtils.getEbMSMessage(response);
-		if (responseMessage instanceof EbMSMessageError messageError)
-		{
-			processSyncMessageErrorResponse(requestMessage, response, timestamp, messageError);
-			return;
-		}
-		if (responseMessage instanceof EbMSAcknowledgment acknowledgment)
-		{
-			processSyncAcknowledgmentResponse(requestMessage, response, timestamp, acknowledgment);
-			return;
-		}
+    private void processSyncResponse(EbMSMessage requestMessage, EbMSDocument response)
+            throws ValidationException,
+                    JAXBException,
+                    SAXException,
+                    IOException,
+                    TransformerException,
+                    XPathExpressionException,
+                    ParserConfigurationException {
+        xsdValidator.validate(response.getMessage());
+        val timestamp = Instant.now();
+        val responseMessage = EbMSMessageUtils.getEbMSMessage(response);
+        if (responseMessage instanceof EbMSMessageError messageError) {
+            processSyncMessageErrorResponse(requestMessage, response, timestamp, messageError);
+            return;
+        }
+        if (responseMessage instanceof EbMSAcknowledgment acknowledgment) {
+            processSyncAcknowledgmentResponse(requestMessage, response, timestamp, acknowledgment);
+            return;
+        }
 
-		throwUnexpectedResponse(requestMessage.getMessageHeader().getMessageData().getMessageId());
-	}
+        throwUnexpectedResponse(requestMessage.getMessageHeader().getMessageData().getMessageId());
+    }
 
-	private void processSyncMessageErrorResponse(EbMSMessage requestMessage, EbMSDocument response, Instant timestamp, EbMSMessageError messageError)
-			throws TransformerException
-	{
-		if (!messageValidator.isSyncReply(requestMessage))
-			throw new EbMSProcessingException("No sync ErrorMessage expected for message " + requestMessage.getMessageHeader().getMessageData().getMessageId());
-		messageErrorProcessor.processMessageError(timestamp, response, requestMessage, messageError);
-	}
+    private void processSyncMessageErrorResponse(
+            EbMSMessage requestMessage,
+            EbMSDocument response,
+            Instant timestamp,
+            EbMSMessageError messageError)
+            throws TransformerException {
+        if (!messageValidator.isSyncReply(requestMessage))
+            throw new EbMSProcessingException(
+                    "No sync ErrorMessage expected for message "
+                            + requestMessage.getMessageHeader().getMessageData().getMessageId());
+        messageErrorProcessor.processMessageError(
+                timestamp, response, requestMessage, messageError);
+    }
 
-	private void processSyncAcknowledgmentResponse(EbMSMessage requestMessage, EbMSDocument response, Instant timestamp, EbMSAcknowledgment acknowledgment)
-			throws XPathExpressionException, JAXBException, ParserConfigurationException, SAXException, IOException
-	{
-		if (requestMessage.getAckRequested() == null || !messageValidator.isSyncReply(requestMessage))
-			throw new EbMSProcessingException("No sync Acknowledgment expected for message " + requestMessage.getMessageHeader().getMessageData().getMessageId());
-		acknowledgmentProcessor.processAcknowledgment(timestamp, response, requestMessage, acknowledgment);
-	}
+    private void processSyncAcknowledgmentResponse(
+            EbMSMessage requestMessage,
+            EbMSDocument response,
+            Instant timestamp,
+            EbMSAcknowledgment acknowledgment)
+            throws XPathExpressionException,
+                    JAXBException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException {
+        if (requestMessage.getAckRequested() == null
+                || !messageValidator.isSyncReply(requestMessage))
+            throw new EbMSProcessingException(
+                    "No sync Acknowledgment expected for message "
+                            + requestMessage.getMessageHeader().getMessageData().getMessageId());
+        acknowledgmentProcessor.processAcknowledgment(
+                timestamp, response, requestMessage, acknowledgment);
+    }
 
-	private void throwUnexpectedResponse(String messageId)
-	{
-		throw new EbMSProcessingException("Unexpected response received for message " + messageId);
-	}
+    private void throwUnexpectedResponse(String messageId) {
+        throw new EbMSProcessingException("Unexpected response received for message " + messageId);
+    }
 
-	private EbMSDocument processMessage(final Instant timestamp, final EbMSDocument messageDocument, final EbMSMessage message)
-			throws ValidatorException, DatatypeConfigurationException, JAXBException, SOAPException, ParserConfigurationException, SAXException, IOException,
-			TransformerFactoryConfigurationError, TransformerException, XPathExpressionException, EbMSProcessorException
-	{
-		try
-		{
-			messageValidator.validateAndDecryptMessage(messageDocument, message, timestamp);
-			if (message.getAckRequested() == null)
-			{
-				storeMessage(timestamp, messageDocument, message);
-				return null;
-			}
-			else
-			{
-				boolean syncReply = messageValidator.isSyncReply(message);
-				val acknowledgmentDocument = acknowledgmentProcessor.processAcknowledgment(timestamp, messageDocument, message, syncReply);
-				return syncReply ? acknowledgmentDocument : null;
-			}
-		}
-		catch (DuplicateMessageException e)
-		{
-			return duplicateMessageHandler.handleMessage(message);
-		}
-		catch (final EbMSValidationException e)
-		{
-			log.warn("Invalid message " + message.getMessageHeader().getMessageData().getMessageId() + "\n" + e.getMessage());
-			boolean syncReply = messageValidator.isSyncReply(message);
-			val messageErrorDocument = messageErrorProcessor.processMessageError(timestamp, messageDocument, message, syncReply, e);
-			return syncReply ? messageErrorDocument : null;
-		}
-	}
+    private EbMSDocument processMessage(
+            final Instant timestamp, final EbMSDocument messageDocument, final EbMSMessage message)
+            throws ValidatorException,
+                    DatatypeConfigurationException,
+                    JAXBException,
+                    SOAPException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException,
+                    TransformerFactoryConfigurationError,
+                    TransformerException,
+                    XPathExpressionException,
+                    EbMSProcessorException {
+        try {
+            messageValidator.validateAndDecryptMessage(messageDocument, message, timestamp);
+            if (message.getAckRequested() == null) {
+                storeMessage(timestamp, messageDocument, message);
+                return null;
+            } else {
+                boolean syncReply = messageValidator.isSyncReply(message);
+                val acknowledgmentDocument =
+                        acknowledgmentProcessor.processAcknowledgment(
+                                timestamp, messageDocument, message, syncReply);
+                return syncReply ? acknowledgmentDocument : null;
+            }
+        } catch (DuplicateMessageException e) {
+            return duplicateMessageHandler.handleMessage(message);
+        } catch (final EbMSValidationException e) {
+            log.warn(
+                    "Invalid message "
+                            + message.getMessageHeader().getMessageData().getMessageId()
+                            + "\n"
+                            + e.getMessage());
+            boolean syncReply = messageValidator.isSyncReply(message);
+            val messageErrorDocument =
+                    messageErrorProcessor.processMessageError(
+                            timestamp, messageDocument, message, syncReply, e);
+            return syncReply ? messageErrorDocument : null;
+        }
+    }
 
-	private void storeMessage(final Instant timestamp, final EbMSDocument messageDocument, final EbMSMessage message)
-	{
-		Runnable storeMessage = () ->
-		{
-			ebMSDAO.insertMessage(timestamp, null, messageDocument.getMessage(), message, message.getAttachments(), EbMSMessageStatus.RECEIVED);
-			messageEventListener.onMessageReceived(message.getMessageHeader().getMessageData().getMessageId());
-		};
-		unitOfWork.execute(storeMessage);
-	}
+    private void storeMessage(
+            final Instant timestamp,
+            final EbMSDocument messageDocument,
+            final EbMSMessage message) {
+        Runnable storeMessage =
+                () -> {
+                    ebMSDAO.insertMessage(
+                            timestamp,
+                            null,
+                            messageDocument.getMessage(),
+                            message,
+                            message.getAttachments(),
+                            EbMSMessageStatus.RECEIVED);
+                    messageEventListener.onMessageReceived(
+                            message.getMessageHeader().getMessageData().getMessageId());
+                };
+        unitOfWork.execute(storeMessage);
+    }
 
-	private void processMessage(final EbMSMessage message)
-	{
-		val messageHeader = message.getMessageHeader();
-		Runnable updateMessage = () ->
-		{
-			if (ebMSDAO.updateMessage(messageHeader.getMessageData().getMessageId(), EbMSMessageStatus.CREATED, EbMSMessageStatus.DELIVERED) > 0)
-			{
-				messageEventListener.onMessageDelivered(messageHeader.getMessageData().getMessageId());
-				if (deleteEbMSAttachmentsOnMessageProcessed)
-					ebMSDAO.deleteAttachments(messageHeader.getMessageData().getMessageId());
-			}
-		};
-		unitOfWork.execute(updateMessage);
-	}
+    private void processMessage(final EbMSMessage message) {
+        val messageHeader = message.getMessageHeader();
+        Runnable updateMessage =
+                () -> {
+                    if (ebMSDAO.updateMessage(
+                                    messageHeader.getMessageData().getMessageId(),
+                                    EbMSMessageStatus.CREATED,
+                                    EbMSMessageStatus.DELIVERED)
+                            > 0) {
+                        messageEventListener.onMessageDelivered(
+                                messageHeader.getMessageData().getMessageId());
+                        if (deleteEbMSAttachmentsOnMessageProcessed)
+                            ebMSDAO.deleteAttachments(
+                                    messageHeader.getMessageData().getMessageId());
+                    }
+                };
+        unitOfWork.execute(updateMessage);
+    }
 
-	private EbMSMessage getRequestMessage(EbMSMessageResponse messageResponse) throws EbMSProcessingException
-	{
-		val request = ebMSDAO.getDocument(messageResponse.getMessageHeader().getMessageData().getRefToMessageId());
-		val requestMessage = request.map(r ->
-		{
-			try
-			{
-				return (EbMSMessage)EbMSMessageUtils.getEbMSMessage(r);
-			}
-			catch (XPathExpressionException | JAXBException | ParserConfigurationException | SAXException | IOException e)
-			{
-				throw new EbMSProcessingException(e);
-			}
-		});
-		return requestMessage.orElseThrow(
-				() -> new EbMSProcessingException("No EbMSMessage found for messageResponse " + messageResponse.getMessageHeader().getMessageData().getMessageId()));
-	}
+    private EbMSMessage getRequestMessage(EbMSMessageResponse messageResponse)
+            throws EbMSProcessingException {
+        val request =
+                ebMSDAO.getDocument(
+                        messageResponse.getMessageHeader().getMessageData().getRefToMessageId());
+        val requestMessage =
+                request.map(r -> {
+                    try {
+                        return (EbMSMessage) EbMSMessageUtils.getEbMSMessage(r);
+                    } catch (XPathExpressionException
+                            | JAXBException
+                            | ParserConfigurationException
+                            | SAXException
+                            | IOException e) {
+                        throw new EbMSProcessingException(e);
+                    }
+                });
+        return requestMessage.orElseThrow(() ->
+                new EbMSProcessingException(
+                        "No EbMSMessage found for messageResponse "
+                                + messageResponse
+                                        .getMessageHeader()
+                                        .getMessageData()
+                                        .getMessageId()));
+    }
 }

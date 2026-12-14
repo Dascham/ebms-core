@@ -15,17 +15,14 @@
  */
 package nl.clockwork.ebms.server.embedded.db;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.charset.Charset;
-import java.nio.file.Paths;
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.server.embedded.config.DBConfig;
+
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.DefaultParser;
 import org.apache.commons.cli.Options;
@@ -36,66 +33,62 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.Charset;
+import java.nio.file.Paths;
+
+import javax.sql.DataSource;
+
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @AllArgsConstructor
-public class DBExecute
-{
-	public static void main(String[] args) throws Exception
-	{
-		val options = createOptions();
-		val cmd = new DefaultParser().parse(options, args);
-		if (cmd.hasOption("h"))
-			printUsage(options);
+public class DBExecute {
+    public static void main(String[] args) throws Exception {
+        val options = createOptions();
+        val cmd = new DefaultParser().parse(options, args);
+        if (cmd.hasOption("h")) printUsage(options);
 
-		try (val context = new AnnotationConfigApplicationContext(DBConfig.class))
-		{
-			if (!StringUtils.isEmpty(context.getEnvironment().getProperty("ebms.jdbc.password")))
-				throw new IllegalStateException("Only works for jdbc connections without a password");
-			val dbExecute = createDBExecute(context);
-			if (!dbExecute.execute(cmd))
-				printUsage(options);
-		}
-		System.exit(0);
-	}
+        try (val context = new AnnotationConfigApplicationContext(DBConfig.class)) {
+            if (!StringUtils.isEmpty(context.getEnvironment().getProperty("ebms.jdbc.password")))
+                throw new IllegalStateException(
+                        "Only works for jdbc connections without a password");
+            val dbExecute = createDBExecute(context);
+            if (!dbExecute.execute(cmd)) printUsage(options);
+        }
+        System.exit(0);
+    }
 
-	protected static Options createOptions()
-	{
-		val result = new Options();
-		result.addOption("h", false, "print this message");
-		result.addOption("file", true, "path to database script file");
-		return result;
-	}
+    protected static Options createOptions() {
+        val result = new Options();
+        result.addOption("h", false, "print this message");
+        result.addOption("file", true, "path to database script file");
+        return result;
+    }
 
-	private static void printUsage(Options options)
-	{
-		try
-		{
-			HelpFormatter.builder().get().printHelp("DBExecute", null, options, null, true);
-		}
-		catch (IOException e)
-		{
-			throw new UncheckedIOException(e);
-		}
-		System.exit(0);
-	}
+    private static void printUsage(Options options) {
+        try {
+            HelpFormatter.builder().get().printHelp("DBExecute", null, options, null, true);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        System.exit(0);
+    }
 
-	private static DBExecute createDBExecute(AnnotationConfigApplicationContext context)
-	{
-		val dataSource = context.getBean(DataSource.class);
-		val jdbcTemplate = new JdbcTemplate(dataSource);
-		return new DBExecute(jdbcTemplate);
-	}
+    private static DBExecute createDBExecute(AnnotationConfigApplicationContext context) {
+        val dataSource = context.getBean(DataSource.class);
+        val jdbcTemplate = new JdbcTemplate(dataSource);
+        return new DBExecute(jdbcTemplate);
+    }
 
-	@NonNull
-	JdbcTemplate jdbcTemplate;
+    @NonNull JdbcTemplate jdbcTemplate;
 
-	private boolean execute(CommandLine cmd) throws DataAccessException, IOException
-	{
-		if (!cmd.hasOption("file"))
-			return false;
-		val file = Paths.get(cmd.getOptionValue("file")).toFile();
-		val sql = java.util.Objects.requireNonNull(FileUtils.readFileToString(file, Charset.defaultCharset()));
-		jdbcTemplate.execute(sql);
-		return true;
-	}
+    private boolean execute(CommandLine cmd) throws DataAccessException, IOException {
+        if (!cmd.hasOption("file")) return false;
+        val file = Paths.get(cmd.getOptionValue("file")).toFile();
+        val sql =
+                java.util.Objects.requireNonNull(
+                        FileUtils.readFileToString(file, Charset.defaultCharset()));
+        jdbcTemplate.execute(sql);
+        return true;
+    }
 }

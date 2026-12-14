@@ -17,17 +17,17 @@ package nl.clockwork.ebms;
 
 import jakarta.xml.ws.Endpoint;
 import jakarta.xml.ws.soap.SOAPBinding;
-import java.util.Collections;
-import java.util.List;
-import javax.xml.namespace.QName;
+
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.api.certificate.soap.CertificateMappingController;
 import nl.clockwork.ebms.api.cpa.soap.CPAController;
 import nl.clockwork.ebms.api.ebms.soap.EbMSController;
 import nl.clockwork.ebms.api.ebms.soap.EbMSControllerMTOM;
 import nl.clockwork.ebms.api.url.soap.URLMappingController;
 import nl.clockwork.ebms.common.event.MessageEventListenerConfig.EventListenerType;
+
 import org.apache.cxf.bus.spring.SpringBus;
 import org.apache.cxf.ext.logging.LoggingFeature;
 import org.apache.cxf.jaxws.EndpointImpl;
@@ -36,94 +36,102 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.Collections;
+import java.util.List;
+
+import javax.xml.namespace.QName;
+
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EmbeddedWebConfig
-{
-	@Value("${eventListener.type}")
-	EventListenerType eventListenerType;
-	@Value("#{'${ebms.cors.allowOrigins}'.split(',')}")
-	List<String> allowOrigins;
-	@Autowired
-	CPAController cpaController;
-	@Autowired
-	URLMappingController urlMappingService;
-	@Autowired
-	CertificateMappingController certificateMappingService;
-	@Autowired
-	EbMSController ebMSController;
-	@Autowired
-	EbMSControllerMTOM ebMSMessageServiceMTOM;
+public class EmbeddedWebConfig {
+    @Value("${eventListener.type}")
+    EventListenerType eventListenerType;
 
-	@Bean
-	public Endpoint cpaServiceEndpoint()
-	{
-		return publishEndpoint(cpaController, "/cpa", "http://www.ordina.nl/cpa/2.18", "CPAService", "CPAPort");
-	}
+    @Value("#{'${ebms.cors.allowOrigins}'.split(',')}")
+    List<String> allowOrigins;
 
-	@Bean
-	public Endpoint urlMappingServiceEndpoint()
-	{
-		return publishEndpoint(urlMappingService, "/urlMapping", "http://www.ordina.nl/cpa/urlMapping/2.18", "URLMappingService", "URLMappingPort");
-	}
+    @Autowired CPAController cpaController;
+    @Autowired URLMappingController urlMappingService;
+    @Autowired CertificateMappingController certificateMappingService;
+    @Autowired EbMSController ebMSController;
+    @Autowired EbMSControllerMTOM ebMSMessageServiceMTOM;
 
-	@Bean
-	public Endpoint certificateMappingServiceEndpoint()
-	{
-		return publishEndpoint(
-				certificateMappingService,
-				"/certificateMapping",
-				"http://www.ordina.nl/cpa/certificateMapping/2.18",
-				"CertificateMappingService",
-				"CertificateMappingPort");
-	}
+    @Bean
+    public Endpoint cpaServiceEndpoint() {
+        return publishEndpoint(
+                cpaController, "/cpa", "http://www.ordina.nl/cpa/2.18", "CPAService", "CPAPort");
+    }
 
-	@Bean
-	public Endpoint ebMSMessageServiceEndpoint()
-	{
-		return publishEndpoint(ebMSController, "/ebms", "http://www.ordina.nl/ebms/2.18", "EbMSMessageService", "EbMSMessagePort");
-	}
+    @Bean
+    public Endpoint urlMappingServiceEndpoint() {
+        return publishEndpoint(
+                urlMappingService,
+                "/urlMapping",
+                "http://www.ordina.nl/cpa/urlMapping/2.18",
+                "URLMappingService",
+                "URLMappingPort");
+    }
 
-	@Bean
-	public Endpoint ebMSMessageServiceMTOMEndpoint()
-	{
-		var result = new EndpointImpl(cxf(), ebMSMessageServiceMTOM);
-		result.setAddress("/ebmsMTOM");
-		result.setServiceName(new QName("http://www.ordina.nl/ebms/2.18", "EbMSMessageService"));
-		result.setEndpointName(new QName("http://www.ordina.nl/ebms/2.18", "EbMSMessagePort"));
-		result.publish();
-		enableMTOM(result);
-		return result;
-	}
+    @Bean
+    public Endpoint certificateMappingServiceEndpoint() {
+        return publishEndpoint(
+                certificateMappingService,
+                "/certificateMapping",
+                "http://www.ordina.nl/cpa/certificateMapping/2.18",
+                "CertificateMappingService",
+                "CertificateMappingPort");
+    }
 
-	private void enableMTOM(final org.apache.cxf.jaxws.EndpointImpl result)
-	{
-		var binding = (SOAPBinding)result.getBinding();
-		binding.setMTOMEnabled(true);
-	}
+    @Bean
+    public Endpoint ebMSMessageServiceEndpoint() {
+        return publishEndpoint(
+                ebMSController,
+                "/ebms",
+                "http://www.ordina.nl/ebms/2.18",
+                "EbMSMessageService",
+                "EbMSMessagePort");
+    }
 
-	@Bean
-	public SpringBus cxf()
-	{
-		var result = new SpringBus();
-		result.setFeatures(Collections.singletonList(createLoggingFeature()));
-		return result;
-	}
+    @Bean
+    public Endpoint ebMSMessageServiceMTOMEndpoint() {
+        var result = new EndpointImpl(cxf(), ebMSMessageServiceMTOM);
+        result.setAddress("/ebmsMTOM");
+        result.setServiceName(new QName("http://www.ordina.nl/ebms/2.18", "EbMSMessageService"));
+        result.setEndpointName(new QName("http://www.ordina.nl/ebms/2.18", "EbMSMessagePort"));
+        result.publish();
+        enableMTOM(result);
+        return result;
+    }
 
-	private LoggingFeature createLoggingFeature()
-	{
-		var result = new LoggingFeature();
-		result.setPrettyLogging(true);
-		return result;
-	}
+    private void enableMTOM(final org.apache.cxf.jaxws.EndpointImpl result) {
+        var binding = (SOAPBinding) result.getBinding();
+        binding.setMTOMEnabled(true);
+    }
 
-	private Endpoint publishEndpoint(Object service, String address, String namespaceUri, String serviceName, String endpointName)
-	{
-		var result = new EndpointImpl(cxf(), service);
-		result.setAddress(address);
-		result.setServiceName(new QName(namespaceUri, serviceName));
-		result.setEndpointName(new QName(namespaceUri, endpointName));
-		result.publish();
-		return result;
-	}
+    @Bean
+    public SpringBus cxf() {
+        var result = new SpringBus();
+        result.setFeatures(Collections.singletonList(createLoggingFeature()));
+        return result;
+    }
+
+    private LoggingFeature createLoggingFeature() {
+        var result = new LoggingFeature();
+        result.setPrettyLogging(true);
+        return result;
+    }
+
+    private Endpoint publishEndpoint(
+            Object service,
+            String address,
+            String namespaceUri,
+            String serviceName,
+            String endpointName) {
+        var result = new EndpointImpl(cxf(), service);
+        result.setAddress(address);
+        result.setServiceName(new QName(namespaceUri, serviceName));
+        result.setEndpointName(new QName(namespaceUri, endpointName));
+        result.publish();
+        return result;
+    }
 }

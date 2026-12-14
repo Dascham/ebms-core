@@ -20,12 +20,12 @@ import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
  * Java class for statusValue.type.
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * <p>
- * 
+ *
  * <pre>
  * &lt;simpleType name="statusValue.type">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}NMTOKEN">
@@ -38,36 +38,30 @@ import jakarta.xml.bind.annotation.XmlType;
  */
 @XmlType(name = "statusValue.type")
 @XmlEnum
-public enum StatusValueType
-{
+public enum StatusValueType {
+    @XmlEnumValue("agreed")
+    AGREED("agreed"),
+    @XmlEnumValue("signed")
+    SIGNED("signed"),
+    @XmlEnumValue("proposed")
+    PROPOSED("proposed");
 
-	@XmlEnumValue("agreed")
-	AGREED("agreed"), @XmlEnumValue("signed")
-	SIGNED("signed"), @XmlEnumValue("proposed")
-	PROPOSED("proposed");
+    private final String value;
 
-	private final String value;
+    StatusValueType(String v) {
+        value = v;
+    }
 
-	StatusValueType(String v)
-	{
-		value = v;
-	}
+    public String value() {
+        return value;
+    }
 
-	public String value()
-	{
-		return value;
-	}
-
-	public static StatusValueType fromValue(String v)
-	{
-		for (StatusValueType c : StatusValueType.values())
-		{
-			if (c.value.equals(v))
-			{
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v);
-	}
-
+    public static StatusValueType fromValue(String v) {
+        for (StatusValueType c : StatusValueType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
 }

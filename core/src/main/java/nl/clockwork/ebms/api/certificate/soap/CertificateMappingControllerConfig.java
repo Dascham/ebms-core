@@ -17,25 +17,26 @@ package nl.clockwork.ebms.api.certificate.soap;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.api.certificate.repository.CertificateMappingRepository;
 import nl.clockwork.ebms.api.certificate.rest.CertificateMappingRestController;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CertificateMappingControllerConfig
-{
-	@Bean
-	public CertificateMappingController certificateMappingController(CertificateMappingRepository certificateMappingRepository)
-	{
-		return new CertificateMappingControllerImpl(certificateMappingRepository);
-	}
+public class CertificateMappingControllerConfig {
+    @Bean
+    public CertificateMappingController certificateMappingController(
+            CertificateMappingRepository certificateMappingRepository) {
+        return new CertificateMappingControllerImpl(certificateMappingRepository);
+    }
 
-	@Bean
-	public CertificateMappingRestController certificateMappingRestController(CertificateMappingRepository certificateMappingRepository)
-	{
-		return new CertificateMappingRestController(new CertificateMappingControllerImpl(certificateMappingRepository));
-	}
-
+    @Bean
+    public CertificateMappingRestController certificateMappingRestController(
+            CertificateMappingRepository certificateMappingRepository) {
+        return new CertificateMappingRestController(
+                new CertificateMappingControllerImpl(certificateMappingRepository));
+    }
 }

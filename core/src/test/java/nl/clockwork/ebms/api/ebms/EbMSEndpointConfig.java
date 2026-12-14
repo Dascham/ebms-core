@@ -16,21 +16,22 @@
 package nl.clockwork.ebms.api.ebms;
 
 import jakarta.xml.ws.Endpoint;
-import javax.xml.namespace.QName;
+
 import nl.clockwork.ebms.api.ebms.soap.EbMSController;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
-public class EbMSEndpointConfig
-{
-	static final QName SERVICE_NAME = new QName("http://www.ordina.nl/cpa/2.18", "CPAService");
-	static final QName PORT_NAME = new QName("http://www.ordina.nl/cpa/2.18", "CPAPort");
-	static final String SERVICE_ENDPOINT = "http://localhost:8080/service/ebms";
+import javax.xml.namespace.QName;
 
-	@Bean(name = "ebMSEndpoint")
-	Endpoint publishEndpoint(EbMSController messageService)
-	{
-		return Endpoint.publish(SERVICE_ENDPOINT, messageService);
-	}
+@Configuration
+public class EbMSEndpointConfig {
+    static final QName SERVICE_NAME = new QName("http://www.ordina.nl/cpa/2.18", "CPAService");
+    static final QName PORT_NAME = new QName("http://www.ordina.nl/cpa/2.18", "CPAPort");
+    static final String SERVICE_ENDPOINT = "http://localhost:8080/service/ebms";
+
+    @Bean(name = "ebMSEndpoint")
+    Endpoint publishEndpoint(EbMSController messageService) {
+        return Endpoint.publish(SERVICE_ENDPOINT, messageService);
+    }
 }

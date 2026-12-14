@@ -15,8 +15,10 @@
  */
 package nl.clockwork.ebms.client.client;
 
-/** Engine port: gives the outbound {@link EbMSClient} for a client keystore alias. Implemented by the HTTP wire adapter ({@code client.transport.http}). */
-public interface EbMSClientFactory
-{
-	EbMSClient getEbMSClient(String clientAlias);
+/**
+ * Engine port: gives the outbound {@link EbMSClient} for a client keystore alias. Implemented by
+ * the HTTP wire adapter ({@code client.transport.http}).
+ */
+public interface EbMSClientFactory {
+    EbMSClient getEbMSClient(String clientAlias);
 }

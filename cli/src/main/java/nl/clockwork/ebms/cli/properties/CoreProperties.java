@@ -18,24 +18,22 @@ package nl.clockwork.ebms.cli.properties;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+
 import nl.clockwork.ebms.common.event.MessageEventListenerConfig.EventListenerType;
 
 @Data
 @NoArgsConstructor
-public class CoreProperties
-{
-	@NonNull
-	EventListenerType eventListener = EventListenerType.DEFAULT;
-	String jmsBrokerUrl;
-	boolean jmsVirtualTopics;
-	boolean startEmbeddedBroker;
-	String activeMQConfigFile;
-	boolean deleteMessageContentOnProcessed;
+public class CoreProperties {
+    @NonNull EventListenerType eventListener = EventListenerType.DEFAULT;
+    String jmsBrokerUrl;
+    boolean jmsVirtualTopics;
+    boolean startEmbeddedBroker;
+    String activeMQConfigFile;
+    boolean deleteMessageContentOnProcessed;
 
-	public boolean isJms()
-	{
-		return EventListenerType.SIMPLE_JMS.equals(eventListener)
-				|| EventListenerType.JMS.equals(eventListener)
-				|| EventListenerType.JMS_TEXT.equals(eventListener);
-	}
+    public boolean isJms() {
+        return EventListenerType.SIMPLE_JMS.equals(eventListener)
+                || EventListenerType.JMS.equals(eventListener)
+                || EventListenerType.JMS_TEXT.equals(eventListener);
+    }
 }

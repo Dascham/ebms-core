@@ -26,107 +26,95 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.xml.bind.JAXBException;
-import java.io.IOException;
-import java.util.List;
-import javax.xml.parsers.ParserConfigurationException;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.api.WithController;
 import nl.clockwork.ebms.api.cpa.soap.CPAControllerImpl;
+
 import org.xml.sax.SAXException;
+
+import java.io.IOException;
+import java.util.List;
+
+import javax.xml.parsers.ParserConfigurationException;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
-public class CPARestController implements WithController
-{
-	@NonNull
-	CPAControllerImpl cpaController;
+public class CPARestController implements WithController {
+    @NonNull CPAControllerImpl cpaController;
 
-	@POST
-	@Path("validate")
-	@Consumes(MediaType.TEXT_PLAIN)
-	public void validateCPA(String cpa)
-	{
-		execute(() ->
-		{
-			try
-			{
-				cpaController.validateCPAImpl(cpa);
-			}
-			catch (SAXException | IllegalArgumentException e)
-			{
-				throw new RuntimeException(e);
-			}
-			catch (IOException | JAXBException | ParserConfigurationException e)
-			{
-				throw new RuntimeException(e);
-			}
-		}, MediaType.TEXT_PLAIN);
-	}
+    @POST
+    @Path("validate")
+    @Consumes(MediaType.TEXT_PLAIN)
+    public void validateCPA(String cpa) {
+        execute(
+                () -> {
+                    try {
+                        cpaController.validateCPAImpl(cpa);
+                    } catch (SAXException | IllegalArgumentException e) {
+                        throw new RuntimeException(e);
+                    } catch (IOException | JAXBException | ParserConfigurationException e) {
+                        throw new RuntimeException(e);
+                    }
+                },
+                MediaType.TEXT_PLAIN);
+    }
 
-	@POST
-	@Path("")
-	@Consumes(MediaType.TEXT_PLAIN)
-	@Produces({MediaType.TEXT_PLAIN})
-	public String insertCPA(String cpa, @DefaultValue("false") @QueryParam("overwrite") Boolean overwrite)
-	{
-		return execute(() ->
-		{
-			try
-			{
-				return cpaController.insertCPAImpl(cpa, overwrite);
-			}
-			catch (SAXException | IllegalArgumentException e)
-			{
-				throw new RuntimeException(e);
-			}
-			catch (IOException | JAXBException | ParserConfigurationException e)
-			{
-				throw new RuntimeException(e);
-			}
-		}, MediaType.TEXT_PLAIN);
-	}
+    @POST
+    @Path("")
+    @Consumes(MediaType.TEXT_PLAIN)
+    @Produces({MediaType.TEXT_PLAIN})
+    public String insertCPA(
+            String cpa, @DefaultValue("false") @QueryParam("overwrite") Boolean overwrite) {
+        return execute(
+                () -> {
+                    try {
+                        return cpaController.insertCPAImpl(cpa, overwrite);
+                    } catch (SAXException | IllegalArgumentException e) {
+                        throw new RuntimeException(e);
+                    } catch (IOException | JAXBException | ParserConfigurationException e) {
+                        throw new RuntimeException(e);
+                    }
+                },
+                MediaType.TEXT_PLAIN);
+    }
 
-	@DELETE
-	@Path("{cpaId}")
-	public void deleteCPA(@PathParam("cpaId") String cpaId)
-	{
-		cpaController.deleteCPAImpl(cpaId);
-	}
+    @DELETE
+    @Path("{cpaId}")
+    public void deleteCPA(@PathParam("cpaId") String cpaId) {
+        cpaController.deleteCPAImpl(cpaId);
+    }
 
-	@GET
-	@Path("")
-	public List<String> getCPAIds()
-	{
-		return cpaController.getCPAIdsImpl();
-	}
+    @GET
+    @Path("")
+    public List<String> getCPAIds() {
+        return cpaController.getCPAIdsImpl();
+    }
 
-	@GET
-	@Path("{cpaId}")
-	@Produces({MediaType.TEXT_PLAIN})
-	public String getCPA(@PathParam("cpaId") String cpaId)
-	{
-		return execute(() ->
-		{
-			try
-			{
-				return cpaController.getCPAImpl(cpaId);
-			}
-			catch (JAXBException e)
-			{
-				throw new RuntimeException(e);
-			}
-		}, MediaType.TEXT_PLAIN);
-	}
+    @GET
+    @Path("{cpaId}")
+    @Produces({MediaType.TEXT_PLAIN})
+    public String getCPA(@PathParam("cpaId") String cpaId) {
+        return execute(
+                () -> {
+                    try {
+                        return cpaController.getCPAImpl(cpaId);
+                    } catch (JAXBException e) {
+                        throw new RuntimeException(e);
+                    }
+                },
+                MediaType.TEXT_PLAIN);
+    }
 
-	@DELETE
-	@Path("cache")
-	public void deleteCache()
-	{
-		cpaController.deleteCacheImpl();
-	}
+    @DELETE
+    @Path("cache")
+    public void deleteCache() {
+        cpaController.deleteCacheImpl();
+    }
 }

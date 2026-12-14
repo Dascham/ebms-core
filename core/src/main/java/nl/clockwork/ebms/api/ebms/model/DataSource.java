@@ -18,7 +18,7 @@ package nl.clockwork.ebms.api.ebms.model;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
-import java.io.Serializable;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -26,22 +26,25 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.ToString;
 
+import java.io.Serializable;
+
 @XmlAccessorType(XmlAccessType.FIELD)
 @Builder
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class DataSource implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	@XmlElement(required = true)
-	String name;
-	String contentId;
-	@XmlElement(required = true)
-	@NonNull
-	String contentType;
-	@XmlElement(required = true)
-	@NonNull
-	@ToString.Exclude
-	byte[] content;
+public class DataSource implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @XmlElement(required = true)
+    String name;
+
+    String contentId;
+
+    @XmlElement(required = true)
+    @NonNull String contentType;
+
+    @XmlElement(required = true)
+    @NonNull @ToString.Exclude
+    byte[] content;
 }

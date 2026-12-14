@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.db.mariadb;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class MariaDBPluginProvider extends PluginProvider
-{
+public class MariaDBPluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return MariaDBConfig.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return MariaDBConfig.class;
+    }
 }

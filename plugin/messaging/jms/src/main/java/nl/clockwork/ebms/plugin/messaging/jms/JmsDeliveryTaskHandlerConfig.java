@@ -16,11 +16,14 @@
 package nl.clockwork.ebms.plugin.messaging.jms;
 
 import jakarta.jms.ConnectionFactory;
+
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.client.client.DeliveryTaskDispatcher;
 import nl.clockwork.ebms.client.delivery.handler.DeliveryTaskHandler;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -34,58 +37,63 @@ import org.springframework.jms.listener.DefaultMessageListenerContainer;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class JmsDeliveryTaskHandlerConfig
-{
-	private static final String DELIVERY_TASK_HANDLER_START = "deliveryTaskHandler.start";
-	private static final String DELIVERY_TASK_HANDLER_TYPE = "deliveryTaskHandler.type";
+public class JmsDeliveryTaskHandlerConfig {
+    private static final String DELIVERY_TASK_HANDLER_START = "deliveryTaskHandler.start";
+    private static final String DELIVERY_TASK_HANDLER_TYPE = "deliveryTaskHandler.type";
 
-	@Value("${deliveryTaskHandler.jms.destinationName:DELIVERY_TASK}")
-	String jmsDestinationName;
-	@Value("${deliveryTaskHandler.jms.receiveTimeout:3000}")
-	long jmsReceiveTimeout;
-	@Value("${deliveryTaskHandler.jms.concurrentConsumers:1}")
-	int jmsConcurrentConsumers;
-	@Value("${deliveryTaskHandler.jms.maxConcurrentConsumers:8}")
-	int jmsMaxConcurrentConsumers;
+    @Value("${deliveryTaskHandler.jms.destinationName:DELIVERY_TASK}")
+    String jmsDestinationName;
 
-	@Bean("deliveryTaskJmsTemplate")
-	@Conditional(JmsTaskHandlerType.class)
-	public JmsTemplate deliveryTaskJmsTemplate(ConnectionFactory connectionFactory)
-	{
-		val template = new JmsTemplate(connectionFactory);
-		template.setDeliveryPersistent(true);
-		return template;
-	}
+    @Value("${deliveryTaskHandler.jms.receiveTimeout:3000}")
+    long jmsReceiveTimeout;
 
-	@Bean
-	@Conditional(JmsTaskHandlerType.class)
-	public DeliveryTaskDispatcher jmsDispatcher(@Qualifier("deliveryTaskJmsTemplate") JmsTemplate deliveryTaskJmsTemplate)
-	{
-		return new JMSDeliveryTaskDispatcher(deliveryTaskJmsTemplate, jmsDestinationName);
-	}
+    @Value("${deliveryTaskHandler.jms.concurrentConsumers:1}")
+    int jmsConcurrentConsumers;
 
-	@Bean(destroyMethod = "destroy")
-	@Conditional(JmsTaskHandlerType.class)
-	public DefaultMessageListenerContainer deliveryTaskListenerContainer(ConnectionFactory connectionFactory, DeliveryTaskHandler deliveryTaskHandler)
-	{
-		val container = new DefaultMessageListenerContainer();
-		container.setConnectionFactory(connectionFactory);
-		container.setDestinationName(jmsDestinationName);
-		container.setMessageListener(new JMSDeliveryTaskListener(deliveryTaskHandler));
-		container.setSessionTransacted(true);
-		container.setConcurrentConsumers(jmsConcurrentConsumers);
-		container.setMaxConcurrentConsumers(jmsMaxConcurrentConsumers);
-		container.setReceiveTimeout(jmsReceiveTimeout);
-		return container;
-	}
+    @Value("${deliveryTaskHandler.jms.maxConcurrentConsumers:8}")
+    int jmsMaxConcurrentConsumers;
 
-	public static class JmsTaskHandlerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return context.getEnvironment().getProperty(DELIVERY_TASK_HANDLER_START, Boolean.class, true)
-					&& "JMS".equalsIgnoreCase(context.getEnvironment().getProperty(DELIVERY_TASK_HANDLER_TYPE, "DEFAULT"));
-		}
-	}
+    @Bean("deliveryTaskJmsTemplate")
+    @Conditional(JmsTaskHandlerType.class)
+    public JmsTemplate deliveryTaskJmsTemplate(ConnectionFactory connectionFactory) {
+        val template = new JmsTemplate(connectionFactory);
+        template.setDeliveryPersistent(true);
+        return template;
+    }
+
+    @Bean
+    @Conditional(JmsTaskHandlerType.class)
+    public DeliveryTaskDispatcher jmsDispatcher(
+            @Qualifier("deliveryTaskJmsTemplate") JmsTemplate deliveryTaskJmsTemplate) {
+        return new JMSDeliveryTaskDispatcher(deliveryTaskJmsTemplate, jmsDestinationName);
+    }
+
+    @Bean(destroyMethod = "destroy")
+    @Conditional(JmsTaskHandlerType.class)
+    public DefaultMessageListenerContainer deliveryTaskListenerContainer(
+            ConnectionFactory connectionFactory, DeliveryTaskHandler deliveryTaskHandler) {
+        val container = new DefaultMessageListenerContainer();
+        container.setConnectionFactory(connectionFactory);
+        container.setDestinationName(jmsDestinationName);
+        container.setMessageListener(new JMSDeliveryTaskListener(deliveryTaskHandler));
+        container.setSessionTransacted(true);
+        container.setConcurrentConsumers(jmsConcurrentConsumers);
+        container.setMaxConcurrentConsumers(jmsMaxConcurrentConsumers);
+        container.setReceiveTimeout(jmsReceiveTimeout);
+        return container;
+    }
+
+    public static class JmsTaskHandlerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return context.getEnvironment()
+                            .getProperty(DELIVERY_TASK_HANDLER_START, Boolean.class, true)
+                    && "JMS"
+                            .equalsIgnoreCase(
+                                    context.getEnvironment()
+                                            .getProperty(DELIVERY_TASK_HANDLER_TYPE, "DEFAULT"));
+        }
+    }
 }

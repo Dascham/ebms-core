@@ -27,61 +27,63 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.lang.reflect.Field;
+
 import lombok.val;
+
 import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.server.endpoint.http.EbMSHttpHandler;
+
 import org.junit.jupiter.api.Test;
 
-class EbMSServletTest
-{
-	@Test
-	void serviceRejectsNonHttpRequests() throws Exception
-	{
-		val servlet = new EbMSServlet();
-		setHttpHandler(servlet, mock(EbMSHttpHandler.class));
+import java.lang.reflect.Field;
 
-		val request = mock(ServletRequest.class);
-		val response = mock(ServletResponse.class);
+class EbMSServletTest {
+    @Test
+    void serviceRejectsNonHttpRequests() throws Exception {
+        val servlet = new EbMSServlet();
+        setHttpHandler(servlet, mock(EbMSHttpHandler.class));
 
-		val exception = assertThrows(ServletException.class, () -> servlet.service(request, response));
-		assertEquals("HTTP request/response required", exception.getMessage());
-	}
+        val request = mock(ServletRequest.class);
+        val response = mock(ServletResponse.class);
 
-	@Test
-	void serviceDelegatesToHttpHandler() throws Exception
-	{
-		val servlet = new EbMSServlet();
-		val httpHandler = mock(EbMSHttpHandler.class);
-		setHttpHandler(servlet, httpHandler);
+        val exception =
+                assertThrows(ServletException.class, () -> servlet.service(request, response));
+        assertEquals("HTTP request/response required", exception.getMessage());
+    }
 
-		val request = mock(HttpServletRequest.class);
-		val response = mock(HttpServletResponse.class);
+    @Test
+    void serviceDelegatesToHttpHandler() throws Exception {
+        val servlet = new EbMSServlet();
+        val httpHandler = mock(EbMSHttpHandler.class);
+        setHttpHandler(servlet, httpHandler);
 
-		servlet.service(request, response);
+        val request = mock(HttpServletRequest.class);
+        val response = mock(HttpServletResponse.class);
 
-		verify(httpHandler).handle(request, response);
-	}
+        servlet.service(request, response);
 
-	@Test
-	void serviceWrapsEbMSProcessorException() throws Exception
-	{
-		val servlet = new EbMSServlet();
-		val httpHandler = mock(EbMSHttpHandler.class);
-		setHttpHandler(servlet, httpHandler);
+        verify(httpHandler).handle(request, response);
+    }
 
-		val request = mock(HttpServletRequest.class);
-		val response = mock(HttpServletResponse.class);
-		doThrow(new EbMSProcessorException("test")).when(httpHandler).handle(request, response);
+    @Test
+    void serviceWrapsEbMSProcessorException() throws Exception {
+        val servlet = new EbMSServlet();
+        val httpHandler = mock(EbMSHttpHandler.class);
+        setHttpHandler(servlet, httpHandler);
 
-		val exception = assertThrows(ServletException.class, () -> servlet.service(request, response));
-		assertInstanceOf(EbMSProcessorException.class, exception.getCause());
-	}
+        val request = mock(HttpServletRequest.class);
+        val response = mock(HttpServletResponse.class);
+        doThrow(new EbMSProcessorException("test")).when(httpHandler).handle(request, response);
 
-	private void setHttpHandler(EbMSServlet servlet, EbMSHttpHandler httpHandler) throws NoSuchFieldException, IllegalAccessException
-	{
-		Field field = EbMSServlet.class.getDeclaredField("httpHandler");
-		field.setAccessible(true);
-		field.set(servlet, httpHandler);
-	}
+        val exception =
+                assertThrows(ServletException.class, () -> servlet.service(request, response));
+        assertInstanceOf(EbMSProcessorException.class, exception.getCause());
+    }
+
+    private void setHttpHandler(EbMSServlet servlet, EbMSHttpHandler httpHandler)
+            throws NoSuchFieldException, IllegalAccessException {
+        Field field = EbMSServlet.class.getDeclaredField("httpHandler");
+        field.setAccessible(true);
+        field.set(servlet, httpHandler);
+    }
 }

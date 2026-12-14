@@ -16,21 +16,23 @@
 package nl.clockwork.ebms.api.cpa;
 
 import jakarta.xml.ws.Endpoint;
-import javax.xml.namespace.QName;
+
 import nl.clockwork.ebms.api.cpa.soap.CPAController;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
-public class CPAEndpointConfig
-{
-	public static final QName SERVICE_NAME = new QName("http://www.ordina.nl/cpa/2.18", "CPAService");
-	public static final QName PORT_NAME = new QName("http://www.ordina.nl/cpa/2.18", "CPAPort");
-	public static final String SERVICE_ENDPOINT = "http://localhost:8080/service/cpa";
+import javax.xml.namespace.QName;
 
-	@Bean(name = "cpaEndpoint")
-	Endpoint publishEndpoint(CPAController cpaController)
-	{
-		return Endpoint.publish(SERVICE_ENDPOINT, cpaController);
-	}
+@Configuration
+public class CPAEndpointConfig {
+    public static final QName SERVICE_NAME =
+            new QName("http://www.ordina.nl/cpa/2.18", "CPAService");
+    public static final QName PORT_NAME = new QName("http://www.ordina.nl/cpa/2.18", "CPAPort");
+    public static final String SERVICE_ENDPOINT = "http://localhost:8080/service/cpa";
+
+    @Bean(name = "cpaEndpoint")
+    Endpoint publishEndpoint(CPAController cpaController) {
+        return Endpoint.publish(SERVICE_ENDPOINT, cpaController);
+    }
 }

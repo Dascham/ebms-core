@@ -19,19 +19,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-class EbMSErrorCodeTest
-{
-	@Test
-	void testEbMSErrorCodeValues()
-	{
-		assertThat(EbMSErrorCode.VALUE_NOT_RECOGNIZED.getErrorCode()).isEqualTo("ValueNotRecognized");
-		assertThat(EbMSErrorCode.NOT_SUPPORTED.getErrorCode()).isEqualTo("NotSupported");
-		assertThat(EbMSErrorCode.INCONSISTENT.getErrorCode()).isEqualTo("Inconsistent");
-		assertThat(EbMSErrorCode.OTHER_XML.getErrorCode()).isEqualTo("OtherXml");
-		assertThat(EbMSErrorCode.DELIVERY_FAILURE.getErrorCode()).isEqualTo("DeliveryFailure");
-		assertThat(EbMSErrorCode.TIME_TO_LIVE_EXPIRED.getErrorCode()).isEqualTo("TimeToLiveExpired");
-		assertThat(EbMSErrorCode.SECURITY_FAILURE.getErrorCode()).isEqualTo("SecurityFailure");
-		assertThat(EbMSErrorCode.MIME_PROBLEM.getErrorCode()).isEqualTo("MimeProblem");
-		assertThat(EbMSErrorCode.UNKNOWN.getErrorCode()).isEqualTo("Unknown");
-	}
+class EbMSErrorCodeTest {
+    @Test
+    void testEbMSErrorCodeValues() {
+        assertThat(EbMSErrorCode.VALUE_NOT_RECOGNIZED.getErrorCode())
+                .isEqualTo("ValueNotRecognized");
+        assertThat(EbMSErrorCode.NOT_SUPPORTED.getErrorCode()).isEqualTo("NotSupported");
+        assertThat(EbMSErrorCode.INCONSISTENT.getErrorCode()).isEqualTo("Inconsistent");
+        assertThat(EbMSErrorCode.OTHER_XML.getErrorCode()).isEqualTo("OtherXml");
+        assertThat(EbMSErrorCode.DELIVERY_FAILURE.getErrorCode()).isEqualTo("DeliveryFailure");
+        assertThat(EbMSErrorCode.TIME_TO_LIVE_EXPIRED.getErrorCode())
+                .isEqualTo("TimeToLiveExpired");
+        assertThat(EbMSErrorCode.SECURITY_FAILURE.getErrorCode()).isEqualTo("SecurityFailure");
+        assertThat(EbMSErrorCode.MIME_PROBLEM.getErrorCode()).isEqualTo("MimeProblem");
+        assertThat(EbMSErrorCode.UNKNOWN.getErrorCode()).isEqualTo("Unknown");
+    }
 }

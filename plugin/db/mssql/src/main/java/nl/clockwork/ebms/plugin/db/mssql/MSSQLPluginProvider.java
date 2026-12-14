@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.db.mssql;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class MSSQLPluginProvider extends PluginProvider
-{
+public class MSSQLPluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return MSSQLConfig.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return MSSQLConfig.class;
+    }
 }

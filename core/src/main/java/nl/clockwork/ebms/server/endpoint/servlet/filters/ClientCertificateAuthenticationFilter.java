@@ -22,55 +22,53 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.security.KeyStoreException;
-import java.security.cert.X509Certificate;
+
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.common.security.EbMSTrustStore;
 import nl.clockwork.ebms.common.security.KeyStoreType;
 import nl.clockwork.ebms.server.security.certificate.ClientCertificateManager;
 
+import java.io.IOException;
+import java.security.KeyStoreException;
+import java.security.cert.X509Certificate;
+
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ClientCertificateAuthenticationFilter implements Filter
-{
-	EbMSTrustStore trustStore;
+public class ClientCertificateAuthenticationFilter implements Filter {
+    EbMSTrustStore trustStore;
 
-	@Override
-	public void init(FilterConfig config) throws ServletException
-	{
-		val trustStoreType = config.getInitParameter("trustStoreType");
-		val trustStorePath = config.getInitParameter("trustStorePath");
-		val trustStorePassword = config.getInitParameter("trustStorePassword");
-		trustStore = EbMSTrustStore.of(KeyStoreType.valueOf(trustStoreType), trustStorePath, trustStorePassword);
-	}
+    @Override
+    public void init(FilterConfig config) throws ServletException {
+        val trustStoreType = config.getInitParameter("trustStoreType");
+        val trustStorePath = config.getInitParameter("trustStorePath");
+        val trustStorePassword = config.getInitParameter("trustStorePassword");
+        trustStore =
+                EbMSTrustStore.of(
+                        KeyStoreType.valueOf(trustStoreType), trustStorePath, trustStorePassword);
+    }
 
-	@Override
-	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException
-	{
-		try
-		{
-			val certificate = ClientCertificateManager.getCertificate();
-			if (validate(trustStore, certificate))
-				chain.doFilter(request, response);
-			else
-				((HttpServletResponse)response).setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-		}
-		catch (KeyStoreException e)
-		{
-			throw new ServletException(e);
-		}
-	}
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+        try {
+            val certificate = ClientCertificateManager.getCertificate();
+            if (validate(trustStore, certificate)) chain.doFilter(request, response);
+            else ((HttpServletResponse) response).setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        } catch (KeyStoreException e) {
+            throw new ServletException(e);
+        }
+    }
 
-	private boolean validate(EbMSTrustStore trustStore, X509Certificate x509Certificate) throws KeyStoreException
-	{
-		return x509Certificate != null && trustStore.getCertificateAlias(x509Certificate).isPresent();
-	}
+    private boolean validate(EbMSTrustStore trustStore, X509Certificate x509Certificate)
+            throws KeyStoreException {
+        return x509Certificate != null
+                && trustStore.getCertificateAlias(x509Certificate).isPresent();
+    }
 
-	@Override
-	public void destroy()
-	{
-		// do nothing
-	}
+    @Override
+    public void destroy() {
+        // do nothing
+    }
 }

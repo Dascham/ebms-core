@@ -15,20 +15,27 @@
  */
 package nl.clockwork.ebms.cli.prompt;
 
-import java.io.IOException;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+
 import nl.clockwork.ebms.cli.properties.SignatureProperties;
+
 import org.jline.prompt.Prompter;
 import org.jline.reader.UserInterruptException;
 
+import java.io.IOException;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class SignatureSection
-{
-	public static void prompt(Prompter prompter, SignatureProperties properties) throws UserInterruptException, IOException
-	{
-		properties.setSigning(Prompts.confirm(prompter, "signing", "Sign messages?", properties.isSigning()));
-		if (properties.isSigning())
-			SslSection.keystore(prompter, properties.getKeystoreProperties(), "signatureKeystore", "Signature keystore");
-	}
+public class SignatureSection {
+    public static void prompt(Prompter prompter, SignatureProperties properties)
+            throws UserInterruptException, IOException {
+        properties.setSigning(
+                Prompts.confirm(prompter, "signing", "Sign messages?", properties.isSigning()));
+        if (properties.isSigning())
+            SslSection.keystore(
+                    prompter,
+                    properties.getKeystoreProperties(),
+                    "signatureKeystore",
+                    "Signature keystore");
+    }
 }

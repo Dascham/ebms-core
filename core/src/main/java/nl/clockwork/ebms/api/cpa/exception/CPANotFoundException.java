@@ -15,12 +15,10 @@
  */
 package nl.clockwork.ebms.api.cpa.exception;
 
-public class CPANotFoundException extends CPAControllerException
-{
-	private static final long serialVersionUID = 1L;
+public class CPANotFoundException extends CPAControllerException {
+    private static final long serialVersionUID = 1L;
 
-	public CPANotFoundException()
-	{
-		super("CPA not found");
-	}
+    public CPANotFoundException() {
+        super("CPA not found");
+    }
 }

@@ -15,53 +15,55 @@
  */
 package org.apache.jcp.xml.dsig.internal.dom;
 
-import java.io.IOException;
-import java.util.List;
-import javax.xml.crypto.Data;
-import javax.xml.crypto.URIDereferencer;
-import javax.xml.crypto.URIReference;
-import javax.xml.crypto.URIReferenceException;
-import javax.xml.crypto.XMLCryptoContext;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.common.model.EbMSAttachment;
 import nl.clockwork.ebms.common.protocol.Constants;
+
 import org.apache.xml.security.signature.XMLSignatureInput;
+
+import java.io.IOException;
+import java.util.List;
+
+import javax.xml.crypto.Data;
+import javax.xml.crypto.URIDereferencer;
+import javax.xml.crypto.URIReference;
+import javax.xml.crypto.URIReferenceException;
+import javax.xml.crypto.XMLCryptoContext;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class EbMSAttachmentURIDereferencer implements URIDereferencer
-{
-	@NonNull
-	List<EbMSAttachment> attachments;
+public class EbMSAttachmentURIDereferencer implements URIDereferencer {
+    @NonNull List<EbMSAttachment> attachments;
 
-	@Override
-	public Data dereference(URIReference uriReference, XMLCryptoContext context) throws URIReferenceException
-	{
-		try
-		{
-			if (uriReference.getURI().startsWith(Constants.CID))
-			{
-				val attachment = attachments.stream()
-						.filter(a -> uriReference.getURI().substring(Constants.CID.length()).equals(a.getContentId()))
-						.findFirst()
-						.orElseThrow(() -> new URIReferenceException("Reference URI = " + uriReference.getURI() + " does not exist!"));
-				val in = new XMLSignatureInput(attachment.getInputStream());
-				if (in.isOctetStream())
-					return new ApacheOctetStreamData(in);
-				else
-					return new ApacheNodeSetData(in);
-			}
-			else
-				return DOMURIDereferencer.INSTANCE.dereference(uriReference, context);
-		}
-		catch (IOException e)
-		{
-			throw new URIReferenceException(e);
-		}
-	}
-
+    @Override
+    public Data dereference(URIReference uriReference, XMLCryptoContext context)
+            throws URIReferenceException {
+        try {
+            if (uriReference.getURI().startsWith(Constants.CID)) {
+                val attachment =
+                        attachments.stream()
+                                .filter(a ->
+                                        uriReference
+                                                .getURI()
+                                                .substring(Constants.CID.length())
+                                                .equals(a.getContentId()))
+                                .findFirst()
+                                .orElseThrow(() ->
+                                        new URIReferenceException(
+                                                "Reference URI = "
+                                                        + uriReference.getURI()
+                                                        + " does not exist!"));
+                val in = new XMLSignatureInput(attachment.getInputStream());
+                if (in.isOctetStream()) return new ApacheOctetStreamData(in);
+                else return new ApacheNodeSetData(in);
+            } else return DOMURIDereferencer.INSTANCE.dereference(uriReference, context);
+        } catch (IOException e) {
+            throw new URIReferenceException(e);
+        }
+    }
 }

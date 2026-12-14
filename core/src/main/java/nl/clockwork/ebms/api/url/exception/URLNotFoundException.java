@@ -15,12 +15,10 @@
  */
 package nl.clockwork.ebms.api.url.exception;
 
-public class URLNotFoundException extends URLMappingControllerException
-{
-	private static final long serialVersionUID = 1L;
+public class URLNotFoundException extends URLMappingControllerException {
+    private static final long serialVersionUID = 1L;
 
-	public URLNotFoundException()
-	{
-		super("URL not found");
-	}
+    public URLNotFoundException() {
+        super("URL not found");
+    }
 }

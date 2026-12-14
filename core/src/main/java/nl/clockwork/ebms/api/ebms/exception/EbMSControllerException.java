@@ -16,26 +16,23 @@
 package nl.clockwork.ebms.api.ebms.exception;
 
 import jakarta.xml.ws.WebFault;
+
 import lombok.NoArgsConstructor;
 
 @WebFault(name = "EbMSMessageServiceException", targetNamespace = "http://www.ordina.nl/ebms/2.18")
 @NoArgsConstructor
-public class EbMSControllerException extends RuntimeException
-{
-	private static final long serialVersionUID = 1L;
+public class EbMSControllerException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
 
-	public EbMSControllerException(String message, Throwable cause)
-	{
-		super(message, cause);
-	}
+    public EbMSControllerException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	public EbMSControllerException(String message)
-	{
-		super(message);
-	}
+    public EbMSControllerException(String message) {
+        super(message);
+    }
 
-	public EbMSControllerException(Throwable cause)
-	{
-		super(cause);
-	}
+    public EbMSControllerException(Throwable cause) {
+        super(cause);
+    }
 }

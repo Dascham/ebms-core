@@ -19,17 +19,15 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.event.MessageEventType;
 
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class KafkaEventTopicMapper
-{
-	@NonNull
-	String prefix;
+public class KafkaEventTopicMapper {
+    @NonNull String prefix;
 
-	public String topicFor(MessageEventType type)
-	{
-		return prefix + type.name();
-	}
+    public String topicFor(MessageEventType type) {
+        return prefix + type.name();
+    }
 }

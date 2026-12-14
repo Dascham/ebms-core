@@ -24,34 +24,32 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
+
 import org.junit.jupiter.api.Test;
 
-class JAXBParserTest
-{
-	@Test
-	void shouldHandleSimpleXmlThroughUnsafeStringApi() throws Exception
-	{
-		var parser = JAXBParser.getInstance(SampleMessage.class);
-		var result = parser.handle("<sampleMessage><value>ok</value></sampleMessage>");
+class JAXBParserTest {
+    @Test
+    void shouldHandleSimpleXmlThroughUnsafeStringApi() throws Exception {
+        var parser = JAXBParser.getInstance(SampleMessage.class);
+        var result = parser.handle("<sampleMessage><value>ok</value></sampleMessage>");
 
-		assertNotNull(result);
-		assertEquals("ok", result.value);
-	}
+        assertNotNull(result);
+        assertEquals("ok", result.value);
+    }
 
-	@Test
-	void shouldRejectDocTypeInUnsafeStringApi() throws Exception
-	{
-		var parser = JAXBParser.getInstance(SampleMessage.class);
-		var xml = "<!DOCTYPE sampleMessage [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]>" + "<sampleMessage><value>&xxe;</value></sampleMessage>";
+    @Test
+    void shouldRejectDocTypeInUnsafeStringApi() throws Exception {
+        var parser = JAXBParser.getInstance(SampleMessage.class);
+        var xml =
+                "<!DOCTYPE sampleMessage [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]>"
+                        + "<sampleMessage><value>&xxe;</value></sampleMessage>";
 
-		assertThrows(JAXBException.class, () -> parser.handle(xml));
-	}
+        assertThrows(JAXBException.class, () -> parser.handle(xml));
+    }
 
-	@XmlRootElement(name = "sampleMessage")
-	@XmlAccessorType(XmlAccessType.FIELD)
-	public static class SampleMessage
-	{
-		@XmlElement
-		String value;
-	}
+    @XmlRootElement(name = "sampleMessage")
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class SampleMessage {
+        @XmlElement String value;
+    }
 }

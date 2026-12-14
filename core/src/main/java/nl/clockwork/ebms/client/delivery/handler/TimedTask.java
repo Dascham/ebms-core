@@ -15,46 +15,37 @@
  */
 package nl.clockwork.ebms.client.delivery.handler;
 
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class TimedTask
-{
-	long executionInterval;
+public class TimedTask {
+    long executionInterval;
 
-	public void run(Runnable task)
-	{
-		if (executionInterval > 0)
-		{
-			val start = Instant.now();
-			task.run();
-			val end = Instant.now();
-			val sleep = executionInterval - ChronoUnit.MILLIS.between(start, end);
-			sleep(sleep);
-		}
-		else
-			task.run();
-	}
+    public void run(Runnable task) {
+        if (executionInterval > 0) {
+            val start = Instant.now();
+            task.run();
+            val end = Instant.now();
+            val sleep = executionInterval - ChronoUnit.MILLIS.between(start, end);
+            sleep(sleep);
+        } else task.run();
+    }
 
-	private void sleep(long millis)
-	{
-		try
-		{
-			if (millis > 0)
-				Thread.sleep(millis);
-		}
-		catch (InterruptedException e)
-		{
-			log.trace("", e);
-			Thread.currentThread().interrupt();
-		}
-	}
+    private void sleep(long millis) {
+        try {
+            if (millis > 0) Thread.sleep(millis);
+        } catch (InterruptedException e) {
+            log.trace("", e);
+            Thread.currentThread().interrupt();
+        }
+    }
 }

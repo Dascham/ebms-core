@@ -16,11 +16,11 @@
 package nl.clockwork.ebms.common.transaction;
 
 /**
- * Engine port: runs work atomically against the engine's store. Work started inside a running unit of work joins it. Implemented by the persistence adapter
- * ({@code persistence.TransactionTemplateUnitOfWork}).
+ * Engine port: runs work atomically against the engine's store. Work started inside a running unit
+ * of work joins it. Implemented by the persistence adapter ({@code
+ * persistence.TransactionTemplateUnitOfWork}).
  */
 @FunctionalInterface
-public interface UnitOfWork
-{
-	void execute(Runnable work);
+public interface UnitOfWork {
+    void execute(Runnable work);
 }

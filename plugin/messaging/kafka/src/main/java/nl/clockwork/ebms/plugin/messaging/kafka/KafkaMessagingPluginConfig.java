@@ -21,8 +21,11 @@ import org.springframework.context.annotation.PropertySource;
 
 @Configuration
 @PropertySource("classpath:nl/clockwork/ebms/plugin/messaging/kafka/default.properties")
-@Import({KafkaClientConfig.class, KafkaTopicConfig.class, KafkaDeliveryTaskHandlerConfig.class, KafkaDeliveryManagerConfig.class,
-		KafkaMessageEventListenerConfig.class})
-public class KafkaMessagingPluginConfig
-{
-}
+@Import({
+    KafkaClientConfig.class,
+    KafkaTopicConfig.class,
+    KafkaDeliveryTaskHandlerConfig.class,
+    KafkaDeliveryManagerConfig.class,
+    KafkaMessageEventListenerConfig.class
+})
+public class KafkaMessagingPluginConfig {}

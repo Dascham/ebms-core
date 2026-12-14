@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-import java.util.stream.Stream;
 import nl.clockwork.ebms.PropertiesConfig;
 import nl.clockwork.ebms.WithFile;
 import nl.clockwork.ebms.api.url.soap.URLMappingController;
@@ -30,6 +29,7 @@ import nl.clockwork.ebms.common.cpa.url.URLMappingConfig;
 import nl.clockwork.ebms.persistence.DAOConfig;
 import nl.clockwork.ebms.persistence.DataSourceConfig;
 import nl.clockwork.ebms.persistence.TransactionManagerConfig;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
@@ -42,68 +42,74 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import java.util.stream.Stream;
+
 // @EnabledIf(expression = "#{systemProperties['spring.profiles.active'] == 'test'}")
 @TestInstance(Lifecycle.PER_CLASS)
 @Testcontainers
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(
-		classes = {PropertiesConfig.class, URLMappingConfig.class, URLMappingControllerConfig.class, DAOConfig.class, DataSourceConfig.class,
-				TransactionManagerConfig.class})
-class URLMappingServiceImplIT implements WithFile
-{
-	@Autowired
-	URLMappingController mappingService;
+        classes = {
+            PropertiesConfig.class,
+            URLMappingConfig.class,
+            URLMappingControllerConfig.class,
+            DAOConfig.class,
+            DataSourceConfig.class,
+            TransactionManagerConfig.class
+        })
+class URLMappingServiceImplIT implements WithFile {
+    @Autowired URLMappingController mappingService;
 
-	@ParameterizedTest
-	@MethodSource("invalidURLMappings")
-	void insertInvalidXML(URLMapping mapping, String message)
-	{
-		assertThatThrownBy(() -> mappingService.setURLMapping(mapping)).hasMessageContaining(message);
-	}
+    @ParameterizedTest
+    @MethodSource("invalidURLMappings")
+    void insertInvalidXML(URLMapping mapping, String message) {
+        assertThatThrownBy(() -> mappingService.setURLMapping(mapping))
+                .hasMessageContaining(message);
+    }
 
-	static Stream<Arguments> invalidURLMappings()
-	{
-		return Stream.of(arguments(new URLMapping("", ""), "Source invalid"), arguments(new URLMapping("source", "destination"), "Source invalid"));
-	}
+    static Stream<Arguments> invalidURLMappings() {
+        return Stream.of(
+                arguments(new URLMapping("", ""), "Source invalid"),
+                arguments(new URLMapping("source", "destination"), "Source invalid"));
+    }
 
-	@ParameterizedTest
-	@MethodSource("validURLMappings")
-	void insertValidXML(URLMapping mapping)
-	{
-		assertThatCode(() -> mappingService.setURLMapping(mapping)).doesNotThrowAnyException();
-	}
+    @ParameterizedTest
+    @MethodSource("validURLMappings")
+    void insertValidXML(URLMapping mapping) {
+        assertThatCode(() -> mappingService.setURLMapping(mapping)).doesNotThrowAnyException();
+    }
 
-	static Stream<Arguments> validURLMappings()
-	{
-		return Stream.of(
-				arguments(new URLMapping("http://www.example.com:8080", "http://localhost:8090")),
-				arguments(new URLMapping("http://www.example.com:8090", "http://localhost:8090")));
-	}
+    static Stream<Arguments> validURLMappings() {
+        return Stream.of(
+                arguments(new URLMapping("http://www.example.com:8080", "http://localhost:8090")),
+                arguments(new URLMapping("http://www.example.com:8090", "http://localhost:8090")));
+    }
 
-	@Test
-	void getURLMappings()
-	{
-		validURLMappings().forEach(arg -> mappingService.setURLMapping((URLMapping)arg.get()[0]));
-		assertThat(mappingService.getURLMappings()).hasSize(2)
-				.contains(new URLMapping("http://www.example.com:8080", "http://localhost:8090"))
-				.contains(new URLMapping("http://www.example.com:8090", "http://localhost:8090"));
-	}
+    @Test
+    void getURLMappings() {
+        validURLMappings().forEach(arg -> mappingService.setURLMapping((URLMapping) arg.get()[0]));
+        assertThat(mappingService.getURLMappings())
+                .hasSize(2)
+                .contains(new URLMapping("http://www.example.com:8080", "http://localhost:8090"))
+                .contains(new URLMapping("http://www.example.com:8090", "http://localhost:8090"));
+    }
 
-	@Test
-	void deleteURLMappings()
-	{
-		validURLMappings().forEach(arg -> mappingService.setURLMapping((URLMapping)arg.get()[0]));
-		assertThat(mappingService.getURLMappings()).hasSize(2);
-		assertThatCode(() -> mappingService.deleteURLMapping("http://www.example.com:8080")).doesNotThrowAnyException();
-		assertThat(mappingService.getURLMappings()).hasSize(1);
-		assertThatThrownBy(() -> mappingService.deleteURLMapping("http://www.example.com:8080")).hasMessageContaining("URL not found");
-		assertThatCode(() -> mappingService.deleteURLMapping("http://www.example.com:8090")).doesNotThrowAnyException();
-		assertThat(mappingService.getURLMappings()).isEmpty();
-	}
+    @Test
+    void deleteURLMappings() {
+        validURLMappings().forEach(arg -> mappingService.setURLMapping((URLMapping) arg.get()[0]));
+        assertThat(mappingService.getURLMappings()).hasSize(2);
+        assertThatCode(() -> mappingService.deleteURLMapping("http://www.example.com:8080"))
+                .doesNotThrowAnyException();
+        assertThat(mappingService.getURLMappings()).hasSize(1);
+        assertThatThrownBy(() -> mappingService.deleteURLMapping("http://www.example.com:8080"))
+                .hasMessageContaining("URL not found");
+        assertThatCode(() -> mappingService.deleteURLMapping("http://www.example.com:8090"))
+                .doesNotThrowAnyException();
+        assertThat(mappingService.getURLMappings()).isEmpty();
+    }
 
-	@Test
-	void deleteCache()
-	{
-		assertThatCode(() -> mappingService.deleteCache()).doesNotThrowAnyException();
-	}
+    @Test
+    void deleteCache() {
+        assertThatCode(() -> mappingService.deleteCache()).doesNotThrowAnyException();
+    }
 }

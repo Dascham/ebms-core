@@ -15,41 +15,38 @@
  */
 package nl.clockwork.ebms.plugin.messaging.jms;
 
-import java.util.Objects;
 import org.apache.activemq.xbean.BrokerFactoryBean;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 
-public class EbMSBrokerFactoryBean implements DisposableBean
-{
-	private BrokerFactoryBean brokerFactoryBean;
+import java.util.Objects;
 
-	public EbMSBrokerFactoryBean(boolean jmsBrokerStart, String jmsBrokerConfig) throws Exception
-	{
-		if (jmsBrokerStart)
-		{
-			brokerFactoryBean = new BrokerFactoryBean(createResource(jmsBrokerConfig));
-			brokerFactoryBean.setStart(true);
-			brokerFactoryBean.afterPropertiesSet();
-		}
-	}
+public class EbMSBrokerFactoryBean implements DisposableBean {
+    private BrokerFactoryBean brokerFactoryBean;
 
-	private static Resource createResource(String path)
-	{
-		String resourcePath = Objects.requireNonNull(path);
-		if (resourcePath.startsWith("classpath:"))
-			return new ClassPathResource(Objects.requireNonNull(resourcePath.substring("classpath:".length())));
-		if (resourcePath.startsWith("file:"))
-			return new FileSystemResource(Objects.requireNonNull(resourcePath.substring("file:".length())));
-		return new FileSystemResource(resourcePath);
-	}
+    public EbMSBrokerFactoryBean(boolean jmsBrokerStart, String jmsBrokerConfig) throws Exception {
+        if (jmsBrokerStart) {
+            brokerFactoryBean = new BrokerFactoryBean(createResource(jmsBrokerConfig));
+            brokerFactoryBean.setStart(true);
+            brokerFactoryBean.afterPropertiesSet();
+        }
+    }
 
-	@Override
-	public void destroy() throws Exception
-	{
-		if (brokerFactoryBean != null)
-			brokerFactoryBean.destroy();
-	}
+    private static Resource createResource(String path) {
+        String resourcePath = Objects.requireNonNull(path);
+        if (resourcePath.startsWith("classpath:"))
+            return new ClassPathResource(
+                    Objects.requireNonNull(resourcePath.substring("classpath:".length())));
+        if (resourcePath.startsWith("file:"))
+            return new FileSystemResource(
+                    Objects.requireNonNull(resourcePath.substring("file:".length())));
+        return new FileSystemResource(resourcePath);
+    }
+
+    @Override
+    public void destroy() throws Exception {
+        if (brokerFactoryBean != null) brokerFactoryBean.destroy();
+    }
 }

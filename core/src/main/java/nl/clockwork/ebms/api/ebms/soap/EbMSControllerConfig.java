@@ -17,6 +17,7 @@ package nl.clockwork.ebms.api.ebms.soap;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.api.ebms.MessagePropertiesValidator;
 import nl.clockwork.ebms.api.ebms.dao.EbMSDAO;
 import nl.clockwork.ebms.api.ebms.rest.EbMSControllerHandler;
@@ -28,64 +29,59 @@ import nl.clockwork.ebms.common.event.MessageEventDAO;
 import nl.clockwork.ebms.common.message.EbMSMessageFactory;
 import nl.clockwork.ebms.common.security.EbMSSignatureGenerator;
 import nl.clockwork.ebms.common.transaction.UnitOfWork;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EbMSControllerConfig
-{
-	@Value("${ebmsMessage.deleteContentOnProcessed}")
-	boolean deleteEbMSAttachmentsOnMessageProcessed;
+public class EbMSControllerConfig {
+    @Value("${ebmsMessage.deleteContentOnProcessed}")
+    boolean deleteEbMSAttachmentsOnMessageProcessed;
 
-	@Bean
-	public EbMSControllerImpl ebMSController(EbMSControllerHandler ebMSControllerHandler)
-	{
-		return new EbMSControllerImpl(ebMSControllerHandler);
-	}
+    @Bean
+    public EbMSControllerImpl ebMSController(EbMSControllerHandler ebMSControllerHandler) {
+        return new EbMSControllerImpl(ebMSControllerHandler);
+    }
 
-	@Bean
-	public EbMSControllerMTOM ebMSControllerMTOM(EbMSControllerHandler ebMSControllerHandler)
-	{
-		return new EbMSControllerMTOMImpl(ebMSControllerHandler);
-	}
+    @Bean
+    public EbMSControllerMTOM ebMSControllerMTOM(EbMSControllerHandler ebMSControllerHandler) {
+        return new EbMSControllerMTOMImpl(ebMSControllerHandler);
+    }
 
-	@Bean
-	public EbMSRestController ebMSMessageRestService(EbMSControllerHandler ebMSControllerHandler)
-	{
-		return new EbMSRestController(ebMSControllerHandler);
-	}
+    @Bean
+    public EbMSRestController ebMSMessageRestService(EbMSControllerHandler ebMSControllerHandler) {
+        return new EbMSRestController(ebMSControllerHandler);
+    }
 
-	@Bean
-	public MessagePropertiesValidator messagePropertiesValidator(CPAManager cpaManager)
-	{
-		return new MessagePropertiesValidator(cpaManager);
-	}
+    @Bean
+    public MessagePropertiesValidator messagePropertiesValidator(CPAManager cpaManager) {
+        return new MessagePropertiesValidator(cpaManager);
+    }
 
-	@Bean
-	public EbMSControllerHandler ebMSControllerHandler(
-			DeliveryManager deliveryManager,
-			EbMSDAO ebMSDAO,
-			UnitOfWork unitOfWork,
-			MessageEventDAO messageEventDAO,
-			CPAManager cpaManager,
-			EbMSMessageFactory ebMSMessageFactory,
-			DeliveryTaskManager deliveryTaskManager,
-			MessagePropertiesValidator messagePropertiesValidator,
-			EbMSSignatureGenerator signatureGenerator)
-	{
-		return EbMSControllerHandler.builder()
-				.deliveryManager(deliveryManager)
-				.ebMSDAO(ebMSDAO)
-				.unitOfWork(unitOfWork)
-				.messageEventDAO(messageEventDAO)
-				.cpaManager(cpaManager)
-				.ebMSMessageFactory(ebMSMessageFactory)
-				.deliveryTaskManager(deliveryTaskManager)
-				.messagePropertiesValidator(messagePropertiesValidator)
-				.signatureGenerator(signatureGenerator)
-				.deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
-				.build();
-	}
+    @Bean
+    public EbMSControllerHandler ebMSControllerHandler(
+            DeliveryManager deliveryManager,
+            EbMSDAO ebMSDAO,
+            UnitOfWork unitOfWork,
+            MessageEventDAO messageEventDAO,
+            CPAManager cpaManager,
+            EbMSMessageFactory ebMSMessageFactory,
+            DeliveryTaskManager deliveryTaskManager,
+            MessagePropertiesValidator messagePropertiesValidator,
+            EbMSSignatureGenerator signatureGenerator) {
+        return EbMSControllerHandler.builder()
+                .deliveryManager(deliveryManager)
+                .ebMSDAO(ebMSDAO)
+                .unitOfWork(unitOfWork)
+                .messageEventDAO(messageEventDAO)
+                .cpaManager(cpaManager)
+                .ebMSMessageFactory(ebMSMessageFactory)
+                .deliveryTaskManager(deliveryTaskManager)
+                .messagePropertiesValidator(messagePropertiesValidator)
+                .signatureGenerator(signatureGenerator)
+                .deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
+                .build();
+    }
 }

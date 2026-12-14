@@ -15,43 +15,38 @@
  */
 package nl.clockwork.ebms.client.transport.http;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Set;
 import lombok.NonNull;
 import lombok.Value;
+
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang3.StringUtils;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Set;
+
 @Value(staticConstructor = "of")
-public class EbMSProxy
-{
-	@NonNull
-	String host;
-	int port;
-	String username;
-	String password;
-	Set<String> nonProxyHosts;
+public class EbMSProxy {
+    @NonNull String host;
+    int port;
+    String username;
+    String password;
+    Set<String> nonProxyHosts;
 
-	public boolean useProxy()
-	{
-		return StringUtils.isNotBlank(host);
-	}
+    public boolean useProxy() {
+        return StringUtils.isNotBlank(host);
+    }
 
-	public boolean useProxyAuthorization()
-	{
-		return useProxy() && StringUtils.isNotBlank(username);
-	}
+    public boolean useProxyAuthorization() {
+        return useProxy() && StringUtils.isNotBlank(username);
+    }
 
-	public String getProxyAuthorizationKey()
-	{
-		return "Proxy-Authorization";
-	}
+    public String getProxyAuthorizationKey() {
+        return "Proxy-Authorization";
+    }
 
-	public String getProxyAuthorizationValue()
-	{
-		if (username == null || password == null)
-			return null;
-		String credentials = username + ":" + password;
-		return "Basic " + Base64.encodeBase64String(credentials.getBytes(StandardCharsets.UTF_8));
-	}
+    public String getProxyAuthorizationValue() {
+        if (username == null || password == null) return null;
+        String credentials = username + ":" + password;
+        return "Basic " + Base64.encodeBase64String(credentials.getBytes(StandardCharsets.UTF_8));
+    }
 }

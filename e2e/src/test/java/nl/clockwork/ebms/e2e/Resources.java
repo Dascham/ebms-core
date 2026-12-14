@@ -20,38 +20,32 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 
 /**
- * Test-classpath resources. The CPA, keystore and truststore are copied from {@code resources/CPAs} and core's {@code nl/clockwork/ebms} by the module's
- * {@code testResources}, so both adapters and the test client use the very same files.
+ * Test-classpath resources. The CPA, keystore and truststore are copied from {@code resources/CPAs}
+ * and core's {@code nl/clockwork/ebms} by the module's {@code testResources}, so both adapters and
+ * the test client use the very same files.
  */
-final class Resources
-{
-	static final String CPA = "e2e/cpaStubEBF.rm.https.signed.xml";
-	static final String KEYSTORE = "e2e/keystore.p12";
-	static final String TRUSTSTORE = "e2e/truststore.p12";
-	static final String ADAPTER_LOG_CONFIG = "e2e/log4j2-adapter.xml";
-	static final String STORE_PASSWORD = "my-secret-password";
+final class Resources {
+    static final String CPA = "e2e/cpaStubEBF.rm.https.signed.xml";
+    static final String KEYSTORE = "e2e/keystore.p12";
+    static final String TRUSTSTORE = "e2e/truststore.p12";
+    static final String ADAPTER_LOG_CONFIG = "e2e/log4j2-adapter.xml";
+    static final String STORE_PASSWORD = "my-secret-password";
 
-	private Resources()
-	{
-	}
+    private Resources() {}
 
-	static InputStream open(String name)
-	{
-		var result = Resources.class.getClassLoader().getResourceAsStream(name);
-		if (result == null)
-			throw new IllegalStateException("Test resource " + name + " not found on the classpath");
-		return result;
-	}
+    static InputStream open(String name) {
+        var result = Resources.class.getClassLoader().getResourceAsStream(name);
+        if (result == null)
+            throw new IllegalStateException(
+                    "Test resource " + name + " not found on the classpath");
+        return result;
+    }
 
-	static byte[] read(String name)
-	{
-		try (var in = open(name))
-		{
-			return in.readAllBytes();
-		}
-		catch (IOException e)
-		{
-			throw new UncheckedIOException(e);
-		}
-	}
+    static byte[] read(String name) {
+        try (var in = open(name)) {
+            return in.readAllBytes();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
 }

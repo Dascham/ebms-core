@@ -15,10 +15,10 @@
  */
 package nl.clockwork.ebms.common.cache;
 
-import java.util.ArrayList;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
@@ -32,50 +32,49 @@ import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 
+import java.util.ArrayList;
+
 @Configuration
 @EnableCaching
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CacheConfig
-{
-	private static final String CACHE_TYPE = "DEFAULT";
+public class CacheConfig {
+    private static final String CACHE_TYPE = "DEFAULT";
 
-	@Bean
-	@Conditional(DefaultCacheType.class)
-	public CacheManager simpleCacheManager()
-	{
-		val result = new SimpleCacheManager();
-		result.setCaches(java.util.Objects.requireNonNull(createCaches()));
-		return result;
-	}
+    @Bean
+    @Conditional(DefaultCacheType.class)
+    public CacheManager simpleCacheManager() {
+        val result = new SimpleCacheManager();
+        result.setCaches(java.util.Objects.requireNonNull(createCaches()));
+        return result;
+    }
 
-	private ArrayList<Cache> createCaches()
-	{
-		val result = new ArrayList<Cache>();
-		result.add(new ConcurrentMapCache("CPA"));
-		result.add(new ConcurrentMapCache("CPAManager"));
-		result.add(new ConcurrentMapCache("URLMapping"));
-		result.add(new ConcurrentMapCache("CertificateMapping"));
-		return result;
-	}
+    private ArrayList<Cache> createCaches() {
+        val result = new ArrayList<Cache>();
+        result.add(new ConcurrentMapCache("CPA"));
+        result.add(new ConcurrentMapCache("CPAManager"));
+        result.add(new ConcurrentMapCache("URLMapping"));
+        result.add(new ConcurrentMapCache("CertificateMapping"));
+        return result;
+    }
 
-	@Bean("ebMSKeyGenerator")
-	public KeyGenerator keyGenerator()
-	{
-		return new EbMSKeyGenerator();
-	}
+    @Bean("ebMSKeyGenerator")
+    public KeyGenerator keyGenerator() {
+        return new EbMSKeyGenerator();
+    }
 
-	@Bean("ebMSMessageHeaderKeyGenerator")
-	public KeyGenerator messageHeaderKeyGenerator()
-	{
-		return new MessageHeaderKeyGenerator();
-	}
+    @Bean("ebMSMessageHeaderKeyGenerator")
+    public KeyGenerator messageHeaderKeyGenerator() {
+        return new MessageHeaderKeyGenerator();
+    }
 
-	public static class DefaultCacheType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return context.getEnvironment().getProperty("cache.type", String.class, "").equals(CACHE_TYPE);
-		}
-	}
+    public static class DefaultCacheType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return context.getEnvironment()
+                    .getProperty("cache.type", String.class, "")
+                    .equals(CACHE_TYPE);
+        }
+    }
 }

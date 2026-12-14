@@ -16,26 +16,25 @@
 package nl.clockwork.ebms.api.url.exception;
 
 import jakarta.xml.ws.WebFault;
+
 import lombok.NoArgsConstructor;
 
-@WebFault(name = "URLMappingServiceException", targetNamespace = "http://www.ordina.nl/cpa/urlMapping/2.18")
+@WebFault(
+        name = "URLMappingServiceException",
+        targetNamespace = "http://www.ordina.nl/cpa/urlMapping/2.18")
 @NoArgsConstructor
-public class URLMappingControllerException extends RuntimeException
-{
-	private static final long serialVersionUID = 1L;
+public class URLMappingControllerException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
 
-	public URLMappingControllerException(String message, Throwable cause)
-	{
-		super(message, cause);
-	}
+    public URLMappingControllerException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	public URLMappingControllerException(String message)
-	{
-		super(message);
-	}
+    public URLMappingControllerException(String message) {
+        super(message);
+    }
 
-	public URLMappingControllerException(Throwable cause)
-	{
-		super(cause);
-	}
+    public URLMappingControllerException(Throwable cause) {
+        super(cause);
+    }
 }

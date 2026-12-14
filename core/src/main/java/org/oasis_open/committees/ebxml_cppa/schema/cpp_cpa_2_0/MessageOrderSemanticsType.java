@@ -20,12 +20,12 @@ import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
  * Java class for messageOrderSemantics.type.
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * <p>
- * 
+ *
  * <pre>
  * &lt;simpleType name="messageOrderSemantics.type">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}Name">
@@ -37,35 +37,28 @@ import jakarta.xml.bind.annotation.XmlType;
  */
 @XmlType(name = "messageOrderSemantics.type")
 @XmlEnum
-public enum MessageOrderSemanticsType
-{
+public enum MessageOrderSemanticsType {
+    @XmlEnumValue("Guaranteed")
+    GUARANTEED("Guaranteed"),
+    @XmlEnumValue("NotGuaranteed")
+    NOT_GUARANTEED("NotGuaranteed");
 
-	@XmlEnumValue("Guaranteed")
-	GUARANTEED("Guaranteed"), @XmlEnumValue("NotGuaranteed")
-	NOT_GUARANTEED("NotGuaranteed");
+    private final String value;
 
-	private final String value;
+    MessageOrderSemanticsType(String v) {
+        value = v;
+    }
 
-	MessageOrderSemanticsType(String v)
-	{
-		value = v;
-	}
+    public String value() {
+        return value;
+    }
 
-	public String value()
-	{
-		return value;
-	}
-
-	public static MessageOrderSemanticsType fromValue(String v)
-	{
-		for (MessageOrderSemanticsType c : MessageOrderSemanticsType.values())
-		{
-			if (c.value.equals(v))
-			{
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v);
-	}
-
+    public static MessageOrderSemanticsType fromValue(String v) {
+        for (MessageOrderSemanticsType c : MessageOrderSemanticsType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
 }

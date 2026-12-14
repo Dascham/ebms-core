@@ -15,21 +15,20 @@
  */
 package nl.clockwork.ebms.api.certificate.repository;
 
-import java.util.List;
 import nl.clockwork.ebms.common.cpa.certificate.CertificateMapping;
 
-public interface CertificateMappingRepository
-{
-	void clearCache();
+import java.util.List;
 
-	boolean existsCertificateMapping(String id, String cpaId);
+public interface CertificateMappingRepository {
+    void clearCache();
 
-	List<CertificateMapping> getCertificateMappings();
+    boolean existsCertificateMapping(String id, String cpaId);
 
-	void insertCertificateMapping(CertificateMapping mapping);
+    List<CertificateMapping> getCertificateMappings();
 
-	int updateCertificateMapping(CertificateMapping mapping);
+    void insertCertificateMapping(CertificateMapping mapping);
 
-	int deleteCertificateMapping(String id, String cpaId);
+    int updateCertificateMapping(CertificateMapping mapping);
 
+    int deleteCertificateMapping(String id, String cpaId);
 }

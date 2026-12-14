@@ -19,17 +19,16 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class Constants
-{
-	public static final String EBMS_SOAP_ACTION = "\"ebXML\"";
-	public static final String EBMS_VERSION = "2.0";
-	public static final String EBMS_DEFAULT_LANGUAGE = "en-US";
+public class Constants {
+    public static final String EBMS_SOAP_ACTION = "\"ebXML\"";
+    public static final String EBMS_VERSION = "2.0";
+    public static final String EBMS_DEFAULT_LANGUAGE = "en-US";
 
-	public static final String NSURI_SOAP_ENVELOPE = "http://schemas.xmlsoap.org/soap/envelope/";
-	public static final String NSURI_SOAP_NEXT_ACTOR = "http://schemas.xmlsoap.org/soap/actor/next";
-	public static final String CID = "cid:";
+    public static final String NSURI_SOAP_ENVELOPE = "http://schemas.xmlsoap.org/soap/envelope/";
+    public static final String NSURI_SOAP_NEXT_ACTOR = "http://schemas.xmlsoap.org/soap/actor/next";
+    public static final String CID = "cid:";
 
-	public static final int MINUTE_IN_MILLIS = 60000;
+    public static final int MINUTE_IN_MILLIS = 60000;
 
-	public static final String MESSAGE_LOG = "nl.clockwork.ebms.message";
+    public static final String MESSAGE_LOG = "nl.clockwork.ebms.message";
 }

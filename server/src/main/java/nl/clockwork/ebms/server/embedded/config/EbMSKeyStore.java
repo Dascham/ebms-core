@@ -15,6 +15,16 @@
  */
 package nl.clockwork.ebms.server.embedded.config;
 
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.ToString;
+import lombok.experimental.FieldDefaults;
+
+import nl.clockwork.ebms.common.security.KeyStoreType;
+import nl.clockwork.ebms.common.security.KeyStoreUtils;
+
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.security.Key;
@@ -26,61 +36,55 @@ import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NonNull;
-import lombok.ToString;
-import lombok.experimental.FieldDefaults;
-import nl.clockwork.ebms.common.security.KeyStoreType;
-import nl.clockwork.ebms.common.security.KeyStoreUtils;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Getter
 @ToString(onlyExplicitlyIncluded = true)
-public class EbMSKeyStore
-{
-	private static Map<String, EbMSKeyStore> keyStores = new ConcurrentHashMap<>();
-	@NonNull
-	@ToString.Include
-	String path;
-	@NonNull
-	KeyStore keyStore;
-	@NonNull
-	String password;
-	String defaultAlias;
+public class EbMSKeyStore {
+    private static Map<String, EbMSKeyStore> keyStores = new ConcurrentHashMap<>();
+    @NonNull @ToString.Include String path;
+    @NonNull KeyStore keyStore;
+    @NonNull String password;
+    String defaultAlias;
 
-	public static EbMSKeyStore of(@NonNull KeyStoreType type, @NonNull String path, @NonNull String password) throws GeneralSecurityException, IOException
-	{
-		return of(type, path, password, null);
-	}
+    public static EbMSKeyStore of(
+            @NonNull KeyStoreType type, @NonNull String path, @NonNull String password)
+            throws GeneralSecurityException, IOException {
+        return of(type, path, password, null);
+    }
 
-	public static EbMSKeyStore of(@NonNull KeyStoreType type, @NonNull String path, @NonNull String password, String defaultAlias)
-			throws GeneralSecurityException, IOException
-	{
-		if (!keyStores.containsKey(path))
-			keyStores.put(path, new EbMSKeyStore(path, KeyStoreUtils.loadKeyStore(type, path, password), password, defaultAlias));
-		return keyStores.get(path);
-	}
+    public static EbMSKeyStore of(
+            @NonNull KeyStoreType type,
+            @NonNull String path,
+            @NonNull String password,
+            String defaultAlias)
+            throws GeneralSecurityException, IOException {
+        if (!keyStores.containsKey(path))
+            keyStores.put(
+                    path,
+                    new EbMSKeyStore(
+                            path,
+                            KeyStoreUtils.loadKeyStore(type, path, password),
+                            password,
+                            defaultAlias));
+        return keyStores.get(path);
+    }
 
-	public Certificate getCertificate(String alias) throws KeyStoreException
-	{
-		return keyStore.getCertificate(alias);
-	}
+    public Certificate getCertificate(String alias) throws KeyStoreException {
+        return keyStore.getCertificate(alias);
+    }
 
-	public String getCertificateAlias(X509Certificate cert) throws KeyStoreException
-	{
-		return keyStore.getCertificateAlias(cert);
-	}
+    public String getCertificateAlias(X509Certificate cert) throws KeyStoreException {
+        return keyStore.getCertificateAlias(cert);
+    }
 
-	public Certificate[] getCertificateChain(String alias) throws KeyStoreException
-	{
-		return keyStore.getCertificateChain(alias);
-	}
+    public Certificate[] getCertificateChain(String alias) throws KeyStoreException {
+        return keyStore.getCertificateChain(alias);
+    }
 
-	public Key getKey(String alias, char[] password) throws UnrecoverableKeyException, KeyStoreException, NoSuchAlgorithmException
-	{
-		return keyStore.getKey(alias, password);
-	}
+    public Key getKey(String alias, char[] password)
+            throws UnrecoverableKeyException, KeyStoreException, NoSuchAlgorithmException {
+        return keyStore.getKey(alias, password);
+    }
 }

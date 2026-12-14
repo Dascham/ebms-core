@@ -18,23 +18,22 @@ package nl.clockwork.ebms.plugin.messaging.kafka;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import nl.clockwork.ebms.common.event.MessageEventType;
+
 import org.junit.jupiter.api.Test;
 
-class KafkaEventTopicMapperTest
-{
-	@Test
-	void prependsConfiguredPrefixToEventTypeName()
-	{
-		final KafkaEventTopicMapper mapper = new KafkaEventTopicMapper("ebms-event-");
-		assertThat(mapper.topicFor(MessageEventType.RECEIVED)).isEqualTo("ebms-event-RECEIVED");
-		assertThat(mapper.topicFor(MessageEventType.DELIVERED)).isEqualTo("ebms-event-DELIVERED");
-		assertThat(mapper.topicFor(MessageEventType.FAILED)).isEqualTo("ebms-event-FAILED");
-		assertThat(mapper.topicFor(MessageEventType.EXPIRED)).isEqualTo("ebms-event-EXPIRED");
-	}
+class KafkaEventTopicMapperTest {
+    @Test
+    void prependsConfiguredPrefixToEventTypeName() {
+        final KafkaEventTopicMapper mapper = new KafkaEventTopicMapper("ebms-event-");
+        assertThat(mapper.topicFor(MessageEventType.RECEIVED)).isEqualTo("ebms-event-RECEIVED");
+        assertThat(mapper.topicFor(MessageEventType.DELIVERED)).isEqualTo("ebms-event-DELIVERED");
+        assertThat(mapper.topicFor(MessageEventType.FAILED)).isEqualTo("ebms-event-FAILED");
+        assertThat(mapper.topicFor(MessageEventType.EXPIRED)).isEqualTo("ebms-event-EXPIRED");
+    }
 
-	@Test
-	void supportsEmptyPrefix()
-	{
-		assertThat(new KafkaEventTopicMapper("").topicFor(MessageEventType.RECEIVED)).isEqualTo("RECEIVED");
-	}
+    @Test
+    void supportsEmptyPrefix() {
+        assertThat(new KafkaEventTopicMapper("").topicFor(MessageEventType.RECEIVED))
+                .isEqualTo("RECEIVED");
+    }
 }

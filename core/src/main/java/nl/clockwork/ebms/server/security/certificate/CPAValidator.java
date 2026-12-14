@@ -15,29 +15,34 @@
  */
 package nl.clockwork.ebms.server.security.certificate;
 
-import java.time.Instant;
-import java.util.function.BiPredicate;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+
 import nl.clockwork.ebms.common.message.EbMSMessageUtils;
 import nl.clockwork.ebms.common.model.EbMSMessage;
 import nl.clockwork.ebms.common.protocol.EbMSErrorCode;
 import nl.clockwork.ebms.common.util.EbMSValidationException;
 
+import java.time.Instant;
+import java.util.function.BiPredicate;
+
 @Slf4j
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @AllArgsConstructor
-public class CPAValidator
-{
-	@NonNull
-	BiPredicate<String, Instant> isValidCPA;
+public class CPAValidator {
+    @NonNull BiPredicate<String, Instant> isValidCPA;
 
-	public void validate(EbMSMessage message) throws EbMSValidationException
-	{
-		if (!isValidCPA.test(message.getMessageHeader().getCPAId(), message.getMessageHeader().getMessageData().getTimestamp()))
-			throw new EbMSValidationException(EbMSMessageUtils.createError("//Header/MessageHeader/@cpaid", EbMSErrorCode.INCONSISTENT, "Invalid CPA."));
-	}
+    public void validate(EbMSMessage message) throws EbMSValidationException {
+        if (!isValidCPA.test(
+                message.getMessageHeader().getCPAId(),
+                message.getMessageHeader().getMessageData().getTimestamp()))
+            throw new EbMSValidationException(
+                    EbMSMessageUtils.createError(
+                            "//Header/MessageHeader/@cpaid",
+                            EbMSErrorCode.INCONSISTENT,
+                            "Invalid CPA."));
+    }
 }

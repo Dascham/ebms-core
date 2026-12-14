@@ -15,6 +15,10 @@
  */
 package nl.clockwork.ebms.server.embedded.utils;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+import lombok.val;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
@@ -24,69 +28,52 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.TreeSet;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
-import lombok.val;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class Utils
-{
-	public static String readVersion(String propertiesFile)
-	{
-		try
-		{
-			val properties = Utils.readProperties(Utils.class.getResourceAsStream(propertiesFile));
-			return properties.getProperty("artifactId") + "-" + properties.getProperty("version");
-		}
-		catch (IOException | RuntimeException e)
-		{
-			return "unknown";
-		}
-	}
+public class Utils {
+    public static String readVersion(String propertiesFile) {
+        try {
+            val properties = Utils.readProperties(Utils.class.getResourceAsStream(propertiesFile));
+            return properties.getProperty("artifactId") + "-" + properties.getProperty("version");
+        } catch (IOException | RuntimeException e) {
+            return "unknown";
+        }
+    }
 
-	public static Properties readProperties(InputStream inputStream) throws IOException
-	{
-		val result = new Properties();
-		result.load(inputStream);
-		return result;
-	}
+    public static Properties readProperties(InputStream inputStream) throws IOException {
+        val result = new Properties();
+        result.load(inputStream);
+        return result;
+    }
 
-	public static void writeProperties(Properties properties, Writer writer)
-	{
-		properties.replaceAll((k, p) -> hidePassword((String)k, (String)p));
-		properties.list(new PrintWriter(writer, true));
-	}
+    public static void writeProperties(Properties properties, Writer writer) {
+        properties.replaceAll((k, p) -> hidePassword((String) k, (String) p));
+        properties.list(new PrintWriter(writer, true));
+    }
 
-	public static void writeProperties(Map<String, String> properties, Writer writer) throws IOException
-	{
-		val keySet = new TreeSet<String>(properties.keySet());
-		for (val key : keySet)
-			writeProperty(writer, key, hidePassword(key, properties.get(key)));
-	}
+    public static void writeProperties(Map<String, String> properties, Writer writer)
+            throws IOException {
+        val keySet = new TreeSet<String>(properties.keySet());
+        for (val key : keySet) writeProperty(writer, key, hidePassword(key, properties.get(key)));
+    }
 
-	private static void writeProperty(Writer writer, String key, String value) throws IOException
-	{
-		writer.write(key);
-		writer.write(" = ");
-		writer.write(value);
-		writer.write("\n");
-	}
+    private static void writeProperty(Writer writer, String key, String value) throws IOException {
+        writer.write(key);
+        writer.write(" = ");
+        writer.write(value);
+        writer.write("\n");
+    }
 
-	private static String hidePassword(String key, String property)
-	{
-		if (property == null)
-			return null;
-		return key.matches("(?i).*(password|pwd).*") ? "*".repeat(property.length()) : property;
-	}
+    private static String hidePassword(String key, String property) {
+        if (property == null) return null;
+        return key.matches("(?i).*(password|pwd).*") ? "*".repeat(property.length()) : property;
+    }
 
-	public static <T> List<T> toList(List<T> list)
-	{
-		return list == null ? Collections.emptyList() : list;
-	}
+    public static <T> List<T> toList(List<T> list) {
+        return list == null ? Collections.emptyList() : list;
+    }
 
-	public static String getHost(String host)
-	{
-		return "0.0.0.0".equals(host) || "::".equals(host) ? "localhost" : host;
-	}
-
+    public static String getHost(String host) {
+        return "0.0.0.0".equals(host) || "::".equals(host) ? "localhost" : host;
+    }
 }

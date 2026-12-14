@@ -15,6 +15,17 @@
  */
 package nl.clockwork.ebms.common.security;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import lombok.val;
+
+import nl.clockwork.ebms.common.exception.EbMSProcessorException;
+import nl.clockwork.ebms.common.util.StreamUtils;
+import nl.clockwork.ebms.common.util.ValidationException;
+
+import org.apache.xml.security.encryption.XMLCipher;
+
 import java.security.GeneralSecurityException;
 import java.security.KeyPair;
 import java.security.KeyStoreException;
@@ -28,115 +39,100 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Predicate;
+
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import lombok.val;
-import nl.clockwork.ebms.common.exception.EbMSProcessorException;
-import nl.clockwork.ebms.common.util.StreamUtils;
-import nl.clockwork.ebms.common.util.ValidationException;
-import org.apache.xml.security.encryption.XMLCipher;
 
 @Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class SecurityUtils
-{
-	private static final int KEYSIZE_192 = 192;
-	private static final int KEYSIZE_128 = 128;
-	private static final int KEYSIZE_256 = 256;
+public class SecurityUtils {
+    private static final int KEYSIZE_192 = 192;
+    private static final int KEYSIZE_128 = 128;
+    private static final int KEYSIZE_256 = 256;
 
-	public static KeyPair getKeyPair(EbMSKeyStore keyStore, String alias, String password) throws GeneralSecurityException
-	{
-		val key = keyStore.getKey(alias, password.toCharArray());
-		if (key instanceof PrivateKey privateKey)
-		{
-			val cert = keyStore.getCertificate(alias);
-			val publicKey = cert.getPublicKey();
-			return new KeyPair(publicKey, privateKey);
-		}
-		return null;
-	}
+    public static KeyPair getKeyPair(EbMSKeyStore keyStore, String alias, String password)
+            throws GeneralSecurityException {
+        val key = keyStore.getKey(alias, password.toCharArray());
+        if (key instanceof PrivateKey privateKey) {
+            val cert = keyStore.getCertificate(alias);
+            val publicKey = cert.getPublicKey();
+            return new KeyPair(publicKey, privateKey);
+        }
+        return null;
+    }
 
-	public static void validateCertificate(EbMSTrustStore trustStore, X509Certificate certificate, Instant date) throws KeyStoreException, ValidationException
-	{
-		try
-		{
-			certificate.checkValidity();
-			val aliases = trustStore.aliases();
-			StreamUtils.toStream(aliases.asIterator())
-					.map(findCertificate(trustStore))
-					.flatMap(Optional::stream)
-					.filter(matches(certificate))
-					.filter(verifyWith(certificate))
-					.findAny()
-					.orElseThrow(() -> new ValidationException("Certificate " + certificate.getIssuerX500Principal() + " not found!"));
-		}
-		catch (CertificateExpiredException | CertificateNotYetValidException e)
-		{
-			throw new ValidationException("Certificate not valid: " + e.getMessage(), e);
-		}
-	}
+    public static void validateCertificate(
+            EbMSTrustStore trustStore, X509Certificate certificate, Instant date)
+            throws KeyStoreException, ValidationException {
+        try {
+            certificate.checkValidity();
+            val aliases = trustStore.aliases();
+            StreamUtils.toStream(aliases.asIterator())
+                    .map(findCertificate(trustStore))
+                    .flatMap(Optional::stream)
+                    .filter(matches(certificate))
+                    .filter(verifyWith(certificate))
+                    .findAny()
+                    .orElseThrow(() ->
+                            new ValidationException(
+                                    "Certificate "
+                                            + certificate.getIssuerX500Principal()
+                                            + " not found!"));
+        } catch (CertificateExpiredException | CertificateNotYetValidException e) {
+            throw new ValidationException("Certificate not valid: " + e.getMessage(), e);
+        }
+    }
 
-	private static Function<String, Optional<Certificate>> findCertificate(EbMSTrustStore trustStore)
-	{
-		return alias ->
-		{
-			try
-			{
-				return trustStore.getCertificate(alias);
-			}
-			catch (KeyStoreException e)
-			{
-				throw new EbMSProcessorException(e);
-			}
-		};
-	}
+    private static Function<String, Optional<Certificate>> findCertificate(
+            EbMSTrustStore trustStore) {
+        return alias -> {
+            try {
+                return trustStore.getCertificate(alias);
+            } catch (KeyStoreException e) {
+                throw new EbMSProcessorException(e);
+            }
+        };
+    }
 
-	private static Predicate<? super Certificate> matches(X509Certificate certificate)
-	{
-		return c -> c instanceof X509Certificate x509Certificate
-				&& certificate.getIssuerX500Principal().getName().equals(x509Certificate.getSubjectX500Principal().getName());
-	}
+    private static Predicate<? super Certificate> matches(X509Certificate certificate) {
+        return c ->
+                c instanceof X509Certificate x509Certificate
+                        && certificate
+                                .getIssuerX500Principal()
+                                .getName()
+                                .equals(x509Certificate.getSubjectX500Principal().getName());
+    }
 
-	private static Predicate<? super Certificate> verifyWith(X509Certificate certificate)
-	{
-		return c ->
-		{
-			try
-			{
-				certificate.verify(c.getPublicKey());
-				return true;
-			}
-			catch (GeneralSecurityException e)
-			{
-				log.warn("", e);
-				return false;
-			}
-		};
-	}
+    private static Predicate<? super Certificate> verifyWith(X509Certificate certificate) {
+        return c -> {
+            try {
+                certificate.verify(c.getPublicKey());
+                return true;
+            } catch (GeneralSecurityException e) {
+                log.warn("", e);
+                return false;
+            }
+        };
+    }
 
-	public static SecretKey generateKey(String encryptionAlgorithm) throws NoSuchAlgorithmException
-	{
-		switch (encryptionAlgorithm)
-		{
-			case XMLCipher.AES_128:
-				return generateKey("AES", KEYSIZE_128);
-			case XMLCipher.AES_192:
-				return generateKey("AES", KEYSIZE_192);
-			case XMLCipher.AES_256:
-				return generateKey("AES", KEYSIZE_256);
-			default:
-				throw new NoSuchAlgorithmException(encryptionAlgorithm);
-		}
-	}
+    public static SecretKey generateKey(String encryptionAlgorithm)
+            throws NoSuchAlgorithmException {
+        switch (encryptionAlgorithm) {
+            case XMLCipher.AES_128:
+                return generateKey("AES", KEYSIZE_128);
+            case XMLCipher.AES_192:
+                return generateKey("AES", KEYSIZE_192);
+            case XMLCipher.AES_256:
+                return generateKey("AES", KEYSIZE_256);
+            default:
+                throw new NoSuchAlgorithmException(encryptionAlgorithm);
+        }
+    }
 
-	private static SecretKey generateKey(String algorithm, int keysize) throws NoSuchAlgorithmException
-	{
-		val keyGenerator = KeyGenerator.getInstance(algorithm);
-		keyGenerator.init(keysize);
-		return keyGenerator.generateKey();
-	}
-
+    private static SecretKey generateKey(String algorithm, int keysize)
+            throws NoSuchAlgorithmException {
+        val keyGenerator = KeyGenerator.getInstance(algorithm);
+        keyGenerator.init(keysize);
+        return keyGenerator.generateKey();
+    }
 }

@@ -15,77 +15,71 @@
  */
 package nl.clockwork.ebms.server.security.certificate;
 
-import java.security.cert.X509Certificate;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.cpa.CPAUtils;
 import nl.clockwork.ebms.common.model.EbMSBaseMessage;
 import nl.clockwork.ebms.common.util.StreamUtils;
 import nl.clockwork.ebms.common.util.ValidationException;
 import nl.clockwork.ebms.common.util.ValidatorException;
+
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
+
+import java.security.cert.X509Certificate;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-class ClientCertificateValidator
-{
-	private static class DisabledClientCertificateValidator extends ClientCertificateValidator
-	{
-		public DisabledClientCertificateValidator(CPAManager cpaManager)
-		{
-			super(cpaManager);
-		}
+class ClientCertificateValidator {
+    private static class DisabledClientCertificateValidator extends ClientCertificateValidator {
+        public DisabledClientCertificateValidator(CPAManager cpaManager) {
+            super(cpaManager);
+        }
 
-		@Override
-		public void validate(EbMSBaseMessage message) throws ValidatorException
-		{
-			// do nothing
-		}
-	}
+        @Override
+        public void validate(EbMSBaseMessage message) throws ValidatorException {
+            // do nothing
+        }
+    }
 
-	@NonNull
-	CPAManager cpaManager;
+    @NonNull CPAManager cpaManager;
 
-	public static ClientCertificateValidator of(@NonNull CPAManager cpaManager, boolean enabled)
-	{
-		return enabled ? new ClientCertificateValidator(cpaManager) : new DisabledClientCertificateValidator(cpaManager);
-	}
+    public static ClientCertificateValidator of(@NonNull CPAManager cpaManager, boolean enabled) {
+        return enabled
+                ? new ClientCertificateValidator(cpaManager)
+                : new DisabledClientCertificateValidator(cpaManager);
+    }
 
-	public void validate(EbMSBaseMessage message) throws ValidatorException
-	{
-		val certificate = ClientCertificateManager.getCertificate();
-		if (certificate != null)
-		{
-			if (!certificate.equals(getClientCertificate(message.getMessageHeader())))
-				throw new ValidationException("Invalid SSL Client Certificate!");
-		}
-		else
-			throw new IllegalArgumentException("No certificate found!");
-	}
+    public void validate(EbMSBaseMessage message) throws ValidatorException {
+        val certificate = ClientCertificateManager.getCertificate();
+        if (certificate != null) {
+            if (!certificate.equals(getClientCertificate(message.getMessageHeader())))
+                throw new ValidationException("Invalid SSL Client Certificate!");
+        } else throw new IllegalArgumentException("No certificate found!");
+    }
 
-	private X509Certificate getClientCertificate(MessageHeader messageHeader)
-	{
-		val service = messageHeader.getService();
-		val deliveryChannel = cpaManager
-				.getSendDeliveryChannel(
-						messageHeader.getCPAId(),
-						messageHeader.getFrom().getPartyId(),
-						messageHeader.getFrom().getRole(),
-						service,
-						messageHeader.getAction())
-				.orElseThrow(
-						() -> StreamUtils.illegalStateException(
-								"SendDeliveryChannel",
-								messageHeader.getCPAId(),
-								messageHeader.getFrom().getPartyId(),
-								messageHeader.getFrom().getRole(),
-								service,
-								messageHeader.getAction()));
-		return CPAUtils.getX509Certificate(CPAUtils.getClientCertificate(deliveryChannel));
-	}
-
+    private X509Certificate getClientCertificate(MessageHeader messageHeader) {
+        val service = messageHeader.getService();
+        val deliveryChannel =
+                cpaManager
+                        .getSendDeliveryChannel(
+                                messageHeader.getCPAId(),
+                                messageHeader.getFrom().getPartyId(),
+                                messageHeader.getFrom().getRole(),
+                                service,
+                                messageHeader.getAction())
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        "SendDeliveryChannel",
+                                        messageHeader.getCPAId(),
+                                        messageHeader.getFrom().getPartyId(),
+                                        messageHeader.getFrom().getRole(),
+                                        service,
+                                        messageHeader.getAction()));
+        return CPAUtils.getX509Certificate(CPAUtils.getClientCertificate(deliveryChannel));
+    }
 }

@@ -17,6 +17,7 @@ package nl.clockwork.ebms.common.security;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
@@ -25,62 +26,85 @@ import org.springframework.context.annotation.Configuration;
 @Conditional(DefaultKeyStoreConfig.class)
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class KeyStoreConfig
-{
-	@Value("${truststore.type}")
-	KeyStoreType trustStoretype;
-	@Value("${truststore.path}")
-	String trustStorepath;
-	@Value("${truststore.password}")
-	String trustStorepassword;
-	@Value("${client.keystore.type}")
-	KeyStoreType clientKeyStoreType;
-	@Value("${client.keystore.path}")
-	String clientKeyStorePath;
-	@Value("${client.keystore.password}")
-	String clientKeyStorePassword;
-	@Value("${client.keystore.keyPassword}")
-	String clientKeyStoreKeyPassword;
-	@Value("${client.keystore.defaultAlias}")
-	String clientKeyStoreDefaultAlias;
-	@Value("${signature.keystore.type}")
-	KeyStoreType signatureKeyStoreType;
-	@Value("${signature.keystore.path}")
-	String signatureKeyStorePath;
-	@Value("${signature.keystore.password}")
-	String signatureKeyStorePassword;
-	@Value("${signature.keystore.keyPassword}")
-	String signatureKeyStoreKeyPassword;
-	@Value("${encryption.keystore.type}")
-	KeyStoreType encryptionKeyStoreType;
-	@Value("${encryption.keystore.path}")
-	String encryptionKeyStorePath;
-	@Value("${encryption.keystore.password}")
-	String encryptionKeyStorePassword;
-	@Value("${encryption.keystore.keyPassword}")
-	String encryptionKeyStoreKeyPassword;
+public class KeyStoreConfig {
+    @Value("${truststore.type}")
+    KeyStoreType trustStoretype;
 
-	@Bean
-	public EbMSTrustStore trustStore()
-	{
-		return EbMSTrustStore.of(trustStoretype, trustStorepath, trustStorepassword);
-	}
+    @Value("${truststore.path}")
+    String trustStorepath;
 
-	@Bean("clientKeyStore")
-	public EbMSKeyStore clientKeyStore()
-	{
-		return EbMSKeyStore.of(clientKeyStoreType, clientKeyStorePath, clientKeyStorePassword, clientKeyStoreKeyPassword, clientKeyStoreDefaultAlias);
-	}
+    @Value("${truststore.password}")
+    String trustStorepassword;
 
-	@Bean("signatureKeyStore")
-	public EbMSKeyStore signatureKeyStore()
-	{
-		return EbMSKeyStore.of(signatureKeyStoreType, signatureKeyStorePath, signatureKeyStorePassword, signatureKeyStoreKeyPassword);
-	}
+    @Value("${client.keystore.type}")
+    KeyStoreType clientKeyStoreType;
 
-	@Bean("encryptionKeyStore")
-	public EbMSKeyStore encryptionKeyStore()
-	{
-		return EbMSKeyStore.of(encryptionKeyStoreType, encryptionKeyStorePath, encryptionKeyStorePassword, encryptionKeyStoreKeyPassword);
-	}
+    @Value("${client.keystore.path}")
+    String clientKeyStorePath;
+
+    @Value("${client.keystore.password}")
+    String clientKeyStorePassword;
+
+    @Value("${client.keystore.keyPassword}")
+    String clientKeyStoreKeyPassword;
+
+    @Value("${client.keystore.defaultAlias}")
+    String clientKeyStoreDefaultAlias;
+
+    @Value("${signature.keystore.type}")
+    KeyStoreType signatureKeyStoreType;
+
+    @Value("${signature.keystore.path}")
+    String signatureKeyStorePath;
+
+    @Value("${signature.keystore.password}")
+    String signatureKeyStorePassword;
+
+    @Value("${signature.keystore.keyPassword}")
+    String signatureKeyStoreKeyPassword;
+
+    @Value("${encryption.keystore.type}")
+    KeyStoreType encryptionKeyStoreType;
+
+    @Value("${encryption.keystore.path}")
+    String encryptionKeyStorePath;
+
+    @Value("${encryption.keystore.password}")
+    String encryptionKeyStorePassword;
+
+    @Value("${encryption.keystore.keyPassword}")
+    String encryptionKeyStoreKeyPassword;
+
+    @Bean
+    public EbMSTrustStore trustStore() {
+        return EbMSTrustStore.of(trustStoretype, trustStorepath, trustStorepassword);
+    }
+
+    @Bean("clientKeyStore")
+    public EbMSKeyStore clientKeyStore() {
+        return EbMSKeyStore.of(
+                clientKeyStoreType,
+                clientKeyStorePath,
+                clientKeyStorePassword,
+                clientKeyStoreKeyPassword,
+                clientKeyStoreDefaultAlias);
+    }
+
+    @Bean("signatureKeyStore")
+    public EbMSKeyStore signatureKeyStore() {
+        return EbMSKeyStore.of(
+                signatureKeyStoreType,
+                signatureKeyStorePath,
+                signatureKeyStorePassword,
+                signatureKeyStoreKeyPassword);
+    }
+
+    @Bean("encryptionKeyStore")
+    public EbMSKeyStore encryptionKeyStore() {
+        return EbMSKeyStore.of(
+                encryptionKeyStoreType,
+                encryptionKeyStorePath,
+                encryptionKeyStorePassword,
+                encryptionKeyStoreKeyPassword);
+    }
 }

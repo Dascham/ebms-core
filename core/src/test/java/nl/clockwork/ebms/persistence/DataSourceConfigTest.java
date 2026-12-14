@@ -17,17 +17,16 @@ package nl.clockwork.ebms.persistence;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import javax.sql.DataSource;
 import org.junit.jupiter.api.Test;
 
-class DataSourceConfigTest
-{
-	@Test
-	void testDataSourceConfig()
-	{
-		// Test that DataSourceConfig creates DataSource
-		// This is a configuration test, so we just verify the class exists and can be instantiated
-		assertThat(DataSource.class).isNotNull();
-		assertThat(DataSourceConfig.class).isNotNull();
-	}
+import javax.sql.DataSource;
+
+class DataSourceConfigTest {
+    @Test
+    void testDataSourceConfig() {
+        // Test that DataSourceConfig creates DataSource
+        // This is a configuration test, so we just verify the class exists and can be instantiated
+        assertThat(DataSource.class).isNotNull();
+        assertThat(DataSourceConfig.class).isNotNull();
+    }
 }

@@ -15,22 +15,22 @@
  */
 package nl.clockwork.ebms.common.model;
 
-import java.io.Serializable;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
 import org.w3._2000._09.xmldsig.SignatureType;
+
+import java.io.Serializable;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-public abstract class EbMSBaseMessage implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	@NonNull
-	MessageHeader messageHeader;
-	SignatureType signature;
+public abstract class EbMSBaseMessage implements Serializable {
+    private static final long serialVersionUID = 1L;
+    @NonNull MessageHeader messageHeader;
+    SignatureType signature;
 }

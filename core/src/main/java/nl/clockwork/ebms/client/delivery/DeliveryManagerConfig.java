@@ -18,9 +18,11 @@ package nl.clockwork.ebms.client.delivery;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.client.client.DeliveryManager;
 import nl.clockwork.ebms.client.client.EbMSClientFactory;
 import nl.clockwork.ebms.common.cpa.CPAManager;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Condition;
@@ -32,51 +34,57 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class DeliveryManagerConfig
-{
-	public enum DeliveryManagerType
-	{
-		DEFAULT, JMS, KAFKA;
-	}
+public class DeliveryManagerConfig {
+    public enum DeliveryManagerType {
+        DEFAULT,
+        JMS,
+        KAFKA;
+    }
 
-	@Value("${deliveryManager.minThreads}")
-	Integer minThreads;
-	@Value("${deliveryManager.maxThreads}")
-	Integer maxThreads;
-	@Value("${messageQueue.maxEntries}")
-	int maxEntries;
-	@Value("${messageQueue.timeout}")
-	int timeout;
+    @Value("${deliveryManager.minThreads}")
+    Integer minThreads;
 
-	@Bean("deliveryManagerTaskExecutor")
-	public ThreadPoolTaskExecutor deliveryManagerTaskExecutor()
-	{
-		val result = new ThreadPoolTaskExecutor();
-		result.setCorePoolSize(minThreads);
-		result.setMaxPoolSize(maxThreads);
-		result.setQueueCapacity(maxThreads * 2);
-		result.setWaitForTasksToCompleteOnShutdown(true);
-		return result;
-	}
+    @Value("${deliveryManager.maxThreads}")
+    Integer maxThreads;
 
-	@Bean
-	@Conditional(DefaultDeliveryManagerType.class)
-	public DeliveryManager defaultDeliveryManager(CPAManager cpaManager, EbMSClientFactory ebMSClientFactory)
-	{
-		return DefaultDeliveryManager.builder()
-				.messageQueue(new EbMSMessageQueue(maxEntries, timeout))
-				.cpaManager(cpaManager)
-				.ebMSClientFactory(ebMSClientFactory)
-				.build();
-	}
+    @Value("${messageQueue.maxEntries}")
+    int maxEntries;
 
-	public static class DefaultDeliveryManagerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return context.getEnvironment().getProperty("deliveryManager.type", DeliveryManagerType.class, DeliveryManagerType.DEFAULT)
-					== DeliveryManagerType.DEFAULT;
-		}
-	}
+    @Value("${messageQueue.timeout}")
+    int timeout;
+
+    @Bean("deliveryManagerTaskExecutor")
+    public ThreadPoolTaskExecutor deliveryManagerTaskExecutor() {
+        val result = new ThreadPoolTaskExecutor();
+        result.setCorePoolSize(minThreads);
+        result.setMaxPoolSize(maxThreads);
+        result.setQueueCapacity(maxThreads * 2);
+        result.setWaitForTasksToCompleteOnShutdown(true);
+        return result;
+    }
+
+    @Bean
+    @Conditional(DefaultDeliveryManagerType.class)
+    public DeliveryManager defaultDeliveryManager(
+            CPAManager cpaManager, EbMSClientFactory ebMSClientFactory) {
+        return DefaultDeliveryManager.builder()
+                .messageQueue(new EbMSMessageQueue(maxEntries, timeout))
+                .cpaManager(cpaManager)
+                .ebMSClientFactory(ebMSClientFactory)
+                .build();
+    }
+
+    public static class DefaultDeliveryManagerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return context.getEnvironment()
+                            .getProperty(
+                                    "deliveryManager.type",
+                                    DeliveryManagerType.class,
+                                    DeliveryManagerType.DEFAULT)
+                    == DeliveryManagerType.DEFAULT;
+        }
+    }
 }

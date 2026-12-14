@@ -17,6 +17,23 @@ package nl.clockwork.ebms.persistence;
 
 import io.vavr.Tuple;
 import io.vavr.Tuple2;
+
+import lombok.AccessLevel;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+
+import nl.clockwork.ebms.common.cpa.certificate.CertificateMapping;
+import nl.clockwork.ebms.common.cpa.certificate.CertificateMappingRepository;
+
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+
 import java.security.cert.CertificateEncodingException;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
@@ -25,157 +42,154 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
-import lombok.AccessLevel;
-import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import lombok.val;
-import nl.clockwork.ebms.common.cpa.certificate.CertificateMapping;
-import nl.clockwork.ebms.common.cpa.certificate.CertificateMappingRepository;
-import org.springframework.cache.annotation.CacheConfig;
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.Cacheable;
-import org.springframework.dao.EmptyResultDataAccessException;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @CacheConfig(cacheNames = {"CertificateMapping"})
-class CertificateMappingRepositoryImpl implements nl.clockwork.ebms.api.certificate.repository.CertificateMappingRepository, CertificateMappingRepository
-{
-	private static class CertificateRowMapper implements RowMapper<Tuple2<X509Certificate, Boolean>>
-	{
-		@Override
-		public Tuple2<X509Certificate, Boolean> mapRow(@org.jspecify.annotations.NonNull ResultSet rs, int rowNum) throws SQLException
-		{
-			try
-			{
-				CertificateFactory certificateFactory = CertificateFactory.getInstance("X509");
-				return Tuple.of((X509Certificate)certificateFactory.generateCertificate(rs.getBinaryStream("destination")), rs.getString("cpa_id") != null);
-			}
-			catch (CertificateException e)
-			{
-				throw new SQLException(e);
-			}
-		}
-	}
+class CertificateMappingRepositoryImpl
+        implements nl.clockwork.ebms.api.certificate.repository.CertificateMappingRepository,
+                CertificateMappingRepository {
+    private static class CertificateRowMapper
+            implements RowMapper<Tuple2<X509Certificate, Boolean>> {
+        @Override
+        public Tuple2<X509Certificate, Boolean> mapRow(
+                @org.jspecify.annotations.NonNull ResultSet rs, int rowNum) throws SQLException {
+            try {
+                CertificateFactory certificateFactory = CertificateFactory.getInstance("X509");
+                return Tuple.of(
+                        (X509Certificate)
+                                certificateFactory.generateCertificate(
+                                        rs.getBinaryStream("destination")),
+                        rs.getString("cpa_id") != null);
+            } catch (CertificateException e) {
+                throw new SQLException(e);
+            }
+        }
+    }
 
-	@NonNull
-	JdbcTemplate jdbcTemplate;
+    @NonNull JdbcTemplate jdbcTemplate;
 
-	@Override
-	@CacheEvict(cacheNames = "CertificateMapping", allEntries = true)
-	public void clearCache()
-	{
-		// do nothing
-	}
+    @Override
+    @CacheEvict(cacheNames = "CertificateMapping", allEntries = true)
+    public void clearCache() {
+        // do nothing
+    }
 
-	@Override
-	@Cacheable(cacheNames = "CertificateMapping", keyGenerator = "ebMSKeyGenerator")
-	public boolean existsCertificateMapping(String id, String cpaId)
-	{
-		val count = cpaId == null
-				? jdbcTemplate.queryForObject("select count(*) from certificate_mapping where id = ? and cpa_id is null", Integer.class, id)
-				: jdbcTemplate.queryForObject("select count(*) from certificate_mapping where id = ? and cpa_id = ?", Integer.class, id, cpaId);
-		return count != null && count > 0;
-	}
+    @Override
+    @Cacheable(cacheNames = "CertificateMapping", keyGenerator = "ebMSKeyGenerator")
+    public boolean existsCertificateMapping(String id, String cpaId) {
+        val count =
+                cpaId == null
+                        ? jdbcTemplate.queryForObject(
+                                "select count(*) from certificate_mapping where id = ? and cpa_id is null",
+                                Integer.class,
+                                id)
+                        : jdbcTemplate.queryForObject(
+                                "select count(*) from certificate_mapping where id = ? and cpa_id = ?",
+                                Integer.class,
+                                id,
+                                cpaId);
+        return count != null && count > 0;
+    }
 
-	@Override
-	@Cacheable(cacheNames = "CertificateMapping", keyGenerator = "ebMSKeyGenerator")
-	public Optional<X509Certificate> getCertificateMapping(String id, String cpaId, boolean getSpecific)
-	{
-		try
-		{
-			val cpaQueryFilter = getSpecific ? " and cpa_id = ?" : " and (cpa_id = ? or cpa_id is null)";
-			val result = cpaId == null
-					? jdbcTemplate.query("select destination, cpa_id from certificate_mapping where id = ? and cpa_id is null", new CertificateRowMapper(), id)
-					: jdbcTemplate.query("select destination, cpa_id from certificate_mapping where id = ?" + cpaQueryFilter, new CertificateRowMapper(), id, cpaId);
-			if (result.size() == 0)
-				return Optional.empty();
-			else if (result.size() == 1)
-				return Optional.of(result.get(0)._1);
-			else
-				return result.stream().filter(r -> r._2).findFirst().map(r -> r._1);
-		}
-		catch (EmptyResultDataAccessException e)
-		{
-			return Optional.empty();
-		}
-	}
+    @Override
+    @Cacheable(cacheNames = "CertificateMapping", keyGenerator = "ebMSKeyGenerator")
+    public Optional<X509Certificate> getCertificateMapping(
+            String id, String cpaId, boolean getSpecific) {
+        try {
+            val cpaQueryFilter =
+                    getSpecific ? " and cpa_id = ?" : " and (cpa_id = ? or cpa_id is null)";
+            val result =
+                    cpaId == null
+                            ? jdbcTemplate.query(
+                                    "select destination, cpa_id from certificate_mapping where id = ? and cpa_id is null",
+                                    new CertificateRowMapper(),
+                                    id)
+                            : jdbcTemplate.query(
+                                    "select destination, cpa_id from certificate_mapping where id = ?"
+                                            + cpaQueryFilter,
+                                    new CertificateRowMapper(),
+                                    id,
+                                    cpaId);
+            if (result.size() == 0) return Optional.empty();
+            else if (result.size() == 1) return Optional.of(result.get(0)._1);
+            else return result.stream().filter(r -> r._2).findFirst().map(r -> r._1);
+        } catch (EmptyResultDataAccessException e) {
+            return Optional.empty();
+        }
+    }
 
-	@Override
-	@Cacheable(cacheNames = "CertificateMapping", keyGenerator = "ebMSKeyGenerator")
-	public List<CertificateMapping> getCertificateMappings()
-	{
-		return jdbcTemplate.query("select source, destination, cpa_id from certificate_mapping", new RowMapper<CertificateMapping>()
-		{
-			@Override
-			public CertificateMapping mapRow(@org.jspecify.annotations.NonNull ResultSet rs, int nr) throws SQLException
-			{
-				try
-				{
-					val certificateFactory = CertificateFactory.getInstance("X509");
-					val source = (X509Certificate)certificateFactory.generateCertificate(rs.getBinaryStream("source"));
-					val destination = (X509Certificate)certificateFactory.generateCertificate(rs.getBinaryStream("destination"));
-					val cpaId = rs.getString("cpa_id");
-					return new CertificateMapping(source, destination, cpaId);
-				}
-				catch (CertificateException e)
-				{
-					throw new SQLException(e);
-				}
-			}
-		});
-	}
+    @Override
+    @Cacheable(cacheNames = "CertificateMapping", keyGenerator = "ebMSKeyGenerator")
+    public List<CertificateMapping> getCertificateMappings() {
+        return jdbcTemplate.query(
+                "select source, destination, cpa_id from certificate_mapping",
+                new RowMapper<CertificateMapping>() {
+                    @Override
+                    public CertificateMapping mapRow(
+                            @org.jspecify.annotations.NonNull ResultSet rs, int nr)
+                            throws SQLException {
+                        try {
+                            val certificateFactory = CertificateFactory.getInstance("X509");
+                            val source =
+                                    (X509Certificate)
+                                            certificateFactory.generateCertificate(
+                                                    rs.getBinaryStream("source"));
+                            val destination =
+                                    (X509Certificate)
+                                            certificateFactory.generateCertificate(
+                                                    rs.getBinaryStream("destination"));
+                            val cpaId = rs.getString("cpa_id");
+                            return new CertificateMapping(source, destination, cpaId);
+                        } catch (CertificateException e) {
+                            throw new SQLException(e);
+                        }
+                    }
+                });
+    }
 
-	@Override
-	@CacheEvict(cacheNames = "CertificateMapping", allEntries = true)
-	public void insertCertificateMapping(CertificateMapping mapping)
-	{
-		try
-		{
-			jdbcTemplate.update(
-					"insert into certificate_mapping (id,source,destination,cpa_id) values (?,?,?,?)",
-					mapping.getId(),
-					mapping.getSource().getEncoded(),
-					mapping.getDestination().getEncoded(),
-					mapping.getCpaId());
-		}
-		catch (CertificateEncodingException e)
-		{
-			throw new IllegalArgumentException(e);
-		}
-	}
+    @Override
+    @CacheEvict(cacheNames = "CertificateMapping", allEntries = true)
+    public void insertCertificateMapping(CertificateMapping mapping) {
+        try {
+            jdbcTemplate.update(
+                    "insert into certificate_mapping (id,source,destination,cpa_id) values (?,?,?,?)",
+                    mapping.getId(),
+                    mapping.getSource().getEncoded(),
+                    mapping.getDestination().getEncoded(),
+                    mapping.getCpaId());
+        } catch (CertificateEncodingException e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
 
-	@Override
-	@CacheEvict(cacheNames = "CertificateMapping", allEntries = true)
-	public int updateCertificateMapping(CertificateMapping mapping)
-	{
-		val cpaId = mapping.getCpaId();
-		try
-		{
-			return cpaId == null
-					? jdbcTemplate
-							.update("update certificate_mapping set destination = ? where id = ? and cpa_id is null", mapping.getDestination().getEncoded(), mapping.getId())
-					: jdbcTemplate.update(
-							"update certificate_mapping set destination = ? where id = ? and cpa_id = ?",
-							mapping.getDestination().getEncoded(),
-							mapping.getId(),
-							cpaId);
-		}
-		catch (CertificateEncodingException e)
-		{
-			throw new IllegalArgumentException(e);
-		}
-	}
+    @Override
+    @CacheEvict(cacheNames = "CertificateMapping", allEntries = true)
+    public int updateCertificateMapping(CertificateMapping mapping) {
+        val cpaId = mapping.getCpaId();
+        try {
+            return cpaId == null
+                    ? jdbcTemplate.update(
+                            "update certificate_mapping set destination = ? where id = ? and cpa_id is null",
+                            mapping.getDestination().getEncoded(),
+                            mapping.getId())
+                    : jdbcTemplate.update(
+                            "update certificate_mapping set destination = ? where id = ? and cpa_id = ?",
+                            mapping.getDestination().getEncoded(),
+                            mapping.getId(),
+                            cpaId);
+        } catch (CertificateEncodingException e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
 
-	@Override
-	@CacheEvict(cacheNames = "CertificateMapping", allEntries = true)
-	public int deleteCertificateMapping(String id, String cpaId)
-	{
-		return cpaId == null
-				? jdbcTemplate.update("delete from certificate_mapping where id = ? and cpa_id is null", id)
-				: jdbcTemplate.update("delete from certificate_mapping where id = ? and cpa_id = ?", id, cpaId);
-	}
+    @Override
+    @CacheEvict(cacheNames = "CertificateMapping", allEntries = true)
+    public int deleteCertificateMapping(String id, String cpaId) {
+        return cpaId == null
+                ? jdbcTemplate.update(
+                        "delete from certificate_mapping where id = ? and cpa_id is null", id)
+                : jdbcTemplate.update(
+                        "delete from certificate_mapping where id = ? and cpa_id = ?", id, cpaId);
+    }
 }

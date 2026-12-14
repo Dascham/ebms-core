@@ -29,18 +29,13 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.MultivaluedHashMap;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.soap.SOAPException;
-import java.io.IOException;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.function.Function;
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.transform.TransformerException;
-import javax.xml.transform.TransformerFactoryConfigurationError;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.api.WithController;
 import nl.clockwork.ebms.api.ebms.model.MTOMDataSource;
 import nl.clockwork.ebms.api.ebms.model.MTOMMessage;
@@ -54,191 +49,207 @@ import nl.clockwork.ebms.api.ebms.model.MessageRequestProperties;
 import nl.clockwork.ebms.api.ebms.model.MessageStatus;
 import nl.clockwork.ebms.api.ebms.model.Party;
 import nl.clockwork.ebms.common.event.MessageEventType;
+
 import org.apache.cxf.jaxrs.ext.multipart.Attachment;
 import org.apache.cxf.jaxrs.ext.multipart.Multipart;
 import org.apache.cxf.jaxrs.ext.multipart.MultipartBody;
 import org.xml.sax.SAXException;
 
+import java.io.IOException;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.function.Function;
+
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactoryConfigurationError;
+
 @FieldDefaults(level = AccessLevel.PACKAGE, makeFinal = true)
 @AllArgsConstructor
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
-public class EbMSRestController implements WithController
-{
-	@NonNull
-	EbMSControllerHandler serviceHandler;
+public class EbMSRestController implements WithController {
+    @NonNull EbMSControllerHandler serviceHandler;
 
-	@POST
-	@Path("ping/{cpaId}/from/{fromPartyId}/to/{toPartyId}")
-	public void ping(@PathParam("cpaId") String cpaId, @PathParam("fromPartyId") String fromPartyId, @PathParam("toPartyId") String toPartyId)
-	{
-		serviceHandler.ping(cpaId, fromPartyId, toPartyId);
-	}
+    @POST
+    @Path("ping/{cpaId}/from/{fromPartyId}/to/{toPartyId}")
+    public void ping(
+            @PathParam("cpaId") String cpaId,
+            @PathParam("fromPartyId") String fromPartyId,
+            @PathParam("toPartyId") String toPartyId) {
+        serviceHandler.ping(cpaId, fromPartyId, toPartyId);
+    }
 
-	@POST
-	@Path("messages")
-	@Produces(MediaType.TEXT_PLAIN)
-	public String sendMessage(MessageRequest messageRequest)
-	{
-		return execute(() ->
-		{
-			try
-			{
-				return serviceHandler.sendMessage(messageRequest);
-			}
-			catch (SOAPException | JAXBException | ParserConfigurationException | SAXException | IOException | TransformerException
-					| TransformerFactoryConfigurationError e)
-			{
-				throw new RuntimeException(e);
-			}
-		}, MediaType.TEXT_PLAIN);
-	}
+    @POST
+    @Path("messages")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String sendMessage(MessageRequest messageRequest) {
+        return execute(
+                () -> {
+                    try {
+                        return serviceHandler.sendMessage(messageRequest);
+                    } catch (SOAPException
+                            | JAXBException
+                            | ParserConfigurationException
+                            | SAXException
+                            | IOException
+                            | TransformerException
+                            | TransformerFactoryConfigurationError e) {
+                        throw new RuntimeException(e);
+                    }
+                },
+                MediaType.TEXT_PLAIN);
+    }
 
-	@POST
-	@Path("messages/mtom")
-	@Produces(MediaType.TEXT_PLAIN)
-	@Consumes(MediaType.MULTIPART_FORM_DATA)
-	public String sendMessage(@Multipart("requestProperties") MessageRequestProperties requestProperties, @Multipart("attachment") List<Attachment> attachments)
-	{
-		return execute(() ->
-		{
-			try
-			{
-				return serviceHandler.sendMessageMTOM(new MTOMMessageRequest(requestProperties, attachments.stream().map(toMTOMDataSource()).toList()));
-			}
-			catch (SOAPException | JAXBException | ParserConfigurationException | SAXException | IOException | TransformerException
-					| TransformerFactoryConfigurationError e)
-			{
-				throw new RuntimeException(e);
-			}
-		}, MediaType.TEXT_PLAIN);
-	}
+    @POST
+    @Path("messages/mtom")
+    @Produces(MediaType.TEXT_PLAIN)
+    @Consumes(MediaType.MULTIPART_FORM_DATA)
+    public String sendMessage(
+            @Multipart("requestProperties") MessageRequestProperties requestProperties,
+            @Multipart("attachment") List<Attachment> attachments) {
+        return execute(
+                () -> {
+                    try {
+                        return serviceHandler.sendMessageMTOM(
+                                new MTOMMessageRequest(
+                                        requestProperties,
+                                        attachments.stream().map(toMTOMDataSource()).toList()));
+                    } catch (SOAPException
+                            | JAXBException
+                            | ParserConfigurationException
+                            | SAXException
+                            | IOException
+                            | TransformerException
+                            | TransformerFactoryConfigurationError e) {
+                        throw new RuntimeException(e);
+                    }
+                },
+                MediaType.TEXT_PLAIN);
+    }
 
-	private Function<Attachment, MTOMDataSource> toMTOMDataSource()
-	{
-		return attachment -> new MTOMDataSource(attachment.getContentId(), attachment.getDataHandler());
-	}
+    private Function<Attachment, MTOMDataSource> toMTOMDataSource() {
+        return attachment ->
+                new MTOMDataSource(attachment.getContentId(), attachment.getDataHandler());
+    }
 
-	@PUT
-	@Path("messages/{messageId}")
-	@Produces(MediaType.TEXT_PLAIN)
-	public String resendMessage(@PathParam("messageId") String messageId)
-	{
-		return serviceHandler.resendMessage(messageId);
-	}
+    @PUT
+    @Path("messages/{messageId}")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String resendMessage(@PathParam("messageId") String messageId) {
+        return serviceHandler.resendMessage(messageId);
+    }
 
-	@GET
-	@Path("messages/unprocessed")
-	public List<String> getUnprocessedMessageIds(
-			@QueryParam("cpaId") String cpaId,
-			@QueryParam("fromPartyId") String fromPartyId,
-			@QueryParam("fromRole") String fromRole,
-			@QueryParam("toPartyId") String toPartyId,
-			@QueryParam("toRole") String toRole,
-			@QueryParam("service") String service,
-			@QueryParam("action") String action,
-			@QueryParam("conversationId") String conversationId,
-			@QueryParam("messageId") String messageId,
-			@QueryParam("refToMessageId") String refToMessageId,
-			@QueryParam("maxNr") @DefaultValue("0") Integer maxNr)
-	{
-		return serviceHandler.getUnprocessedMessageIds(
-				MessageFilter.builder()
-						.cpaId(cpaId)
-						.fromParty(fromPartyId == null ? null : new Party(fromPartyId, fromRole))
-						.toParty(toPartyId == null ? null : new Party(toPartyId, toRole))
-						.service(service)
-						.action(action)
-						.conversationId(conversationId)
-						.messageId(messageId)
-						.refToMessageId(refToMessageId)
-						.build(),
-				maxNr);
-	}
+    @GET
+    @Path("messages/unprocessed")
+    public List<String> getUnprocessedMessageIds(
+            @QueryParam("cpaId") String cpaId,
+            @QueryParam("fromPartyId") String fromPartyId,
+            @QueryParam("fromRole") String fromRole,
+            @QueryParam("toPartyId") String toPartyId,
+            @QueryParam("toRole") String toRole,
+            @QueryParam("service") String service,
+            @QueryParam("action") String action,
+            @QueryParam("conversationId") String conversationId,
+            @QueryParam("messageId") String messageId,
+            @QueryParam("refToMessageId") String refToMessageId,
+            @QueryParam("maxNr") @DefaultValue("0") Integer maxNr) {
+        return serviceHandler.getUnprocessedMessageIds(
+                MessageFilter.builder()
+                        .cpaId(cpaId)
+                        .fromParty(fromPartyId == null ? null : new Party(fromPartyId, fromRole))
+                        .toParty(toPartyId == null ? null : new Party(toPartyId, toRole))
+                        .service(service)
+                        .action(action)
+                        .conversationId(conversationId)
+                        .messageId(messageId)
+                        .refToMessageId(refToMessageId)
+                        .build(),
+                maxNr);
+    }
 
-	@GET
-	@Path("messages/{messageId}")
-	public Message getMessage(@PathParam("messageId") final String messageId, @QueryParam("process") @DefaultValue("false") Boolean process)
-	{
-		return serviceHandler.getMessage(messageId, process);
-	}
+    @GET
+    @Path("messages/{messageId}")
+    public Message getMessage(
+            @PathParam("messageId") final String messageId,
+            @QueryParam("process") @DefaultValue("false") Boolean process) {
+        return serviceHandler.getMessage(messageId, process);
+    }
 
-	@GET
-	@Path("messages/mtom/{messageId}")
-	@Produces(MediaType.MULTIPART_FORM_DATA)
-	public MultipartBody getMessageRest(@PathParam("messageId") final String messageId, @QueryParam("process") @DefaultValue("false") Boolean process)
-	{
-		return toMultipartBody(serviceHandler.getMessageMTOM(messageId, process));
-	}
+    @GET
+    @Path("messages/mtom/{messageId}")
+    @Produces(MediaType.MULTIPART_FORM_DATA)
+    public MultipartBody getMessageRest(
+            @PathParam("messageId") final String messageId,
+            @QueryParam("process") @DefaultValue("false") Boolean process) {
+        return toMultipartBody(serviceHandler.getMessageMTOM(messageId, process));
+    }
 
-	private MultipartBody toMultipartBody(MTOMMessage message)
-	{
-		val attachments = new LinkedList<Attachment>();
-		attachments.add(toAttachment(message.getProperties()));
-		attachments.addAll(message.getDataSources().stream().map(this::toAttachment).toList());
-		return new MultipartBody(attachments, true);
-	}
+    private MultipartBody toMultipartBody(MTOMMessage message) {
+        val attachments = new LinkedList<Attachment>();
+        attachments.add(toAttachment(message.getProperties()));
+        attachments.addAll(message.getDataSources().stream().map(this::toAttachment).toList());
+        return new MultipartBody(attachments, true);
+    }
 
-	private Attachment toAttachment(MessageProperties messageProperties)
-	{
-		return new Attachment("properties", "application/json", messageProperties);
-	}
+    private Attachment toAttachment(MessageProperties messageProperties) {
+        return new Attachment("properties", "application/json", messageProperties);
+    }
 
-	private Attachment toAttachment(MTOMDataSource dataSource)
-	{
-		return new Attachment(dataSource.getContentId(), dataSource.getAttachment(), new MultivaluedHashMap<>());
-	}
+    private Attachment toAttachment(MTOMDataSource dataSource) {
+        return new Attachment(
+                dataSource.getContentId(), dataSource.getAttachment(), new MultivaluedHashMap<>());
+    }
 
-	@PATCH
-	@Path("messages/{messageId}")
-	public void processMessage(@PathParam("messageId") final String messageId)
-	{
-		serviceHandler.processMessage(messageId);
-	}
+    @PATCH
+    @Path("messages/{messageId}")
+    public void processMessage(@PathParam("messageId") final String messageId) {
+        serviceHandler.processMessage(messageId);
+    }
 
-	@GET
-	@Path("messages/{messageId}/status")
-	public MessageStatus getMessageStatus(@PathParam("messageId") String messageId)
-	{
-		return serviceHandler.getMessageStatus(messageId);
-	}
+    @GET
+    @Path("messages/{messageId}/status")
+    public MessageStatus getMessageStatus(@PathParam("messageId") String messageId) {
+        return serviceHandler.getMessageStatus(messageId);
+    }
 
-	@GET
-	@Path("events/unprocessed")
-	public List<MessageEvent> getUnprocessedMessageEvents(
-			@QueryParam("cpaId") String cpaId,
-			@QueryParam("fromPartyId") String fromPartyId,
-			@QueryParam("fromRole") String fromRole,
-			@QueryParam("toPartyId") String toPartyId,
-			@QueryParam("toRole") String toRole,
-			@QueryParam("service") String service,
-			@QueryParam("action") String action,
-			@QueryParam("conversationId") String conversationId,
-			@QueryParam("messageId") String messageId,
-			@QueryParam("refToMessageId") String refToMessageId,
-			@QueryParam("eventTypes") MessageEventType[] eventTypes,
-			@QueryParam("maxNr") @DefaultValue("0") Integer maxNr)
-	{
-		return execute(
-				() -> serviceHandler.getUnprocessedMessageEvents(
-						MessageFilter.builder()
-								.cpaId(cpaId)
-								.fromParty(fromPartyId == null ? null : new Party(fromPartyId, fromRole))
-								.toParty(toPartyId == null ? null : new Party(toPartyId, toRole))
-								.service(service)
-								.action(action)
-								.conversationId(conversationId)
-								.messageId(messageId)
-								.refToMessageId(refToMessageId)
-								.build(),
-						eventTypes,
-						maxNr));
-	}
+    @GET
+    @Path("events/unprocessed")
+    public List<MessageEvent> getUnprocessedMessageEvents(
+            @QueryParam("cpaId") String cpaId,
+            @QueryParam("fromPartyId") String fromPartyId,
+            @QueryParam("fromRole") String fromRole,
+            @QueryParam("toPartyId") String toPartyId,
+            @QueryParam("toRole") String toRole,
+            @QueryParam("service") String service,
+            @QueryParam("action") String action,
+            @QueryParam("conversationId") String conversationId,
+            @QueryParam("messageId") String messageId,
+            @QueryParam("refToMessageId") String refToMessageId,
+            @QueryParam("eventTypes") MessageEventType[] eventTypes,
+            @QueryParam("maxNr") @DefaultValue("0") Integer maxNr) {
+        return execute(() ->
+                serviceHandler.getUnprocessedMessageEvents(
+                        MessageFilter.builder()
+                                .cpaId(cpaId)
+                                .fromParty(
+                                        fromPartyId == null
+                                                ? null
+                                                : new Party(fromPartyId, fromRole))
+                                .toParty(toPartyId == null ? null : new Party(toPartyId, toRole))
+                                .service(service)
+                                .action(action)
+                                .conversationId(conversationId)
+                                .messageId(messageId)
+                                .refToMessageId(refToMessageId)
+                                .build(),
+                        eventTypes,
+                        maxNr));
+    }
 
-	@PATCH
-	@Path("events/{messageId}")
-	public void processMessageEvent(@PathParam("messageId") final String messageId)
-	{
-		serviceHandler.processMessageEvent(messageId);
-	}
+    @PATCH
+    @Path("events/{messageId}")
+    public void processMessageEvent(@PathParam("messageId") final String messageId) {
+        serviceHandler.processMessageEvent(messageId);
+    }
 }

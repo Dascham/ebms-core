@@ -28,17 +28,18 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+import org.w3c.dom.Element;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import org.w3c.dom.Element;
 
 /**
- * <p>
  * Java class for ActionBinding.type complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="ActionBinding.type">
  *   &lt;complexContent>
@@ -60,228 +61,231 @@ import org.w3c.dom.Element;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "ActionBinding.type", propOrder = {"businessTransactionCharacteristics", "actionContext", "channelId", "any"})
-public class ActionBindingType implements Serializable
-{
+@XmlType(
+        name = "ActionBinding.type",
+        propOrder = {"businessTransactionCharacteristics", "actionContext", "channelId", "any"})
+public class ActionBindingType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "BusinessTransactionCharacteristics", required = true)
-	protected BusinessTransactionCharacteristics businessTransactionCharacteristics;
-	@XmlElement(name = "ActionContext")
-	protected ActionContext actionContext;
-	@XmlElementRef(name = "ChannelId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", type = JAXBElement.class)
-	protected List<JAXBElement<Object>> channelId;
-	@XmlAnyElement(lax = true)
-	protected List<Object> any;
-	@XmlAttribute(name = "id", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlID
-	@XmlSchemaType(name = "ID")
-	protected String id;
-	@XmlAttribute(name = "action", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String action;
-	@XmlAttribute(name = "packageId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlIDREF
-	@XmlSchemaType(name = "IDREF")
-	protected Object packageId;
-	@XmlAttribute(name = "href", namespace = "http://www.w3.org/1999/xlink")
-	@XmlSchemaType(name = "anyURI")
-	protected String href;
-	@XmlAttribute(name = "type", namespace = "http://www.w3.org/1999/xlink")
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	protected String type;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the businessTransactionCharacteristics property.
-	 * 
-	 * @return possible object is {@link BusinessTransactionCharacteristics }
-	 */
-	public BusinessTransactionCharacteristics getBusinessTransactionCharacteristics()
-	{
-		return businessTransactionCharacteristics;
-	}
+    @XmlElement(name = "BusinessTransactionCharacteristics", required = true)
+    protected BusinessTransactionCharacteristics businessTransactionCharacteristics;
 
-	/**
-	 * Sets the value of the businessTransactionCharacteristics property.
-	 * 
-	 * @param value allowed object is {@link BusinessTransactionCharacteristics }
-	 */
-	public void setBusinessTransactionCharacteristics(BusinessTransactionCharacteristics value)
-	{
-		this.businessTransactionCharacteristics = value;
-	}
+    @XmlElement(name = "ActionContext")
+    protected ActionContext actionContext;
 
-	/**
-	 * Gets the value of the actionContext property.
-	 * 
-	 * @return possible object is {@link ActionContext }
-	 */
-	public ActionContext getActionContext()
-	{
-		return actionContext;
-	}
+    @XmlElementRef(
+            name = "ChannelId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            type = JAXBElement.class)
+    protected List<JAXBElement<Object>> channelId;
 
-	/**
-	 * Sets the value of the actionContext property.
-	 * 
-	 * @param value allowed object is {@link ActionContext }
-	 */
-	public void setActionContext(ActionContext value)
-	{
-		this.actionContext = value;
-	}
+    @XmlAnyElement(lax = true)
+    protected List<Object> any;
 
-	/**
-	 * Gets the value of the channelId property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the channelId property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getChannelId().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link JAXBElement }{@code <}{@link Object }{@code >}
-	 */
-	public List<JAXBElement<Object>> getChannelId()
-	{
-		if (channelId == null)
-		{
-			channelId = new ArrayList<JAXBElement<Object>>();
-		}
-		return this.channelId;
-	}
+    @XmlAttribute(
+            name = "id",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlID
+    @XmlSchemaType(name = "ID")
+    protected String id;
 
-	/**
-	 * Gets the value of the any property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the any property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getAny().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link Element } {@link Object }
-	 */
-	public List<Object> getAny()
-	{
-		if (any == null)
-		{
-			any = new ArrayList<Object>();
-		}
-		return this.any;
-	}
+    @XmlAttribute(
+            name = "action",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String action;
 
-	/**
-	 * Gets the value of the id property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getId()
-	{
-		return id;
-	}
+    @XmlAttribute(
+            name = "packageId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlIDREF
+    @XmlSchemaType(name = "IDREF")
+    protected Object packageId;
 
-	/**
-	 * Sets the value of the id property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setId(String value)
-	{
-		this.id = value;
-	}
+    @XmlAttribute(name = "href", namespace = "http://www.w3.org/1999/xlink")
+    @XmlSchemaType(name = "anyURI")
+    protected String href;
 
-	/**
-	 * Gets the value of the action property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getAction()
-	{
-		return action;
-	}
+    @XmlAttribute(name = "type", namespace = "http://www.w3.org/1999/xlink")
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    protected String type;
 
-	/**
-	 * Sets the value of the action property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setAction(String value)
-	{
-		this.action = value;
-	}
+    /**
+     * Gets the value of the businessTransactionCharacteristics property.
+     *
+     * @return possible object is {@link BusinessTransactionCharacteristics }
+     */
+    public BusinessTransactionCharacteristics getBusinessTransactionCharacteristics() {
+        return businessTransactionCharacteristics;
+    }
 
-	/**
-	 * Gets the value of the packageId property.
-	 * 
-	 * @return possible object is {@link Object }
-	 */
-	public Object getPackageId()
-	{
-		return packageId;
-	}
+    /**
+     * Sets the value of the businessTransactionCharacteristics property.
+     *
+     * @param value allowed object is {@link BusinessTransactionCharacteristics }
+     */
+    public void setBusinessTransactionCharacteristics(BusinessTransactionCharacteristics value) {
+        this.businessTransactionCharacteristics = value;
+    }
 
-	/**
-	 * Sets the value of the packageId property.
-	 * 
-	 * @param value allowed object is {@link Object }
-	 */
-	public void setPackageId(Object value)
-	{
-		this.packageId = value;
-	}
+    /**
+     * Gets the value of the actionContext property.
+     *
+     * @return possible object is {@link ActionContext }
+     */
+    public ActionContext getActionContext() {
+        return actionContext;
+    }
 
-	/**
-	 * Gets the value of the href property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getHref()
-	{
-		return href;
-	}
+    /**
+     * Sets the value of the actionContext property.
+     *
+     * @param value allowed object is {@link ActionContext }
+     */
+    public void setActionContext(ActionContext value) {
+        this.actionContext = value;
+    }
 
-	/**
-	 * Sets the value of the href property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setHref(String value)
-	{
-		this.href = value;
-	}
+    /**
+     * Gets the value of the channelId property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the channelId property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getChannelId().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link JAXBElement }{@code
+     * <}{@link Object }{@code >}
+     */
+    public List<JAXBElement<Object>> getChannelId() {
+        if (channelId == null) {
+            channelId = new ArrayList<JAXBElement<Object>>();
+        }
+        return this.channelId;
+    }
 
-	/**
-	 * Gets the value of the type property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getType()
-	{
-		if (type == null)
-		{
-			return "simple";
-		}
-		else
-		{
-			return type;
-		}
-	}
+    /**
+     * Gets the value of the any property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the any property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getAny().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link Element } {@link Object }
+     */
+    public List<Object> getAny() {
+        if (any == null) {
+            any = new ArrayList<Object>();
+        }
+        return this.any;
+    }
 
-	/**
-	 * Sets the value of the type property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setType(String value)
-	{
-		this.type = value;
-	}
+    /**
+     * Gets the value of the id property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getId() {
+        return id;
+    }
 
+    /**
+     * Sets the value of the id property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setId(String value) {
+        this.id = value;
+    }
+
+    /**
+     * Gets the value of the action property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getAction() {
+        return action;
+    }
+
+    /**
+     * Sets the value of the action property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setAction(String value) {
+        this.action = value;
+    }
+
+    /**
+     * Gets the value of the packageId property.
+     *
+     * @return possible object is {@link Object }
+     */
+    public Object getPackageId() {
+        return packageId;
+    }
+
+    /**
+     * Sets the value of the packageId property.
+     *
+     * @param value allowed object is {@link Object }
+     */
+    public void setPackageId(Object value) {
+        this.packageId = value;
+    }
+
+    /**
+     * Gets the value of the href property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getHref() {
+        return href;
+    }
+
+    /**
+     * Sets the value of the href property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setHref(String value) {
+        this.href = value;
+    }
+
+    /**
+     * Gets the value of the type property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getType() {
+        if (type == null) {
+            return "simple";
+        } else {
+            return type;
+        }
+    }
+
+    /**
+     * Sets the value of the type property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setType(String value) {
+        this.type = value;
+    }
 }

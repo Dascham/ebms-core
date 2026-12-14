@@ -17,9 +17,11 @@ package nl.clockwork.ebms.common.message;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.util.LoggingUtils;
 import nl.clockwork.ebms.common.util.LoggingUtils.Status;
+
 import org.apache.xml.security.Init;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -29,34 +31,37 @@ import org.springframework.context.event.EventListener;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CommonConfig
-{
-	@Value("${ebmsMessage.attachment.outputDirectory}")
-	String attachmentOutputDirectory;
-	@Value("${ebmsMessage.attachment.memoryTreshold}")
-	int attachmentMemoryTreshold;
-	@Value("${ebmsMessage.attachment.cipherTransformation}")
-	String attachmentCipherTransformation;
-	@Value("${logging.mdc}")
-	Status mdc;
+public class CommonConfig {
+    @Value("${ebmsMessage.attachment.outputDirectory}")
+    String attachmentOutputDirectory;
 
-	@EventListener(ContextRefreshedEvent.class)
-	public void init()
-	{
-		Init.init();
-		EbMSAttachmentFactory.init(attachmentOutputDirectory, attachmentMemoryTreshold, attachmentCipherTransformation);
-		LoggingUtils.setMdc(mdc);
-	}
+    @Value("${ebmsMessage.attachment.memoryTreshold}")
+    int attachmentMemoryTreshold;
 
-	@Bean
-	public EbMSMessageFactory ebMSMessageFactory(CPAManager cpaManager, EbMSIdGenerator ebMSIdGenerator)
-	{
-		return new EbMSMessageFactory(cpaManager, ebMSIdGenerator);
-	}
+    @Value("${ebmsMessage.attachment.cipherTransformation}")
+    String attachmentCipherTransformation;
 
-	@Bean
-	public EbMSIdGenerator ebMSIdGenerator()
-	{
-		return new EbMSIdGenerator();
-	}
+    @Value("${logging.mdc}")
+    Status mdc;
+
+    @EventListener(ContextRefreshedEvent.class)
+    public void init() {
+        Init.init();
+        EbMSAttachmentFactory.init(
+                attachmentOutputDirectory,
+                attachmentMemoryTreshold,
+                attachmentCipherTransformation);
+        LoggingUtils.setMdc(mdc);
+    }
+
+    @Bean
+    public EbMSMessageFactory ebMSMessageFactory(
+            CPAManager cpaManager, EbMSIdGenerator ebMSIdGenerator) {
+        return new EbMSMessageFactory(cpaManager, ebMSIdGenerator);
+    }
+
+    @Bean
+    public EbMSIdGenerator ebMSIdGenerator() {
+        return new EbMSIdGenerator();
+    }
 }

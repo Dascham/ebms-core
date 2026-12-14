@@ -15,8 +15,8 @@
  */
 package nl.clockwork.ebms.common.cache;
 
-import java.util.Objects;
 import lombok.val;
+
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.From;
@@ -25,49 +25,52 @@ import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.PartyId;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.Service;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.To;
 
-class MessageHeaderKeyGeneratorTest
-{
-	MessageHeaderKeyGenerator keyGenerator = new MessageHeaderKeyGenerator();
+import java.util.Objects;
 
-	@Test
-	void testMessageHeaderKeyGenerator() throws NoSuchMethodException, SecurityException
-	{
-		val method = Object.class.getMethod("toString");
-		val messageHeader = new MessageHeader();
-		messageHeader.setCPAId("cpaId");
-		messageHeader.setFrom(createFromPartyId("type", "fromPartyId"));
-		messageHeader.setTo(createToPartyId("type", "toPartyId"));
-		messageHeader.setService(createService("type", "service"));
-		messageHeader.setAction("action");
-		val key = keyGenerator.generate(this, Objects.requireNonNull(method), Objects.requireNonNull(messageHeader));
-		Assertions.assertThat(key).isEqualTo("toString[cpaId,[type:toPartyId],[type:fromPartyId],type:service,action]");
-	}
+class MessageHeaderKeyGeneratorTest {
+    MessageHeaderKeyGenerator keyGenerator = new MessageHeaderKeyGenerator();
 
-	private From createFromPartyId(String type, String value)
-	{
-		val result = new From();
-		val fromPartyId = new PartyId();
-		fromPartyId.setType(type);
-		fromPartyId.setValue(value);
-		result.getPartyId().add(fromPartyId);
-		return result;
-	}
+    @Test
+    void testMessageHeaderKeyGenerator() throws NoSuchMethodException, SecurityException {
+        val method = Object.class.getMethod("toString");
+        val messageHeader = new MessageHeader();
+        messageHeader.setCPAId("cpaId");
+        messageHeader.setFrom(createFromPartyId("type", "fromPartyId"));
+        messageHeader.setTo(createToPartyId("type", "toPartyId"));
+        messageHeader.setService(createService("type", "service"));
+        messageHeader.setAction("action");
+        val key =
+                keyGenerator.generate(
+                        this,
+                        Objects.requireNonNull(method),
+                        Objects.requireNonNull(messageHeader));
+        Assertions.assertThat(key)
+                .isEqualTo(
+                        "toString[cpaId,[type:toPartyId],[type:fromPartyId],type:service,action]");
+    }
 
-	private To createToPartyId(String type, String value)
-	{
-		val result = new To();
-		val toPartyId = new PartyId();
-		toPartyId.setType(type);
-		toPartyId.setValue(value);
-		result.getPartyId().add(toPartyId);
-		return result;
-	}
+    private From createFromPartyId(String type, String value) {
+        val result = new From();
+        val fromPartyId = new PartyId();
+        fromPartyId.setType(type);
+        fromPartyId.setValue(value);
+        result.getPartyId().add(fromPartyId);
+        return result;
+    }
 
-	private Service createService(String type, String value)
-	{
-		Service result = new Service();
-		result.setValue(value);
-		result.setType(type);
-		return result;
-	}
+    private To createToPartyId(String type, String value) {
+        val result = new To();
+        val toPartyId = new PartyId();
+        toPartyId.setType(type);
+        toPartyId.setValue(value);
+        result.getPartyId().add(toPartyId);
+        return result;
+    }
+
+    private Service createService(String type, String value) {
+        Service result = new Service();
+        result.setValue(value);
+        result.setType(type);
+        return result;
+    }
 }

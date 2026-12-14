@@ -15,8 +15,6 @@
  */
 package nl.clockwork.ebms.server.model.core;
 
-import java.io.Serializable;
-import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -24,15 +22,16 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 
+import java.io.Serializable;
+import java.time.Instant;
+
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @NoArgsConstructor
 @AllArgsConstructor
-public class DeliveryTask implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	Instant timeToLive;
-	@NonNull
-	Instant timestamp;
-	int retries;
+public class DeliveryTask implements Serializable {
+    private static final long serialVersionUID = 1L;
+    Instant timeToLive;
+    @NonNull Instant timestamp;
+    int retries;
 }

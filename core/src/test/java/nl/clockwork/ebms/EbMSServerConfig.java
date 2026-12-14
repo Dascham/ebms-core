@@ -35,16 +35,34 @@ import nl.clockwork.ebms.persistence.DataSourceConfig;
 import nl.clockwork.ebms.persistence.TransactionManagerConfig;
 import nl.clockwork.ebms.server.config.EbMSMessageProcessorConfig;
 import nl.clockwork.ebms.server.security.certificate.ValidationConfig;
+
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import({PropertiesConfig.class, EmbeddedWebConfig.class, nl.clockwork.ebms.server.config.EbMSServerConfig.class, EbMSControllerConfig.class,
-		EbMSMessageProcessorConfig.class, MessageEventListenerConfig.class, CommonConfig.class, DeliveryManagerConfig.class, EbMSClientConfig.class,
-		KeyStoreConfig.class, CertificateMappingConfig.class, CertificateMappingControllerConfig.class, DAOConfig.class, DeliveryTaskManagerConfig.class,
-		ValidationConfig.class, EncryptionConfig.class, SigningConfig.class, CPAControllerConfig.class, CPAConfig.class, URLMappingConfig.class,
-		URLMappingControllerConfig.class, DataSourceConfig.class, TransactionManagerConfig.class})
-public class EbMSServerConfig
-{
-
-}
+@Import({
+    PropertiesConfig.class,
+    EmbeddedWebConfig.class,
+    nl.clockwork.ebms.server.config.EbMSServerConfig.class,
+    EbMSControllerConfig.class,
+    EbMSMessageProcessorConfig.class,
+    MessageEventListenerConfig.class,
+    CommonConfig.class,
+    DeliveryManagerConfig.class,
+    EbMSClientConfig.class,
+    KeyStoreConfig.class,
+    CertificateMappingConfig.class,
+    CertificateMappingControllerConfig.class,
+    DAOConfig.class,
+    DeliveryTaskManagerConfig.class,
+    ValidationConfig.class,
+    EncryptionConfig.class,
+    SigningConfig.class,
+    CPAControllerConfig.class,
+    CPAConfig.class,
+    URLMappingConfig.class,
+    URLMappingControllerConfig.class,
+    DataSourceConfig.class,
+    TransactionManagerConfig.class
+})
+public class EbMSServerConfig {}

@@ -18,8 +18,10 @@ package nl.clockwork.ebms.plugin.messaging.kafka;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.client.client.DeliveryTaskDispatcher;
 import nl.clockwork.ebms.client.delivery.handler.DeliveryTaskHandler;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -35,50 +37,55 @@ import org.springframework.kafka.listener.ContainerProperties;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class KafkaDeliveryTaskHandlerConfig
-{
-	private static final String DELIVERY_TASK_HANDLER_START = "deliveryTaskHandler.start";
-	private static final String DELIVERY_TASK_HANDLER_TYPE = "deliveryTaskHandler.type";
+public class KafkaDeliveryTaskHandlerConfig {
+    private static final String DELIVERY_TASK_HANDLER_START = "deliveryTaskHandler.start";
+    private static final String DELIVERY_TASK_HANDLER_TYPE = "deliveryTaskHandler.type";
 
-	@Value("${kafka.topic.deliveryTask}")
-	String deliveryTaskTopic;
-	@Value("${kafka.consumer.groupIdPrefix}")
-	String consumerGroupIdPrefix;
-	@Value("${deliveryTaskHandler.kafka.concurrency:1}")
-	int concurrency;
-	@Value("${deliveryTaskHandler.kafka.pollTimeout:3000}")
-	long pollTimeout;
+    @Value("${kafka.topic.deliveryTask}")
+    String deliveryTaskTopic;
 
-	@Bean
-	@Conditional(KafkaTaskHandlerType.class)
-	public DeliveryTaskDispatcher kafkaDeliveryTaskDispatcher(@Qualifier("ebmsKafkaTemplate") KafkaTemplate<String, Object> kafkaTemplate)
-	{
-		return new KafkaDeliveryTaskDispatcher(kafkaTemplate, deliveryTaskTopic);
-	}
+    @Value("${kafka.consumer.groupIdPrefix}")
+    String consumerGroupIdPrefix;
 
-	@Bean(destroyMethod = "stop")
-	@Conditional(KafkaTaskHandlerType.class)
-	public ConcurrentMessageListenerContainer<String, Object> kafkaDeliveryTaskListenerContainer(
-			@Qualifier("ebmsKafkaConsumerFactory") ConsumerFactory<String, Object> consumerFactory,
-			DeliveryTaskHandler deliveryTaskHandler)
-	{
-		val containerProps = new ContainerProperties(deliveryTaskTopic);
-		containerProps.setGroupId(consumerGroupIdPrefix + "-delivery-task");
-		containerProps.setMessageListener(new KafkaDeliveryTaskListener(deliveryTaskHandler));
-		containerProps.setPollTimeout(pollTimeout);
-		val container = new ConcurrentMessageListenerContainer<>(consumerFactory, containerProps);
-		container.setConcurrency(concurrency);
-		container.start();
-		return container;
-	}
+    @Value("${deliveryTaskHandler.kafka.concurrency:1}")
+    int concurrency;
 
-	public static class KafkaTaskHandlerType implements Condition
-	{
-		@Override
-		public boolean matches(@org.jspecify.annotations.NonNull ConditionContext context, @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata)
-		{
-			return context.getEnvironment().getProperty(DELIVERY_TASK_HANDLER_START, Boolean.class, true)
-					&& "KAFKA".equalsIgnoreCase(context.getEnvironment().getProperty(DELIVERY_TASK_HANDLER_TYPE, "DEFAULT"));
-		}
-	}
+    @Value("${deliveryTaskHandler.kafka.pollTimeout:3000}")
+    long pollTimeout;
+
+    @Bean
+    @Conditional(KafkaTaskHandlerType.class)
+    public DeliveryTaskDispatcher kafkaDeliveryTaskDispatcher(
+            @Qualifier("ebmsKafkaTemplate") KafkaTemplate<String, Object> kafkaTemplate) {
+        return new KafkaDeliveryTaskDispatcher(kafkaTemplate, deliveryTaskTopic);
+    }
+
+    @Bean(destroyMethod = "stop")
+    @Conditional(KafkaTaskHandlerType.class)
+    public ConcurrentMessageListenerContainer<String, Object> kafkaDeliveryTaskListenerContainer(
+            @Qualifier("ebmsKafkaConsumerFactory") ConsumerFactory<String, Object> consumerFactory,
+            DeliveryTaskHandler deliveryTaskHandler) {
+        val containerProps = new ContainerProperties(deliveryTaskTopic);
+        containerProps.setGroupId(consumerGroupIdPrefix + "-delivery-task");
+        containerProps.setMessageListener(new KafkaDeliveryTaskListener(deliveryTaskHandler));
+        containerProps.setPollTimeout(pollTimeout);
+        val container = new ConcurrentMessageListenerContainer<>(consumerFactory, containerProps);
+        container.setConcurrency(concurrency);
+        container.start();
+        return container;
+    }
+
+    public static class KafkaTaskHandlerType implements Condition {
+        @Override
+        public boolean matches(
+                @org.jspecify.annotations.NonNull ConditionContext context,
+                @org.jspecify.annotations.NonNull AnnotatedTypeMetadata metadata) {
+            return context.getEnvironment()
+                            .getProperty(DELIVERY_TASK_HANDLER_START, Boolean.class, true)
+                    && "KAFKA"
+                            .equalsIgnoreCase(
+                                    context.getEnvironment()
+                                            .getProperty(DELIVERY_TASK_HANDLER_TYPE, "DEFAULT"));
+        }
+    }
 }

@@ -20,29 +20,31 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
-class JMSDeliveryManagerTest
-{
-	@Test
-	void shouldCreateSelectorForSimpleCorrelationId()
-	{
-		assertEquals("JMSCorrelationID='abc-123'", JMSDeliveryManager.createCorrelationIdSelector("abc-123"));
-	}
+class JMSDeliveryManagerTest {
+    @Test
+    void shouldCreateSelectorForSimpleCorrelationId() {
+        assertEquals(
+                "JMSCorrelationID='abc-123'",
+                JMSDeliveryManager.createCorrelationIdSelector("abc-123"));
+    }
 
-	@Test
-	void shouldEscapeSingleQuotesInCorrelationIdSelector()
-	{
-		assertEquals("JMSCorrelationID='ab''c'", JMSDeliveryManager.createCorrelationIdSelector("ab'c"));
-	}
+    @Test
+    void shouldEscapeSingleQuotesInCorrelationIdSelector() {
+        assertEquals(
+                "JMSCorrelationID='ab''c'", JMSDeliveryManager.createCorrelationIdSelector("ab'c"));
+    }
 
-	@Test
-	void shouldRejectBlankCorrelationId()
-	{
-		assertThrows(IllegalArgumentException.class, () -> JMSDeliveryManager.createCorrelationIdSelector("  "));
-	}
+    @Test
+    void shouldRejectBlankCorrelationId() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> JMSDeliveryManager.createCorrelationIdSelector("  "));
+    }
 
-	@Test
-	void shouldRejectCorrelationIdContainingNewLine()
-	{
-		assertThrows(IllegalArgumentException.class, () -> JMSDeliveryManager.createCorrelationIdSelector("ab\nc"));
-	}
+    @Test
+    void shouldRejectCorrelationIdContainingNewLine() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> JMSDeliveryManager.createCorrelationIdSelector("ab\nc"));
+    }
 }

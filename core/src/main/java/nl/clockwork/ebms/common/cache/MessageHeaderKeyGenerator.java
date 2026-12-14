@@ -15,27 +15,27 @@
  */
 package nl.clockwork.ebms.common.cache;
 
-import java.lang.reflect.Method;
-import java.util.ArrayList;
 import lombok.val;
+
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
 import org.springframework.cache.interceptor.KeyGenerator;
 
-public class MessageHeaderKeyGenerator implements KeyGenerator
-{
-	@Override
-	@NonNull
-	public Object generate(@NonNull Object target, @NonNull Method method, @NonNull Object...params)
-	{
-		val messageHeader = (MessageHeader)params[0];
-		val values = new ArrayList<>();
-		values.add(messageHeader.getCPAId());
-		values.add(messageHeader.getTo().getPartyId());
-		values.add(messageHeader.getFrom().getPartyId());
-		values.add(messageHeader.getService());
-		values.add(messageHeader.getAction());
-		return method.getName() + "[" + StringUtils.join(values, ",") + "]";
-	}
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+
+public class MessageHeaderKeyGenerator implements KeyGenerator {
+    @Override
+    @NonNull public Object generate(
+            @NonNull Object target, @NonNull Method method, @NonNull Object... params) {
+        val messageHeader = (MessageHeader) params[0];
+        val values = new ArrayList<>();
+        values.add(messageHeader.getCPAId());
+        values.add(messageHeader.getTo().getPartyId());
+        values.add(messageHeader.getFrom().getPartyId());
+        values.add(messageHeader.getService());
+        values.add(messageHeader.getAction());
+        return method.getName() + "[" + StringUtils.join(values, ",") + "]";
+    }
 }

@@ -25,14 +25,14 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -48,80 +48,80 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"transportSender", "transportReceiver"})
+@XmlType(
+        name = "",
+        propOrder = {"transportSender", "transportReceiver"})
 @XmlRootElement(name = "Transport")
-public class Transport implements Serializable
-{
+public class Transport implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "TransportSender")
-	protected TransportSender transportSender;
-	@XmlElement(name = "TransportReceiver")
-	protected TransportReceiver transportReceiver;
-	@XmlAttribute(name = "transportId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlID
-	@XmlSchemaType(name = "ID")
-	protected String transportId;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the transportSender property.
-	 * 
-	 * @return possible object is {@link TransportSender }
-	 */
-	public TransportSender getTransportSender()
-	{
-		return transportSender;
-	}
+    @XmlElement(name = "TransportSender")
+    protected TransportSender transportSender;
 
-	/**
-	 * Sets the value of the transportSender property.
-	 * 
-	 * @param value allowed object is {@link TransportSender }
-	 */
-	public void setTransportSender(TransportSender value)
-	{
-		this.transportSender = value;
-	}
+    @XmlElement(name = "TransportReceiver")
+    protected TransportReceiver transportReceiver;
 
-	/**
-	 * Gets the value of the transportReceiver property.
-	 * 
-	 * @return possible object is {@link TransportReceiver }
-	 */
-	public TransportReceiver getTransportReceiver()
-	{
-		return transportReceiver;
-	}
+    @XmlAttribute(
+            name = "transportId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlID
+    @XmlSchemaType(name = "ID")
+    protected String transportId;
 
-	/**
-	 * Sets the value of the transportReceiver property.
-	 * 
-	 * @param value allowed object is {@link TransportReceiver }
-	 */
-	public void setTransportReceiver(TransportReceiver value)
-	{
-		this.transportReceiver = value;
-	}
+    /**
+     * Gets the value of the transportSender property.
+     *
+     * @return possible object is {@link TransportSender }
+     */
+    public TransportSender getTransportSender() {
+        return transportSender;
+    }
 
-	/**
-	 * Gets the value of the transportId property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getTransportId()
-	{
-		return transportId;
-	}
+    /**
+     * Sets the value of the transportSender property.
+     *
+     * @param value allowed object is {@link TransportSender }
+     */
+    public void setTransportSender(TransportSender value) {
+        this.transportSender = value;
+    }
 
-	/**
-	 * Sets the value of the transportId property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setTransportId(String value)
-	{
-		this.transportId = value;
-	}
+    /**
+     * Gets the value of the transportReceiver property.
+     *
+     * @return possible object is {@link TransportReceiver }
+     */
+    public TransportReceiver getTransportReceiver() {
+        return transportReceiver;
+    }
 
+    /**
+     * Sets the value of the transportReceiver property.
+     *
+     * @param value allowed object is {@link TransportReceiver }
+     */
+    public void setTransportReceiver(TransportReceiver value) {
+        this.transportReceiver = value;
+    }
+
+    /**
+     * Gets the value of the transportId property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getTransportId() {
+        return transportId;
+    }
+
+    /**
+     * Sets the value of the transportId property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setTransportId(String value) {
+        this.transportId = value;
+    }
 }

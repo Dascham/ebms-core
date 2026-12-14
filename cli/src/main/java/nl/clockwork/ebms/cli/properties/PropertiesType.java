@@ -15,30 +15,32 @@
  */
 package nl.clockwork.ebms.cli.properties;
 
-import java.util.Arrays;
-import java.util.Optional;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Arrays;
+import java.util.Optional;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-public enum PropertiesType
-{
-	EBMS_SERVER("ebms-server.properties", "embedded (Jetty) server");
+public enum PropertiesType {
+    EBMS_SERVER("ebms-server.properties", "embedded (Jetty) server");
 
-	String propertiesFile;
-	String description;
+    String propertiesFile;
+    String description;
 
-	public static Optional<PropertiesType> getPropertiesType(String propertiesFile)
-	{
-		return Arrays.stream(PropertiesType.values()).filter(p -> p.propertiesFile.equals(propertiesFile)).findFirst();
-	}
+    public static Optional<PropertiesType> getPropertiesType(String propertiesFile) {
+        return Arrays.stream(PropertiesType.values())
+                .filter(p -> p.propertiesFile.equals(propertiesFile))
+                .findFirst();
+    }
 
-	public static PropertiesType getPropertiesTypeOrFail(String propertiesFile)
-	{
-		return getPropertiesType(propertiesFile).orElseThrow(() -> new IllegalArgumentException("Unknown properties file: " + propertiesFile));
-	}
+    public static PropertiesType getPropertiesTypeOrFail(String propertiesFile) {
+        return getPropertiesType(propertiesFile)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Unknown properties file: " + propertiesFile));
+    }
 }

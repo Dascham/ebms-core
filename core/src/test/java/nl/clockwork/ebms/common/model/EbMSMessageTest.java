@@ -18,10 +18,8 @@ package nl.clockwork.ebms.common.model;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import lombok.val;
+
 import org.junit.jupiter.api.Test;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.AckRequested;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.From;
@@ -34,187 +32,213 @@ import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.SyncReply;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.To;
 import org.w3._2000._09.xmldsig.SignatureType;
 
-class EbMSMessageTest
-{
-	@Test
-	void testEbMSMessageBuilder()
-	{
-		val messageHeader = createMessageHeader();
-		val attachments = new ArrayList<EbMSAttachment>();
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).attachments(attachments).build();
+class EbMSMessageTest {
+    @Test
+    void testEbMSMessageBuilder() {
+        val messageHeader = createMessageHeader();
+        val attachments = new ArrayList<EbMSAttachment>();
 
-		assertThat(message.getMessageHeader()).isEqualTo(messageHeader);
-		assertThat(message.getAttachments()).isEmpty();
-	}
+        val message =
+                EbMSMessage.builder().messageHeader(messageHeader).attachments(attachments).build();
 
-	@Test
-	void testEbMSMessageBuilderWithNullAttachments()
-	{
-		val messageHeader = createMessageHeader();
+        assertThat(message.getMessageHeader()).isEqualTo(messageHeader);
+        assertThat(message.getAttachments()).isEmpty();
+    }
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).attachments(null).build();
+    @Test
+    void testEbMSMessageBuilderWithNullAttachments() {
+        val messageHeader = createMessageHeader();
 
-		assertThat(message.getAttachments()).isEmpty();
-	}
+        val message = EbMSMessage.builder().messageHeader(messageHeader).attachments(null).build();
 
-	@Test
-	void testEbMSMessageBuilderWithSingleAttachment() throws IOException
-	{
-		val messageHeader = createMessageHeader();
-		val attachments = createAttachments(3);
+        assertThat(message.getAttachments()).isEmpty();
+    }
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).attachments(attachments).build();
+    @Test
+    void testEbMSMessageBuilderWithSingleAttachment() throws IOException {
+        val messageHeader = createMessageHeader();
+        val attachments = createAttachments(3);
 
-		assertThat(message.getAttachments()).hasSize(3);
-	}
+        val message =
+                EbMSMessage.builder().messageHeader(messageHeader).attachments(attachments).build();
 
-	@Test
-	void testGetContentId()
-	{
-		val messageHeader = createMessageHeader();
-		val attachments = new ArrayList<EbMSAttachment>();
+        assertThat(message.getAttachments()).hasSize(3);
+    }
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).attachments(attachments).build();
+    @Test
+    void testGetContentId() {
+        val messageHeader = createMessageHeader();
+        val attachments = new ArrayList<EbMSAttachment>();
 
-		assertThat(message.getContentId()).isEqualTo("test-message-id");
-	}
+        val message =
+                EbMSMessage.builder().messageHeader(messageHeader).attachments(attachments).build();
 
-	@Test
-	void testEbMSMessageWithSignature()
-	{
-		val messageHeader = createMessageHeader();
-		val attachments = new ArrayList<EbMSAttachment>();
-		val signature = new SignatureType();
+        assertThat(message.getContentId()).isEqualTo("test-message-id");
+    }
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).signature(signature).attachments(attachments).build();
+    @Test
+    void testEbMSMessageWithSignature() {
+        val messageHeader = createMessageHeader();
+        val attachments = new ArrayList<EbMSAttachment>();
+        val signature = new SignatureType();
 
-		assertThat(message.getSignature()).isEqualTo(signature);
-	}
+        val message =
+                EbMSMessage.builder()
+                        .messageHeader(messageHeader)
+                        .signature(signature)
+                        .attachments(attachments)
+                        .build();
 
-	@Test
-	void testEbMSMessageWithSyncReply()
-	{
-		val messageHeader = createMessageHeader();
-		val attachments = new ArrayList<EbMSAttachment>();
-		val syncReply = new SyncReply();
-		syncReply.setActor("test-actor");
-		syncReply.setVersion("2.0");
-		syncReply.setMustUnderstand(true);
+        assertThat(message.getSignature()).isEqualTo(signature);
+    }
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).syncReply(syncReply).attachments(attachments).build();
+    @Test
+    void testEbMSMessageWithSyncReply() {
+        val messageHeader = createMessageHeader();
+        val attachments = new ArrayList<EbMSAttachment>();
+        val syncReply = new SyncReply();
+        syncReply.setActor("test-actor");
+        syncReply.setVersion("2.0");
+        syncReply.setMustUnderstand(true);
 
-		assertThat(message.getSyncReply()).isNotNull();
-		assertThat(message.getSyncReply().getActor()).isEqualTo("test-actor");
-	}
+        val message =
+                EbMSMessage.builder()
+                        .messageHeader(messageHeader)
+                        .syncReply(syncReply)
+                        .attachments(attachments)
+                        .build();
 
-	@Test
-	void testEbMSMessageWithMessageOrder()
-	{
-		val messageHeader = createMessageHeader();
-		val attachments = new ArrayList<EbMSAttachment>();
-		val messageOrder = new org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageOrder();
-		messageOrder.setSequenceNumber(new org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.SequenceNumberType());
-		messageOrder.setId("order-123");
-		messageOrder.setVersion("2.0");
-		messageOrder.setMustUnderstand(true);
+        assertThat(message.getSyncReply()).isNotNull();
+        assertThat(message.getSyncReply().getActor()).isEqualTo("test-actor");
+    }
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).messageOrder(messageOrder).attachments(attachments).build();
+    @Test
+    void testEbMSMessageWithMessageOrder() {
+        val messageHeader = createMessageHeader();
+        val attachments = new ArrayList<EbMSAttachment>();
+        val messageOrder =
+                new org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageOrder();
+        messageOrder.setSequenceNumber(
+                new org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.SequenceNumberType());
+        messageOrder.setId("order-123");
+        messageOrder.setVersion("2.0");
+        messageOrder.setMustUnderstand(true);
 
-		assertThat(message.getMessageOrder()).isNotNull();
-	}
+        val message =
+                EbMSMessage.builder()
+                        .messageHeader(messageHeader)
+                        .messageOrder(messageOrder)
+                        .attachments(attachments)
+                        .build();
 
-	@Test
-	void testEbMSMessageWithAckRequested()
-	{
-		val messageHeader = createMessageHeader();
-		val attachments = new ArrayList<EbMSAttachment>();
-		val ackRequested = new AckRequested();
-		ackRequested.setSigned(true);
-		ackRequested.setActor("test-actor");
-		ackRequested.setVersion("2.0");
-		ackRequested.setMustUnderstand(true);
+        assertThat(message.getMessageOrder()).isNotNull();
+    }
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).ackRequested(ackRequested).attachments(attachments).build();
+    @Test
+    void testEbMSMessageWithAckRequested() {
+        val messageHeader = createMessageHeader();
+        val attachments = new ArrayList<EbMSAttachment>();
+        val ackRequested = new AckRequested();
+        ackRequested.setSigned(true);
+        ackRequested.setActor("test-actor");
+        ackRequested.setVersion("2.0");
+        ackRequested.setMustUnderstand(true);
 
-		assertThat(message.getAckRequested()).isNotNull();
-		assertThat(message.getAckRequested().isSigned()).isTrue();
-	}
+        val message =
+                EbMSMessage.builder()
+                        .messageHeader(messageHeader)
+                        .ackRequested(ackRequested)
+                        .attachments(attachments)
+                        .build();
 
-	@Test
-	void testEbMSMessageWithManifest()
-	{
-		val messageHeader = createMessageHeader();
-		val attachments = new ArrayList<EbMSAttachment>();
-		val manifest = new Manifest();
-		manifest.setVersion("2.0");
+        assertThat(message.getAckRequested()).isNotNull();
+        assertThat(message.getAckRequested().isSigned()).isTrue();
+    }
 
-		val message = EbMSMessage.builder().messageHeader(messageHeader).manifest(manifest).attachments(attachments).build();
+    @Test
+    void testEbMSMessageWithManifest() {
+        val messageHeader = createMessageHeader();
+        val attachments = new ArrayList<EbMSAttachment>();
+        val manifest = new Manifest();
+        manifest.setVersion("2.0");
 
-		assertThat(message.getManifest()).isNotNull();
-	}
+        val message =
+                EbMSMessage.builder()
+                        .messageHeader(messageHeader)
+                        .manifest(manifest)
+                        .attachments(attachments)
+                        .build();
 
-	@Test
-	void testEbMSMessageWithNullMessageHeader()
-	{
-		assertThatThrownBy(() -> EbMSMessage.builder().messageHeader(null).attachments(new ArrayList<EbMSAttachment>()).build())
-				.isInstanceOf(IllegalArgumentException.class);
-	}
+        assertThat(message.getManifest()).isNotNull();
+    }
 
-	private MessageHeader createMessageHeader()
-	{
-		MessageData messageData = new MessageData();
-		messageData.setMessageId("test-message-id");
-		messageData.setTimestamp(java.time.Instant.now());
+    @Test
+    void testEbMSMessageWithNullMessageHeader() {
+        assertThatThrownBy(() ->
+                        EbMSMessage.builder()
+                                .messageHeader(null)
+                                .attachments(new ArrayList<EbMSAttachment>())
+                                .build())
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
-		PartyId partyId = new PartyId();
-		partyId.setType("urn:osb:oin");
-		partyId.setValue("00000000000000000001");
+    private MessageHeader createMessageHeader() {
+        MessageData messageData = new MessageData();
+        messageData.setMessageId("test-message-id");
+        messageData.setTimestamp(java.time.Instant.now());
 
-		Service service = new Service();
-		service.setType("urn:osb:services");
-		service.setValue("osb:aanleveren:1.1$1.0");
+        PartyId partyId = new PartyId();
+        partyId.setType("urn:osb:oin");
+        partyId.setValue("00000000000000000001");
 
-		MessageHeader messageHeader = new MessageHeader();
-		messageHeader.setMessageData(messageData);
-		messageHeader.setFrom(createFrom());
-		messageHeader.setTo(createTo());
-		messageHeader.setService(service);
-		messageHeader.setAction("test-action");
+        Service service = new Service();
+        service.setType("urn:osb:services");
+        service.setValue("osb:aanleveren:1.1$1.0");
 
-		return messageHeader;
-	}
+        MessageHeader messageHeader = new MessageHeader();
+        messageHeader.setMessageData(messageData);
+        messageHeader.setFrom(createFrom());
+        messageHeader.setTo(createTo());
+        messageHeader.setService(service);
+        messageHeader.setAction("test-action");
 
-	private From createFrom()
-	{
-		From from = new From();
-		PartyId partyId = new PartyId();
-		partyId.setType("urn:osb:oin");
-		partyId.setValue("00000000000000000001");
-		from.getPartyId().add(partyId);
-		from.setRole("SENDER");
-		return from;
-	}
+        return messageHeader;
+    }
 
-	private To createTo()
-	{
-		To to = new To();
-		PartyId partyId = new PartyId();
-		partyId.setType("urn:osb:oin");
-		partyId.setValue("00000000000000000001");
-		to.getPartyId().add(partyId);
-		to.setRole("RECEIVER");
-		return to;
-	}
+    private From createFrom() {
+        From from = new From();
+        PartyId partyId = new PartyId();
+        partyId.setType("urn:osb:oin");
+        partyId.setValue("00000000000000000001");
+        from.getPartyId().add(partyId);
+        from.setRole("SENDER");
+        return from;
+    }
 
-	private List<EbMSAttachment> createAttachments(int count) throws IOException
-	{
-		val attachments = new ArrayList<EbMSAttachment>();
-		for (int i = 0; i < count; i++)
-		{
-			val attachment = new PlainEbMSAttachment("attachment-" + i, new jakarta.mail.util.ByteArrayDataSource("Test content " + i, "text/plain"));
-			attachments.add(attachment);
-		}
-		return attachments;
-	}
+    private To createTo() {
+        To to = new To();
+        PartyId partyId = new PartyId();
+        partyId.setType("urn:osb:oin");
+        partyId.setValue("00000000000000000001");
+        to.getPartyId().add(partyId);
+        to.setRole("RECEIVER");
+        return to;
+    }
+
+    private List<EbMSAttachment> createAttachments(int count) throws IOException {
+        val attachments = new ArrayList<EbMSAttachment>();
+        for (int i = 0; i < count; i++) {
+            val attachment =
+                    new PlainEbMSAttachment(
+                            "attachment-" + i,
+                            new jakarta.mail.util.ByteArrayDataSource(
+                                    "Test content " + i, "text/plain"));
+            attachments.add(attachment);
+        }
+        return attachments;
+    }
 }

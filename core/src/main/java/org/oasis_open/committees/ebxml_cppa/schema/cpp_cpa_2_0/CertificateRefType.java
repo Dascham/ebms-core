@@ -21,14 +21,14 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlIDREF;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for CertificateRef.type complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="CertificateRef.type">
  *   &lt;complexContent>
@@ -41,33 +41,33 @@ import java.io.Serializable;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "CertificateRef.type")
-public class CertificateRefType implements Serializable
-{
+public class CertificateRefType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "certId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlIDREF
-	@XmlSchemaType(name = "IDREF")
-	protected Object certId;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the certId property.
-	 * 
-	 * @return possible object is {@link Object }
-	 */
-	public Object getCertId()
-	{
-		return certId;
-	}
+    @XmlAttribute(
+            name = "certId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlIDREF
+    @XmlSchemaType(name = "IDREF")
+    protected Object certId;
 
-	/**
-	 * Sets the value of the certId property.
-	 * 
-	 * @param value allowed object is {@link Object }
-	 */
-	public void setCertId(Object value)
-	{
-		this.certId = value;
-	}
+    /**
+     * Gets the value of the certId property.
+     *
+     * @return possible object is {@link Object }
+     */
+    public Object getCertId() {
+        return certId;
+    }
 
+    /**
+     * Sets the value of the certId property.
+     *
+     * @param value allowed object is {@link Object }
+     */
+    public void setCertId(Object value) {
+        this.certId = value;
+    }
 }

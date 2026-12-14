@@ -19,18 +19,18 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-class ConstantsTest
-{
-	@Test
-	void testConstants()
-	{
-		assertThat(Constants.EBMS_SOAP_ACTION).isEqualTo("\"ebXML\"");
-		assertThat(Constants.EBMS_VERSION).isEqualTo("2.0");
-		assertThat(Constants.EBMS_DEFAULT_LANGUAGE).isEqualTo("en-US");
-		assertThat(Constants.NSURI_SOAP_ENVELOPE).isEqualTo("http://schemas.xmlsoap.org/soap/envelope/");
-		assertThat(Constants.NSURI_SOAP_NEXT_ACTOR).isEqualTo("http://schemas.xmlsoap.org/soap/actor/next");
-		assertThat(Constants.CID).isEqualTo("cid:");
-		assertThat(Constants.MINUTE_IN_MILLIS).isEqualTo(60000);
-		assertThat(Constants.MESSAGE_LOG).isEqualTo("nl.clockwork.ebms.message");
-	}
+class ConstantsTest {
+    @Test
+    void testConstants() {
+        assertThat(Constants.EBMS_SOAP_ACTION).isEqualTo("\"ebXML\"");
+        assertThat(Constants.EBMS_VERSION).isEqualTo("2.0");
+        assertThat(Constants.EBMS_DEFAULT_LANGUAGE).isEqualTo("en-US");
+        assertThat(Constants.NSURI_SOAP_ENVELOPE)
+                .isEqualTo("http://schemas.xmlsoap.org/soap/envelope/");
+        assertThat(Constants.NSURI_SOAP_NEXT_ACTOR)
+                .isEqualTo("http://schemas.xmlsoap.org/soap/actor/next");
+        assertThat(Constants.CID).isEqualTo("cid:");
+        assertThat(Constants.MINUTE_IN_MILLIS).isEqualTo(60000);
+        assertThat(Constants.MESSAGE_LOG).isEqualTo("nl.clockwork.ebms.message");
+    }
 }

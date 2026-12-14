@@ -18,23 +18,18 @@ package nl.clockwork.ebms.common.event;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
-public class MessageEventException extends RuntimeException
-{
-	private static final long serialVersionUID = 1L;
+public class MessageEventException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
 
-	public MessageEventException(String message, Throwable cause)
-	{
-		super(message, cause);
-	}
+    public MessageEventException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	public MessageEventException(String message)
-	{
-		super(message);
-	}
+    public MessageEventException(String message) {
+        super(message);
+    }
 
-	public MessageEventException(Throwable cause)
-	{
-		super(cause);
-	}
-
+    public MessageEventException(Throwable cause) {
+        super(cause);
+    }
 }

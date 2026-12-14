@@ -16,7 +16,7 @@
 package nl.clockwork.ebms.server.model.core;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import java.io.Serializable;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
@@ -24,33 +24,31 @@ import lombok.Setter;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+
 import org.apache.cxf.io.CachedOutputStream;
+
+import java.io.Serializable;
 
 @Value
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class EbMSAttachment implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	@NonFinal
-	@Setter
-	@JsonIgnore
-	EbMSMessage message;
-	String name;
-	@NonNull
-	String contentId;
-	@NonNull
-	String contentType;
-	@JsonIgnore
-	CachedOutputStream content;
+public class EbMSAttachment implements Serializable {
+    private static final long serialVersionUID = 1L;
+    @NonFinal @Setter @JsonIgnore EbMSMessage message;
+    String name;
+    @NonNull String contentId;
+    @NonNull String contentType;
+    @JsonIgnore CachedOutputStream content;
 
-	public EbMSAttachment(String name, @NonNull String contentId, @NonNull String contentType)
-	{
-		this(null, name, contentId, contentType, null);
-	}
+    public EbMSAttachment(String name, @NonNull String contentId, @NonNull String contentType) {
+        this(null, name, contentId, contentType, null);
+    }
 
-	public EbMSAttachment(String name, @NonNull String contentId, @NonNull String contentType, CachedOutputStream content)
-	{
-		this(null, name, contentId, contentType, content);
-	}
+    public EbMSAttachment(
+            String name,
+            @NonNull String contentId,
+            @NonNull String contentType,
+            CachedOutputStream content) {
+        this(null, name, contentId, contentType, content);
+    }
 }

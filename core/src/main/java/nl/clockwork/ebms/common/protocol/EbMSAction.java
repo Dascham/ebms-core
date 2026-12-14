@@ -15,54 +15,48 @@
  */
 package nl.clockwork.ebms.common.protocol;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Stream;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-public enum EbMSAction
-{
-	MESSAGE_ERROR(
-			"MessageError"),
-	ACKNOWLEDGMENT("Acknowledgment"),
-	STATUS_REQUEST("StatusRequest"),
-	STATUS_RESPONSE("StatusResponse"),
-	PING("Ping"),
-	PONG("Pong");
+public enum EbMSAction {
+    MESSAGE_ERROR("MessageError"),
+    ACKNOWLEDGMENT("Acknowledgment"),
+    STATUS_REQUEST("StatusRequest"),
+    STATUS_RESPONSE("StatusResponse"),
+    PING("Ping"),
+    PONG("Pong");
 
-	public static final String EBMS_SERVICE_URI = "urn:oasis:names:tc:ebxml-msg:service";
-	String action;
+    public static final String EBMS_SERVICE_URI = "urn:oasis:names:tc:ebxml-msg:service";
+    String action;
 
-	public static Stream<EbMSAction> stream()
-	{
-		return Stream.of(values());
-	}
+    public static Stream<EbMSAction> stream() {
+        return Stream.of(values());
+    }
 
-	public static Optional<EbMSAction> get(String action)
-	{
-		return stream().filter(a -> a.action.equals(action)).findFirst();
-	}
+    public static Optional<EbMSAction> get(String action) {
+        return stream().filter(a -> a.action.equals(action)).findFirst();
+    }
 
-	public static List<String> getActions(EbMSAction[] actions)
-	{
-		return Arrays.stream(actions).map(a -> a.action).toList();
-	}
+    public static List<String> getActions(EbMSAction[] actions) {
+        return Arrays.stream(actions).map(a -> a.action).toList();
+    }
 
-	public String getServiceUri()
-	{
-		return EBMS_SERVICE_URI;
-	}
+    public String getServiceUri() {
+        return EBMS_SERVICE_URI;
+    }
 
-	@Override
-	public String toString()
-	{
-		return action;
-	}
+    @Override
+    public String toString() {
+        return action;
+    }
 }

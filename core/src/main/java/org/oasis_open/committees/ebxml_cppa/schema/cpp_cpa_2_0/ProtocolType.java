@@ -20,14 +20,14 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.XmlValue;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for protocol.type complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="protocol.type">
  *   &lt;simpleContent>
@@ -39,54 +39,52 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "protocol.type", propOrder = {"value"})
-public class ProtocolType implements Serializable
-{
+@XmlType(
+        name = "protocol.type",
+        propOrder = {"value"})
+public class ProtocolType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlValue
-	protected String value;
-	@XmlAttribute(name = "version", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected String version;
+    private static final long serialVersionUID = 1L;
+    @XmlValue protected String value;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getValue()
-	{
-		return value;
-	}
+    @XmlAttribute(
+            name = "version",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected String version;
 
-	/**
-	 * Sets the value of the value property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setValue(String value)
-	{
-		this.value = value;
-	}
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getValue() {
+        return value;
+    }
 
-	/**
-	 * Gets the value of the version property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getVersion()
-	{
-		return version;
-	}
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
 
-	/**
-	 * Sets the value of the version property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setVersion(String value)
-	{
-		this.version = value;
-	}
+    /**
+     * Gets the value of the version property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getVersion() {
+        return version;
+    }
 
+    /**
+     * Sets the value of the version property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setVersion(String value) {
+        this.version = value;
+    }
 }

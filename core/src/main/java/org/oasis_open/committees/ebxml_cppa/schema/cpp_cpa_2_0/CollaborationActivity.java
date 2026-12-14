@@ -21,14 +21,14 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -43,55 +43,55 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"collaborationActivity"})
+@XmlType(
+        name = "",
+        propOrder = {"collaborationActivity"})
 @XmlRootElement(name = "CollaborationActivity")
-public class CollaborationActivity implements Serializable
-{
+public class CollaborationActivity implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "CollaborationActivity")
-	protected CollaborationActivity collaborationActivity;
-	@XmlAttribute(name = "name", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected String name;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the collaborationActivity property.
-	 * 
-	 * @return possible object is {@link CollaborationActivity }
-	 */
-	public CollaborationActivity getCollaborationActivity()
-	{
-		return collaborationActivity;
-	}
+    @XmlElement(name = "CollaborationActivity")
+    protected CollaborationActivity collaborationActivity;
 
-	/**
-	 * Sets the value of the collaborationActivity property.
-	 * 
-	 * @param value allowed object is {@link CollaborationActivity }
-	 */
-	public void setCollaborationActivity(CollaborationActivity value)
-	{
-		this.collaborationActivity = value;
-	}
+    @XmlAttribute(
+            name = "name",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected String name;
 
-	/**
-	 * Gets the value of the name property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getName()
-	{
-		return name;
-	}
+    /**
+     * Gets the value of the collaborationActivity property.
+     *
+     * @return possible object is {@link CollaborationActivity }
+     */
+    public CollaborationActivity getCollaborationActivity() {
+        return collaborationActivity;
+    }
 
-	/**
-	 * Sets the value of the name property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setName(String value)
-	{
-		this.name = value;
-	}
+    /**
+     * Sets the value of the collaborationActivity property.
+     *
+     * @param value allowed object is {@link CollaborationActivity }
+     */
+    public void setCollaborationActivity(CollaborationActivity value) {
+        this.collaborationActivity = value;
+    }
 
+    /**
+     * Gets the value of the name property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Sets the value of the name property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setName(String value) {
+        this.name = value;
+    }
 }

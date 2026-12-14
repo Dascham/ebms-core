@@ -21,15 +21,15 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.XmlValue;
+
 import java.io.Serializable;
 import java.math.BigInteger;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;simpleContent>
@@ -44,121 +44,122 @@ import java.math.BigInteger;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"value"})
+@XmlType(
+        name = "",
+        propOrder = {"value"})
 @XmlRootElement(name = "EncryptionAlgorithm")
-public class EncryptionAlgorithm implements Serializable
-{
+public class EncryptionAlgorithm implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlValue
-	protected String value;
-	@XmlAttribute(name = "minimumStrength", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected BigInteger minimumStrength;
-	@XmlAttribute(name = "oid", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected String oid;
-	@XmlAttribute(name = "w3c", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected String w3C;
-	@XmlAttribute(name = "enumerationType", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected String enumerationType;
+    private static final long serialVersionUID = 1L;
+    @XmlValue protected String value;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getValue()
-	{
-		return value;
-	}
+    @XmlAttribute(
+            name = "minimumStrength",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected BigInteger minimumStrength;
 
-	/**
-	 * Sets the value of the value property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setValue(String value)
-	{
-		this.value = value;
-	}
+    @XmlAttribute(
+            name = "oid",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected String oid;
 
-	/**
-	 * Gets the value of the minimumStrength property.
-	 * 
-	 * @return possible object is {@link BigInteger }
-	 */
-	public BigInteger getMinimumStrength()
-	{
-		return minimumStrength;
-	}
+    @XmlAttribute(
+            name = "w3c",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected String w3C;
 
-	/**
-	 * Sets the value of the minimumStrength property.
-	 * 
-	 * @param value allowed object is {@link BigInteger }
-	 */
-	public void setMinimumStrength(BigInteger value)
-	{
-		this.minimumStrength = value;
-	}
+    @XmlAttribute(
+            name = "enumerationType",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected String enumerationType;
 
-	/**
-	 * Gets the value of the oid property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getOid()
-	{
-		return oid;
-	}
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getValue() {
+        return value;
+    }
 
-	/**
-	 * Sets the value of the oid property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setOid(String value)
-	{
-		this.oid = value;
-	}
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
 
-	/**
-	 * Gets the value of the w3C property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getW3C()
-	{
-		return w3C;
-	}
+    /**
+     * Gets the value of the minimumStrength property.
+     *
+     * @return possible object is {@link BigInteger }
+     */
+    public BigInteger getMinimumStrength() {
+        return minimumStrength;
+    }
 
-	/**
-	 * Sets the value of the w3C property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setW3C(String value)
-	{
-		this.w3C = value;
-	}
+    /**
+     * Sets the value of the minimumStrength property.
+     *
+     * @param value allowed object is {@link BigInteger }
+     */
+    public void setMinimumStrength(BigInteger value) {
+        this.minimumStrength = value;
+    }
 
-	/**
-	 * Gets the value of the enumerationType property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getEnumerationType()
-	{
-		return enumerationType;
-	}
+    /**
+     * Gets the value of the oid property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getOid() {
+        return oid;
+    }
 
-	/**
-	 * Sets the value of the enumerationType property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setEnumerationType(String value)
-	{
-		this.enumerationType = value;
-	}
+    /**
+     * Sets the value of the oid property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setOid(String value) {
+        this.oid = value;
+    }
 
+    /**
+     * Gets the value of the w3C property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getW3C() {
+        return w3C;
+    }
+
+    /**
+     * Sets the value of the w3C property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setW3C(String value) {
+        this.w3C = value;
+    }
+
+    /**
+     * Gets the value of the enumerationType property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getEnumerationType() {
+        return enumerationType;
+    }
+
+    /**
+     * Sets the value of the enumerationType property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setEnumerationType(String value) {
+        this.enumerationType = value;
+    }
 }

@@ -19,100 +19,104 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
 import jakarta.jms.ConnectionFactory;
-import java.time.Instant;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
+
 import nl.clockwork.ebms.client.client.DeliveryTask;
 import nl.clockwork.ebms.client.delivery.handler.DeliveryTaskHandler;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.invocation.InvocationOnMock;
 import org.springframework.jms.connection.SingleConnectionFactory;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.jms.listener.DefaultMessageListenerContainer;
 
-class JMSDeliveryTaskListenerIT
-{
-	@Test
-	void taskQueuedOnDestinationIsDispatchedToHandlerByListenerContainer() throws Exception
-	{
-		final String destination = "DELIVERY_TASK";
-		final ConnectionFactory rawFactory = JmsTestSupport.newConnectionFactory(JmsTestSupport.randomBrokerName("listener-it"));
-		final SingleConnectionFactory factory = new SingleConnectionFactory(rawFactory);
+import java.time.Instant;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
-		final CountDownLatch latch = new CountDownLatch(1);
-		final AtomicReference<DeliveryTask> handledTask = new AtomicReference<>();
-		final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
-		org.mockito.Mockito.doAnswer((InvocationOnMock inv) ->
-		{
-			handledTask.set(inv.getArgument(0));
-			latch.countDown();
-			return null;
-		}).when(handler).handle(org.mockito.ArgumentMatchers.any(DeliveryTask.class));
+class JMSDeliveryTaskListenerIT {
+    @Test
+    void taskQueuedOnDestinationIsDispatchedToHandlerByListenerContainer() throws Exception {
+        final String destination = "DELIVERY_TASK";
+        final ConnectionFactory rawFactory =
+                JmsTestSupport.newConnectionFactory(JmsTestSupport.randomBrokerName("listener-it"));
+        final SingleConnectionFactory factory = new SingleConnectionFactory(rawFactory);
 
-		final DefaultMessageListenerContainer container = new DefaultMessageListenerContainer();
-		container.setConnectionFactory(factory);
-		container.setDestinationName(destination);
-		container.setMessageListener(new JMSDeliveryTaskListener(handler));
-		container.setConcurrentConsumers(1);
-		container.setReceiveTimeout(500L);
-		container.afterPropertiesSet();
-		container.start();
+        final CountDownLatch latch = new CountDownLatch(1);
+        final AtomicReference<DeliveryTask> handledTask = new AtomicReference<>();
+        final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
+        org.mockito.Mockito.doAnswer(
+                        (InvocationOnMock inv) -> {
+                            handledTask.set(inv.getArgument(0));
+                            latch.countDown();
+                            return null;
+                        })
+                .when(handler)
+                .handle(org.mockito.ArgumentMatchers.any(DeliveryTask.class));
 
-		try
-		{
-			final JMSDeliveryTaskDispatcher dispatcher = new JMSDeliveryTaskDispatcher(JmsTestSupport.newJmsTemplate(factory), destination);
-			final DeliveryTask task = DeliveryTask.builder()
-					.cpaId("cpa-it")
-					.receiveDeliveryChannelId("rcv")
-					.messageId("msg-listener-it")
-					.timestamp(Instant.parse("2026-01-01T00:00:00Z"))
-					.build();
-			dispatcher.dispatch(task);
+        final DefaultMessageListenerContainer container = new DefaultMessageListenerContainer();
+        container.setConnectionFactory(factory);
+        container.setDestinationName(destination);
+        container.setMessageListener(new JMSDeliveryTaskListener(handler));
+        container.setConcurrentConsumers(1);
+        container.setReceiveTimeout(500L);
+        container.afterPropertiesSet();
+        container.start();
 
-			assertThat(latch.await(10, TimeUnit.SECONDS)).as("handler invoked within timeout").isTrue();
-			assertThat(handledTask.get()).isNotNull();
-			assertThat(handledTask.get().getMessageId()).isEqualTo("msg-listener-it");
-		}
-		finally
-		{
-			container.stop();
-			container.destroy();
-			factory.destroy();
-		}
-	}
+        try {
+            final JMSDeliveryTaskDispatcher dispatcher =
+                    new JMSDeliveryTaskDispatcher(
+                            JmsTestSupport.newJmsTemplate(factory), destination);
+            final DeliveryTask task =
+                    DeliveryTask.builder()
+                            .cpaId("cpa-it")
+                            .receiveDeliveryChannelId("rcv")
+                            .messageId("msg-listener-it")
+                            .timestamp(Instant.parse("2026-01-01T00:00:00Z"))
+                            .build();
+            dispatcher.dispatch(task);
 
-	@Test
-	void nonDeliveryTaskPayloadIsSilentlyDiscarded() throws Exception
-	{
-		final String destination = "DELIVERY_TASK";
-		final ConnectionFactory rawFactory = JmsTestSupport.newConnectionFactory(JmsTestSupport.randomBrokerName("listener-noise-it"));
-		final SingleConnectionFactory factory = new SingleConnectionFactory(rawFactory);
+            assertThat(latch.await(10, TimeUnit.SECONDS))
+                    .as("handler invoked within timeout")
+                    .isTrue();
+            assertThat(handledTask.get()).isNotNull();
+            assertThat(handledTask.get().getMessageId()).isEqualTo("msg-listener-it");
+        } finally {
+            container.stop();
+            container.destroy();
+            factory.destroy();
+        }
+    }
 
-		final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
+    @Test
+    void nonDeliveryTaskPayloadIsSilentlyDiscarded() throws Exception {
+        final String destination = "DELIVERY_TASK";
+        final ConnectionFactory rawFactory =
+                JmsTestSupport.newConnectionFactory(
+                        JmsTestSupport.randomBrokerName("listener-noise-it"));
+        final SingleConnectionFactory factory = new SingleConnectionFactory(rawFactory);
 
-		final DefaultMessageListenerContainer container = new DefaultMessageListenerContainer();
-		container.setConnectionFactory(factory);
-		container.setDestinationName(destination);
-		container.setMessageListener(new JMSDeliveryTaskListener(handler));
-		container.setConcurrentConsumers(1);
-		container.setReceiveTimeout(500L);
-		container.afterPropertiesSet();
-		container.start();
+        final DeliveryTaskHandler handler = mock(DeliveryTaskHandler.class);
 
-		try
-		{
-			final JmsTemplate template = JmsTestSupport.newJmsTemplate(factory);
-			template.convertAndSend(destination, "not-a-delivery-task");
+        final DefaultMessageListenerContainer container = new DefaultMessageListenerContainer();
+        container.setConnectionFactory(factory);
+        container.setDestinationName(destination);
+        container.setMessageListener(new JMSDeliveryTaskListener(handler));
+        container.setConcurrentConsumers(1);
+        container.setReceiveTimeout(500L);
+        container.afterPropertiesSet();
+        container.start();
 
-			Thread.sleep(1_500L);
-			org.mockito.Mockito.verifyNoInteractions(handler);
-		}
-		finally
-		{
-			container.stop();
-			container.destroy();
-			factory.destroy();
-		}
-	}
+        try {
+            final JmsTemplate template = JmsTestSupport.newJmsTemplate(factory);
+            template.convertAndSend(destination, "not-a-delivery-task");
+
+            Thread.sleep(1_500L);
+            org.mockito.Mockito.verifyNoInteractions(handler);
+        } finally {
+            container.stop();
+            container.destroy();
+            factory.destroy();
+        }
+    }
 }

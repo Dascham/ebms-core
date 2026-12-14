@@ -15,17 +15,16 @@
  */
 package nl.clockwork.ebms.common.cache;
 
-import java.lang.reflect.Method;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
 import org.springframework.cache.interceptor.KeyGenerator;
 
-public class EbMSKeyGenerator implements KeyGenerator
-{
-	@Override
-	@NonNull
-	public Object generate(@NonNull Object target, @NonNull Method method, @NonNull Object...params)
-	{
-		return method.getName() + "[" + StringUtils.join(params, ",") + "]";
-	}
+import java.lang.reflect.Method;
+
+public class EbMSKeyGenerator implements KeyGenerator {
+    @Override
+    @NonNull public Object generate(
+            @NonNull Object target, @NonNull Method method, @NonNull Object... params) {
+        return method.getName() + "[" + StringUtils.join(params, ",") + "]";
+    }
 }

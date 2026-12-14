@@ -20,16 +20,16 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -45,80 +45,78 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"transportProtocol", "accessAuthentication", "transportClientSecurity"})
+@XmlType(
+        name = "",
+        propOrder = {"transportProtocol", "accessAuthentication", "transportClientSecurity"})
 @XmlRootElement(name = "TransportSender")
-public class TransportSender implements Serializable
-{
+public class TransportSender implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "TransportProtocol", required = true)
-	protected ProtocolType transportProtocol;
-	@XmlElement(name = "AccessAuthentication")
-	protected List<AccessAuthenticationType> accessAuthentication;
-	@XmlElement(name = "TransportClientSecurity")
-	protected TransportClientSecurity transportClientSecurity;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the transportProtocol property.
-	 * 
-	 * @return possible object is {@link ProtocolType }
-	 */
-	public ProtocolType getTransportProtocol()
-	{
-		return transportProtocol;
-	}
+    @XmlElement(name = "TransportProtocol", required = true)
+    protected ProtocolType transportProtocol;
 
-	/**
-	 * Sets the value of the transportProtocol property.
-	 * 
-	 * @param value allowed object is {@link ProtocolType }
-	 */
-	public void setTransportProtocol(ProtocolType value)
-	{
-		this.transportProtocol = value;
-	}
+    @XmlElement(name = "AccessAuthentication")
+    protected List<AccessAuthenticationType> accessAuthentication;
 
-	/**
-	 * Gets the value of the accessAuthentication property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the accessAuthentication property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getAccessAuthentication().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link AccessAuthenticationType }
-	 */
-	public List<AccessAuthenticationType> getAccessAuthentication()
-	{
-		if (accessAuthentication == null)
-		{
-			accessAuthentication = new ArrayList<AccessAuthenticationType>();
-		}
-		return this.accessAuthentication;
-	}
+    @XmlElement(name = "TransportClientSecurity")
+    protected TransportClientSecurity transportClientSecurity;
 
-	/**
-	 * Gets the value of the transportClientSecurity property.
-	 * 
-	 * @return possible object is {@link TransportClientSecurity }
-	 */
-	public TransportClientSecurity getTransportClientSecurity()
-	{
-		return transportClientSecurity;
-	}
+    /**
+     * Gets the value of the transportProtocol property.
+     *
+     * @return possible object is {@link ProtocolType }
+     */
+    public ProtocolType getTransportProtocol() {
+        return transportProtocol;
+    }
 
-	/**
-	 * Sets the value of the transportClientSecurity property.
-	 * 
-	 * @param value allowed object is {@link TransportClientSecurity }
-	 */
-	public void setTransportClientSecurity(TransportClientSecurity value)
-	{
-		this.transportClientSecurity = value;
-	}
+    /**
+     * Sets the value of the transportProtocol property.
+     *
+     * @param value allowed object is {@link ProtocolType }
+     */
+    public void setTransportProtocol(ProtocolType value) {
+        this.transportProtocol = value;
+    }
 
+    /**
+     * Gets the value of the accessAuthentication property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the accessAuthentication property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getAccessAuthentication().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link AccessAuthenticationType }
+     */
+    public List<AccessAuthenticationType> getAccessAuthentication() {
+        if (accessAuthentication == null) {
+            accessAuthentication = new ArrayList<AccessAuthenticationType>();
+        }
+        return this.accessAuthentication;
+    }
+
+    /**
+     * Gets the value of the transportClientSecurity property.
+     *
+     * @return possible object is {@link TransportClientSecurity }
+     */
+    public TransportClientSecurity getTransportClientSecurity() {
+        return transportClientSecurity;
+    }
+
+    /**
+     * Sets the value of the transportClientSecurity property.
+     *
+     * @param value allowed object is {@link TransportClientSecurity }
+     */
+    public void setTransportClientSecurity(TransportClientSecurity value) {
+        this.transportClientSecurity = value;
+    }
 }

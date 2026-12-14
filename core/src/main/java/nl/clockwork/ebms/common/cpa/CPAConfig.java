@@ -15,14 +15,9 @@
  */
 package nl.clockwork.ebms.common.cpa;
 
-import java.security.cert.X509Certificate;
-import java.time.Instant;
-import java.util.function.BiFunction;
-import java.util.function.BiPredicate;
-import java.util.function.Predicate;
-import java.util.function.UnaryOperator;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.CollaborationProtocolAgreement;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.StatusValueType;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -30,31 +25,37 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.security.cert.X509Certificate;
+import java.time.Instant;
+import java.util.function.BiFunction;
+import java.util.function.BiPredicate;
+import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
+
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CPAConfig
-{
-	@Bean
-	public CPAManager cpaManager(
-			CPARepository cpaRepository,
-			BiFunction<String, X509Certificate, X509Certificate> overrideCertificate,
-			UnaryOperator<String> overrideURL,
-			@Qualifier("clientKeyStore") ClientCertificateAliases keyStore,
-			@Value("${https.useClientCertificate}") boolean useClientCertificate)
-	{
-		return new CPAManager(cpaRepository, overrideCertificate, overrideURL, keyStore, useClientCertificate);
-	}
+public class CPAConfig {
+    @Bean
+    public CPAManager cpaManager(
+            CPARepository cpaRepository,
+            BiFunction<String, X509Certificate, X509Certificate> overrideCertificate,
+            UnaryOperator<String> overrideURL,
+            @Qualifier("clientKeyStore") ClientCertificateAliases keyStore,
+            @Value("${https.useClientCertificate}") boolean useClientCertificate) {
+        return new CPAManager(
+                cpaRepository, overrideCertificate, overrideURL, keyStore, useClientCertificate);
+    }
 
-	@Bean
-	public static BiPredicate<String, Instant> isValidCPA(CPARepository cpaRepository)
-	{
-		return (cpaId, timestamp) -> cpaRepository.getCPA(cpaId).filter(isValidCPA(timestamp)).isPresent();
-	}
+    @Bean
+    public static BiPredicate<String, Instant> isValidCPA(CPARepository cpaRepository) {
+        return (cpaId, timestamp) ->
+                cpaRepository.getCPA(cpaId).filter(isValidCPA(timestamp)).isPresent();
+    }
 
-	private static Predicate<CollaborationProtocolAgreement> isValidCPA(Instant timestamp)
-	{
-		return cpa -> StatusValueType.AGREED.equals(cpa.getStatus().getValue())
-				&& timestamp.compareTo(cpa.getStart()) >= 0
-				&& timestamp.compareTo(cpa.getEnd()) <= 0;
-	}
+    private static Predicate<CollaborationProtocolAgreement> isValidCPA(Instant timestamp) {
+        return cpa ->
+                StatusValueType.AGREED.equals(cpa.getStatus().getValue())
+                        && timestamp.compareTo(cpa.getStart()) >= 0
+                        && timestamp.compareTo(cpa.getEnd()) <= 0;
+    }
 }

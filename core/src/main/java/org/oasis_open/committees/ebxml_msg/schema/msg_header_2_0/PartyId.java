@@ -21,14 +21,14 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.XmlValue;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;simpleContent>
@@ -40,59 +40,57 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"value"})
+@XmlType(
+        name = "",
+        propOrder = {"value"})
 @XmlRootElement(name = "PartyId")
-public class PartyId implements Serializable
-{
+public class PartyId implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlValue
-	protected String value;
-	@XmlAttribute(name = "type", namespace = "http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd")
-	protected String type;
+    private static final long serialVersionUID = 1L;
+    @XmlValue protected String value;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getValue()
-	{
-		return value;
-	}
+    @XmlAttribute(
+            name = "type",
+            namespace = "http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd")
+    protected String type;
 
-	/**
-	 * Sets the value of the value property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setValue(String value)
-	{
-		this.value = value;
-	}
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getValue() {
+        return value;
+    }
 
-	/**
-	 * Gets the value of the type property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getType()
-	{
-		return type;
-	}
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
 
-	/**
-	 * Sets the value of the type property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setType(String value)
-	{
-		this.type = value;
-	}
+    /**
+     * Gets the value of the type property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getType() {
+        return type;
+    }
 
-	public String toString()
-	{
-		return (type == null ? "" : type + ":") + value;
-	}
+    /**
+     * Sets the value of the type property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setType(String value) {
+        this.type = value;
+    }
+
+    public String toString() {
+        return (type == null ? "" : type + ":") + value;
+    }
 }

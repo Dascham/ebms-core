@@ -22,16 +22,16 @@ import jakarta.xml.bind.annotation.XmlIDREF;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -47,82 +47,80 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"thisPartyActionBinding", "otherPartyActionBinding", "canSend"})
+@XmlType(
+        name = "",
+        propOrder = {"thisPartyActionBinding", "otherPartyActionBinding", "canSend"})
 @XmlRootElement(name = "CanReceive")
-public class CanReceive implements Serializable
-{
+public class CanReceive implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "ThisPartyActionBinding", required = true)
-	protected ActionBindingType thisPartyActionBinding;
-	@XmlElement(name = "OtherPartyActionBinding")
-	@XmlIDREF
-	@XmlSchemaType(name = "IDREF")
-	protected Object otherPartyActionBinding;
-	@XmlElement(name = "CanSend")
-	protected List<CanSend> canSend;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the thisPartyActionBinding property.
-	 * 
-	 * @return possible object is {@link ActionBindingType }
-	 */
-	public ActionBindingType getThisPartyActionBinding()
-	{
-		return thisPartyActionBinding;
-	}
+    @XmlElement(name = "ThisPartyActionBinding", required = true)
+    protected ActionBindingType thisPartyActionBinding;
 
-	/**
-	 * Sets the value of the thisPartyActionBinding property.
-	 * 
-	 * @param value allowed object is {@link ActionBindingType }
-	 */
-	public void setThisPartyActionBinding(ActionBindingType value)
-	{
-		this.thisPartyActionBinding = value;
-	}
+    @XmlElement(name = "OtherPartyActionBinding")
+    @XmlIDREF
+    @XmlSchemaType(name = "IDREF")
+    protected Object otherPartyActionBinding;
 
-	/**
-	 * Gets the value of the otherPartyActionBinding property.
-	 * 
-	 * @return possible object is {@link Object }
-	 */
-	public Object getOtherPartyActionBinding()
-	{
-		return otherPartyActionBinding;
-	}
+    @XmlElement(name = "CanSend")
+    protected List<CanSend> canSend;
 
-	/**
-	 * Sets the value of the otherPartyActionBinding property.
-	 * 
-	 * @param value allowed object is {@link Object }
-	 */
-	public void setOtherPartyActionBinding(Object value)
-	{
-		this.otherPartyActionBinding = value;
-	}
+    /**
+     * Gets the value of the thisPartyActionBinding property.
+     *
+     * @return possible object is {@link ActionBindingType }
+     */
+    public ActionBindingType getThisPartyActionBinding() {
+        return thisPartyActionBinding;
+    }
 
-	/**
-	 * Gets the value of the canSend property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the canSend property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getCanSend().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link CanSend }
-	 */
-	public List<CanSend> getCanSend()
-	{
-		if (canSend == null)
-		{
-			canSend = new ArrayList<CanSend>();
-		}
-		return this.canSend;
-	}
+    /**
+     * Sets the value of the thisPartyActionBinding property.
+     *
+     * @param value allowed object is {@link ActionBindingType }
+     */
+    public void setThisPartyActionBinding(ActionBindingType value) {
+        this.thisPartyActionBinding = value;
+    }
 
+    /**
+     * Gets the value of the otherPartyActionBinding property.
+     *
+     * @return possible object is {@link Object }
+     */
+    public Object getOtherPartyActionBinding() {
+        return otherPartyActionBinding;
+    }
+
+    /**
+     * Sets the value of the otherPartyActionBinding property.
+     *
+     * @param value allowed object is {@link Object }
+     */
+    public void setOtherPartyActionBinding(Object value) {
+        this.otherPartyActionBinding = value;
+    }
+
+    /**
+     * Gets the value of the canSend property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the canSend property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getCanSend().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link CanSend }
+     */
+    public List<CanSend> getCanSend() {
+        if (canSend == null) {
+            canSend = new ArrayList<CanSend>();
+        }
+        return this.canSend;
+    }
 }

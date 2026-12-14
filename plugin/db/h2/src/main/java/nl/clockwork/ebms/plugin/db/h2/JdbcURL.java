@@ -26,12 +26,8 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @NoArgsConstructor
 @AllArgsConstructor(staticName = "of")
-public class JdbcURL
-{
-	@NonNull
-	String host = "localhost";
-	@NonNull
-	Integer port = 9001;
-	@NonNull
-	String database = "ebms";
+public class JdbcURL {
+    @NonNull String host = "localhost";
+    @NonNull Integer port = 9001;
+    @NonNull String database = "ebms";
 }

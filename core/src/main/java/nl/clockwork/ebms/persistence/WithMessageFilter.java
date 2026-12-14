@@ -15,49 +15,61 @@
  */
 package nl.clockwork.ebms.persistence;
 
-import java.util.List;
 import lombok.val;
+
 import nl.clockwork.ebms.common.model.MessageQuery;
 
-public interface WithMessageFilter
-{
-	default String getMessageFilter(MessageQuery messageFilter, List<Object> parameters)
-	{
-		if (messageFilter == null)
-			return "";
+import java.util.List;
 
-		val result = new StringBuilder();
+public interface WithMessageFilter {
+    default String getMessageFilter(MessageQuery messageFilter, List<Object> parameters) {
+        if (messageFilter == null) return "";
 
-		appendEqualsCondition(result, parameters, messageFilter.getCpaId(), "ebms_message.cpa_id");
-		appendFromPartyCondition(result, parameters, messageFilter);
-		appendToPartyCondition(result, parameters, messageFilter);
-		appendEqualsCondition(result, parameters, messageFilter.getService(), "ebms_message.service");
-		appendEqualsCondition(result, parameters, messageFilter.getAction(), "ebms_message.action");
-		appendEqualsCondition(result, parameters, messageFilter.getConversationId(), "ebms_message.conversation_id");
-		appendEqualsCondition(result, parameters, messageFilter.getMessageId(), "ebms_message.message_id");
-		appendEqualsCondition(result, parameters, messageFilter.getRefToMessageId(), "ebms_message.ref_to_message_id");
+        val result = new StringBuilder();
 
-		return result.toString();
-	}
+        appendEqualsCondition(result, parameters, messageFilter.getCpaId(), "ebms_message.cpa_id");
+        appendFromPartyCondition(result, parameters, messageFilter);
+        appendToPartyCondition(result, parameters, messageFilter);
+        appendEqualsCondition(
+                result, parameters, messageFilter.getService(), "ebms_message.service");
+        appendEqualsCondition(result, parameters, messageFilter.getAction(), "ebms_message.action");
+        appendEqualsCondition(
+                result,
+                parameters,
+                messageFilter.getConversationId(),
+                "ebms_message.conversation_id");
+        appendEqualsCondition(
+                result, parameters, messageFilter.getMessageId(), "ebms_message.message_id");
+        appendEqualsCondition(
+                result,
+                parameters,
+                messageFilter.getRefToMessageId(),
+                "ebms_message.ref_to_message_id");
 
-	private void appendFromPartyCondition(StringBuilder result, List<Object> parameters, MessageQuery messageFilter)
-	{
-		appendEqualsCondition(result, parameters, messageFilter.getFromPartyId(), "ebms_message.from_party_id");
-		appendEqualsCondition(result, parameters, messageFilter.getFromRole(), "ebms_message.from_role");
-	}
+        return result.toString();
+    }
 
-	private void appendToPartyCondition(StringBuilder result, List<Object> parameters, MessageQuery messageFilter)
-	{
-		appendEqualsCondition(result, parameters, messageFilter.getToPartyId(), "ebms_message.to_party_id");
-		appendEqualsCondition(result, parameters, messageFilter.getToRole(), "ebms_message.to_role");
-	}
+    private void appendFromPartyCondition(
+            StringBuilder result, List<Object> parameters, MessageQuery messageFilter) {
+        appendEqualsCondition(
+                result, parameters, messageFilter.getFromPartyId(), "ebms_message.from_party_id");
+        appendEqualsCondition(
+                result, parameters, messageFilter.getFromRole(), "ebms_message.from_role");
+    }
 
-	private void appendEqualsCondition(StringBuilder result, List<Object> parameters, Object value, String column)
-	{
-		if (value == null)
-			return;
+    private void appendToPartyCondition(
+            StringBuilder result, List<Object> parameters, MessageQuery messageFilter) {
+        appendEqualsCondition(
+                result, parameters, messageFilter.getToPartyId(), "ebms_message.to_party_id");
+        appendEqualsCondition(
+                result, parameters, messageFilter.getToRole(), "ebms_message.to_role");
+    }
 
-		parameters.add(value);
-		result.append(" and ").append(column).append(" = ?");
-	}
+    private void appendEqualsCondition(
+            StringBuilder result, List<Object> parameters, Object value, String column) {
+        if (value == null) return;
+
+        parameters.add(value);
+        result.append(" and ").append(column).append(" = ?");
+    }
 }

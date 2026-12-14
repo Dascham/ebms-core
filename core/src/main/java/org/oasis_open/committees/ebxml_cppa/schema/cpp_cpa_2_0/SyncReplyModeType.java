@@ -20,12 +20,12 @@ import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
  * Java class for syncReplyMode.type.
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * <p>
- * 
+ *
  * <pre>
  * &lt;simpleType name="syncReplyMode.type">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}NMTOKEN">
@@ -40,38 +40,34 @@ import jakarta.xml.bind.annotation.XmlType;
  */
 @XmlType(name = "syncReplyMode.type")
 @XmlEnum
-public enum SyncReplyModeType
-{
+public enum SyncReplyModeType {
+    @XmlEnumValue("mshSignalsOnly")
+    MSH_SIGNALS_ONLY("mshSignalsOnly"),
+    @XmlEnumValue("responseOnly")
+    RESPONSE_ONLY("responseOnly"),
+    @XmlEnumValue("signalsAndResponse")
+    SIGNALS_AND_RESPONSE("signalsAndResponse"),
+    @XmlEnumValue("signalsOnly")
+    SIGNALS_ONLY("signalsOnly"),
+    @XmlEnumValue("none")
+    NONE("none");
 
-	@XmlEnumValue("mshSignalsOnly")
-	MSH_SIGNALS_ONLY("mshSignalsOnly"), @XmlEnumValue("responseOnly")
-	RESPONSE_ONLY("responseOnly"), @XmlEnumValue("signalsAndResponse")
-	SIGNALS_AND_RESPONSE("signalsAndResponse"), @XmlEnumValue("signalsOnly")
-	SIGNALS_ONLY("signalsOnly"), @XmlEnumValue("none")
-	NONE("none");
+    private final String value;
 
-	private final String value;
+    SyncReplyModeType(String v) {
+        value = v;
+    }
 
-	SyncReplyModeType(String v)
-	{
-		value = v;
-	}
+    public String value() {
+        return value;
+    }
 
-	public String value()
-	{
-		return value;
-	}
-
-	public static SyncReplyModeType fromValue(String v)
-	{
-		for (SyncReplyModeType c : SyncReplyModeType.values())
-		{
-			if (c.value.equals(v))
-			{
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v);
-	}
-
+    public static SyncReplyModeType fromValue(String v) {
+        for (SyncReplyModeType c : SyncReplyModeType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
 }

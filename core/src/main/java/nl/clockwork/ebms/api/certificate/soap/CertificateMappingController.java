@@ -21,55 +21,62 @@ import jakarta.jws.WebResult;
 import jakarta.jws.WebService;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
-import java.security.cert.X509Certificate;
-import java.util.List;
+
 import nl.clockwork.ebms.api.certificate.exception.CertificateMappingControllerException;
 import nl.clockwork.ebms.common.cpa.certificate.CertificateMapping;
 import nl.clockwork.ebms.common.cpa.certificate.X509CertificateAdapter;
 
+import java.security.cert.X509Certificate;
+import java.util.List;
+
 @WebService(
-		name = "CertificateMappingService",
-		targetNamespace = "http://www.ordina.nl/cpa/certificateMapping/2.18",
-		serviceName = "CertificateMappingService",
-		portName = "CertificateMappingPort")
-public interface CertificateMappingController
-{
-	/**
-	 * Stores Certificate mapping certificateMapping
-	 * 
-	 * @param certificateMapping - Maps the source Certificate to the destination Certificate
-	 * @throws CertificateMappingControllerException
-	 */
-	@WebMethod(operationName = "setCertificateMapping")
-	void setCertificateMapping(@WebParam(name = "certificateMapping") @XmlElement(required = true) CertificateMapping certificateMapping)
-			throws CertificateMappingControllerException;
+        name = "CertificateMappingService",
+        targetNamespace = "http://www.ordina.nl/cpa/certificateMapping/2.18",
+        serviceName = "CertificateMappingService",
+        portName = "CertificateMappingPort")
+public interface CertificateMappingController {
+    /**
+     * Stores Certificate mapping certificateMapping
+     *
+     * @param certificateMapping - Maps the source Certificate to the destination Certificate
+     * @throws CertificateMappingControllerException
+     */
+    @WebMethod(operationName = "setCertificateMapping")
+    void setCertificateMapping(
+            @WebParam(name = "certificateMapping") @XmlElement(required = true)
+                    CertificateMapping certificateMapping)
+            throws CertificateMappingControllerException;
 
-	/**
-	 * Removes Certificate mapping identified by source Certificate source
-	 * 
-	 * @param source
-	 * @throws CertificateMappingControllerException
-	 */
-	@WebMethod(operationName = "deleteCertificateMapping")
-	void deleteCertificateMapping(
-			@WebParam(name = "sourceCertificate") @XmlElement(required = true) @XmlJavaTypeAdapter(X509CertificateAdapter.class) X509Certificate source,
-			@WebParam(name = "cpaId") String cpaId) throws CertificateMappingControllerException;
+    /**
+     * Removes Certificate mapping identified by source Certificate source
+     *
+     * @param source
+     * @throws CertificateMappingControllerException
+     */
+    @WebMethod(operationName = "deleteCertificateMapping")
+    void deleteCertificateMapping(
+            @WebParam(name = "sourceCertificate")
+                    @XmlElement(required = true)
+                    @XmlJavaTypeAdapter(X509CertificateAdapter.class)
+                    X509Certificate source,
+            @WebParam(name = "cpaId") String cpaId)
+            throws CertificateMappingControllerException;
 
-	/**
-	 * Returns a list of all Certificate mappings
-	 * 
-	 * @return The list of Certificate mappings
-	 * @throws CertificateMappingControllerException
-	 */
-	@WebResult(name = "certificate")
-	@WebMethod(operationName = "getCertificateMappings")
-	List<CertificateMapping> getCertificateMappings() throws CertificateMappingControllerException;
+    /**
+     * Returns a list of all Certificate mappings
+     *
+     * @return The list of Certificate mappings
+     * @throws CertificateMappingControllerException
+     */
+    @WebResult(name = "certificate")
+    @WebMethod(operationName = "getCertificateMappings")
+    List<CertificateMapping> getCertificateMappings() throws CertificateMappingControllerException;
 
-	/**
-	 * Deletes the Certificate mapping cache
-	 * 
-	 * @throws CertificateMappingControllerException
-	 */
-	@WebMethod(operationName = "deleteCache")
-	void deleteCache() throws CertificateMappingControllerException;
+    /**
+     * Deletes the Certificate mapping cache
+     *
+     * @throws CertificateMappingControllerException
+     */
+    @WebMethod(operationName = "deleteCache")
+    void deleteCache() throws CertificateMappingControllerException;
 }

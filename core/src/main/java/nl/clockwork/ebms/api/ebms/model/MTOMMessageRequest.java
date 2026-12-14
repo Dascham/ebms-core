@@ -19,8 +19,7 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlType;
-import java.io.Serializable;
-import java.util.List;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -28,18 +27,21 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 
+import java.io.Serializable;
+import java.util.List;
+
 @XmlType(name = "MessageRequest")
 @XmlAccessorType(XmlAccessType.FIELD)
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @NoArgsConstructor
 @AllArgsConstructor
-public class MTOMMessageRequest implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	@XmlElement(required = true)
-	@NonNull
-	MessageRequestProperties properties;
-	@XmlElement(name = "dataSource")
-	List<MTOMDataSource> dataSources;
+public class MTOMMessageRequest implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @XmlElement(required = true)
+    @NonNull MessageRequestProperties properties;
+
+    @XmlElement(name = "dataSource")
+    List<MTOMDataSource> dataSources;
 }

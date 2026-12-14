@@ -15,45 +15,48 @@
  */
 package nl.clockwork.ebms.server.embedded.dao;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
-import java.util.zip.ZipOutputStream;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 import nl.clockwork.ebms.server.model.core.CPA;
 import nl.clockwork.ebms.server.model.core.EbMSAttachment;
 import nl.clockwork.ebms.server.model.core.EbMSMessage;
 import nl.clockwork.ebms.server.model.embedded.web.EbMSMessageFilter;
 import nl.clockwork.ebms.server.model.embedded.web.TimeUnit;
+
 import org.apache.commons.csv.CSVPrinter;
 
-public interface EbMSDAO
-{
-	CPA findCPA(String cpaId);
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.zip.ZipOutputStream;
 
-	long countCPAs();
+public interface EbMSDAO {
+    CPA findCPA(String cpaId);
 
-	List<String> selectCPAIds();
+    long countCPAs();
 
-	List<CPA> selectCPAs(long first, long count);
+    List<String> selectCPAIds();
 
-	EbMSMessage findMessage(String messageId);
+    List<CPA> selectCPAs(long first, long count);
 
-	boolean existsResponseMessage(String messageId);
+    EbMSMessage findMessage(String messageId);
 
-	EbMSMessage findResponseMessage(String messageId);
+    boolean existsResponseMessage(String messageId);
 
-	long countMessages(EbMSMessageFilter filter);
+    EbMSMessage findResponseMessage(String messageId);
 
-	List<EbMSMessage> selectMessages(EbMSMessageFilter filter, long first, long count);
+    long countMessages(EbMSMessageFilter filter);
 
-	EbMSAttachment findAttachment(String messageId, String contentId);
+    List<EbMSMessage> selectMessages(EbMSMessageFilter filter, long first, long count);
 
-	List<String> selectMessageIds(String cpaId, String fromRole, String toRole, EbMSMessageStatus...status);
+    EbMSAttachment findAttachment(String messageId, String contentId);
 
-	Map<Integer, Integer> selectMessageTraffic(LocalDateTime from, LocalDateTime to, TimeUnit timeUnit, EbMSMessageStatus...status);
+    List<String> selectMessageIds(
+            String cpaId, String fromRole, String toRole, EbMSMessageStatus... status);
 
-	void writeMessageToZip(String messageId, ZipOutputStream stream);
+    Map<Integer, Integer> selectMessageTraffic(
+            LocalDateTime from, LocalDateTime to, TimeUnit timeUnit, EbMSMessageStatus... status);
 
-	void printMessagesToCSV(CSVPrinter printer, EbMSMessageFilter filter);
+    void writeMessageToZip(String messageId, ZipOutputStream stream);
+
+    void printMessagesToCSV(CSVPrinter printer, EbMSMessageFilter filter);
 }

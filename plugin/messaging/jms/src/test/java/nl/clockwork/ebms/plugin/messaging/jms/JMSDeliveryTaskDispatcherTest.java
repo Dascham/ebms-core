@@ -22,46 +22,56 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 import jakarta.jms.Message;
-import java.time.Instant;
+
 import nl.clockwork.ebms.client.client.DeliveryTask;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.jms.core.MessagePostProcessor;
 
-class JMSDeliveryTaskDispatcherTest
-{
-	@Test
-	void dispatchSendsTaskToConfiguredDestination() throws Exception
-	{
-		final JmsTemplate template = mock(JmsTemplate.class);
-		final JMSDeliveryTaskDispatcher dispatcher = new JMSDeliveryTaskDispatcher(template, "DELIVERY_TASK");
-		final DeliveryTask task =
-				DeliveryTask.builder().cpaId("cpa-1").receiveDeliveryChannelId("rcv").messageId("msg-42").timestamp(Instant.parse("2026-01-01T00:00:00Z")).build();
+import java.time.Instant;
 
-		assertThat(dispatcher.dispatch(task).get()).isNull();
-		verify(template).convertAndSend(eq("DELIVERY_TASK"), eq(task), any(MessagePostProcessor.class));
-	}
+class JMSDeliveryTaskDispatcherTest {
+    @Test
+    void dispatchSendsTaskToConfiguredDestination() throws Exception {
+        final JmsTemplate template = mock(JmsTemplate.class);
+        final JMSDeliveryTaskDispatcher dispatcher =
+                new JMSDeliveryTaskDispatcher(template, "DELIVERY_TASK");
+        final DeliveryTask task =
+                DeliveryTask.builder()
+                        .cpaId("cpa-1")
+                        .receiveDeliveryChannelId("rcv")
+                        .messageId("msg-42")
+                        .timestamp(Instant.parse("2026-01-01T00:00:00Z"))
+                        .build();
 
-	@Test
-	void messagePostProcessorSetsCorrelationIdToMessageId() throws Exception
-	{
-		final JmsTemplate template = mock(JmsTemplate.class);
-		final JMSDeliveryTaskDispatcher dispatcher = new JMSDeliveryTaskDispatcher(template, "DELIVERY_TASK");
-		final DeliveryTask task = DeliveryTask.builder()
-				.cpaId("cpa-1")
-				.receiveDeliveryChannelId("rcv")
-				.messageId("msg-correlate")
-				.timestamp(Instant.parse("2026-01-01T00:00:00Z"))
-				.build();
+        assertThat(dispatcher.dispatch(task).get()).isNull();
+        verify(template)
+                .convertAndSend(eq("DELIVERY_TASK"), eq(task), any(MessagePostProcessor.class));
+    }
 
-		dispatcher.dispatch(task);
+    @Test
+    void messagePostProcessorSetsCorrelationIdToMessageId() throws Exception {
+        final JmsTemplate template = mock(JmsTemplate.class);
+        final JMSDeliveryTaskDispatcher dispatcher =
+                new JMSDeliveryTaskDispatcher(template, "DELIVERY_TASK");
+        final DeliveryTask task =
+                DeliveryTask.builder()
+                        .cpaId("cpa-1")
+                        .receiveDeliveryChannelId("rcv")
+                        .messageId("msg-correlate")
+                        .timestamp(Instant.parse("2026-01-01T00:00:00Z"))
+                        .build();
 
-		final ArgumentCaptor<MessagePostProcessor> captor = ArgumentCaptor.forClass(MessagePostProcessor.class);
-		verify(template).convertAndSend(eq("DELIVERY_TASK"), eq(task), captor.capture());
+        dispatcher.dispatch(task);
 
-		final Message jmsMessage = mock(Message.class);
-		captor.getValue().postProcessMessage(jmsMessage);
-		verify(jmsMessage).setJMSCorrelationID("msg-correlate");
-	}
+        final ArgumentCaptor<MessagePostProcessor> captor =
+                ArgumentCaptor.forClass(MessagePostProcessor.class);
+        verify(template).convertAndSend(eq("DELIVERY_TASK"), eq(task), captor.capture());
+
+        final Message jmsMessage = mock(Message.class);
+        captor.getValue().postProcessMessage(jmsMessage);
+        verify(jmsMessage).setJMSCorrelationID("msg-correlate");
+    }
 }

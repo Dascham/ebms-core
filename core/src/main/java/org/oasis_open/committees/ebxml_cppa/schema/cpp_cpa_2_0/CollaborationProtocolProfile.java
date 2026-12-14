@@ -21,16 +21,16 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -50,177 +50,180 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"partyInfo", "simplePart", "packaging", "signature", "comment"})
+@XmlType(
+        name = "",
+        propOrder = {"partyInfo", "simplePart", "packaging", "signature", "comment"})
 @XmlRootElement(name = "CollaborationProtocolProfile")
-public class CollaborationProtocolProfile implements Serializable
-{
+public class CollaborationProtocolProfile implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "PartyInfo", required = true)
-	protected List<PartyInfo> partyInfo;
-	@XmlElement(name = "SimplePart", required = true)
-	protected List<SimplePart> simplePart;
-	@XmlElement(name = "Packaging", required = true)
-	protected List<Packaging> packaging;
-	@XmlElement(name = "Signature")
-	protected Signature signature;
-	@XmlElement(name = "Comment")
-	protected List<Comment> comment;
-	@XmlAttribute(name = "cppid", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String cppid;
-	@XmlAttribute(name = "version", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String version;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the partyInfo property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the partyInfo property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getPartyInfo().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link PartyInfo }
-	 */
-	public List<PartyInfo> getPartyInfo()
-	{
-		if (partyInfo == null)
-		{
-			partyInfo = new ArrayList<PartyInfo>();
-		}
-		return this.partyInfo;
-	}
+    @XmlElement(name = "PartyInfo", required = true)
+    protected List<PartyInfo> partyInfo;
 
-	/**
-	 * Gets the value of the simplePart property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the simplePart property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getSimplePart().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link SimplePart }
-	 */
-	public List<SimplePart> getSimplePart()
-	{
-		if (simplePart == null)
-		{
-			simplePart = new ArrayList<SimplePart>();
-		}
-		return this.simplePart;
-	}
+    @XmlElement(name = "SimplePart", required = true)
+    protected List<SimplePart> simplePart;
 
-	/**
-	 * Gets the value of the packaging property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the packaging property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getPackaging().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link Packaging }
-	 */
-	public List<Packaging> getPackaging()
-	{
-		if (packaging == null)
-		{
-			packaging = new ArrayList<Packaging>();
-		}
-		return this.packaging;
-	}
+    @XmlElement(name = "Packaging", required = true)
+    protected List<Packaging> packaging;
 
-	/**
-	 * Gets the value of the signature property.
-	 * 
-	 * @return possible object is {@link Signature }
-	 */
-	public Signature getSignature()
-	{
-		return signature;
-	}
+    @XmlElement(name = "Signature")
+    protected Signature signature;
 
-	/**
-	 * Sets the value of the signature property.
-	 * 
-	 * @param value allowed object is {@link Signature }
-	 */
-	public void setSignature(Signature value)
-	{
-		this.signature = value;
-	}
+    @XmlElement(name = "Comment")
+    protected List<Comment> comment;
 
-	/**
-	 * Gets the value of the comment property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the comment property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getComment().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link Comment }
-	 */
-	public List<Comment> getComment()
-	{
-		if (comment == null)
-		{
-			comment = new ArrayList<Comment>();
-		}
-		return this.comment;
-	}
+    @XmlAttribute(
+            name = "cppid",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String cppid;
 
-	/**
-	 * Gets the value of the cppid property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getCppid()
-	{
-		return cppid;
-	}
+    @XmlAttribute(
+            name = "version",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String version;
 
-	/**
-	 * Sets the value of the cppid property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setCppid(String value)
-	{
-		this.cppid = value;
-	}
+    /**
+     * Gets the value of the partyInfo property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the partyInfo property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getPartyInfo().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link PartyInfo }
+     */
+    public List<PartyInfo> getPartyInfo() {
+        if (partyInfo == null) {
+            partyInfo = new ArrayList<PartyInfo>();
+        }
+        return this.partyInfo;
+    }
 
-	/**
-	 * Gets the value of the version property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getVersion()
-	{
-		return version;
-	}
+    /**
+     * Gets the value of the simplePart property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the simplePart property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getSimplePart().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link SimplePart }
+     */
+    public List<SimplePart> getSimplePart() {
+        if (simplePart == null) {
+            simplePart = new ArrayList<SimplePart>();
+        }
+        return this.simplePart;
+    }
 
-	/**
-	 * Sets the value of the version property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setVersion(String value)
-	{
-		this.version = value;
-	}
+    /**
+     * Gets the value of the packaging property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the packaging property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getPackaging().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link Packaging }
+     */
+    public List<Packaging> getPackaging() {
+        if (packaging == null) {
+            packaging = new ArrayList<Packaging>();
+        }
+        return this.packaging;
+    }
 
+    /**
+     * Gets the value of the signature property.
+     *
+     * @return possible object is {@link Signature }
+     */
+    public Signature getSignature() {
+        return signature;
+    }
+
+    /**
+     * Sets the value of the signature property.
+     *
+     * @param value allowed object is {@link Signature }
+     */
+    public void setSignature(Signature value) {
+        this.signature = value;
+    }
+
+    /**
+     * Gets the value of the comment property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the comment property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getComment().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link Comment }
+     */
+    public List<Comment> getComment() {
+        if (comment == null) {
+            comment = new ArrayList<Comment>();
+        }
+        return this.comment;
+    }
+
+    /**
+     * Gets the value of the cppid property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getCppid() {
+        return cppid;
+    }
+
+    /**
+     * Sets the value of the cppid property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setCppid(String value) {
+        this.cppid = value;
+    }
+
+    /**
+     * Gets the value of the version property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getVersion() {
+        return version;
+    }
+
+    /**
+     * Sets the value of the version property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setVersion(String value) {
+        this.version = value;
+    }
 }

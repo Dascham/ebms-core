@@ -15,16 +15,14 @@
  */
 package nl.clockwork.ebms.persistence;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.Optional;
 import lombok.AccessLevel;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.cpa.url.URLMapping;
 import nl.clockwork.ebms.common.cpa.url.URLMappingRepository;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.CacheEvict;
@@ -33,84 +31,88 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Optional;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @CacheConfig(cacheNames = {"URLMapping"})
-class URLMappingRepositoryImpl implements nl.clockwork.ebms.api.url.repository.URLMappingRepository, URLMappingRepository
-{
-	@NonNull
-	JdbcTemplate jdbcTemplate;
+class URLMappingRepositoryImpl
+        implements nl.clockwork.ebms.api.url.repository.URLMappingRepository, URLMappingRepository {
+    @NonNull JdbcTemplate jdbcTemplate;
 
-	@Override
-	@CacheEvict(cacheNames = "URLMapping", allEntries = true)
-	public void clearCache()
-	{
-		// do nothing
-	}
+    @Override
+    @CacheEvict(cacheNames = "URLMapping", allEntries = true)
+    public void clearCache() {
+        // do nothing
+    }
 
-	@Override
-	@Cacheable(cacheNames = "URLMapping", keyGenerator = "ebMSKeyGenerator")
-	public boolean existsURLMapping(String source)
-	{
-		Integer result = jdbcTemplate.queryForObject("select count(*) from url_mapping where source = ?", Integer.class, source);
-		return result != null && result > 0;
-	}
+    @Override
+    @Cacheable(cacheNames = "URLMapping", keyGenerator = "ebMSKeyGenerator")
+    public boolean existsURLMapping(String source) {
+        Integer result =
+                jdbcTemplate.queryForObject(
+                        "select count(*) from url_mapping where source = ?", Integer.class, source);
+        return result != null && result > 0;
+    }
 
-	@Override
-	@Cacheable(cacheNames = "URLMapping", keyGenerator = "ebMSKeyGenerator")
-	public String getURL(String source)
-	{
-		if (!StringUtils.isEmpty(source))
-			return getURLMapping(source).orElse(source);
-		else
-			return source;
-	}
+    @Override
+    @Cacheable(cacheNames = "URLMapping", keyGenerator = "ebMSKeyGenerator")
+    public String getURL(String source) {
+        if (!StringUtils.isEmpty(source)) return getURLMapping(source).orElse(source);
+        else return source;
+    }
 
-	private Optional<String> getURLMapping(String source)
-	{
-		try
-		{
-			return Optional.of(jdbcTemplate.queryForObject("select destination from url_mapping where source = ?", String.class, source));
-		}
-		catch (EmptyResultDataAccessException e)
-		{
-			return Optional.empty();
-		}
-	}
+    private Optional<String> getURLMapping(String source) {
+        try {
+            return Optional.of(
+                    jdbcTemplate.queryForObject(
+                            "select destination from url_mapping where source = ?",
+                            String.class,
+                            source));
+        } catch (EmptyResultDataAccessException e) {
+            return Optional.empty();
+        }
+    }
 
-	@Override
-	@Cacheable(cacheNames = "URLMapping", keyGenerator = "ebMSKeyGenerator")
-	public List<URLMapping> getURLMappings()
-	{
-		return jdbcTemplate.query("select source, destination from url_mapping order by source asc", new RowMapper<URLMapping>()
-		{
-			@Override
-			public URLMapping mapRow(@org.jspecify.annotations.NonNull ResultSet rs, int nr) throws SQLException
-			{
-				return new URLMapping(rs.getString("source"), rs.getString("destination"));
-			}
-		});
-	}
+    @Override
+    @Cacheable(cacheNames = "URLMapping", keyGenerator = "ebMSKeyGenerator")
+    public List<URLMapping> getURLMappings() {
+        return jdbcTemplate.query(
+                "select source, destination from url_mapping order by source asc",
+                new RowMapper<URLMapping>() {
+                    @Override
+                    public URLMapping mapRow(@org.jspecify.annotations.NonNull ResultSet rs, int nr)
+                            throws SQLException {
+                        return new URLMapping(rs.getString("source"), rs.getString("destination"));
+                    }
+                });
+    }
 
-	@Override
-	@CacheEvict(cacheNames = "URLMapping", allEntries = true)
-	public String insertURLMapping(URLMapping urlMapping)
-	{
-		jdbcTemplate.update("insert into url_mapping (source,destination) values (?,?)", urlMapping.getSource(), urlMapping.getDestination());
-		return urlMapping.getSource();
-	}
+    @Override
+    @CacheEvict(cacheNames = "URLMapping", allEntries = true)
+    public String insertURLMapping(URLMapping urlMapping) {
+        jdbcTemplate.update(
+                "insert into url_mapping (source,destination) values (?,?)",
+                urlMapping.getSource(),
+                urlMapping.getDestination());
+        return urlMapping.getSource();
+    }
 
-	@Override
-	@CacheEvict(cacheNames = "URLMapping", allEntries = true)
-	public int updateURLMapping(URLMapping urlMapping)
-	{
-		return jdbcTemplate.update("update url_mapping set destination = ? where source = ?", urlMapping.getDestination(), urlMapping.getSource());
-	}
+    @Override
+    @CacheEvict(cacheNames = "URLMapping", allEntries = true)
+    public int updateURLMapping(URLMapping urlMapping) {
+        return jdbcTemplate.update(
+                "update url_mapping set destination = ? where source = ?",
+                urlMapping.getDestination(),
+                urlMapping.getSource());
+    }
 
-	@Override
-	@CacheEvict(cacheNames = "URLMapping", allEntries = true)
-	public int deleteURLMapping(String source)
-	{
-		return jdbcTemplate.update("delete from url_mapping where source = ?", source);
-	}
+    @Override
+    @CacheEvict(cacheNames = "URLMapping", allEntries = true)
+    public int deleteURLMapping(String source) {
+        return jdbcTemplate.update("delete from url_mapping where source = ?", source);
+    }
 }

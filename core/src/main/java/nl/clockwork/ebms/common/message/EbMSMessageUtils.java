@@ -24,20 +24,11 @@ import static io.vavr.Predicates.instanceOf;
 import jakarta.xml.bind.JAXBElement;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.soap.SOAPException;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.time.Instant;
-import java.util.Collections;
-import java.util.List;
-import javax.xml.datatype.DatatypeConfigurationException;
-import javax.xml.namespace.QName;
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.transform.TransformerException;
-import javax.xml.transform.TransformerFactoryConfigurationError;
-import javax.xml.xpath.XPathExpressionException;
+
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.val;
+
 import nl.clockwork.ebms.common.jaxb.JAXBParser;
 import nl.clockwork.ebms.common.model.EbMSAcknowledgment;
 import nl.clockwork.ebms.common.model.EbMSAttachment;
@@ -52,6 +43,7 @@ import nl.clockwork.ebms.common.protocol.EbMSAction;
 import nl.clockwork.ebms.common.protocol.EbMSErrorCode;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 import nl.clockwork.ebms.common.util.DOMUtils;
+
 import org.apache.commons.lang3.StringUtils;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.DeliveryChannel;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.AckRequested;
@@ -77,229 +69,285 @@ import org.xmlsoap.schemas.soap.envelope.Envelope;
 import org.xmlsoap.schemas.soap.envelope.Fault;
 import org.xmlsoap.schemas.soap.envelope.Header;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.time.Instant;
+import java.util.Collections;
+import java.util.List;
+
+import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.namespace.QName;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactoryConfigurationError;
+import javax.xml.xpath.XPathExpressionException;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class EbMSMessageUtils
-{
-	public static EbMSBaseMessage getEbMSMessage(Document document)
-			throws JAXBException, XPathExpressionException, ParserConfigurationException, SAXException, IOException
-	{
-		return getEbMSMessage(document, Collections.emptyList());
-	}
+public class EbMSMessageUtils {
+    public static EbMSBaseMessage getEbMSMessage(Document document)
+            throws JAXBException,
+                    XPathExpressionException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException {
+        return getEbMSMessage(document, Collections.emptyList());
+    }
 
-	public static EbMSBaseMessage getEbMSMessage(EbMSDocument document)
-			throws JAXBException, XPathExpressionException, ParserConfigurationException, SAXException, IOException
-	{
-		return getEbMSMessage(document.getMessage(), document.getAttachments());
-	}
+    public static EbMSBaseMessage getEbMSMessage(EbMSDocument document)
+            throws JAXBException,
+                    XPathExpressionException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException {
+        return getEbMSMessage(document.getMessage(), document.getAttachments());
+    }
 
-	private static EbMSBaseMessage getEbMSMessage(Document document, List<EbMSAttachment> attachments)
-			throws JAXBException, XPathExpressionException, ParserConfigurationException, SAXException, IOException
-	{
-		val builder = new EbMSMessageBuilder();
-		JAXBParser<Envelope> jaxbParser = JAXBParser.getInstance(
-				Envelope.class,
-				Envelope.class,
-				MessageHeader.class,
-				SyncReply.class,
-				MessageOrder.class,
-				AckRequested.class,
-				SignatureType.class,
-				ErrorList.class,
-				Acknowledgment.class,
-				Manifest.class,
-				StatusRequest.class,
-				StatusResponse.class);
-		val envelope = jaxbParser.handle(document);
-		envelope.getHeader().getAny().forEach(e -> setEbMSMessageBuilderHeader(builder, e));
-		envelope.getBody().getAny().forEach(e -> setEbMSMessageBuilderBody(builder, e));
-		builder.attachments(attachments);
-		return builder.build();
-	}
+    private static EbMSBaseMessage getEbMSMessage(
+            Document document, List<EbMSAttachment> attachments)
+            throws JAXBException,
+                    XPathExpressionException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException {
+        val builder = new EbMSMessageBuilder();
+        JAXBParser<Envelope> jaxbParser =
+                JAXBParser.getInstance(
+                        Envelope.class,
+                        Envelope.class,
+                        MessageHeader.class,
+                        SyncReply.class,
+                        MessageOrder.class,
+                        AckRequested.class,
+                        SignatureType.class,
+                        ErrorList.class,
+                        Acknowledgment.class,
+                        Manifest.class,
+                        StatusRequest.class,
+                        StatusResponse.class);
+        val envelope = jaxbParser.handle(document);
+        envelope.getHeader().getAny().forEach(e -> setEbMSMessageBuilderHeader(builder, e));
+        envelope.getBody().getAny().forEach(e -> setEbMSMessageBuilderBody(builder, e));
+        builder.attachments(attachments);
+        return builder.build();
+    }
 
-	@SuppressWarnings("unchecked")
-	private static void setEbMSMessageBuilderHeader(EbMSMessageBuilder result, Object o)
-	{
-		Match(o).of(
-				Case($(instanceOf(MessageHeader.class)), result::messageHeader),
-				Case($(instanceOf(AckRequested.class)), result::ackRequested),
-				Case($(instanceOf(Acknowledgment.class)), result::acknowledgment),
-				Case($(instanceOf(ErrorList.class)), result::errorList),
-				Case($(instanceOf(SyncReply.class)), result::syncReply),
-				Case($(instanceOf(MessageOrder.class)), result::messageOrder),
-				Case($(instanceOf(JAXBElement.class)), p -> run(() ->
-				{
-					if (((JAXBElement<?>)p).getValue() instanceof SignatureType)
-						result.signature(((JAXBElement<SignatureType>)p).getValue());
-				})));
-	}
+    @SuppressWarnings("unchecked")
+    private static void setEbMSMessageBuilderHeader(EbMSMessageBuilder result, Object o) {
+        Match(o)
+                .of(
+                        Case($(instanceOf(MessageHeader.class)), result::messageHeader),
+                        Case($(instanceOf(AckRequested.class)), result::ackRequested),
+                        Case($(instanceOf(Acknowledgment.class)), result::acknowledgment),
+                        Case($(instanceOf(ErrorList.class)), result::errorList),
+                        Case($(instanceOf(SyncReply.class)), result::syncReply),
+                        Case($(instanceOf(MessageOrder.class)), result::messageOrder),
+                        Case(
+                                $(instanceOf(JAXBElement.class)),
+                                p ->
+                                        run(() -> {
+                                            if (((JAXBElement<?>) p).getValue()
+                                                    instanceof SignatureType)
+                                                result.signature(
+                                                        ((JAXBElement<SignatureType>) p)
+                                                                .getValue());
+                                        })));
+    }
 
-	private static void setEbMSMessageBuilderBody(EbMSMessageBuilder result, Object o)
-	{
-		Match(o).of(
-				Case($(instanceOf(Manifest.class)), result::manifest),
-				Case($(instanceOf(StatusRequest.class)), result::statusRequest),
-				Case($(instanceOf(StatusResponse.class)), result::statusResponse));
-	}
+    private static void setEbMSMessageBuilderBody(EbMSMessageBuilder result, Object o) {
+        Match(o)
+                .of(
+                        Case($(instanceOf(Manifest.class)), result::manifest),
+                        Case($(instanceOf(StatusRequest.class)), result::statusRequest),
+                        Case($(instanceOf(StatusResponse.class)), result::statusResponse));
+    }
 
-	public static String toString(List<PartyId> partyIds)
-	{
-		return partyIds.stream().map(Object::toString).findFirst().orElse(null);
-	}
+    public static String toString(List<PartyId> partyIds) {
+        return partyIds.stream().map(Object::toString).findFirst().orElse(null);
+    }
 
-	public static EbMSDocument getEbMSDocument(EbMSBaseMessage message)
-			throws SOAPException, JAXBException, ParserConfigurationException, SAXException, IOException, TransformerFactoryConfigurationError, TransformerException
-	{
-		return EbMSDocument.builder().message(EbMSMessageUtils.createSOAPMessage(message)).build();
-	}
+    public static EbMSDocument getEbMSDocument(EbMSBaseMessage message)
+            throws SOAPException,
+                    JAXBException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException,
+                    TransformerFactoryConfigurationError,
+                    TransformerException {
+        return EbMSDocument.builder().message(EbMSMessageUtils.createSOAPMessage(message)).build();
+    }
 
-	public static EbMSDocument getEbMSDocument(EbMSMessage message)
-			throws SOAPException, JAXBException, ParserConfigurationException, SAXException, IOException, TransformerFactoryConfigurationError, TransformerException
-	{
-		return EbMSDocument.builder()
-				.contentId(message.getContentId())
-				.message(EbMSMessageUtils.createSOAPMessage(message))
-				.attachments(message.getAttachments())
-				.build();
-	}
+    public static EbMSDocument getEbMSDocument(EbMSMessage message)
+            throws SOAPException,
+                    JAXBException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException,
+                    TransformerFactoryConfigurationError,
+                    TransformerException {
+        return EbMSDocument.builder()
+                .contentId(message.getContentId())
+                .message(EbMSMessageUtils.createSOAPMessage(message))
+                .attachments(message.getAttachments())
+                .build();
+    }
 
-	public static SyncReply createSyncReply(DeliveryChannel channel)
-	{
-		switch (channel.getMessagingCharacteristics().getSyncReplyMode())
-		{
-			case MSH_SIGNALS_ONLY, SIGNALS_ONLY, SIGNALS_AND_RESPONSE:
-				SyncReply syncReply = new SyncReply();
-				syncReply.setVersion(Constants.EBMS_VERSION);
-				syncReply.setMustUnderstand(true);
-				syncReply.setActor(Constants.NSURI_SOAP_NEXT_ACTOR);
-				return syncReply;
-			default:
-				break;
-		}
-		return null;
-	}
+    public static SyncReply createSyncReply(DeliveryChannel channel) {
+        switch (channel.getMessagingCharacteristics().getSyncReplyMode()) {
+            case MSH_SIGNALS_ONLY, SIGNALS_ONLY, SIGNALS_AND_RESPONSE:
+                SyncReply syncReply = new SyncReply();
+                syncReply.setVersion(Constants.EBMS_VERSION);
+                syncReply.setMustUnderstand(true);
+                syncReply.setActor(Constants.NSURI_SOAP_NEXT_ACTOR);
+                return syncReply;
+            default:
+                break;
+        }
+        return null;
+    }
 
-	public static Manifest createManifest()
-	{
-		val result = new Manifest();
-		result.setVersion(Constants.EBMS_VERSION);
-		return result;
-	}
+    public static Manifest createManifest() {
+        val result = new Manifest();
+        result.setVersion(Constants.EBMS_VERSION);
+        return result;
+    }
 
-	public static ErrorList createErrorList()
-	{
-		val result = new ErrorList();
-		result.setVersion(Constants.EBMS_VERSION);
-		result.setMustUnderstand(true);
-		result.setHighestSeverity(SeverityType.ERROR);
-		return result;
-	}
+    public static ErrorList createErrorList() {
+        val result = new ErrorList();
+        result.setVersion(Constants.EBMS_VERSION);
+        result.setMustUnderstand(true);
+        result.setHighestSeverity(SeverityType.ERROR);
+        return result;
+    }
 
-	public static Error createError(String location, EbMSErrorCode errorCode, String description)
-	{
-		return createError(location, errorCode, description, Constants.EBMS_DEFAULT_LANGUAGE, SeverityType.ERROR);
-	}
+    public static Error createError(String location, EbMSErrorCode errorCode, String description) {
+        return createError(
+                location,
+                errorCode,
+                description,
+                Constants.EBMS_DEFAULT_LANGUAGE,
+                SeverityType.ERROR);
+    }
 
-	public static Error createError(String location, EbMSErrorCode errorCode, String description, String language, SeverityType severity)
-	{
-		val result = new Error();
-		result.setCodeContext(EbMSAction.EBMS_SERVICE_URI + ":errors");
-		result.setLocation(location);
-		result.setErrorCode(errorCode.getErrorCode());
-		if (!StringUtils.isEmpty(description))
-		{
-			result.setDescription(new Description());
-			result.getDescription().setLang(language);
-			result.getDescription().setValue(description);
-		}
-		result.setSeverity(severity);
-		return result;
-	}
+    public static Error createError(
+            String location,
+            EbMSErrorCode errorCode,
+            String description,
+            String language,
+            SeverityType severity) {
+        val result = new Error();
+        result.setCodeContext(EbMSAction.EBMS_SERVICE_URI + ":errors");
+        result.setLocation(location);
+        result.setErrorCode(errorCode.getErrorCode());
+        if (!StringUtils.isEmpty(description)) {
+            result.setDescription(new Description());
+            result.getDescription().setLang(language);
+            result.getDescription().setValue(description);
+        }
+        result.setSeverity(severity);
+        return result;
+    }
 
-	public static StatusRequest createStatusRequest(String refToMessageId) throws DatatypeConfigurationException
-	{
-		val result = new StatusRequest();
-		result.setVersion(Constants.EBMS_VERSION);
-		result.setRefToMessageId(refToMessageId);
-		return result;
-	}
+    public static StatusRequest createStatusRequest(String refToMessageId)
+            throws DatatypeConfigurationException {
+        val result = new StatusRequest();
+        result.setVersion(Constants.EBMS_VERSION);
+        result.setRefToMessageId(refToMessageId);
+        return result;
+    }
 
-	public static StatusResponse createStatusResponse(StatusRequest statusRequest, EbMSMessageStatus status, Instant timestamp)
-			throws DatatypeConfigurationException
-	{
-		val result = new StatusResponse();
-		result.setVersion(Constants.EBMS_VERSION);
-		result.setRefToMessageId(statusRequest.getRefToMessageId());
-		if (status != null)
-		{
-			result.setMessageStatus(status.getStatusCode());
-			if (MessageStatusType.RECEIVED.equals(status.getStatusCode()) || MessageStatusType.PROCESSED.equals(status.getStatusCode()))
-				result.setTimestamp(timestamp);
-		}
-		return result;
-	}
+    public static StatusResponse createStatusResponse(
+            StatusRequest statusRequest, EbMSMessageStatus status, Instant timestamp)
+            throws DatatypeConfigurationException {
+        val result = new StatusResponse();
+        result.setVersion(Constants.EBMS_VERSION);
+        result.setRefToMessageId(statusRequest.getRefToMessageId());
+        if (status != null) {
+            result.setMessageStatus(status.getStatusCode());
+            if (MessageStatusType.RECEIVED.equals(status.getStatusCode())
+                    || MessageStatusType.PROCESSED.equals(status.getStatusCode()))
+                result.setTimestamp(timestamp);
+        }
+        return result;
+    }
 
-	public static Reference createReference(String contentId)
-	{
-		val result = new Reference();
-		result.setHref(Constants.CID + contentId);
-		result.setType("simple");
-		return result;
-	}
+    public static Reference createReference(String contentId) {
+        val result = new Reference();
+        result.setHref(Constants.CID + contentId);
+        result.setType("simple");
+        return result;
+    }
 
-	public static Document createSOAPMessage(EbMSBaseMessage ebMSMessage)
-			throws SOAPException, JAXBException, ParserConfigurationException, SAXException, IOException, TransformerFactoryConfigurationError, TransformerException
-	{
-		val envelope = new Envelope();
-		envelope.setHeader(new Header());
-		envelope.setBody(new Body());
-		envelope.getHeader().getAny().add(ebMSMessage.getMessageHeader());
-		if (ebMSMessage instanceof EbMSMessage message)
-		{
-			envelope.getHeader().getAny().add(message.getSyncReply());
-			envelope.getHeader().getAny().add(message.getMessageOrder());
-			envelope.getHeader().getAny().add(message.getAckRequested());
-			envelope.getBody().getAny().add(message.getManifest());
-		}
-		else if (ebMSMessage instanceof EbMSAcknowledgment acknowledgment)
-			envelope.getHeader().getAny().add(acknowledgment.getAcknowledgment());
-		else if (ebMSMessage instanceof EbMSMessageError messageError)
-			envelope.getHeader().getAny().add(messageError.getErrorList());
-		else if (ebMSMessage instanceof EbMSStatusRequest statusRequest)
-			envelope.getBody().getAny().add(statusRequest.getStatusRequest());
-		else if (ebMSMessage instanceof EbMSStatusResponse statusResponse)
-			envelope.getBody().getAny().add(statusResponse.getStatusResponse());
-		val parser = JAXBParser.getInstance(
-				Envelope.class,
-				Envelope.class,
-				MessageHeader.class,
-				SyncReply.class,
-				MessageOrder.class,
-				AckRequested.class,
-				ErrorList.class,
-				Acknowledgment.class,
-				Manifest.class,
-				StatusRequest.class,
-				StatusResponse.class);
-		val e = new JAXBElement<>(new QName("http://schemas.xmlsoap.org/soap/envelope/", "Envelope"), Envelope.class, envelope);
-		val is = new ByteArrayInputStream(parser.handle(e).getBytes());
-		return DOMUtils.getDocumentBuilder().parse(is);
-	}
+    public static Document createSOAPMessage(EbMSBaseMessage ebMSMessage)
+            throws SOAPException,
+                    JAXBException,
+                    ParserConfigurationException,
+                    SAXException,
+                    IOException,
+                    TransformerFactoryConfigurationError,
+                    TransformerException {
+        val envelope = new Envelope();
+        envelope.setHeader(new Header());
+        envelope.setBody(new Body());
+        envelope.getHeader().getAny().add(ebMSMessage.getMessageHeader());
+        if (ebMSMessage instanceof EbMSMessage message) {
+            envelope.getHeader().getAny().add(message.getSyncReply());
+            envelope.getHeader().getAny().add(message.getMessageOrder());
+            envelope.getHeader().getAny().add(message.getAckRequested());
+            envelope.getBody().getAny().add(message.getManifest());
+        } else if (ebMSMessage instanceof EbMSAcknowledgment acknowledgment)
+            envelope.getHeader().getAny().add(acknowledgment.getAcknowledgment());
+        else if (ebMSMessage instanceof EbMSMessageError messageError)
+            envelope.getHeader().getAny().add(messageError.getErrorList());
+        else if (ebMSMessage instanceof EbMSStatusRequest statusRequest)
+            envelope.getBody().getAny().add(statusRequest.getStatusRequest());
+        else if (ebMSMessage instanceof EbMSStatusResponse statusResponse)
+            envelope.getBody().getAny().add(statusResponse.getStatusResponse());
+        val parser =
+                JAXBParser.getInstance(
+                        Envelope.class,
+                        Envelope.class,
+                        MessageHeader.class,
+                        SyncReply.class,
+                        MessageOrder.class,
+                        AckRequested.class,
+                        ErrorList.class,
+                        Acknowledgment.class,
+                        Manifest.class,
+                        StatusRequest.class,
+                        StatusResponse.class);
+        val e =
+                new JAXBElement<>(
+                        new QName("http://schemas.xmlsoap.org/soap/envelope/", "Envelope"),
+                        Envelope.class,
+                        envelope);
+        val is = new ByteArrayInputStream(parser.handle(e).getBytes());
+        return DOMUtils.getDocumentBuilder().parse(is);
+    }
 
-	public static Document createSOAPFault(String faultCode, String faultString) throws ParserConfigurationException, JAXBException, SAXException, IOException
-	{
-		val envelope = new Envelope();
-		envelope.setBody(new Body());
-		val fault = new Fault();
-		fault.setFaultcode(new QName("http://schemas.xmlsoap.org/soap/envelope/", faultCode));
-		fault.setFaultstring(faultString);
-		val f = new JAXBElement<Fault>(new QName("http://schemas.xmlsoap.org/soap/envelope/", "Fault"), Fault.class, fault);
-		envelope.getBody().getAny().add(f);
-		return DOMUtils.getDocumentBuilder()
-				.parse(
-						new ByteArrayInputStream(
-								JAXBParser.getInstance(Envelope.class)
-										.handle(new JAXBElement<>(new QName("http://schemas.xmlsoap.org/soap/envelope/", "Envelope"), Envelope.class, envelope))
-										.getBytes()));
-	}
-
+    public static Document createSOAPFault(String faultCode, String faultString)
+            throws ParserConfigurationException, JAXBException, SAXException, IOException {
+        val envelope = new Envelope();
+        envelope.setBody(new Body());
+        val fault = new Fault();
+        fault.setFaultcode(new QName("http://schemas.xmlsoap.org/soap/envelope/", faultCode));
+        fault.setFaultstring(faultString);
+        val f =
+                new JAXBElement<Fault>(
+                        new QName("http://schemas.xmlsoap.org/soap/envelope/", "Fault"),
+                        Fault.class,
+                        fault);
+        envelope.getBody().getAny().add(f);
+        return DOMUtils.getDocumentBuilder()
+                .parse(
+                        new ByteArrayInputStream(
+                                JAXBParser.getInstance(Envelope.class)
+                                        .handle(
+                                                new JAXBElement<>(
+                                                        new QName(
+                                                                "http://schemas.xmlsoap.org/soap/envelope/",
+                                                                "Envelope"),
+                                                        Envelope.class,
+                                                        envelope))
+                                        .getBytes()));
+    }
 }

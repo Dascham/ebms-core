@@ -16,19 +16,17 @@
 package nl.clockwork.ebms.common.jaxb;
 
 import jakarta.xml.bind.annotation.adapters.XmlAdapter;
+
 import java.time.Instant;
 
-public class InstantAdapter extends XmlAdapter<String, Instant>
-{
-	@Override
-	public Instant unmarshal(String date) throws Exception
-	{
-		return InstantConverter.parseDateTime(date);
-	}
+public class InstantAdapter extends XmlAdapter<String, Instant> {
+    @Override
+    public Instant unmarshal(String date) throws Exception {
+        return InstantConverter.parseDateTime(date);
+    }
 
-	@Override
-	public String marshal(Instant date) throws Exception
-	{
-		return InstantConverter.printDateTime(date);
-	}
+    @Override
+    public String marshal(Instant date) throws Exception {
+        return InstantConverter.printDateTime(date);
+    }
 }

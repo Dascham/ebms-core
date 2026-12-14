@@ -15,45 +15,38 @@
  */
 package nl.clockwork.ebms.common.security;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+import lombok.val;
+
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
-import lombok.val;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class KeyStoreUtils
-{
-	public static KeyStore loadKeyStore(KeyStoreType type, String location, String password) throws GeneralSecurityException, IOException
-	{
-		try (val in = getInputStream(location))
-		{
-			val result = KeyStore.getInstance(type.name());
-			result.load(in, password.toCharArray());
-			return result;
-		}
-	}
+public class KeyStoreUtils {
+    public static KeyStore loadKeyStore(KeyStoreType type, String location, String password)
+            throws GeneralSecurityException, IOException {
+        try (val in = getInputStream(location)) {
+            val result = KeyStore.getInstance(type.name());
+            result.load(in, password.toCharArray());
+            return result;
+        }
+    }
 
-	public static InputStream getInputStream(String location) throws FileNotFoundException
-	{
-		if (location == null || location.trim().isEmpty())
-			throw new IllegalArgumentException("Location cannot be null or empty");
-		try
-		{
-			return new FileInputStream(location);
-		}
-		catch (FileNotFoundException e)
-		{
-			var result = KeyStoreUtils.class.getResourceAsStream(location);
-			if (result == null)
-				result = KeyStoreUtils.class.getResourceAsStream("/" + location);
-			if (result == null)
-				throw new FileNotFoundException("Resource not found: " + location);
-			return result;
-		}
-	}
+    public static InputStream getInputStream(String location) throws FileNotFoundException {
+        if (location == null || location.trim().isEmpty())
+            throw new IllegalArgumentException("Location cannot be null or empty");
+        try {
+            return new FileInputStream(location);
+        } catch (FileNotFoundException e) {
+            var result = KeyStoreUtils.class.getResourceAsStream(location);
+            if (result == null) result = KeyStoreUtils.class.getResourceAsStream("/" + location);
+            if (result == null) throw new FileNotFoundException("Resource not found: " + location);
+            return result;
+        }
+    }
 }

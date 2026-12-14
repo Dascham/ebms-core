@@ -25,14 +25,14 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -48,80 +48,80 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"trustAnchors", "securityPolicy"})
+@XmlType(
+        name = "",
+        propOrder = {"trustAnchors", "securityPolicy"})
 @XmlRootElement(name = "SecurityDetails")
-public class SecurityDetails implements Serializable
-{
+public class SecurityDetails implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "TrustAnchors")
-	protected TrustAnchors trustAnchors;
-	@XmlElement(name = "SecurityPolicy")
-	protected SecurityPolicy securityPolicy;
-	@XmlAttribute(name = "securityId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlID
-	@XmlSchemaType(name = "ID")
-	protected String securityId;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the trustAnchors property.
-	 * 
-	 * @return possible object is {@link TrustAnchors }
-	 */
-	public TrustAnchors getTrustAnchors()
-	{
-		return trustAnchors;
-	}
+    @XmlElement(name = "TrustAnchors")
+    protected TrustAnchors trustAnchors;
 
-	/**
-	 * Sets the value of the trustAnchors property.
-	 * 
-	 * @param value allowed object is {@link TrustAnchors }
-	 */
-	public void setTrustAnchors(TrustAnchors value)
-	{
-		this.trustAnchors = value;
-	}
+    @XmlElement(name = "SecurityPolicy")
+    protected SecurityPolicy securityPolicy;
 
-	/**
-	 * Gets the value of the securityPolicy property.
-	 * 
-	 * @return possible object is {@link SecurityPolicy }
-	 */
-	public SecurityPolicy getSecurityPolicy()
-	{
-		return securityPolicy;
-	}
+    @XmlAttribute(
+            name = "securityId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlID
+    @XmlSchemaType(name = "ID")
+    protected String securityId;
 
-	/**
-	 * Sets the value of the securityPolicy property.
-	 * 
-	 * @param value allowed object is {@link SecurityPolicy }
-	 */
-	public void setSecurityPolicy(SecurityPolicy value)
-	{
-		this.securityPolicy = value;
-	}
+    /**
+     * Gets the value of the trustAnchors property.
+     *
+     * @return possible object is {@link TrustAnchors }
+     */
+    public TrustAnchors getTrustAnchors() {
+        return trustAnchors;
+    }
 
-	/**
-	 * Gets the value of the securityId property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getSecurityId()
-	{
-		return securityId;
-	}
+    /**
+     * Sets the value of the trustAnchors property.
+     *
+     * @param value allowed object is {@link TrustAnchors }
+     */
+    public void setTrustAnchors(TrustAnchors value) {
+        this.trustAnchors = value;
+    }
 
-	/**
-	 * Sets the value of the securityId property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setSecurityId(String value)
-	{
-		this.securityId = value;
-	}
+    /**
+     * Gets the value of the securityPolicy property.
+     *
+     * @return possible object is {@link SecurityPolicy }
+     */
+    public SecurityPolicy getSecurityPolicy() {
+        return securityPolicy;
+    }
 
+    /**
+     * Sets the value of the securityPolicy property.
+     *
+     * @param value allowed object is {@link SecurityPolicy }
+     */
+    public void setSecurityPolicy(SecurityPolicy value) {
+        this.securityPolicy = value;
+    }
+
+    /**
+     * Gets the value of the securityId property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getSecurityId() {
+        return securityId;
+    }
+
+    /**
+     * Sets the value of the securityId property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setSecurityId(String value) {
+        this.securityId = value;
+    }
 }

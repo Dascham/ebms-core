@@ -18,9 +18,7 @@ package nl.clockwork.ebms.common.cpa.certificate;
 import java.security.cert.X509Certificate;
 import java.util.Optional;
 
-public interface CertificateMappingRepository
-{
+public interface CertificateMappingRepository {
 
-	Optional<X509Certificate> getCertificateMapping(String id, String cpaId, boolean getSpecific);
-
+    Optional<X509Certificate> getCertificateMapping(String id, String cpaId, boolean getSpecific);
 }

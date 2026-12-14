@@ -15,29 +15,29 @@
  */
 package nl.clockwork.ebms.client.client;
 
-import java.util.Optional;
-import java.util.stream.Stream;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Optional;
+import java.util.stream.Stream;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-public enum DeliveryTaskStatus
-{
-	SUCCEEDED(1), FAILED(2), EXPIRED(3);
+public enum DeliveryTaskStatus {
+    SUCCEEDED(1),
+    FAILED(2),
+    EXPIRED(3);
 
-	int id;
+    int id;
 
-	public static Stream<DeliveryTaskStatus> stream()
-	{
-		return Stream.of(values());
-	}
+    public static Stream<DeliveryTaskStatus> stream() {
+        return Stream.of(values());
+    }
 
-	public static final Optional<DeliveryTaskStatus> get(int id)
-	{
-		return stream().filter(s -> s.getId() == id).findFirst();
-	}
+    public static final Optional<DeliveryTaskStatus> get(int id) {
+        return stream().filter(s -> s.getId() == id).findFirst();
+    }
 }

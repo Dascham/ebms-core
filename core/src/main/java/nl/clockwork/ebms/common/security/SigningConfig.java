@@ -18,7 +18,9 @@ package nl.clockwork.ebms.common.security;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.cpa.CPAManager;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -26,19 +28,17 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor
-public class SigningConfig
-{
-	CPAManager cpaManager;
+public class SigningConfig {
+    CPAManager cpaManager;
 
-	@Bean
-	public EbMSSignatureGenerator signatureGenerator(@Qualifier("signatureKeyStore") EbMSKeyStore keyStore)
-	{
-		return new EbMSSignatureGenerator(cpaManager, keyStore);
-	}
+    @Bean
+    public EbMSSignatureGenerator signatureGenerator(
+            @Qualifier("signatureKeyStore") EbMSKeyStore keyStore) {
+        return new EbMSSignatureGenerator(cpaManager, keyStore);
+    }
 
-	@Bean
-	public EbMSSignatureValidator signatureValidator(EbMSTrustStore trustStore)
-	{
-		return new EbMSSignatureValidator(cpaManager, trustStore);
-	}
+    @Bean
+    public EbMSSignatureValidator signatureValidator(EbMSTrustStore trustStore) {
+        return new EbMSSignatureValidator(cpaManager, trustStore);
+    }
 }

@@ -22,39 +22,36 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
-import java.io.IOException;
+
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.slf4j.MDC;
 
+import java.io.IOException;
+
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class RemoteAddressMDCFilter implements Filter
-{
-	@Override
-	public void init(FilterConfig filterConfig) throws ServletException
-	{
-		// do nothing
-	}
+public class RemoteAddressMDCFilter implements Filter {
+    @Override
+    public void init(FilterConfig filterConfig) throws ServletException {
+        // do nothing
+    }
 
-	@Override
-	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException
-	{
-		try
-		{
-			val ip = getRemoteAddress((HttpServletRequest)request);
-			MDC.put("remoteAddress", ip);
-			chain.doFilter(request, response);
-		}
-		finally
-		{
-			MDC.remove("remoteAddress");
-		}
-	}
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+        try {
+            val ip = getRemoteAddress((HttpServletRequest) request);
+            MDC.put("remoteAddress", ip);
+            chain.doFilter(request, response);
+        } finally {
+            MDC.remove("remoteAddress");
+        }
+    }
 
-	private String getRemoteAddress(HttpServletRequest request)
-	{
-		val ip = request.getHeader("X-Forward-For");
-		return ip == null ? request.getRemoteAddr() : ip;
-	}
+    private String getRemoteAddress(HttpServletRequest request) {
+        val ip = request.getHeader("X-Forward-For");
+        return ip == null ? request.getRemoteAddr() : ip;
+    }
 }

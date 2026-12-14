@@ -15,25 +15,24 @@
  */
 package nl.clockwork.ebms.api.cpa.repository;
 
-import java.util.List;
-import java.util.Optional;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.CollaborationProtocolAgreement;
 
-public interface CPARepository
-{
+import java.util.List;
+import java.util.Optional;
 
-	void clearCache();
+public interface CPARepository {
 
-	boolean existsCPA(String cpaId);
+    void clearCache();
 
-	Optional<CollaborationProtocolAgreement> getCPA(String cpaId);
+    boolean existsCPA(String cpaId);
 
-	List<String> getCPAIds();
+    Optional<CollaborationProtocolAgreement> getCPA(String cpaId);
 
-	String insertCPA(CollaborationProtocolAgreement cpa);
+    List<String> getCPAIds();
 
-	int updateCPA(CollaborationProtocolAgreement cpa);
+    String insertCPA(CollaborationProtocolAgreement cpa);
 
-	int deleteCPA(String cpaId);
+    int updateCPA(CollaborationProtocolAgreement cpa);
 
+    int deleteCPA(String cpaId);
 }

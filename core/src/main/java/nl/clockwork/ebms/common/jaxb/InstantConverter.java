@@ -16,28 +16,27 @@
 package nl.clockwork.ebms.common.jaxb;
 
 import jakarta.xml.bind.DatatypeConverter;
-import java.time.Instant;
-import java.util.Date;
-import java.util.GregorianCalendar;
-import java.util.TimeZone;
+
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.val;
 
+import java.time.Instant;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.TimeZone;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class InstantConverter
-{
-	private static final TimeZone UTC_TIME_ZONE = TimeZone.getTimeZone("GMT");
+public class InstantConverter {
+    private static final TimeZone UTC_TIME_ZONE = TimeZone.getTimeZone("GMT");
 
-	public static Instant parseDateTime(String date)
-	{
-		return DatatypeConverter.parseDateTime(date).getTime().toInstant();
-	}
+    public static Instant parseDateTime(String date) {
+        return DatatypeConverter.parseDateTime(date).getTime().toInstant();
+    }
 
-	public static String printDateTime(Instant date)
-	{
-		val calendar = new GregorianCalendar(UTC_TIME_ZONE);
-		calendar.setTime(Date.from(date));
-		return DatatypeConverter.printDateTime(calendar);
-	}
+    public static String printDateTime(Instant date) {
+        val calendar = new GregorianCalendar(UTC_TIME_ZONE);
+        calendar.setTime(Date.from(date));
+        return DatatypeConverter.printDateTime(calendar);
+    }
 }

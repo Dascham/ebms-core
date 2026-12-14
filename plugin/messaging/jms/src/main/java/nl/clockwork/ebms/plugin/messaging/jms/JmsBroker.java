@@ -16,17 +16,19 @@
 package nl.clockwork.ebms.plugin.messaging.jms;
 
 import lombok.val;
+
 import org.apache.activemq.xbean.BrokerFactoryBean;
 import org.springframework.core.io.ClassPathResource;
 
-public class JmsBroker
-{
-	public static void main(String[] args) throws Exception
-	{
-		val result = new BrokerFactoryBean(new ClassPathResource("nl/clockwork/ebms/plugin/messaging/jms/activemq.xml"));
-		result.setStart(true);
-		result.afterPropertiesSet();
-		System.out.println("Broker started");
-		Thread.currentThread().join();
-	}
+public class JmsBroker {
+    public static void main(String[] args) throws Exception {
+        val result =
+                new BrokerFactoryBean(
+                        new ClassPathResource(
+                                "nl/clockwork/ebms/plugin/messaging/jms/activemq.xml"));
+        result.setStart(true);
+        result.afterPropertiesSet();
+        System.out.println("Broker started");
+        Thread.currentThread().join();
+    }
 }

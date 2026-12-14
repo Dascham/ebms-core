@@ -17,10 +17,8 @@ package nl.clockwork.ebms.client.delivery;
 
 import nl.clockwork.ebms.common.model.EbMSResponseMessage;
 
-class EbMSMessageQueue extends MessageQueue<EbMSResponseMessage>
-{
-	public EbMSMessageQueue(int maxEntries, int timeout)
-	{
-		super(maxEntries, timeout);
-	}
+class EbMSMessageQueue extends MessageQueue<EbMSResponseMessage> {
+    public EbMSMessageQueue(int maxEntries, int timeout) {
+        super(maxEntries, timeout);
+    }
 }

@@ -15,26 +15,23 @@
  */
 package nl.clockwork.ebms.common.protocol;
 
-import java.util.Arrays;
-import java.util.function.Predicate;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
+import java.util.Arrays;
+import java.util.function.Predicate;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public final class Predicates
-{
-	public static Predicate<String> contains(String...values)
-	{
-		return obj -> Arrays.stream(values).anyMatch(obj::contains);
-	}
+public final class Predicates {
+    public static Predicate<String> contains(String... values) {
+        return obj -> Arrays.stream(values).anyMatch(obj::contains);
+    }
 
-	public static Predicate<String> startsWith(String value)
-	{
-		return obj -> obj.startsWith(value);
-	}
+    public static Predicate<String> startsWith(String value) {
+        return obj -> obj.startsWith(value);
+    }
 
-	public static Predicate<String> endsWith(String value)
-	{
-		return obj -> obj.endsWith(value);
-	}
+    public static Predicate<String> endsWith(String value) {
+        return obj -> obj.endsWith(value);
+    }
 }

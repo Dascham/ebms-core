@@ -21,14 +21,14 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -43,61 +43,59 @@ import java.io.Serializable;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "")
 @XmlRootElement(name = "Endpoint")
-public class Endpoint implements Serializable
-{
+public class Endpoint implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "uri", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlSchemaType(name = "anyURI")
-	protected String uri;
-	@XmlAttribute(name = "type", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected EndpointTypeType type;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the uri property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getUri()
-	{
-		return uri;
-	}
+    @XmlAttribute(
+            name = "uri",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlSchemaType(name = "anyURI")
+    protected String uri;
 
-	/**
-	 * Sets the value of the uri property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setUri(String value)
-	{
-		this.uri = value;
-	}
+    @XmlAttribute(
+            name = "type",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected EndpointTypeType type;
 
-	/**
-	 * Gets the value of the type property.
-	 * 
-	 * @return possible object is {@link EndpointTypeType }
-	 */
-	public EndpointTypeType getType()
-	{
-		if (type == null)
-		{
-			return EndpointTypeType.ALL_PURPOSE;
-		}
-		else
-		{
-			return type;
-		}
-	}
+    /**
+     * Gets the value of the uri property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getUri() {
+        return uri;
+    }
 
-	/**
-	 * Sets the value of the type property.
-	 * 
-	 * @param value allowed object is {@link EndpointTypeType }
-	 */
-	public void setType(EndpointTypeType value)
-	{
-		this.type = value;
-	}
+    /**
+     * Sets the value of the uri property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setUri(String value) {
+        this.uri = value;
+    }
 
+    /**
+     * Gets the value of the type property.
+     *
+     * @return possible object is {@link EndpointTypeType }
+     */
+    public EndpointTypeType getType() {
+        if (type == null) {
+            return EndpointTypeType.ALL_PURPOSE;
+        } else {
+            return type;
+        }
+    }
+
+    /**
+     * Sets the value of the type property.
+     *
+     * @param value allowed object is {@link EndpointTypeType }
+     */
+    public void setType(EndpointTypeType value) {
+        this.type = value;
+    }
 }

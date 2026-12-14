@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.cache.ehcache;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class EhCachePluginProvider extends PluginProvider
-{
+public class EhCachePluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return EhCacheConfig.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return EhCacheConfig.class;
+    }
 }

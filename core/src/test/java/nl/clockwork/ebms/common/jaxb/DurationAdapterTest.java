@@ -17,33 +17,36 @@ package nl.clockwork.ebms.common.jaxb;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 
-class DurationAdapterTest
-{
-	@Test
-	void shouldMarshalDurationAsIso8601() throws Exception
-	{
-		var adapter = new DurationAdapter();
-		assertEquals("PT2H30M", adapter.marshal(Duration.ofHours(2).plusMinutes(30)));
-	}
+import java.time.Duration;
 
-	@Test
-	void shouldNotFoldDurationsOver24HoursIntoDays() throws Exception
-	{
-		var adapter = new DurationAdapter();
-		assertEquals("PT25H", adapter.marshal(Duration.ofDays(1).plusHours(1)));
-	}
+class DurationAdapterTest {
+    @Test
+    void shouldMarshalDurationAsIso8601() throws Exception {
+        var adapter = new DurationAdapter();
+        assertEquals("PT2H30M", adapter.marshal(Duration.ofHours(2).plusMinutes(30)));
+    }
 
-	@Test
-	void shouldRoundTripDurationThroughAdapter() throws Exception
-	{
-		var adapter = new DurationAdapter();
-		for (Duration duration : new Duration[]{Duration.ofMillis(1500), Duration.ofHours(2).plusMinutes(30), Duration.ofDays(1).plusHours(1), Duration.ZERO})
-		{
-			var marshalled = adapter.marshal(duration);
-			assertEquals(duration, adapter.unmarshal(marshalled), "round trip failed for " + duration);
-		}
-	}
+    @Test
+    void shouldNotFoldDurationsOver24HoursIntoDays() throws Exception {
+        var adapter = new DurationAdapter();
+        assertEquals("PT25H", adapter.marshal(Duration.ofDays(1).plusHours(1)));
+    }
+
+    @Test
+    void shouldRoundTripDurationThroughAdapter() throws Exception {
+        var adapter = new DurationAdapter();
+        for (Duration duration :
+                new Duration[] {
+                    Duration.ofMillis(1500),
+                    Duration.ofHours(2).plusMinutes(30),
+                    Duration.ofDays(1).plusHours(1),
+                    Duration.ZERO
+                }) {
+            var marshalled = adapter.marshal(duration);
+            assertEquals(
+                    duration, adapter.unmarshal(marshalled), "round trip failed for " + duration);
+        }
+    }
 }

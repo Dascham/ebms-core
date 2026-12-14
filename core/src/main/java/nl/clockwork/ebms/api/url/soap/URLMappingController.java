@@ -20,50 +20,54 @@ import jakarta.jws.WebParam;
 import jakarta.jws.WebResult;
 import jakarta.jws.WebService;
 import jakarta.xml.bind.annotation.XmlElement;
-import java.util.List;
+
 import nl.clockwork.ebms.api.url.exception.URLMappingControllerException;
 import nl.clockwork.ebms.common.cpa.url.URLMapping;
 
+import java.util.List;
+
 @WebService(
-		name = "UrlMappingService",
-		targetNamespace = "http://www.ordina.nl/cpa/urlMapping/2.18",
-		serviceName = "UrlMappingService",
-		portName = "UrlMappingPort")
-public interface URLMappingController
-{
-	/**
-	 * Stores URL mapping urlMapping
-	 * 
-	 * @param urlMapping - Maps the source URL to the destination URL
-	 * @throws URLMappingControllerException
-	 */
-	@WebMethod(operationName = "setURLMapping")
-	void setURLMapping(@WebParam(name = "urlMapping") @XmlElement(required = true) URLMapping urlMapping) throws URLMappingControllerException;
+        name = "UrlMappingService",
+        targetNamespace = "http://www.ordina.nl/cpa/urlMapping/2.18",
+        serviceName = "UrlMappingService",
+        portName = "UrlMappingPort")
+public interface URLMappingController {
+    /**
+     * Stores URL mapping urlMapping
+     *
+     * @param urlMapping - Maps the source URL to the destination URL
+     * @throws URLMappingControllerException
+     */
+    @WebMethod(operationName = "setURLMapping")
+    void setURLMapping(
+            @WebParam(name = "urlMapping") @XmlElement(required = true) URLMapping urlMapping)
+            throws URLMappingControllerException;
 
-	/**
-	 * Removes URL mapping identified by source URL source
-	 * 
-	 * @param source
-	 * @throws URLMappingControllerException
-	 */
-	@WebMethod(operationName = "deleteURLMapping")
-	void deleteURLMapping(@WebParam(name = "sourceURL") @XmlElement(required = true) String source) throws URLMappingControllerException;
+    /**
+     * Removes URL mapping identified by source URL source
+     *
+     * @param source
+     * @throws URLMappingControllerException
+     */
+    @WebMethod(operationName = "deleteURLMapping")
+    void deleteURLMapping(@WebParam(name = "sourceURL") @XmlElement(required = true) String source)
+            throws URLMappingControllerException;
 
-	/**
-	 * Returns a list of all URL mappings
-	 * 
-	 * @return The list of URL mappings
-	 * @throws URLMappingControllerException
-	 */
-	@WebResult(name = "url")
-	@WebMethod(operationName = "getURLMappings")
-	List<URLMapping> getURLMappings() throws URLMappingControllerException;
+    /**
+     * Returns a list of all URL mappings
+     *
+     * @return The list of URL mappings
+     * @throws URLMappingControllerException
+     */
+    @WebResult(name = "url")
+    @WebMethod(operationName = "getURLMappings")
+    List<URLMapping> getURLMappings() throws URLMappingControllerException;
 
-	/**
-	 * Deletes the URL mapping cache
-	 * 
-	 * @throws URLMappingControllerException
-	 */
-	@WebMethod(operationName = "deleteCache")
-	void deleteCache() throws URLMappingControllerException;
+    /**
+     * Deletes the URL mapping cache
+     *
+     * @throws URLMappingControllerException
+     */
+    @WebMethod(operationName = "deleteCache")
+    void deleteCache() throws URLMappingControllerException;
 }

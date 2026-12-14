@@ -19,39 +19,38 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-class EbMSActionTest
-{
-	@Test
-	void testEbMSActionValues()
-	{
-		assertThat(EbMSAction.MESSAGE_ERROR.getAction()).isEqualTo("MessageError");
-		assertThat(EbMSAction.ACKNOWLEDGMENT.getAction()).isEqualTo("Acknowledgment");
-		assertThat(EbMSAction.STATUS_REQUEST.getAction()).isEqualTo("StatusRequest");
-		assertThat(EbMSAction.STATUS_RESPONSE.getAction()).isEqualTo("StatusResponse");
-		assertThat(EbMSAction.PING.getAction()).isEqualTo("Ping");
-		assertThat(EbMSAction.PONG.getAction()).isEqualTo("Pong");
-	}
+class EbMSActionTest {
+    @Test
+    void testEbMSActionValues() {
+        assertThat(EbMSAction.MESSAGE_ERROR.getAction()).isEqualTo("MessageError");
+        assertThat(EbMSAction.ACKNOWLEDGMENT.getAction()).isEqualTo("Acknowledgment");
+        assertThat(EbMSAction.STATUS_REQUEST.getAction()).isEqualTo("StatusRequest");
+        assertThat(EbMSAction.STATUS_RESPONSE.getAction()).isEqualTo("StatusResponse");
+        assertThat(EbMSAction.PING.getAction()).isEqualTo("Ping");
+        assertThat(EbMSAction.PONG.getAction()).isEqualTo("Pong");
+    }
 
-	@Test
-	void testGetExistingAction()
-	{
-		assertThat(EbMSAction.get("MessageError")).isPresent().hasValue(EbMSAction.MESSAGE_ERROR);
-		assertThat(EbMSAction.get("Acknowledgment")).isPresent().hasValue(EbMSAction.ACKNOWLEDGMENT);
-		assertThat(EbMSAction.get("StatusRequest")).isPresent().hasValue(EbMSAction.STATUS_REQUEST);
-		assertThat(EbMSAction.get("StatusResponse")).isPresent().hasValue(EbMSAction.STATUS_RESPONSE);
-		assertThat(EbMSAction.get("Ping")).isPresent().hasValue(EbMSAction.PING);
-		assertThat(EbMSAction.get("Pong")).isPresent().hasValue(EbMSAction.PONG);
-	}
+    @Test
+    void testGetExistingAction() {
+        assertThat(EbMSAction.get("MessageError")).isPresent().hasValue(EbMSAction.MESSAGE_ERROR);
+        assertThat(EbMSAction.get("Acknowledgment"))
+                .isPresent()
+                .hasValue(EbMSAction.ACKNOWLEDGMENT);
+        assertThat(EbMSAction.get("StatusRequest")).isPresent().hasValue(EbMSAction.STATUS_REQUEST);
+        assertThat(EbMSAction.get("StatusResponse"))
+                .isPresent()
+                .hasValue(EbMSAction.STATUS_RESPONSE);
+        assertThat(EbMSAction.get("Ping")).isPresent().hasValue(EbMSAction.PING);
+        assertThat(EbMSAction.get("Pong")).isPresent().hasValue(EbMSAction.PONG);
+    }
 
-	@Test
-	void testGetNonExistingAction()
-	{
-		assertThat(EbMSAction.get("NonExistingAction")).isEmpty();
-	}
+    @Test
+    void testGetNonExistingAction() {
+        assertThat(EbMSAction.get("NonExistingAction")).isEmpty();
+    }
 
-	@Test
-	void testStream()
-	{
-		assertThat(EbMSAction.stream()).hasSize(6);
-	}
+    @Test
+    void testStream() {
+        assertThat(EbMSAction.stream()).hasSize(6);
+    }
 }

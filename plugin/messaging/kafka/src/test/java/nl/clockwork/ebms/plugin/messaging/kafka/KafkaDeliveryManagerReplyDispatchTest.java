@@ -22,60 +22,68 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;
 import org.springframework.kafka.core.KafkaTemplate;
 
-class KafkaDeliveryManagerReplyDispatchTest
-{
-	@Test
-	@SuppressWarnings("unchecked")
-	void ignoresReplyWithNoMatchingPendingMessageId()
-	{
-		final KafkaTemplate<String, Object> template = mock(KafkaTemplate.class);
-		final KafkaDeliveryManager manager = KafkaDeliveryManager.kafkaDeliveryManagerBuilder()
-				.cpaManager(mock(nl.clockwork.ebms.common.cpa.CPAManager.class))
-				.ebMSClientFactory(mock(nl.clockwork.ebms.client.transport.http.EbMSHttpClientFactory.class))
-				.kafkaTemplate(template)
-				.replyTopic("ebms-message-replies")
-				.replyTimeoutMs(1000)
-				.build();
+class KafkaDeliveryManagerReplyDispatchTest {
+    @Test
+    @SuppressWarnings("unchecked")
+    void ignoresReplyWithNoMatchingPendingMessageId() {
+        final KafkaTemplate<String, Object> template = mock(KafkaTemplate.class);
+        final KafkaDeliveryManager manager =
+                KafkaDeliveryManager.kafkaDeliveryManagerBuilder()
+                        .cpaManager(mock(nl.clockwork.ebms.common.cpa.CPAManager.class))
+                        .ebMSClientFactory(
+                                mock(
+                                        nl.clockwork.ebms.client.transport.http
+                                                .EbMSHttpClientFactory.class))
+                        .kafkaTemplate(template)
+                        .replyTopic("ebms-message-replies")
+                        .replyTimeoutMs(1000)
+                        .build();
 
-		// No pendingReplies registered -> onMessage must complete without throwing.
-		manager.onMessage(new ConsumerRecord<>("ebms-message-replies", 0, 0L, "unknown-id", null));
-	}
+        // No pendingReplies registered -> onMessage must complete without throwing.
+        manager.onMessage(new ConsumerRecord<>("ebms-message-replies", 0, 0L, "unknown-id", null));
+    }
 
-	@Test
-	@SuppressWarnings("unchecked")
-	void ignoresReplyWithNullKey()
-	{
-		final KafkaTemplate<String, Object> template = mock(KafkaTemplate.class);
-		final KafkaDeliveryManager manager = KafkaDeliveryManager.kafkaDeliveryManagerBuilder()
-				.cpaManager(mock(nl.clockwork.ebms.common.cpa.CPAManager.class))
-				.ebMSClientFactory(mock(nl.clockwork.ebms.client.transport.http.EbMSHttpClientFactory.class))
-				.kafkaTemplate(template)
-				.replyTopic("ebms-message-replies")
-				.replyTimeoutMs(1000)
-				.build();
+    @Test
+    @SuppressWarnings("unchecked")
+    void ignoresReplyWithNullKey() {
+        final KafkaTemplate<String, Object> template = mock(KafkaTemplate.class);
+        final KafkaDeliveryManager manager =
+                KafkaDeliveryManager.kafkaDeliveryManagerBuilder()
+                        .cpaManager(mock(nl.clockwork.ebms.common.cpa.CPAManager.class))
+                        .ebMSClientFactory(
+                                mock(
+                                        nl.clockwork.ebms.client.transport.http
+                                                .EbMSHttpClientFactory.class))
+                        .kafkaTemplate(template)
+                        .replyTopic("ebms-message-replies")
+                        .replyTimeoutMs(1000)
+                        .build();
 
-		manager.onMessage(new ConsumerRecord<>("ebms-message-replies", 0, 0L, null, null));
-	}
+        manager.onMessage(new ConsumerRecord<>("ebms-message-replies", 0, 0L, null, null));
+    }
 
-	@Test
-	@SuppressWarnings("unchecked")
-	void registerAndRemovePendingAreSymmetric()
-	{
-		final KafkaTemplate<String, Object> template = mock(KafkaTemplate.class);
-		final KafkaDeliveryManager manager = KafkaDeliveryManager.kafkaDeliveryManagerBuilder()
-				.cpaManager(mock(nl.clockwork.ebms.common.cpa.CPAManager.class))
-				.ebMSClientFactory(mock(nl.clockwork.ebms.client.transport.http.EbMSHttpClientFactory.class))
-				.kafkaTemplate(template)
-				.replyTopic("ebms-message-replies")
-				.replyTimeoutMs(1000)
-				.build();
+    @Test
+    @SuppressWarnings("unchecked")
+    void registerAndRemovePendingAreSymmetric() {
+        final KafkaTemplate<String, Object> template = mock(KafkaTemplate.class);
+        final KafkaDeliveryManager manager =
+                KafkaDeliveryManager.kafkaDeliveryManagerBuilder()
+                        .cpaManager(mock(nl.clockwork.ebms.common.cpa.CPAManager.class))
+                        .ebMSClientFactory(
+                                mock(
+                                        nl.clockwork.ebms.client.transport.http
+                                                .EbMSHttpClientFactory.class))
+                        .kafkaTemplate(template)
+                        .replyTopic("ebms-message-replies")
+                        .replyTimeoutMs(1000)
+                        .build();
 
-		final var future = manager.registerPending("msg-1");
-		assertThat(future).isNotNull();
-		assertThat(future.isDone()).isFalse();
-		manager.removePending("msg-1");
-		// Subsequent onMessage with that id should be a no-op since the entry is gone.
-		manager.onMessage(new ConsumerRecord<>("ebms-message-replies", 0, 0L, "msg-1", null));
-		assertThat(future.isDone()).isFalse();
-	}
+        final var future = manager.registerPending("msg-1");
+        assertThat(future).isNotNull();
+        assertThat(future.isDone()).isFalse();
+        manager.removePending("msg-1");
+        // Subsequent onMessage with that id should be a no-op since the entry is gone.
+        manager.onMessage(new ConsumerRecord<>("ebms-message-replies", 0, 0L, "msg-1", null));
+        assertThat(future.isDone()).isFalse();
+    }
 }

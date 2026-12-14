@@ -15,31 +15,29 @@
  */
 package nl.clockwork.ebms.plugin.messaging.kafka;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.ObjectOutputStream;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Serializer;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+
 /**
- * JDK serialization-based Kafka {@link Serializer}. Equivalent to the {@code JdkSerializationSerializer} that Spring Kafka 3.x shipped and 4.x dropped.
+ * JDK serialization-based Kafka {@link Serializer}. Equivalent to the {@code
+ * JdkSerializationSerializer} that Spring Kafka 3.x shipped and 4.x dropped.
  */
-public class JdkSerializationSerializer implements Serializer<Object>
-{
-	@Override
-	public byte[] serialize(String topic, Object data)
-	{
-		if (data == null)
-			return null;
-		try (ByteArrayOutputStream baos = new ByteArrayOutputStream(); ObjectOutputStream out = new ObjectOutputStream(baos))
-		{
-			out.writeObject(data);
-			out.flush();
-			return baos.toByteArray();
-		}
-		catch (IOException e)
-		{
-			throw new SerializationException("Failed to serialize value of type " + data.getClass().getName(), e);
-		}
-	}
+public class JdkSerializationSerializer implements Serializer<Object> {
+    @Override
+    public byte[] serialize(String topic, Object data) {
+        if (data == null) return null;
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                ObjectOutputStream out = new ObjectOutputStream(baos)) {
+            out.writeObject(data);
+            out.flush();
+            return baos.toByteArray();
+        } catch (IOException e) {
+            throw new SerializationException(
+                    "Failed to serialize value of type " + data.getClass().getName(), e);
+        }
+    }
 }

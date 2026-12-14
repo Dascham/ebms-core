@@ -15,12 +15,18 @@
  */
 package nl.clockwork.ebms.client.transport.http;
 
-import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
+
 import com.sun.net.httpserver.HttpServer;
+
+import nl.clockwork.ebms.common.message.EbMSAttachmentFactory;
+
+import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -32,140 +38,153 @@ import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
 import java.util.List;
-import nl.clockwork.ebms.common.message.EbMSAttachmentFactory;
-import org.junit.jupiter.api.Test;
 
-class MultipartBodyPublisherTest
-{
-	@Test
-	void testXmlPart() throws IOException
-	{
-		var contentId = "contentId";
-		var value = "<content/>";
-		var part = new XmlPart(contentId, value);
+class MultipartBodyPublisherTest {
+    @Test
+    void testXmlPart() throws IOException {
+        var contentId = "contentId";
+        var value = "<content/>";
+        var part = new XmlPart(contentId, value);
 
-		assertEquals(part.getContentId(), contentId);
-		var buf = ByteBuffer.allocate(value.length());
-		var input = part.open();
-		assertEquals(value.length(), input.read(buf));
-		assertArrayEquals(value.getBytes(), buf.array());
+        assertEquals(part.getContentId(), contentId);
+        var buf = ByteBuffer.allocate(value.length());
+        var input = part.open();
+        assertEquals(value.length(), input.read(buf));
+        assertArrayEquals(value.getBytes(), buf.array());
 
-		assertEquals(UTF_8, part.getCharset());
-	}
+        assertEquals(UTF_8, part.getCharset());
+    }
 
-	@Test
-	void testAttachmentPart() throws Exception
-	{
-		var contentId = "test";
-		var filename = "test.txt";
-		var value = "Hello world!";
-		var contentType = "text/plain";
-		var part = new AttachmentPart(contentId, filename, () ->
-		{
-			return Channels.newChannel(new ByteArrayInputStream(value.getBytes()));
-		}, contentType);
+    @Test
+    void testAttachmentPart() throws Exception {
+        var contentId = "test";
+        var filename = "test.txt";
+        var value = "Hello world!";
+        var contentType = "text/plain";
+        var part =
+                new AttachmentPart(
+                        contentId,
+                        filename,
+                        () -> {
+                            return Channels.newChannel(new ByteArrayInputStream(value.getBytes()));
+                        },
+                        contentType);
 
-		assertEquals(part.getContentId(), contentId);
-		var buf = ByteBuffer.allocate(value.length());
-		var input = part.open();
-		while (input.read(buf) != -1 && buf.hasRemaining())
-		{
-			// nop
-		}
-		assertArrayEquals(value.getBytes(), buf.array());
+        assertEquals(part.getContentId(), contentId);
+        var buf = ByteBuffer.allocate(value.length());
+        var input = part.open();
+        while (input.read(buf) != -1 && buf.hasRemaining()) {
+            // nop
+        }
+        assertArrayEquals(value.getBytes(), buf.array());
 
-		assertEquals(part.getFilename(), filename);
-		assertEquals(part.getContentType(), contentType);
-	}
+        assertEquals(part.getFilename(), filename);
+        assertEquals(part.getContentType(), contentType);
+    }
 
-	@Test
-	void testMultipartFormDataChannel() throws Exception
-	{
-		var value = "<content/>";
-		var channel = new MultipartChannel("boundary", List.<Part>of(new XmlPart("contentId", value)), UTF_8);
-		assertEquals(true, channel.isOpen());
-		var content = new StringBuilder();
-		try (channel)
-		{
-			var r = Channels.newReader(channel, UTF_8);
-			var buf = new char[1024 * 8];
-			int n;
-			while ((n = r.read(buf)) != -1)
-			{
-				content.append(buf, 0, n);
-			}
-		}
-		assertEquals(false, channel.isOpen());
+    @Test
+    void testMultipartFormDataChannel() throws Exception {
+        var value = "<content/>";
+        var channel =
+                new MultipartChannel(
+                        "boundary", List.<Part>of(new XmlPart("contentId", value)), UTF_8);
+        assertEquals(true, channel.isOpen());
+        var content = new StringBuilder();
+        try (channel) {
+            var r = Channels.newReader(channel, UTF_8);
+            var buf = new char[1024 * 8];
+            int n;
+            while ((n = r.read(buf)) != -1) {
+                content.append(buf, 0, n);
+            }
+        }
+        assertEquals(false, channel.isOpen());
 
-		var expect = """
-				--boundary\r
-				Content-Type: text/xml; charset=UTF-8\r
-				Content-ID: <contentId>\r
-				\r
-				<content/>\r
-				--boundary--\r
-				""";
-		assertEquals(expect, content.toString());
-	}
+        var expect =
+                """
+                --boundary\r
+                Content-Type: text/xml; charset=UTF-8\r
+                Content-ID: <contentId>\r
+                \r
+                <content/>\r
+                --boundary--\r
+                """;
+        assertEquals(expect, content.toString());
+    }
 
-	@Test
-	void testMultipartFormDataChannelException() throws Exception
-	{
-		var exception = new IOException();
-		var channel = new MultipartChannel("boundary", List.<Part>of(new AttachmentPart("contentId", "test.txt", () -> new ReadableByteChannel()
-		{
-			@Override
-			public void close()
-			{
-				// Test double: this stub channel does not own any resources.
-			}
+    @Test
+    void testMultipartFormDataChannelException() throws Exception {
+        var exception = new IOException();
+        var channel =
+                new MultipartChannel(
+                        "boundary",
+                        List.<Part>of(
+                                new AttachmentPart(
+                                        "contentId",
+                                        "test.txt",
+                                        () ->
+                                                new ReadableByteChannel() {
+                                                    @Override
+                                                    public void close() {
+                                                        // Test double: this stub channel does not
+                                                        // own any resources.
+                                                    }
 
-			@Override
-			public boolean isOpen()
-			{
-				return true;
-			}
+                                                    @Override
+                                                    public boolean isOpen() {
+                                                        return true;
+                                                    }
 
-			@Override
-			public int read(ByteBuffer buf) throws IOException
-			{
-				throw exception;
-			}
-		}, "text/xml")), UTF_8);
-		try (channel)
-		{
-			while (channel.read(ByteBuffer.allocate(1)) != -1)
-			{
-				// nop
-			}
-			fail("Expected read failure to propagate the original IOException");
-		}
-		catch (IOException e)
-		{
-			assertEquals(exception, e);
-		}
-	}
+                                                    @Override
+                                                    public int read(ByteBuffer buf)
+                                                            throws IOException {
+                                                        throw exception;
+                                                    }
+                                                },
+                                        "text/xml")),
+                        UTF_8);
+        try (channel) {
+            while (channel.read(ByteBuffer.allocate(1)) != -1) {
+                // nop
+            }
+            fail("Expected read failure to propagate the original IOException");
+        } catch (IOException e) {
+            assertEquals(exception, e);
+        }
+    }
 
-	@Test
-	void testMultipartFormData() throws Exception
-	{
-		var httpd = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
-		new Thread(() -> httpd.start()).start();
-		try
-		{
-			EbMSAttachmentFactory.init(null, 1024, null);
-			var publisher = new MultipartBodyPublisher("contentId").addXml("contentId", "<content/>")
-					.addAttachment(EbMSAttachmentFactory.createEbMSAttachment("test.txt", "test", "text/plain", "Hello world!".getBytes()));
-			var client = HttpClient.newHttpClient();
-			var request = HttpRequest.newBuilder(new URI("http", null, "localhost", httpd.getAddress().getPort(), "/", null, null))
-					.header("Content-Type", publisher.contentType())
-					.POST(publisher)
-					.build();
-			client.send(request, BodyHandlers.discarding());
-		}
-		finally
-		{
-			httpd.stop(0);
-		}
-	}
+    @Test
+    void testMultipartFormData() throws Exception {
+        var httpd = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+        new Thread(() -> httpd.start()).start();
+        try {
+            EbMSAttachmentFactory.init(null, 1024, null);
+            var publisher =
+                    new MultipartBodyPublisher("contentId")
+                            .addXml("contentId", "<content/>")
+                            .addAttachment(
+                                    EbMSAttachmentFactory.createEbMSAttachment(
+                                            "test.txt",
+                                            "test",
+                                            "text/plain",
+                                            "Hello world!".getBytes()));
+            var client = HttpClient.newHttpClient();
+            var request =
+                    HttpRequest.newBuilder(
+                                    new URI(
+                                            "http",
+                                            null,
+                                            "localhost",
+                                            httpd.getAddress().getPort(),
+                                            "/",
+                                            null,
+                                            null))
+                            .header("Content-Type", publisher.contentType())
+                            .POST(publisher)
+                            .build();
+            client.send(request, BodyHandlers.discarding());
+        } finally {
+            httpd.stop(0);
+        }
+    }
 }

@@ -18,29 +18,24 @@ package nl.clockwork.ebms.common.event;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class LoggingMessageEventListener implements MessageEventListener
-{
-	@Override
-	public void onMessageReceived(String messageId) throws MessageEventException
-	{
-		log.info("Received message " + messageId);
-	}
+public class LoggingMessageEventListener implements MessageEventListener {
+    @Override
+    public void onMessageReceived(String messageId) throws MessageEventException {
+        log.info("Received message " + messageId);
+    }
 
-	@Override
-	public void onMessageDelivered(String messageId) throws MessageEventException
-	{
-		log.info("Delivered message " + messageId);
-	}
+    @Override
+    public void onMessageDelivered(String messageId) throws MessageEventException {
+        log.info("Delivered message " + messageId);
+    }
 
-	@Override
-	public void onMessageFailed(String messageId) throws MessageEventException
-	{
-		log.info("Failed message " + messageId);
-	}
+    @Override
+    public void onMessageFailed(String messageId) throws MessageEventException {
+        log.info("Failed message " + messageId);
+    }
 
-	@Override
-	public void onMessageExpired(String messageId) throws MessageEventException
-	{
-		log.info("Expired message " + messageId);
-	}
+    @Override
+    public void onMessageExpired(String messageId) throws MessageEventException {
+        log.info("Expired message " + messageId);
+    }
 }

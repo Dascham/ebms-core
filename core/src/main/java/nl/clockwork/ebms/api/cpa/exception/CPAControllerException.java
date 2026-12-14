@@ -16,26 +16,23 @@
 package nl.clockwork.ebms.api.cpa.exception;
 
 import jakarta.xml.ws.WebFault;
+
 import lombok.NoArgsConstructor;
 
 @WebFault(name = "CPAServiceException", targetNamespace = "http://www.ordina.nl/cpa/2.18")
 @NoArgsConstructor
-public class CPAControllerException extends RuntimeException
-{
-	private static final long serialVersionUID = 1L;
+public class CPAControllerException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
 
-	public CPAControllerException(String message, Throwable cause)
-	{
-		super(message, cause);
-	}
+    public CPAControllerException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	public CPAControllerException(String message)
-	{
-		super(message);
-	}
+    public CPAControllerException(String message) {
+        super(message);
+    }
 
-	public CPAControllerException(Throwable cause)
-	{
-		super(cause);
-	}
+    public CPAControllerException(Throwable cause) {
+        super(cause);
+    }
 }

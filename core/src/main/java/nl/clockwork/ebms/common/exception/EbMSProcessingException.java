@@ -18,23 +18,18 @@ package nl.clockwork.ebms.common.exception;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
-public class EbMSProcessingException extends EbMSProcessorException
-{
-	private static final long serialVersionUID = 1L;
+public class EbMSProcessingException extends EbMSProcessorException {
+    private static final long serialVersionUID = 1L;
 
-	public EbMSProcessingException(String message, Throwable cause)
-	{
-		super(message, cause);
-	}
+    public EbMSProcessingException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	public EbMSProcessingException(String message)
-	{
-		super(message);
-	}
+    public EbMSProcessingException(String message) {
+        super(message);
+    }
 
-	public EbMSProcessingException(Throwable cause)
-	{
-		super(cause);
-	}
-
+    public EbMSProcessingException(Throwable cause) {
+        super(cause);
+    }
 }

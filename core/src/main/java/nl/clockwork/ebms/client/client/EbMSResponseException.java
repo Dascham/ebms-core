@@ -15,46 +15,48 @@
  */
 package nl.clockwork.ebms.client.client;
 
-import java.net.http.HttpResponse;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.exception.EbMSProcessingException;
+
+import java.net.http.HttpResponse;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-public class EbMSResponseException extends EbMSProcessingException
-{
-	private static final long serialVersionUID = 1L;
-	final transient HttpResponse<String> response;
+public class EbMSResponseException extends EbMSProcessingException {
+    private static final long serialVersionUID = 1L;
+    final transient HttpResponse<String> response;
 
-	public EbMSResponseException(@NonNull HttpResponse<String> response, String message)
-	{
-		super(message);
-		this.response = response;
-	}
+    public EbMSResponseException(@NonNull HttpResponse<String> response, String message) {
+        super(message);
+        this.response = response;
+    }
 
-	public EbMSResponseException(@NonNull HttpResponse<String> response, Throwable cause)
-	{
-		super(cause);
-		this.response = response;
-	}
+    public EbMSResponseException(@NonNull HttpResponse<String> response, Throwable cause) {
+        super(cause);
+        this.response = response;
+    }
 
-	public EbMSResponseException(@NonNull HttpResponse<String> response, String message, Throwable cause)
-	{
-		super(message, cause);
-		this.response = response;
-	}
+    public EbMSResponseException(
+            @NonNull HttpResponse<String> response, String message, Throwable cause) {
+        super(message, cause);
+        this.response = response;
+    }
 
-	@Override
-	public String getMessage()
-	{
-		if (response == null)
-			return super.getMessage();
+    @Override
+    public String getMessage() {
+        if (response == null) return super.getMessage();
 
-		return "StatusCode=" + response.statusCode() + "\nHeaders=" + response.headers() + "\n" + (super.getMessage() != null ? super.getMessage() : "");
-	}
+        return "StatusCode="
+                + response.statusCode()
+                + "\nHeaders="
+                + response.headers()
+                + "\n"
+                + (super.getMessage() != null ? super.getMessage() : "");
+    }
 }

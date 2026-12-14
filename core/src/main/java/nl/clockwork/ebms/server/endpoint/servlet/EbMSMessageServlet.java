@@ -22,105 +22,99 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+
+import nl.clockwork.ebms.server.endpoint.http.EbMSInputStreamHandler;
+import nl.clockwork.ebms.server.message.processor.EbMSMessageRouter;
+
+import org.springframework.web.context.support.WebApplicationContextUtils;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
-import lombok.val;
-import nl.clockwork.ebms.server.endpoint.http.EbMSInputStreamHandler;
-import nl.clockwork.ebms.server.message.processor.EbMSMessageRouter;
-import org.springframework.web.context.support.WebApplicationContextUtils;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EbMSMessageServlet extends GenericServlet
-{
-	private static final long serialVersionUID = 1L;
-	transient EbMSMessageRouter ebMSMessageProcessor;
+public class EbMSMessageServlet extends GenericServlet {
+    private static final long serialVersionUID = 1L;
+    transient EbMSMessageRouter ebMSMessageProcessor;
 
-	@Override
-	public void init(ServletConfig config) throws ServletException
-	{
-		super.init(config);
-		val wac = WebApplicationContextUtils.getRequiredWebApplicationContext(java.util.Objects.requireNonNull(getServletContext()));
-		ebMSMessageProcessor = wac.getBean(EbMSMessageRouter.class);
-	}
+    @Override
+    public void init(ServletConfig config) throws ServletException {
+        super.init(config);
+        val wac =
+                WebApplicationContextUtils.getRequiredWebApplicationContext(
+                        java.util.Objects.requireNonNull(getServletContext()));
+        ebMSMessageProcessor = wac.getBean(EbMSMessageRouter.class);
+    }
 
-	@Override
-	public void service(final ServletRequest request, final ServletResponse response) throws ServletException, IOException
-	{
-		if (!(request instanceof HttpServletRequest) || !(response instanceof HttpServletResponse))
-			throw new ServletException("HTTP request/response required");
-		val httpRequest = (HttpServletRequest)request;
-		val httpResponse = (HttpServletResponse)response;
-		val handler = new EbMSInputStreamHandler(ebMSMessageProcessor)
-		{
-			@Override
-			public List<String> getRequestHeaderNames()
-			{
-				val result = new ArrayList<String>();
-				val headerNames = httpRequest.getHeaderNames();
-				while (headerNames.hasMoreElements())
-					result.add((String)headerNames.nextElement());
-				return result;
-			}
+    @Override
+    public void service(final ServletRequest request, final ServletResponse response)
+            throws ServletException, IOException {
+        if (!(request instanceof HttpServletRequest) || !(response instanceof HttpServletResponse))
+            throw new ServletException("HTTP request/response required");
+        val httpRequest = (HttpServletRequest) request;
+        val httpResponse = (HttpServletResponse) response;
+        val handler =
+                new EbMSInputStreamHandler(ebMSMessageProcessor) {
+                    @Override
+                    public List<String> getRequestHeaderNames() {
+                        val result = new ArrayList<String>();
+                        val headerNames = httpRequest.getHeaderNames();
+                        while (headerNames.hasMoreElements())
+                            result.add((String) headerNames.nextElement());
+                        return result;
+                    }
 
-			@Override
-			public List<String> getRequestHeaders(String headerName)
-			{
-				val result = new ArrayList<String>();
-				val headers = httpRequest.getHeaders(headerName);
-				while (headers.hasMoreElements())
-					result.add((String)headers.nextElement());
-				return result;
-			}
+                    @Override
+                    public List<String> getRequestHeaders(String headerName) {
+                        val result = new ArrayList<String>();
+                        val headers = httpRequest.getHeaders(headerName);
+                        while (headers.hasMoreElements())
+                            result.add((String) headers.nextElement());
+                        return result;
+                    }
 
-			@Override
-			public String getRequestHeader(String headerName)
-			{
-				return "Content-Type".equals(headerName) ? request.getContentType() : httpRequest.getHeader(headerName);
-			}
+                    @Override
+                    public String getRequestHeader(String headerName) {
+                        return "Content-Type".equals(headerName)
+                                ? request.getContentType()
+                                : httpRequest.getHeader(headerName);
+                    }
 
-			@Override
-			public String getRequestMethod()
-			{
-				return httpRequest.getMethod();
-			}
+                    @Override
+                    public String getRequestMethod() {
+                        return httpRequest.getMethod();
+                    }
 
-			@Override
-			public long getRequestContentLength()
-			{
-				return httpRequest.getContentLengthLong();
-			}
+                    @Override
+                    public long getRequestContentLength() {
+                        return httpRequest.getContentLengthLong();
+                    }
 
-			@Override
-			public void writeResponseStatus(int statusCode)
-			{
-				httpResponse.setStatus(statusCode);
-			}
+                    @Override
+                    public void writeResponseStatus(int statusCode) {
+                        httpResponse.setStatus(statusCode);
+                    }
 
-			@Override
-			public void writeResponseHeader(String name, String value)
-			{
-				if ("Content-Type".equals(name))
-					response.setContentType(value);
-				else
-					httpResponse.setHeader(name, value);
-			}
+                    @Override
+                    public void writeResponseHeader(String name, String value) {
+                        if ("Content-Type".equals(name)) response.setContentType(value);
+                        else httpResponse.setHeader(name, value);
+                    }
 
-			@Override
-			public OutputStream getOutputStream() throws IOException
-			{
-				return response.getOutputStream();
-			}
-		};
-		handler.handle(request.getInputStream());
-	}
+                    @Override
+                    public OutputStream getOutputStream() throws IOException {
+                        return response.getOutputStream();
+                    }
+                };
+        handler.handle(request.getInputStream());
+    }
 
-	public void setEbMSMessageProcessor(EbMSMessageRouter ebMSMessageProcessor)
-	{
-		this.ebMSMessageProcessor = ebMSMessageProcessor;
-	}
-
+    public void setEbMSMessageProcessor(EbMSMessageRouter ebMSMessageProcessor) {
+        this.ebMSMessageProcessor = ebMSMessageProcessor;
+    }
 }

@@ -17,24 +17,23 @@ package nl.clockwork.ebms.api.cpa.soap;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.api.cpa.repository.CPARepository;
 import nl.clockwork.ebms.api.cpa.rest.CPARestController;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class CPAControllerConfig
-{
-	@Bean
-	public CPAController cpaController(CPARepository cpaRepository)
-	{
-		return new CPAControllerImpl(cpaRepository);
-	}
+public class CPAControllerConfig {
+    @Bean
+    public CPAController cpaController(CPARepository cpaRepository) {
+        return new CPAControllerImpl(cpaRepository);
+    }
 
-	@Bean
-	public CPARestController cpaRestController(CPARepository cpaRepository)
-	{
-		return new CPARestController(new CPAControllerImpl(cpaRepository));
-	}
+    @Bean
+    public CPARestController cpaRestController(CPARepository cpaRepository) {
+        return new CPARestController(new CPAControllerImpl(cpaRepository));
+    }
 }

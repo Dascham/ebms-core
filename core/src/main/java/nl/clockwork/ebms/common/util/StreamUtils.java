@@ -15,6 +15,9 @@
  */
 package nl.clockwork.ebms.common.util;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.Iterator;
 import java.util.Optional;
 import java.util.Spliterator;
@@ -23,33 +26,30 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class StreamUtils
-{
-	public static <T> void ifPresentOrElse(Optional<T> optional, Consumer<? super T> action, Runnable emptyAction)
-	{
-		if (optional.isPresent())
-			action.accept(optional.get());
-		else
-			emptyAction.run();
-	}
+public class StreamUtils {
+    public static <T> void ifPresentOrElse(
+            Optional<T> optional, Consumer<? super T> action, Runnable emptyAction) {
+        if (optional.isPresent()) action.accept(optional.get());
+        else emptyAction.run();
+    }
 
-	public static <T> void ifNotPresent(Optional<T> optional, Runnable emptyAction)
-	{
-		if (!optional.isPresent())
-			emptyAction.run();
-	}
+    public static <T> void ifNotPresent(Optional<T> optional, Runnable emptyAction) {
+        if (!optional.isPresent()) emptyAction.run();
+    }
 
-	public static IllegalStateException illegalStateException(String message, Object...elements)
-	{
-		return new IllegalStateException(message + "=" + Stream.of(elements).map(Object::toString).collect(Collectors.joining(",")));
-	}
+    public static IllegalStateException illegalStateException(String message, Object... elements) {
+        return new IllegalStateException(
+                message
+                        + "="
+                        + Stream.of(elements)
+                                .map(Object::toString)
+                                .collect(Collectors.joining(",")));
+    }
 
-	public static <T> Stream<T> toStream(Iterator<T> iterator)
-	{
-		return StreamSupport.stream(Spliterators.spliteratorUnknownSize(iterator, Spliterator.ORDERED), false);
-	}
+    public static <T> Stream<T> toStream(Iterator<T> iterator) {
+        return StreamSupport.stream(
+                Spliterators.spliteratorUnknownSize(iterator, Spliterator.ORDERED), false);
+    }
 }

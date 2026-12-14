@@ -16,14 +16,14 @@
 package nl.clockwork.ebms.common.model;
 
 import jakarta.activation.DataSource;
+
 import java.io.IOException;
 import java.io.OutputStream;
 
-public interface EbMSAttachment extends AutoCloseable, DataSource
-{
-	public String getContentId();
+public interface EbMSAttachment extends AutoCloseable, DataSource {
+    public String getContentId();
 
-	public void writeTo(OutputStream outputStream) throws IOException;
+    public void writeTo(OutputStream outputStream) throws IOException;
 
-	public void close();
+    public void close();
 }

@@ -20,13 +20,12 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
 /**
- * Database settings that the (embedded) server manages itself: whether to start an in-process database server and the location of its data directory.
+ * Database settings that the (embedded) server manages itself: whether to start an in-process
+ * database server and the location of its data directory.
  */
 @Data
 @NoArgsConstructor
-public class ServerDatabase
-{
-	boolean start = true;
-	@NonNull
-	String dir = "./h2";
+public class ServerDatabase {
+    boolean start = true;
+    @NonNull String dir = "./h2";
 }

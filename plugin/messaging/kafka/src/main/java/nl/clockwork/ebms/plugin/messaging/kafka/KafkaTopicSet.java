@@ -15,37 +15,35 @@
  */
 package nl.clockwork.ebms.plugin.messaging.kafka;
 
+import org.apache.kafka.clients.admin.NewTopic;
+import org.springframework.kafka.config.TopicBuilder;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
-import org.apache.kafka.clients.admin.NewTopic;
-import org.springframework.kafka.config.TopicBuilder;
 
 /**
- * Bean exposing a set of {@link NewTopic} definitions. Spring Kafka's {@link org.springframework.kafka.core.KafkaAdmin} auto-discovers {@link NewTopic} beans
- * and {@link Iterable}&lt;{@link NewTopic}&gt; beans in the context and creates the topics on startup. This class lets us register multiple event topics behind
- * a single bean name.
+ * Bean exposing a set of {@link NewTopic} definitions. Spring Kafka's {@link
+ * org.springframework.kafka.core.KafkaAdmin} auto-discovers {@link NewTopic} beans and {@link
+ * Iterable}&lt;{@link NewTopic}&gt; beans in the context and creates the topics on startup. This
+ * class lets us register multiple event topics behind a single bean name.
  *
  * @see TopicBuilder
  */
-public class KafkaTopicSet implements Iterable<NewTopic>
-{
-	private final List<NewTopic> topics = new ArrayList<>();
+public class KafkaTopicSet implements Iterable<NewTopic> {
+    private final List<NewTopic> topics = new ArrayList<>();
 
-	public void add(NewTopic topic)
-	{
-		topics.add(topic);
-	}
+    public void add(NewTopic topic) {
+        topics.add(topic);
+    }
 
-	public void addAll(Collection<NewTopic> ts)
-	{
-		topics.addAll(ts);
-	}
+    public void addAll(Collection<NewTopic> ts) {
+        topics.addAll(ts);
+    }
 
-	@Override
-	public Iterator<NewTopic> iterator()
-	{
-		return topics.iterator();
-	}
+    @Override
+    public Iterator<NewTopic> iterator() {
+        return topics.iterator();
+    }
 }

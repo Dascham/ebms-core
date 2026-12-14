@@ -21,6 +21,7 @@ import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.message.EbMSMessageUtils;
 import nl.clockwork.ebms.common.model.EbMSAcknowledgment;
@@ -36,78 +37,88 @@ import nl.clockwork.ebms.common.util.ValidatorException;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-class SignatureValidator
-{
-	@NonNull
-	CPAManager cpaManager;
-	@NonNull
-	EbMSSignatureValidator ebMSSignatureValidator;
+class SignatureValidator {
+    @NonNull CPAManager cpaManager;
+    @NonNull EbMSSignatureValidator ebMSSignatureValidator;
 
-	public void validate(EbMSMessage message) throws ValidatorException
-	{
-		val messageHeader = message.getMessageHeader();
-		val signature = message.getSignature();
+    public void validate(EbMSMessage message) throws ValidatorException {
+        val messageHeader = message.getMessageHeader();
+        val signature = message.getSignature();
 
-		val deliveryChannel = cpaManager
-				.getSendDeliveryChannel(
-						messageHeader.getCPAId(),
-						messageHeader.getFrom().getPartyId(),
-						messageHeader.getFrom().getRole(),
-						messageHeader.getService(),
-						messageHeader.getAction())
-				.orElseThrow(
-						() -> StreamUtils.illegalStateException(
-								"SendDeliveryChannel",
-								messageHeader.getCPAId(),
-								messageHeader.getFrom().getPartyId(),
-								messageHeader.getFrom().getRole(),
-								messageHeader.getService(),
-								messageHeader.getAction()));
-		if (cpaManager.isSendingNonRepudiationRequired(
-				messageHeader.getCPAId(),
-				messageHeader.getFrom().getPartyId(),
-				messageHeader.getFrom().getRole(),
-				messageHeader.getService(),
-				messageHeader.getAction()))
-		{
-			if (signature == null)
-				throw new EbMSValidationException(EbMSMessageUtils.createError("//Header/Signature", EbMSErrorCode.SECURITY_FAILURE, "Signature not found."));
-			val reference = signature.getSignedInfo()
-					.getReference()
-					.stream()
-					.filter(r -> !nl.clockwork.ebms.common.cpa.CPAUtils.getHashFunction(deliveryChannel).equals(r.getDigestMethod().getAlgorithm()))
-					.findFirst();
-			if (reference.isPresent())
-				throw new EbMSValidationException(
-						EbMSMessageUtils.createError(
-								"//Header/Signature/SignedInfo/Reference[@URI='" + reference.get().getURI() + "']/DigestMethod/@Algorithm",
-								EbMSErrorCode.SECURITY_FAILURE,
-								"Invalid DigestMethod."));
-			if (!nl.clockwork.ebms.common.cpa.CPAUtils.getSignatureAlgorithm(deliveryChannel).equals(signature.getSignedInfo().getSignatureMethod().getAlgorithm()))
-				throw new EbMSValidationException(
-						EbMSMessageUtils
-								.createError("//Header/Signature/SignedInfo/SignatureMethod/@Algorithm", EbMSErrorCode.SECURITY_FAILURE, "Invalid SignatureMethod."));
-		}
-	}
+        val deliveryChannel =
+                cpaManager
+                        .getSendDeliveryChannel(
+                                messageHeader.getCPAId(),
+                                messageHeader.getFrom().getPartyId(),
+                                messageHeader.getFrom().getRole(),
+                                messageHeader.getService(),
+                                messageHeader.getAction())
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        "SendDeliveryChannel",
+                                        messageHeader.getCPAId(),
+                                        messageHeader.getFrom().getPartyId(),
+                                        messageHeader.getFrom().getRole(),
+                                        messageHeader.getService(),
+                                        messageHeader.getAction()));
+        if (cpaManager.isSendingNonRepudiationRequired(
+                messageHeader.getCPAId(),
+                messageHeader.getFrom().getPartyId(),
+                messageHeader.getFrom().getRole(),
+                messageHeader.getService(),
+                messageHeader.getAction())) {
+            if (signature == null)
+                throw new EbMSValidationException(
+                        EbMSMessageUtils.createError(
+                                "//Header/Signature",
+                                EbMSErrorCode.SECURITY_FAILURE,
+                                "Signature not found."));
+            val reference =
+                    signature.getSignedInfo().getReference().stream()
+                            .filter(r ->
+                                    !nl.clockwork.ebms.common.cpa.CPAUtils.getHashFunction(
+                                                    deliveryChannel)
+                                            .equals(r.getDigestMethod().getAlgorithm()))
+                            .findFirst();
+            if (reference.isPresent())
+                throw new EbMSValidationException(
+                        EbMSMessageUtils.createError(
+                                "//Header/Signature/SignedInfo/Reference[@URI='"
+                                        + reference.get().getURI()
+                                        + "']/DigestMethod/@Algorithm",
+                                EbMSErrorCode.SECURITY_FAILURE,
+                                "Invalid DigestMethod."));
+            if (!nl.clockwork.ebms.common.cpa.CPAUtils.getSignatureAlgorithm(deliveryChannel)
+                    .equals(signature.getSignedInfo().getSignatureMethod().getAlgorithm()))
+                throw new EbMSValidationException(
+                        EbMSMessageUtils.createError(
+                                "//Header/Signature/SignedInfo/SignatureMethod/@Algorithm",
+                                EbMSErrorCode.SECURITY_FAILURE,
+                                "Invalid SignatureMethod."));
+        }
+    }
 
-	public void validateSignature(EbMSDocument document, EbMSMessage message) throws ValidatorException
-	{
-		try
-		{
-			ebMSSignatureValidator.validate(document, message);
-		}
-		catch (ValidationException e)
-		{
-			// Log the root cause server-side but return a generic reason to the peer; the raw
-			// XML-Security exception message can leak internal detail (algorithms, digests, URIs).
-			log.warn("Signature verification failed: {}", e.getMessage(), e);
-			throw new EbMSValidationException(EbMSMessageUtils.createError("//Header/Signature", EbMSErrorCode.SECURITY_FAILURE, "Signature verification failed."));
-		}
-	}
+    public void validateSignature(EbMSDocument document, EbMSMessage message)
+            throws ValidatorException {
+        try {
+            ebMSSignatureValidator.validate(document, message);
+        } catch (ValidationException e) {
+            // Log the root cause server-side but return a generic reason to the peer; the raw
+            // XML-Security exception message can leak internal detail (algorithms, digests, URIs).
+            log.warn("Signature verification failed: {}", e.getMessage(), e);
+            throw new EbMSValidationException(
+                    EbMSMessageUtils.createError(
+                            "//Header/Signature",
+                            EbMSErrorCode.SECURITY_FAILURE,
+                            "Signature verification failed."));
+        }
+    }
 
-	public void validate(EbMSDocument responseDocument, EbMSMessage requestMessage, EbMSAcknowledgment responseMessage)
-			throws ValidationException, ValidatorException
-	{
-		ebMSSignatureValidator.validate(responseDocument, requestMessage, responseMessage);
-	}
+    public void validate(
+            EbMSDocument responseDocument,
+            EbMSMessage requestMessage,
+            EbMSAcknowledgment responseMessage)
+            throws ValidationException, ValidatorException {
+        ebMSSignatureValidator.validate(responseDocument, requestMessage, responseMessage);
+    }
 }

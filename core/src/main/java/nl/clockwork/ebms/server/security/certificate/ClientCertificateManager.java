@@ -15,34 +15,30 @@
  */
 package nl.clockwork.ebms.server.security.certificate;
 
-import java.security.cert.X509Certificate;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
+import java.security.cert.X509Certificate;
+
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class ClientCertificateManager
-{
-	private static final ThreadLocal<X509Certificate> certificateHolder = new ThreadLocal<>();
+public class ClientCertificateManager {
+    private static final ThreadLocal<X509Certificate> certificateHolder = new ThreadLocal<>();
 
-	public static X509Certificate getCertificate()
-	{
-		return certificateHolder.get();
-	}
+    public static X509Certificate getCertificate() {
+        return certificateHolder.get();
+    }
 
-	public static void setCertificate(X509Certificate certificate)
-	{
-		if (certificate == null)
-			certificateHolder.remove();
-		else
-			certificateHolder.set(certificate);
-	}
+    public static void setCertificate(X509Certificate certificate) {
+        if (certificate == null) certificateHolder.remove();
+        else certificateHolder.set(certificate);
+    }
 
-	/**
-	 * Removes the certificate bound to the current thread. Called by the servlet filters that populate {@link #setCertificate} so a thread that is returned to
-	 * the pool does not leak a peer's identity to the next request it serves.
-	 */
-	public static void clear()
-	{
-		certificateHolder.remove();
-	}
+    /**
+     * Removes the certificate bound to the current thread. Called by the servlet filters that
+     * populate {@link #setCertificate} so a thread that is returned to the pool does not leak a
+     * peer's identity to the next request it serves.
+     */
+    public static void clear() {
+        certificateHolder.remove();
+    }
 }

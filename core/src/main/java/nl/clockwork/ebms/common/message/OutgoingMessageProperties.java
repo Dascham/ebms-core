@@ -19,21 +19,21 @@ import lombok.Builder;
 import lombok.Value;
 
 /**
- * Engine-owned input for building an outgoing EbMS message: who sends what to whom under which CPA. Every field may be null; the CPA lookups in
- * {@link EbMSMessageFactory} decide what is required. The management API maps its {@code MessageRequestProperties} DTO onto this type at its edge.
+ * Engine-owned input for building an outgoing EbMS message: who sends what to whom under which CPA.
+ * Every field may be null; the CPA lookups in {@link EbMSMessageFactory} decide what is required.
+ * The management API maps its {@code MessageRequestProperties} DTO onto this type at its edge.
  */
 @Value
 @Builder
-public class OutgoingMessageProperties
-{
-	String cpaId;
-	String fromPartyId;
-	String fromRole;
-	String toPartyId;
-	String toRole;
-	String service;
-	String action;
-	String conversationId;
-	String messageId;
-	String refToMessageId;
+public class OutgoingMessageProperties {
+    String cpaId;
+    String fromPartyId;
+    String fromRole;
+    String toPartyId;
+    String toRole;
+    String service;
+    String action;
+    String conversationId;
+    String messageId;
+    String refToMessageId;
 }

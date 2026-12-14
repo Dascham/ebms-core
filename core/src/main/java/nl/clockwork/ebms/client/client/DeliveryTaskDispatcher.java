@@ -17,7 +17,6 @@ package nl.clockwork.ebms.client.client;
 
 import java.util.concurrent.Future;
 
-public interface DeliveryTaskDispatcher
-{
-	Future<Void> dispatch(DeliveryTask task);
+public interface DeliveryTaskDispatcher {
+    Future<Void> dispatch(DeliveryTask task);
 }

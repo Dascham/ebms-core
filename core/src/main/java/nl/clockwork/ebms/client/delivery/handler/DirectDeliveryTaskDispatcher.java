@@ -15,24 +15,23 @@
  */
 package nl.clockwork.ebms.client.delivery.handler;
 
-import java.util.concurrent.Future;
 import lombok.AccessLevel;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.client.client.DeliveryTask;
 import nl.clockwork.ebms.client.client.DeliveryTaskDispatcher;
 
+import java.util.concurrent.Future;
+
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-class DirectDeliveryTaskDispatcher implements DeliveryTaskDispatcher
-{
-	@NonNull
-	DeliveryTaskHandler deliveryTaskHandler;
+class DirectDeliveryTaskDispatcher implements DeliveryTaskDispatcher {
+    @NonNull DeliveryTaskHandler deliveryTaskHandler;
 
-	@Override
-	public Future<Void> dispatch(DeliveryTask task)
-	{
-		return deliveryTaskHandler.handleAsync(task);
-	}
+    @Override
+    public Future<Void> dispatch(DeliveryTask task) {
+        return deliveryTaskHandler.handleAsync(task);
+    }
 }

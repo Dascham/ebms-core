@@ -15,51 +15,49 @@
  */
 package nl.clockwork.ebms.plugin.messaging.kafka;
 
+import org.apache.kafka.common.errors.SerializationException;
+import org.apache.kafka.common.serialization.Deserializer;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectStreamClass;
-import org.apache.kafka.common.errors.SerializationException;
-import org.apache.kafka.common.serialization.Deserializer;
 
 /**
- * JDK serialization-based Kafka {@link Deserializer}. Equivalent to the {@code JdkSerializationDeserializer} that Spring Kafka 3.x shipped and 4.x dropped.
- * Restricts deserialization to a single trusted class hierarchy to limit gadget-chain exposure inherent to Java serialization.
+ * JDK serialization-based Kafka {@link Deserializer}. Equivalent to the {@code
+ * JdkSerializationDeserializer} that Spring Kafka 3.x shipped and 4.x dropped. Restricts
+ * deserialization to a single trusted class hierarchy to limit gadget-chain exposure inherent to
+ * Java serialization.
  */
-public class JdkSerializationDeserializer implements Deserializer<Object>
-{
-	private static final String TRUSTED_PREFIX = "nl.clockwork.ebms.";
+public class JdkSerializationDeserializer implements Deserializer<Object> {
+    private static final String TRUSTED_PREFIX = "nl.clockwork.ebms.";
 
-	@Override
-	public Object deserialize(String topic, byte[] data)
-	{
-		if (data == null)
-			return null;
-		try (ObjectInputStream in = new TrustedObjectInputStream(new ByteArrayInputStream(data)))
-		{
-			return in.readObject();
-		}
-		catch (IOException | ClassNotFoundException e)
-		{
-			throw new SerializationException("Failed to deserialize value", e);
-		}
-	}
+    @Override
+    public Object deserialize(String topic, byte[] data) {
+        if (data == null) return null;
+        try (ObjectInputStream in = new TrustedObjectInputStream(new ByteArrayInputStream(data))) {
+            return in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new SerializationException("Failed to deserialize value", e);
+        }
+    }
 
-	private static final class TrustedObjectInputStream extends ObjectInputStream
-	{
-		TrustedObjectInputStream(ByteArrayInputStream in) throws IOException
-		{
-			super(in);
-		}
+    private static final class TrustedObjectInputStream extends ObjectInputStream {
+        TrustedObjectInputStream(ByteArrayInputStream in) throws IOException {
+            super(in);
+        }
 
-		@Override
-		protected Class<?> resolveClass(ObjectStreamClass desc) throws IOException, ClassNotFoundException
-		{
-			final String name = desc.getName();
-			if (name.startsWith(
-					TRUSTED_PREFIX) || name.startsWith("java.") || name.startsWith("javax.") || name.startsWith("[") || name.startsWith("org.oasis_open."))
-				return super.resolveClass(desc);
-			throw new SerializationException("Class is not allowed for Kafka JDK deserialization: " + name);
-		}
-	}
+        @Override
+        protected Class<?> resolveClass(ObjectStreamClass desc)
+                throws IOException, ClassNotFoundException {
+            final String name = desc.getName();
+            if (name.startsWith(TRUSTED_PREFIX)
+                    || name.startsWith("java.")
+                    || name.startsWith("javax.")
+                    || name.startsWith("[")
+                    || name.startsWith("org.oasis_open.")) return super.resolveClass(desc);
+            throw new SerializationException(
+                    "Class is not allowed for Kafka JDK deserialization: " + name);
+        }
+    }
 }

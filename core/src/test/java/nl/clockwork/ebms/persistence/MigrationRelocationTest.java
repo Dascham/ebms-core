@@ -18,26 +18,36 @@ package nl.clockwork.ebms.persistence;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import lombok.val;
+
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
 
 /**
- * The scripts moved from each db plugin's {@code db/migration/<variant>/} to ebms-core's {@code db/migration/<vendor>/<variant>/}. Flyway's schema history
- * records a script's name relative to its location plus its checksum, so a database migrated from the old location must validate unchanged against the new one.
- * Simulated here with the same H2 scripts reached through two different locations.
+ * The scripts moved from each db plugin's {@code db/migration/<variant>/} to ebms-core's {@code
+ * db/migration/<vendor>/<variant>/}. Flyway's schema history records a script's name relative to
+ * its location plus its checksum, so a database migrated from the old location must validate
+ * unchanged against the new one. Simulated here with the same H2 scripts reached through two
+ * different locations.
  */
-class MigrationRelocationTest
-{
-	private static final String URL = "jdbc:h2:mem:relocation;DB_CLOSE_DELAY=-1;MODE=LEGACY";
+class MigrationRelocationTest {
+    private static final String URL = "jdbc:h2:mem:relocation;DB_CLOSE_DELAY=-1;MODE=LEGACY";
 
-	@Test
-	void historyWrittenFromAnotherLocationValidatesAgainstTheCoreLocation()
-	{
-		val migrated = Flyway.configure().dataSource(URL, "sa", "").locations("filesystem:src/main/resources/db/migration/h2/default").load().migrate();
-		assertThat(migrated.migrationsExecuted).isPositive();
+    @Test
+    void historyWrittenFromAnotherLocationValidatesAgainstTheCoreLocation() {
+        val migrated =
+                Flyway.configure()
+                        .dataSource(URL, "sa", "")
+                        .locations("filesystem:src/main/resources/db/migration/h2/default")
+                        .load()
+                        .migrate();
+        assertThat(migrated.migrationsExecuted).isPositive();
 
-		val core = Flyway.configure().dataSource(URL, "sa", "").locations(MigrationLocation.of(null, URL, false)).load();
-		assertThat(core.validateWithResult().validationSuccessful).isTrue();
-		assertThat(core.migrate().migrationsExecuted).isZero();
-	}
+        val core =
+                Flyway.configure()
+                        .dataSource(URL, "sa", "")
+                        .locations(MigrationLocation.of(null, URL, false))
+                        .load();
+        assertThat(core.validateWithResult().validationSuccessful).isTrue();
+        assertThat(core.migrate().migrationsExecuted).isZero();
+    }
 }

@@ -19,26 +19,26 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-class JdbcDriverTest
-{
-	@Test
-	void shouldFindDriverByClassName()
-	{
-		assertThat(JdbcDriver.getJdbcDriver("org.postgresql.Driver")).contains(JdbcDriver.POSTGRESQL);
-		assertThat(JdbcDriver.getJdbcDriver("org.h2.Driver")).contains(JdbcDriver.H2);
-		assertThat(JdbcDriver.getJdbcDriver("no.such.Driver")).isEmpty();
-	}
+class JdbcDriverTest {
+    @Test
+    void shouldFindDriverByClassName() {
+        assertThat(JdbcDriver.getJdbcDriver("org.postgresql.Driver"))
+                .contains(JdbcDriver.POSTGRESQL);
+        assertThat(JdbcDriver.getJdbcDriver("org.h2.Driver")).contains(JdbcDriver.H2);
+        assertThat(JdbcDriver.getJdbcDriver("no.such.Driver")).isEmpty();
+    }
 
-	@Test
-	void shouldBuildJdbcUrlsWithPort()
-	{
-		assertThat(JdbcDriver.POSTGRESQL.createJdbcURL("db", 5432, "ebms")).isEqualTo("jdbc:postgresql://db:5432/ebms");
-		assertThat(JdbcDriver.MARIADB.createJdbcURL("db", 3306, "ebms")).isEqualTo("jdbc:mariadb://db:3306/ebms");
-	}
+    @Test
+    void shouldBuildJdbcUrlsWithPort() {
+        assertThat(JdbcDriver.POSTGRESQL.createJdbcURL("db", 5432, "ebms"))
+                .isEqualTo("jdbc:postgresql://db:5432/ebms");
+        assertThat(JdbcDriver.MARIADB.createJdbcURL("db", 3306, "ebms"))
+                .isEqualTo("jdbc:mariadb://db:3306/ebms");
+    }
 
-	@Test
-	void shouldBuildJdbcUrlsWithoutPort()
-	{
-		assertThat(JdbcDriver.POSTGRESQL.createJdbcURL("db", null, "ebms")).isEqualTo("jdbc:postgresql://db/ebms");
-	}
+    @Test
+    void shouldBuildJdbcUrlsWithoutPort() {
+        assertThat(JdbcDriver.POSTGRESQL.createJdbcURL("db", null, "ebms"))
+                .isEqualTo("jdbc:postgresql://db/ebms");
+    }
 }

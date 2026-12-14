@@ -17,9 +17,11 @@ package nl.clockwork.ebms.server.embedded.config;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.persistence.DAOConfig;
 import nl.clockwork.ebms.persistence.DataSourceConfig;
 import nl.clockwork.ebms.persistence.TransactionManagerConfig;
+
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.PropertySource;
@@ -27,10 +29,12 @@ import org.springframework.context.annotation.PropertySource;
 @Configuration
 @Import({DAOConfig.class, DataSourceConfig.class, TransactionManagerConfig.class})
 @PropertySource(
-		value = {"classpath:nl/clockwork/ebms/default.properties", "classpath:nl/clockwork/ebms/server/default.properties",
-				"file:${ebms.configDir}ebms-server.advanced.properties", "file:${ebms.configDir}ebms-server.properties"},
-		ignoreResourceNotFound = true)
+        value = {
+            "classpath:nl/clockwork/ebms/default.properties",
+            "classpath:nl/clockwork/ebms/server/default.properties",
+            "file:${ebms.configDir}ebms-server.advanced.properties",
+            "file:${ebms.configDir}ebms-server.properties"
+        },
+        ignoreResourceNotFound = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class DBConfig
-{
-}
+public class DBConfig {}

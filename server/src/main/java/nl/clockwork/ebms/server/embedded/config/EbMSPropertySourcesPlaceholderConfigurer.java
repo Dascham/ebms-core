@@ -15,51 +15,45 @@
  */
 package nl.clockwork.ebms.server.embedded.config;
 
-import java.io.IOException;
-import java.util.Properties;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.springframework.core.io.Resource;
+
+import java.io.IOException;
+import java.util.Properties;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Getter
-public class EbMSPropertySourcesPlaceholderConfigurer extends org.springframework.context.support.PropertySourcesPlaceholderConfigurer
-{
-	Resource overridePropertiesFile;
+public class EbMSPropertySourcesPlaceholderConfigurer
+        extends org.springframework.context.support.PropertySourcesPlaceholderConfigurer {
+    Resource overridePropertiesFile;
 
-	@Override
-	public void setLocations(@org.jspecify.annotations.NonNull Resource...locations)
-	{
-		overridePropertiesFile = locations[locations.length - 1];
-		super.setLocations(locations);
-	}
+    @Override
+    public void setLocations(@org.jspecify.annotations.NonNull Resource... locations) {
+        overridePropertiesFile = locations[locations.length - 1];
+        super.setLocations(locations);
+    }
 
-	public Resource getOverridePropertiesFile()
-	{
-		return overridePropertiesFile;
-	}
+    public Resource getOverridePropertiesFile() {
+        return overridePropertiesFile;
+    }
 
-	public Properties getProperties() throws IOException
-	{
-		val properties = mergeProperties();
-		val result = new Properties();
-		for (val key : properties.stringPropertyNames())
-		{
-			val systemProperty = System.getProperty(key);
-			val envProperty = System.getenv(key);
-			val envPropertyUnderscore = System.getenv(key.replace('.', '_'));
-			val value = properties.getProperty(key);
-			if (envPropertyUnderscore != null)
-				result.setProperty(key, envPropertyUnderscore);
-			else if (envProperty != null)
-				result.setProperty(key, envProperty);
-			else if (systemProperty != null)
-				result.setProperty(key, systemProperty);
-			else
-				result.setProperty(key, value);
-		}
-		return result;
-	}
+    public Properties getProperties() throws IOException {
+        val properties = mergeProperties();
+        val result = new Properties();
+        for (val key : properties.stringPropertyNames()) {
+            val systemProperty = System.getProperty(key);
+            val envProperty = System.getenv(key);
+            val envPropertyUnderscore = System.getenv(key.replace('.', '_'));
+            val value = properties.getProperty(key);
+            if (envPropertyUnderscore != null) result.setProperty(key, envPropertyUnderscore);
+            else if (envProperty != null) result.setProperty(key, envProperty);
+            else if (systemProperty != null) result.setProperty(key, systemProperty);
+            else result.setProperty(key, value);
+        }
+        return result;
+    }
 }

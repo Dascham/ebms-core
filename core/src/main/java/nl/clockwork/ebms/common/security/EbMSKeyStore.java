@@ -15,6 +15,14 @@
  */
 package nl.clockwork.ebms.common.security;
 
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.ToString;
+import lombok.experimental.FieldDefaults;
+
+import nl.clockwork.ebms.common.cpa.ClientCertificateAliases;
+
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.security.Key;
@@ -26,87 +34,85 @@ import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.NonNull;
-import lombok.ToString;
-import lombok.experimental.FieldDefaults;
-import nl.clockwork.ebms.common.cpa.ClientCertificateAliases;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Getter
 @ToString(onlyExplicitlyIncluded = true)
-public class EbMSKeyStore implements ClientCertificateAliases
-{
-	private static Map<String, EbMSKeyStore> keyStores = new ConcurrentHashMap<>();
-	@NonNull
-	@ToString.Include
-	String path;
-	@NonNull
-	protected KeyStore keyStore;
-	@NonNull
-	protected String keyPassword;
-	protected String defaultAlias;
+public class EbMSKeyStore implements ClientCertificateAliases {
+    private static Map<String, EbMSKeyStore> keyStores = new ConcurrentHashMap<>();
+    @NonNull @ToString.Include String path;
+    @NonNull protected KeyStore keyStore;
+    @NonNull protected String keyPassword;
+    protected String defaultAlias;
 
-	public static EbMSKeyStore of(@NonNull KeyStoreType type, @NonNull String path, @NonNull String password, @NonNull String keyPassword)
-	{
-		return keyStores.computeIfAbsent(path, p ->
-		{
-			try
-			{
-				return new EbMSKeyStore(p, KeyStoreUtils.loadKeyStore(type, p, password), keyPassword, null);
-			}
-			catch (GeneralSecurityException | IOException e)
-			{
-				throw new IllegalStateException(e);
-			}
-		});
-	}
+    public static EbMSKeyStore of(
+            @NonNull KeyStoreType type,
+            @NonNull String path,
+            @NonNull String password,
+            @NonNull String keyPassword) {
+        return keyStores.computeIfAbsent(
+                path,
+                p -> {
+                    try {
+                        return new EbMSKeyStore(
+                                p,
+                                KeyStoreUtils.loadKeyStore(type, p, password),
+                                keyPassword,
+                                null);
+                    } catch (GeneralSecurityException | IOException e) {
+                        throw new IllegalStateException(e);
+                    }
+                });
+    }
 
-	public static
-			EbMSKeyStore
-			of(@NonNull KeyStoreType type, @NonNull String path, @NonNull String password, @NonNull String keyPassword, @NonNull String defaultAlias)
-	{
-		String key = path + defaultAlias;
-		return keyStores.computeIfAbsent(key, k ->
-		{
-			try
-			{
-				return new EbMSKeyStore(path, KeyStoreUtils.loadKeyStore(type, path, password), keyPassword, defaultAlias);
-			}
-			catch (GeneralSecurityException | IOException e)
-			{
-				throw new IllegalStateException(e);
-			}
-		});
-	}
+    public static EbMSKeyStore of(
+            @NonNull KeyStoreType type,
+            @NonNull String path,
+            @NonNull String password,
+            @NonNull String keyPassword,
+            @NonNull String defaultAlias) {
+        String key = path + defaultAlias;
+        return keyStores.computeIfAbsent(
+                key,
+                k -> {
+                    try {
+                        return new EbMSKeyStore(
+                                path,
+                                KeyStoreUtils.loadKeyStore(type, path, password),
+                                keyPassword,
+                                defaultAlias);
+                    } catch (GeneralSecurityException | IOException e) {
+                        throw new IllegalStateException(e);
+                    }
+                });
+    }
 
-	public EbMSKeyStore(@NonNull String path, @NonNull KeyStore keyStore, String keyPassword, String defaultAlias)
-	{
-		this.path = path;
-		this.keyStore = keyStore;
-		this.keyPassword = keyPassword;
-		this.defaultAlias = defaultAlias;
-	}
+    public EbMSKeyStore(
+            @NonNull String path,
+            @NonNull KeyStore keyStore,
+            String keyPassword,
+            String defaultAlias) {
+        this.path = path;
+        this.keyStore = keyStore;
+        this.keyPassword = keyPassword;
+        this.defaultAlias = defaultAlias;
+    }
 
-	public Certificate getCertificate(String alias) throws KeyStoreException
-	{
-		return keyStore.getCertificate(alias);
-	}
+    public Certificate getCertificate(String alias) throws KeyStoreException {
+        return keyStore.getCertificate(alias);
+    }
 
-	@Override
-	public String getCertificateAlias(X509Certificate cert) throws KeyStoreException
-	{
-		return keyStore.getCertificateAlias(cert);
-	}
+    @Override
+    public String getCertificateAlias(X509Certificate cert) throws KeyStoreException {
+        return keyStore.getCertificateAlias(cert);
+    }
 
-	public Certificate[] getCertificateChain(String alias) throws KeyStoreException
-	{
-		return keyStore.getCertificateChain(alias);
-	}
+    public Certificate[] getCertificateChain(String alias) throws KeyStoreException {
+        return keyStore.getCertificateChain(alias);
+    }
 
-	public Key getKey(String alias, char[] password) throws UnrecoverableKeyException, KeyStoreException, NoSuchAlgorithmException
-	{
-		return keyStore.getKey(alias, password);
-	}
+    public Key getKey(String alias, char[] password)
+            throws UnrecoverableKeyException, KeyStoreException, NoSuchAlgorithmException {
+        return keyStore.getKey(alias, password);
+    }
 }

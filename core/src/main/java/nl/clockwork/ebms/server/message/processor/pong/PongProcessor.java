@@ -22,6 +22,7 @@ import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+
 import nl.clockwork.ebms.client.client.DeliveryManager;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.exception.EbMSProcessorException;
@@ -35,44 +36,37 @@ import nl.clockwork.ebms.server.security.certificate.EbMSMessageValidator;
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class PongProcessor
-{
-	@NonNull
-	CPAManager cpaManager;
-	@NonNull
-	EbMSMessageValidator messageValidator;
-	@NonNull
-	EbMSMessageFactory ebMSMessageFactory;
-	@NonNull
-	DeliveryManager deliveryManager;
+public class PongProcessor {
+    @NonNull CPAManager cpaManager;
+    @NonNull EbMSMessageValidator messageValidator;
+    @NonNull EbMSMessageFactory ebMSMessageFactory;
+    @NonNull DeliveryManager deliveryManager;
 
-	public EbMSPong createPong(EbMSPing message) throws ValidatorException, EbMSProcessorException
-	{
-		return ebMSMessageFactory.createEbMSPong(message);
-	}
+    public EbMSPong createPong(EbMSPing message) throws ValidatorException, EbMSProcessorException {
+        return ebMSMessageFactory.createEbMSPong(message);
+    }
 
-	public void sendPong(final nl.clockwork.ebms.common.model.EbMSPong pong)
-	{
-		val responseMessageHeader = pong.getMessageHeader();
-		val uri = cpaManager.getReceivingUri(
-				responseMessageHeader.getCPAId(),
-				responseMessageHeader.getTo().getPartyId(),
-				responseMessageHeader.getTo().getRole(),
-				responseMessageHeader.getService(),
-				responseMessageHeader.getAction());
-		deliveryManager.sendResponseMessage(uri, pong);
-	}
+    public void sendPong(final nl.clockwork.ebms.common.model.EbMSPong pong) {
+        val responseMessageHeader = pong.getMessageHeader();
+        val uri =
+                cpaManager.getReceivingUri(
+                        responseMessageHeader.getCPAId(),
+                        responseMessageHeader.getTo().getPartyId(),
+                        responseMessageHeader.getTo().getRole(),
+                        responseMessageHeader.getService(),
+                        responseMessageHeader.getAction());
+        deliveryManager.sendResponseMessage(uri, pong);
+    }
 
-	public void processPong(EbMSPong pong)
-	{
-		try
-		{
-			messageValidator.validate(pong);
-			deliveryManager.handleResponseMessage(pong);
-		}
-		catch (ValidatorException e)
-		{
-			log.warn("Unable to process Pong " + pong.getMessageHeader().getMessageData().getMessageId(), e);
-		}
-	}
+    public void processPong(EbMSPong pong) {
+        try {
+            messageValidator.validate(pong);
+            deliveryManager.handleResponseMessage(pong);
+        } catch (ValidatorException e) {
+            log.warn(
+                    "Unable to process Pong "
+                            + pong.getMessageHeader().getMessageData().getMessageId(),
+                    e);
+        }
+    }
 }

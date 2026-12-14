@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import lombok.val;
+
 import org.junit.jupiter.api.Test;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.ActorType;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.Acknowledgment;
@@ -30,102 +31,110 @@ import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.Service;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.To;
 import org.w3._2000._09.xmldsig.SignatureType;
 
-class EbMSAcknowledgmentTest
-{
-	@Test
-	void testEbMSAcknowledgmentBuilder()
-	{
-		val messageHeader = createMessageHeader();
-		val acknowledgment = createAcknowledgment();
+class EbMSAcknowledgmentTest {
+    @Test
+    void testEbMSAcknowledgmentBuilder() {
+        val messageHeader = createMessageHeader();
+        val acknowledgment = createAcknowledgment();
 
-		val message = EbMSAcknowledgment.builder().messageHeader(messageHeader).acknowledgment(acknowledgment).build();
+        val message =
+                EbMSAcknowledgment.builder()
+                        .messageHeader(messageHeader)
+                        .acknowledgment(acknowledgment)
+                        .build();
 
-		assertThat(message.getMessageHeader()).isEqualTo(messageHeader);
-		assertThat(message.getAcknowledgment()).isNotNull();
-	}
+        assertThat(message.getMessageHeader()).isEqualTo(messageHeader);
+        assertThat(message.getAcknowledgment()).isNotNull();
+    }
 
-	@Test
-	void testEbMSAcknowledgmentWithSignature()
-	{
-		val messageHeader = createMessageHeader();
-		val acknowledgment = createAcknowledgment();
-		val signature = new SignatureType();
+    @Test
+    void testEbMSAcknowledgmentWithSignature() {
+        val messageHeader = createMessageHeader();
+        val acknowledgment = createAcknowledgment();
+        val signature = new SignatureType();
 
-		val message = EbMSAcknowledgment.builder().messageHeader(messageHeader).signature(signature).acknowledgment(acknowledgment).build();
+        val message =
+                EbMSAcknowledgment.builder()
+                        .messageHeader(messageHeader)
+                        .signature(signature)
+                        .acknowledgment(acknowledgment)
+                        .build();
 
-		assertThat(message.getSignature()).isEqualTo(signature);
-	}
+        assertThat(message.getSignature()).isEqualTo(signature);
+    }
 
-	@Test
-	void testEbMSAcknowledgmentWithNullMessageHeader()
-	{
-		assertThatThrownBy(() -> EbMSAcknowledgment.builder().messageHeader(null).acknowledgment(createAcknowledgment()).build())
-				.isInstanceOf(IllegalArgumentException.class);
-	}
+    @Test
+    void testEbMSAcknowledgmentWithNullMessageHeader() {
+        assertThatThrownBy(() ->
+                        EbMSAcknowledgment.builder()
+                                .messageHeader(null)
+                                .acknowledgment(createAcknowledgment())
+                                .build())
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
-	@Test
-	void testEbMSAcknowledgmentWithNullAcknowledgment()
-	{
-		val messageHeader = createMessageHeader();
-		assertThatThrownBy(() -> EbMSAcknowledgment.builder().messageHeader(messageHeader).acknowledgment(null).build())
-				.isInstanceOf(IllegalArgumentException.class);
-	}
+    @Test
+    void testEbMSAcknowledgmentWithNullAcknowledgment() {
+        val messageHeader = createMessageHeader();
+        assertThatThrownBy(() ->
+                        EbMSAcknowledgment.builder()
+                                .messageHeader(messageHeader)
+                                .acknowledgment(null)
+                                .build())
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
-	private MessageHeader createMessageHeader()
-	{
-		MessageData messageData = new MessageData();
-		messageData.setMessageId("test-message-id");
-		messageData.setTimestamp(java.time.Instant.now());
+    private MessageHeader createMessageHeader() {
+        MessageData messageData = new MessageData();
+        messageData.setMessageId("test-message-id");
+        messageData.setTimestamp(java.time.Instant.now());
 
-		PartyId partyId = new PartyId();
-		partyId.setType("urn:osb:oin");
-		partyId.setValue("00000000000000000001");
+        PartyId partyId = new PartyId();
+        partyId.setType("urn:osb:oin");
+        partyId.setValue("00000000000000000001");
 
-		Service service = new Service();
-		service.setType("urn:osb:services");
-		service.setValue("osb:aanleveren:1.1$1.0");
+        Service service = new Service();
+        service.setType("urn:osb:services");
+        service.setValue("osb:aanleveren:1.1$1.0");
 
-		MessageHeader messageHeader = new MessageHeader();
-		messageHeader.setMessageData(messageData);
-		messageHeader.setFrom(createFrom());
-		messageHeader.setTo(createTo());
-		messageHeader.setService(service);
-		messageHeader.setAction("Acknowledgment");
+        MessageHeader messageHeader = new MessageHeader();
+        messageHeader.setMessageData(messageData);
+        messageHeader.setFrom(createFrom());
+        messageHeader.setTo(createTo());
+        messageHeader.setService(service);
+        messageHeader.setAction("Acknowledgment");
 
-		return messageHeader;
-	}
+        return messageHeader;
+    }
 
-	private From createFrom()
-	{
-		From from = new From();
-		PartyId partyId = new PartyId();
-		partyId.setType("urn:osb:oin");
-		partyId.setValue("00000000000000000001");
-		from.getPartyId().add(partyId);
-		from.setRole("SENDER");
-		return from;
-	}
+    private From createFrom() {
+        From from = new From();
+        PartyId partyId = new PartyId();
+        partyId.setType("urn:osb:oin");
+        partyId.setValue("00000000000000000001");
+        from.getPartyId().add(partyId);
+        from.setRole("SENDER");
+        return from;
+    }
 
-	private To createTo()
-	{
-		To to = new To();
-		PartyId partyId = new PartyId();
-		partyId.setType("urn:osb:oin");
-		partyId.setValue("00000000000000000001");
-		to.getPartyId().add(partyId);
-		to.setRole("RECEIVER");
-		return to;
-	}
+    private To createTo() {
+        To to = new To();
+        PartyId partyId = new PartyId();
+        partyId.setType("urn:osb:oin");
+        partyId.setValue("00000000000000000001");
+        to.getPartyId().add(partyId);
+        to.setRole("RECEIVER");
+        return to;
+    }
 
-	private Acknowledgment createAcknowledgment()
-	{
-		Acknowledgment acknowledgment = new Acknowledgment();
-		acknowledgment.setVersion("2.0");
-		acknowledgment.setMustUnderstand(true);
-		acknowledgment.setTimestamp(java.time.Instant.now());
-		acknowledgment.setRefToMessageId("test-message-id");
-		acknowledgment.setFrom(createFrom());
-		acknowledgment.setActor(ActorType.URN_OASIS_NAMES_TC_EBXML_MSG_ACTOR_TO_PARTY_MSH.value());
-		return acknowledgment;
-	}
+    private Acknowledgment createAcknowledgment() {
+        Acknowledgment acknowledgment = new Acknowledgment();
+        acknowledgment.setVersion("2.0");
+        acknowledgment.setMustUnderstand(true);
+        acknowledgment.setTimestamp(java.time.Instant.now());
+        acknowledgment.setRefToMessageId("test-message-id");
+        acknowledgment.setFrom(createFrom());
+        acknowledgment.setActor(ActorType.URN_OASIS_NAMES_TC_EBXML_MSG_ACTOR_TO_PARTY_MSH.value());
+        return acknowledgment;
+    }
 }

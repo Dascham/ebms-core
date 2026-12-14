@@ -25,17 +25,18 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+import org.w3c.dom.Element;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import org.w3c.dom.Element;
 
 /**
- * <p>
  * Java class for ObjectType complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="ObjectType">
  *   &lt;complexContent>
@@ -52,106 +53,104 @@ import org.w3c.dom.Element;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "ObjectType", propOrder = {"content"})
-public class ObjectType implements Serializable
-{
+@XmlType(
+        name = "ObjectType",
+        propOrder = {"content"})
+public class ObjectType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlMixed
-	@XmlAnyElement(lax = true)
-	protected List<Object> content;
-	@XmlAttribute(name = "Id")
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlID
-	@XmlSchemaType(name = "ID")
-	protected String id;
-	@XmlAttribute(name = "MimeType")
-	protected String mimeType;
-	@XmlAttribute(name = "Encoding")
-	@XmlSchemaType(name = "anyURI")
-	protected String encoding;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the content property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the content property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getContent().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link Element } {@link Object } {@link String }
-	 */
-	public List<Object> getContent()
-	{
-		if (content == null)
-		{
-			content = new ArrayList<Object>();
-		}
-		return this.content;
-	}
+    @XmlMixed
+    @XmlAnyElement(lax = true)
+    protected List<Object> content;
 
-	/**
-	 * Gets the value of the id property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getId()
-	{
-		return id;
-	}
+    @XmlAttribute(name = "Id")
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlID
+    @XmlSchemaType(name = "ID")
+    protected String id;
 
-	/**
-	 * Sets the value of the id property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setId(String value)
-	{
-		this.id = value;
-	}
+    @XmlAttribute(name = "MimeType")
+    protected String mimeType;
 
-	/**
-	 * Gets the value of the mimeType property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getMimeType()
-	{
-		return mimeType;
-	}
+    @XmlAttribute(name = "Encoding")
+    @XmlSchemaType(name = "anyURI")
+    protected String encoding;
 
-	/**
-	 * Sets the value of the mimeType property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setMimeType(String value)
-	{
-		this.mimeType = value;
-	}
+    /**
+     * Gets the value of the content property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the content property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getContent().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link Element } {@link Object }
+     * {@link String }
+     */
+    public List<Object> getContent() {
+        if (content == null) {
+            content = new ArrayList<Object>();
+        }
+        return this.content;
+    }
 
-	/**
-	 * Gets the value of the encoding property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getEncoding()
-	{
-		return encoding;
-	}
+    /**
+     * Gets the value of the id property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getId() {
+        return id;
+    }
 
-	/**
-	 * Sets the value of the encoding property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setEncoding(String value)
-	{
-		this.encoding = value;
-	}
+    /**
+     * Sets the value of the id property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setId(String value) {
+        this.id = value;
+    }
 
+    /**
+     * Gets the value of the mimeType property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getMimeType() {
+        return mimeType;
+    }
+
+    /**
+     * Sets the value of the mimeType property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setMimeType(String value) {
+        this.mimeType = value;
+    }
+
+    /**
+     * Gets the value of the encoding property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getEncoding() {
+        return encoding;
+    }
+
+    /**
+     * Sets the value of the encoding property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setEncoding(String value) {
+        this.encoding = value;
+    }
 }

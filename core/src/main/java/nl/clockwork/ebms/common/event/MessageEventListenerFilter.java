@@ -15,43 +15,39 @@
  */
 package nl.clockwork.ebms.common.event;
 
-import java.util.EnumSet;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+import java.util.EnumSet;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class MessageEventListenerFilter implements MessageEventListener
-{
-	EnumSet<MessageEventType> filter;
-	MessageEventListener messageEventListener;
+public class MessageEventListenerFilter implements MessageEventListener {
+    EnumSet<MessageEventType> filter;
+    MessageEventListener messageEventListener;
 
-	@Override
-	public void onMessageReceived(String messageId) throws MessageEventException
-	{
-		if (!filter.contains(MessageEventType.RECEIVED))
-			messageEventListener.onMessageReceived(messageId);
-	}
+    @Override
+    public void onMessageReceived(String messageId) throws MessageEventException {
+        if (!filter.contains(MessageEventType.RECEIVED))
+            messageEventListener.onMessageReceived(messageId);
+    }
 
-	@Override
-	public void onMessageDelivered(String messageId) throws MessageEventException
-	{
-		if (!filter.contains(MessageEventType.DELIVERED))
-			messageEventListener.onMessageDelivered(messageId);
-	}
+    @Override
+    public void onMessageDelivered(String messageId) throws MessageEventException {
+        if (!filter.contains(MessageEventType.DELIVERED))
+            messageEventListener.onMessageDelivered(messageId);
+    }
 
-	@Override
-	public void onMessageFailed(String messageId) throws MessageEventException
-	{
-		if (!filter.contains(MessageEventType.FAILED))
-			messageEventListener.onMessageFailed(messageId);
-	}
+    @Override
+    public void onMessageFailed(String messageId) throws MessageEventException {
+        if (!filter.contains(MessageEventType.FAILED))
+            messageEventListener.onMessageFailed(messageId);
+    }
 
-	@Override
-	public void onMessageExpired(String messageId) throws MessageEventException
-	{
-		if (!filter.contains(MessageEventType.EXPIRED))
-			messageEventListener.onMessageExpired(messageId);
-	}
+    @Override
+    public void onMessageExpired(String messageId) throws MessageEventException {
+        if (!filter.contains(MessageEventType.EXPIRED))
+            messageEventListener.onMessageExpired(messageId);
+    }
 }

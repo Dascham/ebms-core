@@ -17,11 +17,9 @@ package nl.clockwork.ebms.plugin.messaging.kafka;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class KafkaMessagingPluginProvider extends PluginProvider
-{
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return KafkaMessagingPluginConfig.class;
-	}
+public class KafkaMessagingPluginProvider extends PluginProvider {
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return KafkaMessagingPluginConfig.class;
+    }
 }

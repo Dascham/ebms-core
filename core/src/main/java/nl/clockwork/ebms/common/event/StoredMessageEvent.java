@@ -17,10 +17,12 @@ package nl.clockwork.ebms.common.event;
 
 import lombok.Value;
 
-/** Engine-owned message event as stored by {@link MessageEventDAO}. The management API maps it onto its {@code MessageEvent} DTO. */
+/**
+ * Engine-owned message event as stored by {@link MessageEventDAO}. The management API maps it onto
+ * its {@code MessageEvent} DTO.
+ */
 @Value
-public class StoredMessageEvent
-{
-	String messageId;
-	MessageEventType type;
+public class StoredMessageEvent {
+    String messageId;
+    MessageEventType type;
 }

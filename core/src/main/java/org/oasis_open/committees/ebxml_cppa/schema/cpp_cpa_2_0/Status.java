@@ -20,14 +20,14 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -41,31 +41,31 @@ import java.io.Serializable;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "")
 @XmlRootElement(name = "Status")
-public class Status implements Serializable
-{
+public class Status implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "value", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected StatusValueType value;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is {@link StatusValueType }
-	 */
-	public StatusValueType getValue()
-	{
-		return value;
-	}
+    @XmlAttribute(
+            name = "value",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected StatusValueType value;
 
-	/**
-	 * Sets the value of the value property.
-	 * 
-	 * @param value allowed object is {@link StatusValueType }
-	 */
-	public void setValue(StatusValueType value)
-	{
-		this.value = value;
-	}
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is {@link StatusValueType }
+     */
+    public StatusValueType getValue() {
+        return value;
+    }
 
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is {@link StatusValueType }
+     */
+    public void setValue(StatusValueType value) {
+        this.value = value;
+    }
 }

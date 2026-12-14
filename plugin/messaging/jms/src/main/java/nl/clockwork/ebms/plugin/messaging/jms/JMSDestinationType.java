@@ -15,7 +15,7 @@
  */
 package nl.clockwork.ebms.plugin.messaging.jms;
 
-public enum JMSDestinationType
-{
-	QUEUE, TOPIC
+public enum JMSDestinationType {
+    QUEUE,
+    TOPIC
 }

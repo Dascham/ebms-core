@@ -16,14 +16,16 @@
 package nl.clockwork.ebms.common.message;
 
 import jakarta.activation.DataHandler;
+
 import lombok.ToString;
 import lombok.Value;
 
-/** Engine-owned streamed (MTOM) attachment for an outgoing message. {@code contentId} may be null: the factory then generates one. */
+/**
+ * Engine-owned streamed (MTOM) attachment for an outgoing message. {@code contentId} may be null:
+ * the factory then generates one.
+ */
 @Value
-public class MTOMAttachmentContent
-{
-	String contentId;
-	@ToString.Exclude
-	DataHandler attachment;
+public class MTOMAttachmentContent {
+    String contentId;
+    @ToString.Exclude DataHandler attachment;
 }

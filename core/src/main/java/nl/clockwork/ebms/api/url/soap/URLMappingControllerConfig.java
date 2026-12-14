@@ -17,24 +17,24 @@ package nl.clockwork.ebms.api.url.soap;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.api.url.repository.URLMappingRepository;
 import nl.clockwork.ebms.api.url.rest.URLMappingRestController;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class URLMappingControllerConfig
-{
-	@Bean
-	public URLMappingController urlMappingService(URLMappingRepository urlMappingRepository)
-	{
-		return new URLMappingControllerImpl(urlMappingRepository);
-	}
+public class URLMappingControllerConfig {
+    @Bean
+    public URLMappingController urlMappingService(URLMappingRepository urlMappingRepository) {
+        return new URLMappingControllerImpl(urlMappingRepository);
+    }
 
-	@Bean
-	public URLMappingRestController urlMappingRestService(URLMappingController urlMappingController)
-	{
-		return new URLMappingRestController(urlMappingController);
-	}
+    @Bean
+    public URLMappingRestController urlMappingRestService(
+            URLMappingController urlMappingController) {
+        return new URLMappingRestController(urlMappingController);
+    }
 }

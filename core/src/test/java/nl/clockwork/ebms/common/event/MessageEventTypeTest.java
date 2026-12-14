@@ -19,35 +19,30 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-class MessageEventTypeTest
-{
-	@Test
-	void testMessageEventTypeValues()
-	{
-		assertThat(MessageEventType.RECEIVED.getId()).isEqualTo(0);
-		assertThat(MessageEventType.DELIVERED.getId()).isEqualTo(1);
-		assertThat(MessageEventType.FAILED.getId()).isEqualTo(2);
-		assertThat(MessageEventType.EXPIRED.getId()).isEqualTo(3);
-	}
+class MessageEventTypeTest {
+    @Test
+    void testMessageEventTypeValues() {
+        assertThat(MessageEventType.RECEIVED.getId()).isEqualTo(0);
+        assertThat(MessageEventType.DELIVERED.getId()).isEqualTo(1);
+        assertThat(MessageEventType.FAILED.getId()).isEqualTo(2);
+        assertThat(MessageEventType.EXPIRED.getId()).isEqualTo(3);
+    }
 
-	@Test
-	void testGetExistingId()
-	{
-		assertThat(MessageEventType.get(0)).isPresent().hasValue(MessageEventType.RECEIVED);
-		assertThat(MessageEventType.get(1)).isPresent().hasValue(MessageEventType.DELIVERED);
-		assertThat(MessageEventType.get(2)).isPresent().hasValue(MessageEventType.FAILED);
-		assertThat(MessageEventType.get(3)).isPresent().hasValue(MessageEventType.EXPIRED);
-	}
+    @Test
+    void testGetExistingId() {
+        assertThat(MessageEventType.get(0)).isPresent().hasValue(MessageEventType.RECEIVED);
+        assertThat(MessageEventType.get(1)).isPresent().hasValue(MessageEventType.DELIVERED);
+        assertThat(MessageEventType.get(2)).isPresent().hasValue(MessageEventType.FAILED);
+        assertThat(MessageEventType.get(3)).isPresent().hasValue(MessageEventType.EXPIRED);
+    }
 
-	@Test
-	void testGetNonExistingId()
-	{
-		assertThat(MessageEventType.get(99)).isEmpty();
-	}
+    @Test
+    void testGetNonExistingId() {
+        assertThat(MessageEventType.get(99)).isEmpty();
+    }
 
-	@Test
-	void testStream()
-	{
-		assertThat(MessageEventType.stream()).hasSize(4);
-	}
+    @Test
+    void testStream() {
+        assertThat(MessageEventType.stream()).hasSize(4);
+    }
 }

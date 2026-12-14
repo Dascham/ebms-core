@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.db.oracle;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class OraclePluginProvider extends PluginProvider
-{
+public class OraclePluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return OracleConfig.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return OracleConfig.class;
+    }
 }

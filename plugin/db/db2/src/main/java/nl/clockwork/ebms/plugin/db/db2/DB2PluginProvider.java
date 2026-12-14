@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.db.db2;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class DB2PluginProvider extends PluginProvider
-{
+public class DB2PluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return DB2Config.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return DB2Config.class;
+    }
 }

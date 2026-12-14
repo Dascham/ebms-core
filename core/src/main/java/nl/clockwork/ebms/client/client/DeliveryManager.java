@@ -15,17 +15,19 @@
  */
 package nl.clockwork.ebms.client.client;
 
-import java.util.Optional;
 import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.common.model.EbMSBaseMessage;
 import nl.clockwork.ebms.common.model.EbMSRequestMessage;
 import nl.clockwork.ebms.common.model.EbMSResponseMessage;
 
-public interface DeliveryManager
-{
-	Optional<EbMSResponseMessage> sendMessage(final EbMSRequestMessage message) throws EbMSProcessorException;
+import java.util.Optional;
 
-	void handleResponseMessage(final EbMSResponseMessage message) throws EbMSProcessorException;
+public interface DeliveryManager {
+    Optional<EbMSResponseMessage> sendMessage(final EbMSRequestMessage message)
+            throws EbMSProcessorException;
 
-	void sendResponseMessage(final String uri, final EbMSBaseMessage response) throws EbMSProcessorException;
+    void handleResponseMessage(final EbMSResponseMessage message) throws EbMSProcessorException;
+
+    void sendResponseMessage(final String uri, final EbMSBaseMessage response)
+            throws EbMSProcessorException;
 }

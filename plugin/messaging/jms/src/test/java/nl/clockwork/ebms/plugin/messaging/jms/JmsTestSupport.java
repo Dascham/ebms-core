@@ -16,36 +16,37 @@
 package nl.clockwork.ebms.plugin.messaging.jms;
 
 import jakarta.jms.ConnectionFactory;
-import java.util.UUID;
+
 import org.apache.activemq.ActiveMQConnectionFactory;
 import org.springframework.jms.core.JmsTemplate;
 
+import java.util.UUID;
+
 /**
- * Test helpers for embedded-ActiveMQ integration tests. Each test gets its own broker instance via a unique broker name embedded in the {@code vm://} URL so
- * tests can run in parallel without sharing queues.
+ * Test helpers for embedded-ActiveMQ integration tests. Each test gets its own broker instance via
+ * a unique broker name embedded in the {@code vm://} URL so tests can run in parallel without
+ * sharing queues.
  */
-final class JmsTestSupport
-{
-	private JmsTestSupport()
-	{
-	}
+final class JmsTestSupport {
+    private JmsTestSupport() {}
 
-	static String randomBrokerName(String prefix)
-	{
-		return prefix + "-" + UUID.randomUUID();
-	}
+    static String randomBrokerName(String prefix) {
+        return prefix + "-" + UUID.randomUUID();
+    }
 
-	static ConnectionFactory newConnectionFactory(String brokerName)
-	{
-		final ActiveMQConnectionFactory factory = new ActiveMQConnectionFactory("vm://" + brokerName + "?broker.persistent=false&broker.useJmx=false&create=true");
-		factory.setTrustAllPackages(true);
-		return factory;
-	}
+    static ConnectionFactory newConnectionFactory(String brokerName) {
+        final ActiveMQConnectionFactory factory =
+                new ActiveMQConnectionFactory(
+                        "vm://"
+                                + brokerName
+                                + "?broker.persistent=false&broker.useJmx=false&create=true");
+        factory.setTrustAllPackages(true);
+        return factory;
+    }
 
-	static JmsTemplate newJmsTemplate(ConnectionFactory connectionFactory)
-	{
-		final JmsTemplate template = new JmsTemplate(connectionFactory);
-		template.setReceiveTimeout(5_000L);
-		return template;
-	}
+    static JmsTemplate newJmsTemplate(ConnectionFactory connectionFactory) {
+        final JmsTemplate template = new JmsTemplate(connectionFactory);
+        template.setReceiveTimeout(5_000L);
+        return template;
+    }
 }

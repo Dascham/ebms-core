@@ -22,16 +22,17 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
-import java.io.Serializable;
-import java.time.Instant;
+
 import nl.clockwork.ebms.common.jaxb.InstantAdapter;
 
+import java.io.Serializable;
+import java.time.Instant;
+
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -48,103 +49,99 @@ import nl.clockwork.ebms.common.jaxb.InstantAdapter;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"messageId", "timestamp", "refToMessageId", "timeToLive"})
+@XmlType(
+        name = "",
+        propOrder = {"messageId", "timestamp", "refToMessageId", "timeToLive"})
 @XmlRootElement(name = "MessageData")
-public class MessageData implements Serializable
-{
+public class MessageData implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "MessageId", required = true)
-	protected String messageId;
-	@XmlElement(name = "Timestamp", required = true, type = String.class)
-	@XmlJavaTypeAdapter(InstantAdapter.class)
-	@XmlSchemaType(name = "dateTime")
-	protected Instant timestamp;
-	@XmlElement(name = "RefToMessageId")
-	protected String refToMessageId;
-	@XmlElement(name = "TimeToLive", type = String.class)
-	@XmlJavaTypeAdapter(InstantAdapter.class)
-	@XmlSchemaType(name = "dateTime")
-	protected Instant timeToLive;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the messageId property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getMessageId()
-	{
-		return messageId;
-	}
+    @XmlElement(name = "MessageId", required = true)
+    protected String messageId;
 
-	/**
-	 * Sets the value of the messageId property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setMessageId(String value)
-	{
-		this.messageId = value;
-	}
+    @XmlElement(name = "Timestamp", required = true, type = String.class)
+    @XmlJavaTypeAdapter(InstantAdapter.class)
+    @XmlSchemaType(name = "dateTime")
+    protected Instant timestamp;
 
-	/**
-	 * Gets the value of the timestamp property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public Instant getTimestamp()
-	{
-		return timestamp;
-	}
+    @XmlElement(name = "RefToMessageId")
+    protected String refToMessageId;
 
-	/**
-	 * Sets the value of the timestamp property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setTimestamp(Instant value)
-	{
-		this.timestamp = value;
-	}
+    @XmlElement(name = "TimeToLive", type = String.class)
+    @XmlJavaTypeAdapter(InstantAdapter.class)
+    @XmlSchemaType(name = "dateTime")
+    protected Instant timeToLive;
 
-	/**
-	 * Gets the value of the refToMessageId property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getRefToMessageId()
-	{
-		return refToMessageId;
-	}
+    /**
+     * Gets the value of the messageId property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getMessageId() {
+        return messageId;
+    }
 
-	/**
-	 * Sets the value of the refToMessageId property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setRefToMessageId(String value)
-	{
-		this.refToMessageId = value;
-	}
+    /**
+     * Sets the value of the messageId property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setMessageId(String value) {
+        this.messageId = value;
+    }
 
-	/**
-	 * Gets the value of the timeToLive property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public Instant getTimeToLive()
-	{
-		return timeToLive;
-	}
+    /**
+     * Gets the value of the timestamp property.
+     *
+     * @return possible object is {@link String }
+     */
+    public Instant getTimestamp() {
+        return timestamp;
+    }
 
-	/**
-	 * Sets the value of the timeToLive property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setTimeToLive(Instant value)
-	{
-		this.timeToLive = value;
-	}
+    /**
+     * Sets the value of the timestamp property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setTimestamp(Instant value) {
+        this.timestamp = value;
+    }
 
+    /**
+     * Gets the value of the refToMessageId property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getRefToMessageId() {
+        return refToMessageId;
+    }
+
+    /**
+     * Sets the value of the refToMessageId property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setRefToMessageId(String value) {
+        this.refToMessageId = value;
+    }
+
+    /**
+     * Gets the value of the timeToLive property.
+     *
+     * @return possible object is {@link String }
+     */
+    public Instant getTimeToLive() {
+        return timeToLive;
+    }
+
+    /**
+     * Sets the value of the timeToLive property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setTimeToLive(Instant value) {
+        this.timeToLive = value;
+    }
 }

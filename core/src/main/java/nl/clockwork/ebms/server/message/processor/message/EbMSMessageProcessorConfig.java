@@ -18,6 +18,7 @@ package nl.clockwork.ebms.server.message.processor.message;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.client.client.DeliveryManager;
 import nl.clockwork.ebms.client.client.DeliveryTaskManager;
 import nl.clockwork.ebms.common.cpa.CPAManager;
@@ -30,70 +31,74 @@ import nl.clockwork.ebms.server.message.processor.acknowledgment.AcknowledgmentP
 import nl.clockwork.ebms.server.message.processor.duplicate.DuplicateMessageHandler;
 import nl.clockwork.ebms.server.message.processor.error.MessageErrorProcessor;
 import nl.clockwork.ebms.server.security.certificate.EbMSMessageValidator;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration("ebMSMessageProcessorConfig")
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EbMSMessageProcessorConfig
-{
-	@Value("${ebmsMessage.deleteContentOnProcessed}")
-	boolean deleteEbMSAttachmentsOnMessageProcessed;
+public class EbMSMessageProcessorConfig {
+    @Value("${ebmsMessage.deleteContentOnProcessed}")
+    boolean deleteEbMSAttachmentsOnMessageProcessed;
 
-	@Bean
-	public EbMSMessageProcessor ebMSMessageProcessor(
-			MessageEventListener messageEventListener,
-			EbMSDAO ebMSDAO,
-			UnitOfWork unitOfWork,
-			CPAManager cpaManager,
-			EbMSMessageFactory ebMSMessageFactory,
-			DeliveryManager deliveryManager,
-			DeliveryTaskManager deliveryTaskManager,
-			EbMSSignatureGenerator signatureGenerator,
-			EbMSMessageValidator messageValidator)
-	{
-		val duplicateMessageHandler = DuplicateMessageHandler.builder()
-				.ebMSDAO(ebMSDAO)
-				.unitOfWork(unitOfWork)
-				.cpaManager(cpaManager)
-				.deliveryTaskManager(deliveryTaskManager)
-				.messageValidator(messageValidator)
-				.build();
-		val messageErrorProcessor = MessageErrorProcessor.builder()
-				.ebMSDAO(ebMSDAO)
-				.unitOfWork(unitOfWork)
-				.cpaManager(cpaManager)
-				.deliveryTaskManager(deliveryTaskManager)
-				.messageValidator(messageValidator)
-				.duplicateMessageHandler(duplicateMessageHandler)
-				.ebMSMessageFactory(ebMSMessageFactory)
-				.signatureGenerator(signatureGenerator)
-				.messageEventListener(messageEventListener)
-				.deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
-				.build();
-		val acknowledgmentProcessor = AcknowledgmentProcessor.builder()
-				.ebMSDAO(ebMSDAO)
-				.unitOfWork(unitOfWork)
-				.cpaManager(cpaManager)
-				.deliveryTaskManager(deliveryTaskManager)
-				.messageValidator(messageValidator)
-				.duplicateMessageHandler(duplicateMessageHandler)
-				.ebMSMessageFactory(ebMSMessageFactory)
-				.signatureGenerator(signatureGenerator)
-				.messageEventListener(messageEventListener)
-				.deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
-				.build();
-		return EbMSMessageProcessor.builder()
-				.messageEventListener(messageEventListener)
-				.ebMSDAO(ebMSDAO)
-				.unitOfWork(unitOfWork)
-				.cpaManager(cpaManager)
-				.messageValidator(messageValidator)
-				.duplicateMessageHandler(duplicateMessageHandler)
-				.deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
-				.messageErrorProcessor(messageErrorProcessor)
-				.acknowledgmentProcessor(acknowledgmentProcessor)
-				.build();
-	}
+    @Bean
+    public EbMSMessageProcessor ebMSMessageProcessor(
+            MessageEventListener messageEventListener,
+            EbMSDAO ebMSDAO,
+            UnitOfWork unitOfWork,
+            CPAManager cpaManager,
+            EbMSMessageFactory ebMSMessageFactory,
+            DeliveryManager deliveryManager,
+            DeliveryTaskManager deliveryTaskManager,
+            EbMSSignatureGenerator signatureGenerator,
+            EbMSMessageValidator messageValidator) {
+        val duplicateMessageHandler =
+                DuplicateMessageHandler.builder()
+                        .ebMSDAO(ebMSDAO)
+                        .unitOfWork(unitOfWork)
+                        .cpaManager(cpaManager)
+                        .deliveryTaskManager(deliveryTaskManager)
+                        .messageValidator(messageValidator)
+                        .build();
+        val messageErrorProcessor =
+                MessageErrorProcessor.builder()
+                        .ebMSDAO(ebMSDAO)
+                        .unitOfWork(unitOfWork)
+                        .cpaManager(cpaManager)
+                        .deliveryTaskManager(deliveryTaskManager)
+                        .messageValidator(messageValidator)
+                        .duplicateMessageHandler(duplicateMessageHandler)
+                        .ebMSMessageFactory(ebMSMessageFactory)
+                        .signatureGenerator(signatureGenerator)
+                        .messageEventListener(messageEventListener)
+                        .deleteEbMSAttachmentsOnMessageProcessed(
+                                deleteEbMSAttachmentsOnMessageProcessed)
+                        .build();
+        val acknowledgmentProcessor =
+                AcknowledgmentProcessor.builder()
+                        .ebMSDAO(ebMSDAO)
+                        .unitOfWork(unitOfWork)
+                        .cpaManager(cpaManager)
+                        .deliveryTaskManager(deliveryTaskManager)
+                        .messageValidator(messageValidator)
+                        .duplicateMessageHandler(duplicateMessageHandler)
+                        .ebMSMessageFactory(ebMSMessageFactory)
+                        .signatureGenerator(signatureGenerator)
+                        .messageEventListener(messageEventListener)
+                        .deleteEbMSAttachmentsOnMessageProcessed(
+                                deleteEbMSAttachmentsOnMessageProcessed)
+                        .build();
+        return EbMSMessageProcessor.builder()
+                .messageEventListener(messageEventListener)
+                .ebMSDAO(ebMSDAO)
+                .unitOfWork(unitOfWork)
+                .cpaManager(cpaManager)
+                .messageValidator(messageValidator)
+                .duplicateMessageHandler(duplicateMessageHandler)
+                .deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
+                .messageErrorProcessor(messageErrorProcessor)
+                .acknowledgmentProcessor(acknowledgmentProcessor)
+                .build();
+    }
 }

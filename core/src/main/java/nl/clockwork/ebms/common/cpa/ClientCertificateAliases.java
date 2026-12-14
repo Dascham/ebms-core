@@ -18,10 +18,12 @@ package nl.clockwork.ebms.common.cpa;
 import java.security.KeyStoreException;
 import java.security.cert.X509Certificate;
 
-/** What {@link CPAManager} needs from the client keystore to pick the TLS client alias. Implemented by {@code common.security.EbMSKeyStore}. */
-public interface ClientCertificateAliases
-{
-	String getCertificateAlias(X509Certificate cert) throws KeyStoreException;
+/**
+ * What {@link CPAManager} needs from the client keystore to pick the TLS client alias. Implemented
+ * by {@code common.security.EbMSKeyStore}.
+ */
+public interface ClientCertificateAliases {
+    String getCertificateAlias(X509Certificate cert) throws KeyStoreException;
 
-	String getDefaultAlias();
+    String getDefaultAlias();
 }

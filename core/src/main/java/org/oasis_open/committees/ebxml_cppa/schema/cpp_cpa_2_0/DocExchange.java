@@ -24,14 +24,14 @@ import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -47,78 +47,76 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"ebXMLSenderBinding", "ebXMLReceiverBinding"})
+@XmlType(
+        name = "",
+        propOrder = {"ebXMLSenderBinding", "ebXMLReceiverBinding"})
 @XmlRootElement(name = "DocExchange")
-public class DocExchange implements Serializable
-{
+public class DocExchange implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	protected EbXMLSenderBinding ebXMLSenderBinding;
-	protected EbXMLReceiverBinding ebXMLReceiverBinding;
-	@XmlAttribute(name = "docExchangeId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlID
-	@XmlSchemaType(name = "ID")
-	protected String docExchangeId;
+    private static final long serialVersionUID = 1L;
+    protected EbXMLSenderBinding ebXMLSenderBinding;
+    protected EbXMLReceiverBinding ebXMLReceiverBinding;
 
-	/**
-	 * Gets the value of the ebXMLSenderBinding property.
-	 * 
-	 * @return possible object is {@link EbXMLSenderBinding }
-	 */
-	public EbXMLSenderBinding getEbXMLSenderBinding()
-	{
-		return ebXMLSenderBinding;
-	}
+    @XmlAttribute(
+            name = "docExchangeId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlID
+    @XmlSchemaType(name = "ID")
+    protected String docExchangeId;
 
-	/**
-	 * Sets the value of the ebXMLSenderBinding property.
-	 * 
-	 * @param value allowed object is {@link EbXMLSenderBinding }
-	 */
-	public void setEbXMLSenderBinding(EbXMLSenderBinding value)
-	{
-		this.ebXMLSenderBinding = value;
-	}
+    /**
+     * Gets the value of the ebXMLSenderBinding property.
+     *
+     * @return possible object is {@link EbXMLSenderBinding }
+     */
+    public EbXMLSenderBinding getEbXMLSenderBinding() {
+        return ebXMLSenderBinding;
+    }
 
-	/**
-	 * Gets the value of the ebXMLReceiverBinding property.
-	 * 
-	 * @return possible object is {@link EbXMLReceiverBinding }
-	 */
-	public EbXMLReceiverBinding getEbXMLReceiverBinding()
-	{
-		return ebXMLReceiverBinding;
-	}
+    /**
+     * Sets the value of the ebXMLSenderBinding property.
+     *
+     * @param value allowed object is {@link EbXMLSenderBinding }
+     */
+    public void setEbXMLSenderBinding(EbXMLSenderBinding value) {
+        this.ebXMLSenderBinding = value;
+    }
 
-	/**
-	 * Sets the value of the ebXMLReceiverBinding property.
-	 * 
-	 * @param value allowed object is {@link EbXMLReceiverBinding }
-	 */
-	public void setEbXMLReceiverBinding(EbXMLReceiverBinding value)
-	{
-		this.ebXMLReceiverBinding = value;
-	}
+    /**
+     * Gets the value of the ebXMLReceiverBinding property.
+     *
+     * @return possible object is {@link EbXMLReceiverBinding }
+     */
+    public EbXMLReceiverBinding getEbXMLReceiverBinding() {
+        return ebXMLReceiverBinding;
+    }
 
-	/**
-	 * Gets the value of the docExchangeId property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getDocExchangeId()
-	{
-		return docExchangeId;
-	}
+    /**
+     * Sets the value of the ebXMLReceiverBinding property.
+     *
+     * @param value allowed object is {@link EbXMLReceiverBinding }
+     */
+    public void setEbXMLReceiverBinding(EbXMLReceiverBinding value) {
+        this.ebXMLReceiverBinding = value;
+    }
 
-	/**
-	 * Sets the value of the docExchangeId property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setDocExchangeId(String value)
-	{
-		this.docExchangeId = value;
-	}
+    /**
+     * Gets the value of the docExchangeId property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getDocExchangeId() {
+        return docExchangeId;
+    }
 
+    /**
+     * Sets the value of the docExchangeId property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setDocExchangeId(String value) {
+        this.docExchangeId = value;
+    }
 }

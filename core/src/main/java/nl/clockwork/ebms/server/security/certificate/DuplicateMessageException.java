@@ -17,8 +17,6 @@ package nl.clockwork.ebms.server.security.certificate;
 
 import nl.clockwork.ebms.common.util.ValidationException;
 
-public class DuplicateMessageException extends ValidationException
-{
-	private static final long serialVersionUID = 1L;
-
+public class DuplicateMessageException extends ValidationException {
+    private static final long serialVersionUID = 1L;
 }

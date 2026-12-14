@@ -20,14 +20,14 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -42,53 +42,53 @@ import java.io.Serializable;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "")
 @XmlRootElement(name = "ConversationConstraints")
-public class ConversationConstraints implements Serializable
-{
+public class ConversationConstraints implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "invocationLimit", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected Integer invocationLimit;
-	@XmlAttribute(name = "concurrentConversations", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
-	protected Integer concurrentConversations;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the invocationLimit property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
-	public Integer getInvocationLimit()
-	{
-		return invocationLimit;
-	}
+    @XmlAttribute(
+            name = "invocationLimit",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected Integer invocationLimit;
 
-	/**
-	 * Sets the value of the invocationLimit property.
-	 * 
-	 * @param value allowed object is {@link Integer }
-	 */
-	public void setInvocationLimit(Integer value)
-	{
-		this.invocationLimit = value;
-	}
+    @XmlAttribute(
+            name = "concurrentConversations",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd")
+    protected Integer concurrentConversations;
 
-	/**
-	 * Gets the value of the concurrentConversations property.
-	 * 
-	 * @return possible object is {@link Integer }
-	 */
-	public Integer getConcurrentConversations()
-	{
-		return concurrentConversations;
-	}
+    /**
+     * Gets the value of the invocationLimit property.
+     *
+     * @return possible object is {@link Integer }
+     */
+    public Integer getInvocationLimit() {
+        return invocationLimit;
+    }
 
-	/**
-	 * Sets the value of the concurrentConversations property.
-	 * 
-	 * @param value allowed object is {@link Integer }
-	 */
-	public void setConcurrentConversations(Integer value)
-	{
-		this.concurrentConversations = value;
-	}
+    /**
+     * Sets the value of the invocationLimit property.
+     *
+     * @param value allowed object is {@link Integer }
+     */
+    public void setInvocationLimit(Integer value) {
+        this.invocationLimit = value;
+    }
 
+    /**
+     * Gets the value of the concurrentConversations property.
+     *
+     * @return possible object is {@link Integer }
+     */
+    public Integer getConcurrentConversations() {
+        return concurrentConversations;
+    }
+
+    /**
+     * Sets the value of the concurrentConversations property.
+     *
+     * @param value allowed object is {@link Integer }
+     */
+    public void setConcurrentConversations(Integer value) {
+        this.concurrentConversations = value;
+    }
 }

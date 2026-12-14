@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.cache.hazelcast;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class HazelcastPluginProvider extends PluginProvider
-{
+public class HazelcastPluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return HazelcastConfig.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return HazelcastConfig.class;
+    }
 }

@@ -15,56 +15,56 @@
  */
 package nl.clockwork.ebms.common.model;
 
-import java.io.Serializable;
-import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
+
+import java.io.Serializable;
+import java.time.Instant;
 
 @Builder
 @Value
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class EbMSMessageProperties implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	String cpaId;
-	Party fromParty;
-	Party toParty;
-	String service;
-	String action;
-	Instant timestamp;
-	String conversationId;
-	String messageId;
-	String refToMessageId;
-	EbMSMessageStatus messageStatus;
+public class EbMSMessageProperties implements Serializable {
+    private static final long serialVersionUID = 1L;
+    String cpaId;
+    Party fromParty;
+    Party toParty;
+    String service;
+    String action;
+    Instant timestamp;
+    String conversationId;
+    String messageId;
+    String refToMessageId;
+    EbMSMessageStatus messageStatus;
 
-	public EbMSMessageProperties(
-			String cpaId,
-			String fromPartyId,
-			String fromRole,
-			String toPartyId,
-			String toRole,
-			String service,
-			String action,
-			Instant timestamp,
-			String conversationId,
-			String messageId,
-			String refToMessageId,
-			EbMSMessageStatus messageStatus)
-	{
-		this.cpaId = cpaId;
-		this.fromParty = Party.of(fromPartyId, fromRole);
-		this.toParty = Party.of(toPartyId, toRole);
-		this.service = service;
-		this.action = action;
-		this.timestamp = timestamp;
-		this.conversationId = conversationId;
-		this.messageId = messageId;
-		this.refToMessageId = refToMessageId;
-		this.messageStatus = messageStatus;
-	}
+    public EbMSMessageProperties(
+            String cpaId,
+            String fromPartyId,
+            String fromRole,
+            String toPartyId,
+            String toRole,
+            String service,
+            String action,
+            Instant timestamp,
+            String conversationId,
+            String messageId,
+            String refToMessageId,
+            EbMSMessageStatus messageStatus) {
+        this.cpaId = cpaId;
+        this.fromParty = Party.of(fromPartyId, fromRole);
+        this.toParty = Party.of(toPartyId, toRole);
+        this.service = service;
+        this.action = action;
+        this.timestamp = timestamp;
+        this.conversationId = conversationId;
+        this.messageId = messageId;
+        this.refToMessageId = refToMessageId;
+        this.messageStatus = messageStatus;
+    }
 }

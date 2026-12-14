@@ -15,31 +15,28 @@
  */
 package nl.clockwork.ebms.common.model;
 
-import java.io.Serializable;
-import java.util.List;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
+
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.CanReceive;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.ServiceType;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.PartyId;
+
+import java.io.Serializable;
+import java.util.List;
 
 @Builder
 @Value
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor
-public class ToPartyInfo implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	@NonNull
-	List<PartyId> partyIds;
-	@NonNull
-	String role;
-	@NonNull
-	ServiceType service;
-	@NonNull
-	CanReceive canReceive;
+public class ToPartyInfo implements Serializable {
+    private static final long serialVersionUID = 1L;
+    @NonNull List<PartyId> partyIds;
+    @NonNull String role;
+    @NonNull ServiceType service;
+    @NonNull CanReceive canReceive;
 }

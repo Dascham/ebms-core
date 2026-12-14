@@ -22,14 +22,14 @@ import jakarta.xml.bind.annotation.XmlIDREF;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -44,55 +44,57 @@ import java.io.Serializable;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "")
 @XmlRootElement(name = "OverrideMshActionBinding")
-public class OverrideMshActionBinding implements Serializable
-{
+public class OverrideMshActionBinding implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlAttribute(name = "action", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String action;
-	@XmlAttribute(name = "channelId", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	@XmlIDREF
-	@XmlSchemaType(name = "IDREF")
-	protected Object channelId;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the action property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getAction()
-	{
-		return action;
-	}
+    @XmlAttribute(
+            name = "action",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String action;
 
-	/**
-	 * Sets the value of the action property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setAction(String value)
-	{
-		this.action = value;
-	}
+    @XmlAttribute(
+            name = "channelId",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    @XmlIDREF
+    @XmlSchemaType(name = "IDREF")
+    protected Object channelId;
 
-	/**
-	 * Gets the value of the channelId property.
-	 * 
-	 * @return possible object is {@link Object }
-	 */
-	public Object getChannelId()
-	{
-		return channelId;
-	}
+    /**
+     * Gets the value of the action property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getAction() {
+        return action;
+    }
 
-	/**
-	 * Sets the value of the channelId property.
-	 * 
-	 * @param value allowed object is {@link Object }
-	 */
-	public void setChannelId(Object value)
-	{
-		this.channelId = value;
-	}
+    /**
+     * Sets the value of the action property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setAction(String value) {
+        this.action = value;
+    }
 
+    /**
+     * Gets the value of the channelId property.
+     *
+     * @return possible object is {@link Object }
+     */
+    public Object getChannelId() {
+        return channelId;
+    }
+
+    /**
+     * Sets the value of the channelId property.
+     *
+     * @param value allowed object is {@link Object }
+     */
+    public void setChannelId(Object value) {
+        this.channelId = value;
+    }
 }

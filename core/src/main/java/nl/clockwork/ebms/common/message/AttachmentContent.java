@@ -18,13 +18,14 @@ package nl.clockwork.ebms.common.message;
 import lombok.ToString;
 import lombok.Value;
 
-/** Engine-owned in-memory attachment for an outgoing message. {@code contentId} may be null: the factory then generates one. */
+/**
+ * Engine-owned in-memory attachment for an outgoing message. {@code contentId} may be null: the
+ * factory then generates one.
+ */
 @Value
-public class AttachmentContent
-{
-	String name;
-	String contentId;
-	String contentType;
-	@ToString.Exclude
-	byte[] content;
+public class AttachmentContent {
+    String name;
+    String contentId;
+    String contentType;
+    @ToString.Exclude byte[] content;
 }

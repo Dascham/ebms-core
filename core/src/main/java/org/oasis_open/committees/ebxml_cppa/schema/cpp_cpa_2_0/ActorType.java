@@ -20,12 +20,12 @@ import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * <p>
  * Java class for actor.type.
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * <p>
- * 
+ *
  * <pre>
  * &lt;simpleType name="actor.type">
  *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}NMTOKEN">
@@ -37,35 +37,29 @@ import jakarta.xml.bind.annotation.XmlType;
  */
 @XmlType(name = "actor.type")
 @XmlEnum
-public enum ActorType
-{
+public enum ActorType {
+    @XmlEnumValue("urn:oasis:names:tc:ebxml-msg:actor:nextMSH")
+    URN_OASIS_NAMES_TC_EBXML_MSG_ACTOR_NEXT_MSH("urn:oasis:names:tc:ebxml-msg:actor:nextMSH"),
+    @XmlEnumValue("urn:oasis:names:tc:ebxml-msg:actor:toPartyMSH")
+    URN_OASIS_NAMES_TC_EBXML_MSG_ACTOR_TO_PARTY_MSH(
+            "urn:oasis:names:tc:ebxml-msg:actor:toPartyMSH");
 
-	@XmlEnumValue("urn:oasis:names:tc:ebxml-msg:actor:nextMSH")
-	URN_OASIS_NAMES_TC_EBXML_MSG_ACTOR_NEXT_MSH("urn:oasis:names:tc:ebxml-msg:actor:nextMSH"), @XmlEnumValue("urn:oasis:names:tc:ebxml-msg:actor:toPartyMSH")
-	URN_OASIS_NAMES_TC_EBXML_MSG_ACTOR_TO_PARTY_MSH("urn:oasis:names:tc:ebxml-msg:actor:toPartyMSH");
+    private final String value;
 
-	private final String value;
+    ActorType(String v) {
+        value = v;
+    }
 
-	ActorType(String v)
-	{
-		value = v;
-	}
+    public String value() {
+        return value;
+    }
 
-	public String value()
-	{
-		return value;
-	}
-
-	public static ActorType fromValue(String v)
-	{
-		for (ActorType c : ActorType.values())
-		{
-			if (c.value.equals(v))
-			{
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v);
-	}
-
+    public static ActorType fromValue(String v) {
+        for (ActorType c : ActorType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
 }

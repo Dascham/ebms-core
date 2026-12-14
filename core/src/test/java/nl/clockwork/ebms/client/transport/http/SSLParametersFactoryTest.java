@@ -19,28 +19,26 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import nl.clockwork.ebms.client.transport.ssl.SSLParametersFactory;
+
 import org.junit.jupiter.api.Test;
 
-class SSLParametersFactoryTest
-{
-	@Test
-	void shouldSetOnlyCipherSuitesWhenProtocolsAreNotConfigured()
-	{
-		var cipherSuites = new String[]{"TLS_AES_256_GCM_SHA384"};
-		var result = new SSLParametersFactory(null, cipherSuites).getObject();
+class SSLParametersFactoryTest {
+    @Test
+    void shouldSetOnlyCipherSuitesWhenProtocolsAreNotConfigured() {
+        var cipherSuites = new String[] {"TLS_AES_256_GCM_SHA384"};
+        var result = new SSLParametersFactory(null, cipherSuites).getObject();
 
-		assertNull(result.getProtocols());
-		assertArrayEquals(cipherSuites, result.getCipherSuites());
-	}
+        assertNull(result.getProtocols());
+        assertArrayEquals(cipherSuites, result.getCipherSuites());
+    }
 
-	@Test
-	void shouldSetConfiguredProtocolsAndCipherSuites()
-	{
-		var protocols = new String[]{"TLSv1.3", "TLSv1.2"};
-		var cipherSuites = new String[]{"TLS_AES_128_GCM_SHA256"};
-		var result = new SSLParametersFactory(protocols, cipherSuites).getObject();
+    @Test
+    void shouldSetConfiguredProtocolsAndCipherSuites() {
+        var protocols = new String[] {"TLSv1.3", "TLSv1.2"};
+        var cipherSuites = new String[] {"TLS_AES_128_GCM_SHA256"};
+        var result = new SSLParametersFactory(protocols, cipherSuites).getObject();
 
-		assertArrayEquals(protocols, result.getProtocols());
-		assertArrayEquals(cipherSuites, result.getCipherSuites());
-	}
+        assertArrayEquals(protocols, result.getProtocols());
+        assertArrayEquals(cipherSuites, result.getCipherSuites());
+    }
 }

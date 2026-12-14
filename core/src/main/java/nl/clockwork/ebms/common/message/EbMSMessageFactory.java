@@ -16,18 +16,13 @@
 package nl.clockwork.ebms.common.message;
 
 import jakarta.xml.bind.JAXBException;
-import java.io.IOException;
-import java.time.Instant;
-import java.util.Collection;
-import java.util.List;
-import java.util.stream.Collectors;
-import javax.xml.datatype.DatatypeConfigurationException;
-import javax.xml.transform.TransformerFactoryConfigurationError;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.cpa.CPAUtils;
 import nl.clockwork.ebms.common.exception.EbMSProcessingException;
@@ -46,6 +41,7 @@ import nl.clockwork.ebms.common.protocol.EbMSAction;
 import nl.clockwork.ebms.common.protocol.EbMSErrorCode;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
 import nl.clockwork.ebms.common.util.StreamUtils;
+
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.ActorType;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.DeliveryChannel;
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.PerMessageCharacteristicsType;
@@ -65,396 +61,538 @@ import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.StatusResponse;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.SyncReply;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.To;
 
+import java.io.IOException;
+import java.time.Instant;
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.transform.TransformerFactoryConfigurationError;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class EbMSMessageFactory
-{
-	private static final String EBMS_PARTY_INFO = "EbMSPartyInfo";
-	private static final String DEFAULT_DELIVERY_CHANNEL = "DefaultDeliveryChannel";
-	private static final String FROM_PARTY_INFO = "FromPartyInfo";
+public class EbMSMessageFactory {
+    private static final String EBMS_PARTY_INFO = "EbMSPartyInfo";
+    private static final String DEFAULT_DELIVERY_CHANNEL = "DefaultDeliveryChannel";
+    private static final String FROM_PARTY_INFO = "FromPartyInfo";
 
-	@NonNull
-	CPAManager cpaManager;
-	@NonNull
-	EbMSIdGenerator ebMSIdGenerator;
+    @NonNull CPAManager cpaManager;
+    @NonNull EbMSIdGenerator ebMSIdGenerator;
 
-	public EbMSMessageError createEbMSMessageError(EbMSMessage message, ErrorList errorList, Instant timestamp)
-			throws DatatypeConfigurationException, JAXBException
-	{
-		val messageHeader = createResponseMessageHeader(message.getMessageHeader(), timestamp, EbMSAction.MESSAGE_ERROR);
-		if (errorList.getError().isEmpty())
-		{
-			errorList.getError().add(EbMSMessageUtils.createError(EbMSErrorCode.UNKNOWN.getErrorCode(), EbMSErrorCode.UNKNOWN, "An unknown error occurred!"));
-			errorList.setHighestSeverity(SeverityType.ERROR);
-		}
-		return EbMSMessageError.builder().messageHeader(messageHeader).errorList(errorList).build();
-	}
+    public EbMSMessageError createEbMSMessageError(
+            EbMSMessage message, ErrorList errorList, Instant timestamp)
+            throws DatatypeConfigurationException, JAXBException {
+        val messageHeader =
+                createResponseMessageHeader(
+                        message.getMessageHeader(), timestamp, EbMSAction.MESSAGE_ERROR);
+        if (errorList.getError().isEmpty()) {
+            errorList
+                    .getError()
+                    .add(
+                            EbMSMessageUtils.createError(
+                                    EbMSErrorCode.UNKNOWN.getErrorCode(),
+                                    EbMSErrorCode.UNKNOWN,
+                                    "An unknown error occurred!"));
+            errorList.setHighestSeverity(SeverityType.ERROR);
+        }
+        return EbMSMessageError.builder().messageHeader(messageHeader).errorList(errorList).build();
+    }
 
-	public EbMSAcknowledgment createEbMSAcknowledgment(EbMSMessage message, Instant timestamp) throws EbMSProcessorException
-	{
-		try
-		{
-			val messageHeader = createAcknowledgmentResponseMessageHeader(message.getMessageHeader(), timestamp);
-			val acknowledgment = new Acknowledgment();
-			acknowledgment.setVersion(Constants.EBMS_VERSION);
-			acknowledgment.setMustUnderstand(true);
-			acknowledgment.setTimestamp(timestamp);
-			acknowledgment.setRefToMessageId(messageHeader.getMessageData().getRefToMessageId());
-			acknowledgment.setFrom(new From());
-			acknowledgment.getFrom().getPartyId().addAll(messageHeader.getFrom().getPartyId());
-			acknowledgment.getFrom().setRole(null);
-			// TODO resolve actor from CPA
-			acknowledgment.setActor(ActorType.URN_OASIS_NAMES_TC_EBXML_MSG_ACTOR_TO_PARTY_MSH.value());
-			if (message.getAckRequested().isSigned() && message.getSignature() != null)
-				acknowledgment.getReference().addAll(message.getSignature().getSignedInfo().getReference().stream().toList());
-			return EbMSAcknowledgment.builder().messageHeader(messageHeader).acknowledgment(acknowledgment).build();
-		}
-		catch (JAXBException e)
-		{
-			throw new EbMSProcessingException(e);
-		}
-		catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-	}
+    public EbMSAcknowledgment createEbMSAcknowledgment(EbMSMessage message, Instant timestamp)
+            throws EbMSProcessorException {
+        try {
+            val messageHeader =
+                    createAcknowledgmentResponseMessageHeader(
+                            message.getMessageHeader(), timestamp);
+            val acknowledgment = new Acknowledgment();
+            acknowledgment.setVersion(Constants.EBMS_VERSION);
+            acknowledgment.setMustUnderstand(true);
+            acknowledgment.setTimestamp(timestamp);
+            acknowledgment.setRefToMessageId(messageHeader.getMessageData().getRefToMessageId());
+            acknowledgment.setFrom(new From());
+            acknowledgment.getFrom().getPartyId().addAll(messageHeader.getFrom().getPartyId());
+            acknowledgment.getFrom().setRole(null);
+            // TODO resolve actor from CPA
+            acknowledgment.setActor(
+                    ActorType.URN_OASIS_NAMES_TC_EBXML_MSG_ACTOR_TO_PARTY_MSH.value());
+            if (message.getAckRequested().isSigned() && message.getSignature() != null)
+                acknowledgment
+                        .getReference()
+                        .addAll(
+                                message.getSignature().getSignedInfo().getReference().stream()
+                                        .toList());
+            return EbMSAcknowledgment.builder()
+                    .messageHeader(messageHeader)
+                    .acknowledgment(acknowledgment)
+                    .build();
+        } catch (JAXBException e) {
+            throw new EbMSProcessingException(e);
+        } catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e) {
+            throw new EbMSProcessorException(e);
+        }
+    }
 
-	public EbMSPing createEbMSPing(String cpaId, String fromPartyId, String toPartyId) throws EbMSProcessorException
-	{
-		try
-		{
-			return EbMSPing.builder()
-					.messageHeader(createMessageHeader(cpaId, fromPartyId, toPartyId, EbMSAction.PING))
-					.syncReply(createSyncReply(cpaId, fromPartyId, EbMSAction.PING.getAction()))
-					.build();
-		}
-		catch (TransformerFactoryConfigurationError e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-	}
+    public EbMSPing createEbMSPing(String cpaId, String fromPartyId, String toPartyId)
+            throws EbMSProcessorException {
+        try {
+            return EbMSPing.builder()
+                    .messageHeader(
+                            createMessageHeader(cpaId, fromPartyId, toPartyId, EbMSAction.PING))
+                    .syncReply(createSyncReply(cpaId, fromPartyId, EbMSAction.PING.getAction()))
+                    .build();
+        } catch (TransformerFactoryConfigurationError e) {
+            throw new EbMSProcessorException(e);
+        }
+    }
 
-	public EbMSPong createEbMSPong(EbMSPing message) throws EbMSProcessorException
-	{
-		try
-		{
-			return EbMSPong.builder().messageHeader(createResponseMessageHeader(message.getMessageHeader(), Instant.now(), EbMSAction.PONG)).build();
-		}
-		catch (JAXBException e)
-		{
-			throw new EbMSProcessingException(e);
-		}
-		catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-	}
+    public EbMSPong createEbMSPong(EbMSPing message) throws EbMSProcessorException {
+        try {
+            return EbMSPong.builder()
+                    .messageHeader(
+                            createResponseMessageHeader(
+                                    message.getMessageHeader(), Instant.now(), EbMSAction.PONG))
+                    .build();
+        } catch (JAXBException e) {
+            throw new EbMSProcessingException(e);
+        } catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e) {
+            throw new EbMSProcessorException(e);
+        }
+    }
 
-	public EbMSStatusRequest createEbMSStatusRequest(String cpaId, String fromPartyId, String toPartyId, String messageId) throws EbMSProcessorException
-	{
-		try
-		{
-			return EbMSStatusRequest.builder()
-					.messageHeader(createMessageHeader(cpaId, fromPartyId, toPartyId, EbMSAction.STATUS_REQUEST))
-					.syncReply(createSyncReply(cpaId, fromPartyId, EbMSAction.STATUS_REQUEST.getAction()))
-					.statusRequest(EbMSMessageUtils.createStatusRequest(messageId))
-					.build();
-		}
-		catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-	}
+    public EbMSStatusRequest createEbMSStatusRequest(
+            String cpaId, String fromPartyId, String toPartyId, String messageId)
+            throws EbMSProcessorException {
+        try {
+            return EbMSStatusRequest.builder()
+                    .messageHeader(
+                            createMessageHeader(
+                                    cpaId, fromPartyId, toPartyId, EbMSAction.STATUS_REQUEST))
+                    .syncReply(
+                            createSyncReply(
+                                    cpaId, fromPartyId, EbMSAction.STATUS_REQUEST.getAction()))
+                    .statusRequest(EbMSMessageUtils.createStatusRequest(messageId))
+                    .build();
+        } catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e) {
+            throw new EbMSProcessorException(e);
+        }
+    }
 
-	public EbMSStatusResponse createEbMSStatusResponse(EbMSStatusRequest request, EbMSMessageStatus status, Instant timestamp) throws EbMSProcessorException
-	{
-		try
-		{
-			return EbMSStatusResponse.builder()
-					.messageHeader(createResponseMessageHeader(request.getMessageHeader(), Instant.now(), EbMSAction.STATUS_RESPONSE))
-					.statusResponse(createStatusResponse(request.getStatusRequest(), status, timestamp))
-					.build();
-		}
-		catch (JAXBException e)
-		{
-			throw new EbMSProcessingException(e);
-		}
-		catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-	}
+    public EbMSStatusResponse createEbMSStatusResponse(
+            EbMSStatusRequest request, EbMSMessageStatus status, Instant timestamp)
+            throws EbMSProcessorException {
+        try {
+            return EbMSStatusResponse.builder()
+                    .messageHeader(
+                            createResponseMessageHeader(
+                                    request.getMessageHeader(),
+                                    Instant.now(),
+                                    EbMSAction.STATUS_RESPONSE))
+                    .statusResponse(
+                            createStatusResponse(request.getStatusRequest(), status, timestamp))
+                    .build();
+        } catch (JAXBException e) {
+            throw new EbMSProcessingException(e);
+        } catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e) {
+            throw new EbMSProcessorException(e);
+        }
+    }
 
-	public EbMSMessage createEbMSMessage(OutgoingMessageProperties properties, List<AttachmentContent> dataSources) throws EbMSProcessorException
-	{
-		try
-		{
-			val builder = EbMSMessage.builder()
-					.messageHeader(createMessageHeader(properties))
-					.ackRequested(createAckRequested(properties))
-					.syncReply(createSyncReply(properties));
-			if (dataSources != null && !dataSources.isEmpty())
-			{
-				val manifest = EbMSMessageUtils.createManifest();
-				val attachments = dataSources.stream().map(ds -> createEbMSAttachment(manifest, ds)).collect(Collectors.toList());
-				builder.manifest(manifest);
-				builder.attachments(attachments);
-			}
-			return builder.build();
-		}
-		catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-	}
+    public EbMSMessage createEbMSMessage(
+            OutgoingMessageProperties properties, List<AttachmentContent> dataSources)
+            throws EbMSProcessorException {
+        try {
+            val builder =
+                    EbMSMessage.builder()
+                            .messageHeader(createMessageHeader(properties))
+                            .ackRequested(createAckRequested(properties))
+                            .syncReply(createSyncReply(properties));
+            if (dataSources != null && !dataSources.isEmpty()) {
+                val manifest = EbMSMessageUtils.createManifest();
+                val attachments =
+                        dataSources.stream()
+                                .map(ds -> createEbMSAttachment(manifest, ds))
+                                .collect(Collectors.toList());
+                builder.manifest(manifest);
+                builder.attachments(attachments);
+            }
+            return builder.build();
+        } catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e) {
+            throw new EbMSProcessorException(e);
+        }
+    }
 
-	private EbMSAttachment createEbMSAttachment(Manifest manifest, AttachmentContent ds)
-	{
-		val contentId = ds.getContentId() == null ? ebMSIdGenerator.generateConversationId() : ds.getContentId();
-		manifest.getReference().add(EbMSMessageUtils.createReference(contentId));
-		return EbMSAttachmentFactory.createEbMSAttachment(ds.getName(), contentId, ds.getContentType(), ds.getContent());
-	}
+    private EbMSAttachment createEbMSAttachment(Manifest manifest, AttachmentContent ds) {
+        val contentId =
+                ds.getContentId() == null
+                        ? ebMSIdGenerator.generateConversationId()
+                        : ds.getContentId();
+        manifest.getReference().add(EbMSMessageUtils.createReference(contentId));
+        return EbMSAttachmentFactory.createEbMSAttachment(
+                ds.getName(), contentId, ds.getContentType(), ds.getContent());
+    }
 
-	public EbMSMessage createEbMSMessageMTOM(OutgoingMessageProperties properties, List<MTOMAttachmentContent> dataSources) throws EbMSProcessorException
-	{
-		try
-		{
-			val builder = EbMSMessage.builder()
-					.messageHeader(createMessageHeader(properties))
-					.ackRequested(createAckRequested(properties))
-					.syncReply(createSyncReply(properties));
-			if (dataSources != null && !dataSources.isEmpty())
-			{
-				val manifest = EbMSMessageUtils.createManifest();
-				val attachments = dataSources.stream().map(ds -> createEbMSAttachmentMTOM(manifest, ds)).collect(Collectors.toList());
-				builder.manifest(manifest);
-				builder.attachments(attachments);
-			}
-			return builder.build();
-		}
-		catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e)
-		{
-			throw new EbMSProcessorException(e);
-		}
-	}
+    public EbMSMessage createEbMSMessageMTOM(
+            OutgoingMessageProperties properties, List<MTOMAttachmentContent> dataSources)
+            throws EbMSProcessorException {
+        try {
+            val builder =
+                    EbMSMessage.builder()
+                            .messageHeader(createMessageHeader(properties))
+                            .ackRequested(createAckRequested(properties))
+                            .syncReply(createSyncReply(properties));
+            if (dataSources != null && !dataSources.isEmpty()) {
+                val manifest = EbMSMessageUtils.createManifest();
+                val attachments =
+                        dataSources.stream()
+                                .map(ds -> createEbMSAttachmentMTOM(manifest, ds))
+                                .collect(Collectors.toList());
+                builder.manifest(manifest);
+                builder.attachments(attachments);
+            }
+            return builder.build();
+        } catch (DatatypeConfigurationException | TransformerFactoryConfigurationError e) {
+            throw new EbMSProcessorException(e);
+        }
+    }
 
-	private EbMSAttachment createEbMSAttachmentMTOM(Manifest manifest, MTOMAttachmentContent ds)
-	{
-		try
-		{
-			val contentId = ds.getContentId() == null ? ebMSIdGenerator.generateContentId() : ds.getContentId();
-			manifest.getReference().add(EbMSMessageUtils.createReference(contentId));
-			return EbMSAttachmentFactory.createCachedEbMSAttachment(contentId, ds.getAttachment());
-		}
-		catch (IOException e)
-		{
-			throw new EbMSProcessingException(e);
-		}
-	}
+    private EbMSAttachment createEbMSAttachmentMTOM(Manifest manifest, MTOMAttachmentContent ds) {
+        try {
+            val contentId =
+                    ds.getContentId() == null
+                            ? ebMSIdGenerator.generateContentId()
+                            : ds.getContentId();
+            manifest.getReference().add(EbMSMessageUtils.createReference(contentId));
+            return EbMSAttachmentFactory.createCachedEbMSAttachment(contentId, ds.getAttachment());
+        } catch (IOException e) {
+            throw new EbMSProcessingException(e);
+        }
+    }
 
-	private MessageHeader createMessageHeader(
-			String cpaId,
-			String conversationId,
-			From from,
-			To to,
-			Service service,
-			String action,
-			MessageData messageData,
-			PerMessageCharacteristicsType duplicateElimination)
-	{
-		val result = new MessageHeader();
-		result.setVersion(Constants.EBMS_VERSION);
-		result.setMustUnderstand(true);
-		result.setCPAId(cpaId);
-		result.setConversationId(conversationId);
-		result.setFrom(from);
-		result.setTo(to);
-		result.setService(service);
-		result.setAction(action);
-		result.setMessageData(messageData);
-		result.setDuplicateElimination(PerMessageCharacteristicsType.ALWAYS.equals(duplicateElimination) ? "" : null);
-		return result;
-	}
+    private MessageHeader createMessageHeader(
+            String cpaId,
+            String conversationId,
+            From from,
+            To to,
+            Service service,
+            String action,
+            MessageData messageData,
+            PerMessageCharacteristicsType duplicateElimination) {
+        val result = new MessageHeader();
+        result.setVersion(Constants.EBMS_VERSION);
+        result.setMustUnderstand(true);
+        result.setCPAId(cpaId);
+        result.setConversationId(conversationId);
+        result.setFrom(from);
+        result.setTo(to);
+        result.setService(service);
+        result.setAction(action);
+        result.setMessageData(messageData);
+        result.setDuplicateElimination(
+                PerMessageCharacteristicsType.ALWAYS.equals(duplicateElimination) ? "" : null);
+        return result;
+    }
 
-	private MessageHeader createMessageHeader(String cpaId, String fromPartyId, String toPartyId, EbMSAction action)
-	{
-		val fromPartyInfo =
-				cpaManager.getEbMSPartyInfo(cpaId, fromPartyId).orElseThrow(() -> StreamUtils.illegalStateException(EBMS_PARTY_INFO, cpaId, fromPartyId));
-		val toPartyInfo = cpaManager.getEbMSPartyInfo(cpaId, toPartyId).orElseThrow(() -> StreamUtils.illegalStateException(EBMS_PARTY_INFO, cpaId, toPartyId));
-		val hostname = CPAUtils.getHostname(
-				cpaManager.getDefaultDeliveryChannel(cpaId, fromPartyInfo.getPartyIds(), action.getAction())
-						.orElseThrow(() -> StreamUtils.illegalStateException(DEFAULT_DELIVERY_CHANNEL, cpaId, fromPartyInfo.getPartyIds(), action)));
-		val conversationId = ebMSIdGenerator.generateConversationId();
-		val from = createForm(fromPartyInfo.getPartyIds(), null);
-		val to = createTo(toPartyInfo.getPartyIds(), null);
-		val service = createService(null, action.getServiceUri());
-		val messageId = ebMSIdGenerator.createMessageId(hostname, conversationId);
-		val messageData = createMessageData(messageId, null, Instant.now(), null);
-		return createMessageHeader(cpaId, conversationId, from, to, service, action.getAction(), messageData, null);
-	}
+    private MessageHeader createMessageHeader(
+            String cpaId, String fromPartyId, String toPartyId, EbMSAction action) {
+        val fromPartyInfo =
+                cpaManager
+                        .getEbMSPartyInfo(cpaId, fromPartyId)
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        EBMS_PARTY_INFO, cpaId, fromPartyId));
+        val toPartyInfo =
+                cpaManager
+                        .getEbMSPartyInfo(cpaId, toPartyId)
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        EBMS_PARTY_INFO, cpaId, toPartyId));
+        val hostname =
+                CPAUtils.getHostname(
+                        cpaManager
+                                .getDefaultDeliveryChannel(
+                                        cpaId, fromPartyInfo.getPartyIds(), action.getAction())
+                                .orElseThrow(() ->
+                                        StreamUtils.illegalStateException(
+                                                DEFAULT_DELIVERY_CHANNEL,
+                                                cpaId,
+                                                fromPartyInfo.getPartyIds(),
+                                                action)));
+        val conversationId = ebMSIdGenerator.generateConversationId();
+        val from = createForm(fromPartyInfo.getPartyIds(), null);
+        val to = createTo(toPartyInfo.getPartyIds(), null);
+        val service = createService(null, action.getServiceUri());
+        val messageId = ebMSIdGenerator.createMessageId(hostname, conversationId);
+        val messageData = createMessageData(messageId, null, Instant.now(), null);
+        return createMessageHeader(
+                cpaId, conversationId, from, to, service, action.getAction(), messageData, null);
+    }
 
-	private MessageHeader createMessageHeader(OutgoingMessageProperties properties) throws DatatypeConfigurationException
-	{
-		val cpaId = properties.getCpaId();
-		val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());
-		val fromPartyInfo = cpaManager.getFromPartyInfo(cpaId, fromParty, properties.getService(), properties.getAction())
-				.orElseThrow(() -> StreamUtils.illegalStateException(FROM_PARTY_INFO, cpaId, fromParty, properties.getService(), properties.getAction()));
-		val toParty = properties.getToPartyId() != null ? Party.of(properties.getToPartyId(), properties.getToRole()) : null;
-		val toPartyInfo = cpaManager.getToPartyInfoByFromPartyActionBinding(cpaId, fromParty, toParty, properties.getService(), properties.getAction())
-				.orElse(
-						cpaManager.getToPartyInfo(cpaId, toParty, properties.getService(), properties.getAction())
-								.orElseThrow(() -> StreamUtils.illegalStateException("ToPartyInfo", cpaId, toParty, properties.getService(), properties.getAction())));
-		val deliveryChannel = nl.clockwork.ebms.common.cpa.CPAUtils.getDeliveryChannel(fromPartyInfo.getCanSend().getThisPartyActionBinding());
-		val hostname = CPAUtils.getHostname(deliveryChannel);
-		val conversationId = properties.getConversationId() == null ? ebMSIdGenerator.generateConversationId() : properties.getConversationId();
-		val from = createForm(fromPartyInfo.getPartyIds(), fromPartyInfo.getRole());
-		val to = createTo(toPartyInfo.getPartyIds(), toPartyInfo.getRole());
-		val service = createService(fromPartyInfo.getService().getType(), fromPartyInfo.getService().getValue());
-		val action = fromPartyInfo.getCanSend().getThisPartyActionBinding().getAction();
-		val messageId = ebMSIdGenerator.createMessageId(hostname, properties.getConversationId() == null ? conversationId : null, properties.getMessageId());
-		val timestamp = Instant.now();
-		val timeToLive = createTimeToLive(deliveryChannel, timestamp);
-		val messageData = createMessageData(messageId, properties.getRefToMessageId(), timestamp, timeToLive);
-		return createMessageHeader(
-				cpaId,
-				conversationId,
-				from,
-				to,
-				service,
-				action,
-				messageData,
-				deliveryChannel.getMessagingCharacteristics().getDuplicateElimination());
-	}
+    private MessageHeader createMessageHeader(OutgoingMessageProperties properties)
+            throws DatatypeConfigurationException {
+        val cpaId = properties.getCpaId();
+        val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());
+        val fromPartyInfo =
+                cpaManager
+                        .getFromPartyInfo(
+                                cpaId, fromParty, properties.getService(), properties.getAction())
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        FROM_PARTY_INFO,
+                                        cpaId,
+                                        fromParty,
+                                        properties.getService(),
+                                        properties.getAction()));
+        val toParty =
+                properties.getToPartyId() != null
+                        ? Party.of(properties.getToPartyId(), properties.getToRole())
+                        : null;
+        val toPartyInfo =
+                cpaManager
+                        .getToPartyInfoByFromPartyActionBinding(
+                                cpaId,
+                                fromParty,
+                                toParty,
+                                properties.getService(),
+                                properties.getAction())
+                        .orElse(
+                                cpaManager
+                                        .getToPartyInfo(
+                                                cpaId,
+                                                toParty,
+                                                properties.getService(),
+                                                properties.getAction())
+                                        .orElseThrow(() ->
+                                                StreamUtils.illegalStateException(
+                                                        "ToPartyInfo",
+                                                        cpaId,
+                                                        toParty,
+                                                        properties.getService(),
+                                                        properties.getAction())));
+        val deliveryChannel =
+                nl.clockwork.ebms.common.cpa.CPAUtils.getDeliveryChannel(
+                        fromPartyInfo.getCanSend().getThisPartyActionBinding());
+        val hostname = CPAUtils.getHostname(deliveryChannel);
+        val conversationId =
+                properties.getConversationId() == null
+                        ? ebMSIdGenerator.generateConversationId()
+                        : properties.getConversationId();
+        val from = createForm(fromPartyInfo.getPartyIds(), fromPartyInfo.getRole());
+        val to = createTo(toPartyInfo.getPartyIds(), toPartyInfo.getRole());
+        val service =
+                createService(
+                        fromPartyInfo.getService().getType(),
+                        fromPartyInfo.getService().getValue());
+        val action = fromPartyInfo.getCanSend().getThisPartyActionBinding().getAction();
+        val messageId =
+                ebMSIdGenerator.createMessageId(
+                        hostname,
+                        properties.getConversationId() == null ? conversationId : null,
+                        properties.getMessageId());
+        val timestamp = Instant.now();
+        val timeToLive = createTimeToLive(deliveryChannel, timestamp);
+        val messageData =
+                createMessageData(messageId, properties.getRefToMessageId(), timestamp, timeToLive);
+        return createMessageHeader(
+                cpaId,
+                conversationId,
+                from,
+                to,
+                service,
+                action,
+                messageData,
+                deliveryChannel.getMessagingCharacteristics().getDuplicateElimination());
+    }
 
-	private MessageHeader createResponseMessageHeader(MessageHeader messageHeader, Instant timestamp, EbMSAction action)
-			throws DatatypeConfigurationException, JAXBException
-	{
-		val cpaId = messageHeader.getCPAId();
-		val deliveryChannel = cpaManager.getDefaultDeliveryChannel(cpaId, messageHeader.getTo().getPartyId(), action.getAction()).orElse(null);
-		val hostname = CPAUtils.getHostname(deliveryChannel);
-		val from = createForm(messageHeader.getTo().getPartyId(), null);
-		val to = createTo(messageHeader.getFrom().getPartyId(), null);
-		val service = createService(null, action.getServiceUri());
-		val messageId = ebMSIdGenerator.generateMessageId(hostname);
-		val messageData = createMessageData(messageId, messageHeader.getMessageData().getMessageId(), timestamp, null);
-		return createMessageHeader(messageHeader.getCPAId(), messageHeader.getConversationId(), from, to, service, action.getAction(), messageData, null);
-	}
+    private MessageHeader createResponseMessageHeader(
+            MessageHeader messageHeader, Instant timestamp, EbMSAction action)
+            throws DatatypeConfigurationException, JAXBException {
+        val cpaId = messageHeader.getCPAId();
+        val deliveryChannel =
+                cpaManager
+                        .getDefaultDeliveryChannel(
+                                cpaId, messageHeader.getTo().getPartyId(), action.getAction())
+                        .orElse(null);
+        val hostname = CPAUtils.getHostname(deliveryChannel);
+        val from = createForm(messageHeader.getTo().getPartyId(), null);
+        val to = createTo(messageHeader.getFrom().getPartyId(), null);
+        val service = createService(null, action.getServiceUri());
+        val messageId = ebMSIdGenerator.generateMessageId(hostname);
+        val messageData =
+                createMessageData(
+                        messageId, messageHeader.getMessageData().getMessageId(), timestamp, null);
+        return createMessageHeader(
+                messageHeader.getCPAId(),
+                messageHeader.getConversationId(),
+                from,
+                to,
+                service,
+                action.getAction(),
+                messageData,
+                null);
+    }
 
-	private MessageHeader createAcknowledgmentResponseMessageHeader(MessageHeader messageHeader, Instant timestamp)
-			throws DatatypeConfigurationException, JAXBException
-	{
-		val cpaId = messageHeader.getCPAId();
-		val action = EbMSAction.ACKNOWLEDGMENT;
-		val deliveryChannel = cpaManager.getDefaultDeliveryChannel(cpaId, messageHeader.getTo().getPartyId(), action.getAction()).orElse(null);
-		val hostname = CPAUtils.getHostname(deliveryChannel);
-		val from = createForm(messageHeader.getTo().getPartyId(), messageHeader.getTo().getRole());
-		val to = createTo(messageHeader.getFrom().getPartyId(), messageHeader.getFrom().getRole());
-		val service = createService(null, action.getServiceUri());
-		val messageId = ebMSIdGenerator.generateMessageId(hostname);
-		val messageData = createMessageData(messageId, messageHeader.getMessageData().getMessageId(), timestamp, null);
-		return createMessageHeader(messageHeader.getCPAId(), messageHeader.getConversationId(), from, to, service, action.getAction(), messageData, null);
-	}
+    private MessageHeader createAcknowledgmentResponseMessageHeader(
+            MessageHeader messageHeader, Instant timestamp)
+            throws DatatypeConfigurationException, JAXBException {
+        val cpaId = messageHeader.getCPAId();
+        val action = EbMSAction.ACKNOWLEDGMENT;
+        val deliveryChannel =
+                cpaManager
+                        .getDefaultDeliveryChannel(
+                                cpaId, messageHeader.getTo().getPartyId(), action.getAction())
+                        .orElse(null);
+        val hostname = CPAUtils.getHostname(deliveryChannel);
+        val from = createForm(messageHeader.getTo().getPartyId(), messageHeader.getTo().getRole());
+        val to = createTo(messageHeader.getFrom().getPartyId(), messageHeader.getFrom().getRole());
+        val service = createService(null, action.getServiceUri());
+        val messageId = ebMSIdGenerator.generateMessageId(hostname);
+        val messageData =
+                createMessageData(
+                        messageId, messageHeader.getMessageData().getMessageId(), timestamp, null);
+        return createMessageHeader(
+                messageHeader.getCPAId(),
+                messageHeader.getConversationId(),
+                from,
+                to,
+                service,
+                action.getAction(),
+                messageData,
+                null);
+    }
 
-	private From createForm(Collection<? extends PartyId> partyIds, String role)
-	{
-		val result = new From();
-		result.getPartyId().addAll(partyIds);
-		result.setRole(role);
-		return result;
-	}
+    private From createForm(Collection<? extends PartyId> partyIds, String role) {
+        val result = new From();
+        result.getPartyId().addAll(partyIds);
+        result.setRole(role);
+        return result;
+    }
 
-	private To createTo(List<PartyId> partyIds, String role)
-	{
-		val result = new To();
-		result.getPartyId().addAll(partyIds);
-		result.setRole(role);
-		return result;
-	}
+    private To createTo(List<PartyId> partyIds, String role) {
+        val result = new To();
+        result.getPartyId().addAll(partyIds);
+        result.setRole(role);
+        return result;
+    }
 
-	private Service createService(String type, String value)
-	{
-		val result = new Service();
-		result.setType(type);
-		result.setValue(value);
-		return result;
-	}
+    private Service createService(String type, String value) {
+        val result = new Service();
+        result.setType(type);
+        result.setValue(value);
+        return result;
+    }
 
-	private MessageData createMessageData(String messageId, String refToMessageId, Instant timestamp, Instant timeToLive)
-	{
-		val result = new MessageData();
-		result.setMessageId(messageId);
-		result.setRefToMessageId(refToMessageId);
-		result.setTimestamp(timestamp);
-		result.setTimeToLive(timeToLive);
-		return result;
-	}
+    private MessageData createMessageData(
+            String messageId, String refToMessageId, Instant timestamp, Instant timeToLive) {
+        val result = new MessageData();
+        result.setMessageId(messageId);
+        result.setRefToMessageId(refToMessageId);
+        result.setTimestamp(timestamp);
+        result.setTimeToLive(timeToLive);
+        return result;
+    }
 
-	private Instant createTimeToLive(DeliveryChannel deliveryChannel, Instant date)
-	{
-		if (CPAUtils.isReliableMessaging(deliveryChannel))
-		{
-			val duration = nl.clockwork.ebms.common.cpa.CPAUtils.getSenderReliableMessaging(deliveryChannel)
-					.getRetryInterval()
-					.multipliedBy(nl.clockwork.ebms.common.cpa.CPAUtils.getSenderReliableMessaging(deliveryChannel).getRetries().intValue() + 1L);
-			return date.plus(duration);
-		}
-		else
-			return null;
-	}
+    private Instant createTimeToLive(DeliveryChannel deliveryChannel, Instant date) {
+        if (CPAUtils.isReliableMessaging(deliveryChannel)) {
+            val duration =
+                    nl.clockwork.ebms.common.cpa.CPAUtils.getSenderReliableMessaging(
+                                    deliveryChannel)
+                            .getRetryInterval()
+                            .multipliedBy(
+                                    nl.clockwork.ebms.common.cpa.CPAUtils
+                                                    .getSenderReliableMessaging(deliveryChannel)
+                                                    .getRetries()
+                                                    .intValue()
+                                            + 1L);
+            return date.plus(duration);
+        } else return null;
+    }
 
-	private AckRequested createAckRequested(OutgoingMessageProperties properties)
-	{
-		val cpaId = properties.getCpaId();
-		val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());
-		val channel = cpaManager.getFromPartyInfo(cpaId, fromParty, properties.getService(), properties.getAction())
-				.map(p -> nl.clockwork.ebms.common.cpa.CPAUtils.getDeliveryChannel(p.getCanSend().getThisPartyActionBinding()))
-				.orElseThrow(() -> StreamUtils.illegalStateException(FROM_PARTY_INFO, cpaId, fromParty, properties.getService(), properties.getAction()));
+    private AckRequested createAckRequested(OutgoingMessageProperties properties) {
+        val cpaId = properties.getCpaId();
+        val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());
+        val channel =
+                cpaManager
+                        .getFromPartyInfo(
+                                cpaId, fromParty, properties.getService(), properties.getAction())
+                        .map(p ->
+                                nl.clockwork.ebms.common.cpa.CPAUtils.getDeliveryChannel(
+                                        p.getCanSend().getThisPartyActionBinding()))
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        FROM_PARTY_INFO,
+                                        cpaId,
+                                        fromParty,
+                                        properties.getService(),
+                                        properties.getAction()));
 
-		if (PerMessageCharacteristicsType.ALWAYS.equals(channel.getMessagingCharacteristics().getAckRequested()))
-		{
-			val result = new AckRequested();
-			result.setVersion(Constants.EBMS_VERSION);
-			result.setMustUnderstand(true);
-			result.setSigned(PerMessageCharacteristicsType.ALWAYS.equals(channel.getMessagingCharacteristics().getAckSignatureRequested()));
-			result.setActor(channel.getMessagingCharacteristics().getActor().value());
-			return result;
-		}
-		else
-			return null;
-	}
+        if (PerMessageCharacteristicsType.ALWAYS.equals(
+                channel.getMessagingCharacteristics().getAckRequested())) {
+            val result = new AckRequested();
+            result.setVersion(Constants.EBMS_VERSION);
+            result.setMustUnderstand(true);
+            result.setSigned(
+                    PerMessageCharacteristicsType.ALWAYS.equals(
+                            channel.getMessagingCharacteristics().getAckSignatureRequested()));
+            result.setActor(channel.getMessagingCharacteristics().getActor().value());
+            return result;
+        } else return null;
+    }
 
-	private SyncReply createSyncReply(String cpaId, String fromPartyId, String action)
-	{
-		val partyId =
-				cpaManager.getEbMSPartyInfo(cpaId, fromPartyId).orElseThrow(() -> StreamUtils.illegalStateException(EBMS_PARTY_INFO, cpaId, fromPartyId)).getPartyIds();
-		return EbMSMessageUtils.createSyncReply(
-				cpaManager.getDefaultDeliveryChannel(cpaId, partyId, action)
-						.orElseThrow(() -> StreamUtils.illegalStateException(DEFAULT_DELIVERY_CHANNEL, cpaId, partyId, action)));
-	}
+    private SyncReply createSyncReply(String cpaId, String fromPartyId, String action) {
+        val partyId =
+                cpaManager
+                        .getEbMSPartyInfo(cpaId, fromPartyId)
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        EBMS_PARTY_INFO, cpaId, fromPartyId))
+                        .getPartyIds();
+        return EbMSMessageUtils.createSyncReply(
+                cpaManager
+                        .getDefaultDeliveryChannel(cpaId, partyId, action)
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        DEFAULT_DELIVERY_CHANNEL, cpaId, partyId, action)));
+    }
 
-	private SyncReply createSyncReply(OutgoingMessageProperties properties)
-	{
-		val cpaId = properties.getCpaId();
-		val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());
-		val partyId = cpaManager.getFromPartyInfo(cpaId, fromParty, properties.getService(), properties.getAction())
-				.orElseThrow(() -> StreamUtils.illegalStateException(FROM_PARTY_INFO, cpaId, fromParty, properties.getService(), properties.getAction()))
-				.getPartyIds();
-		return EbMSMessageUtils.createSyncReply(
-				cpaManager.getDefaultDeliveryChannel(cpaId, partyId, properties.getAction())
-						.orElseThrow(() -> StreamUtils.illegalStateException(DEFAULT_DELIVERY_CHANNEL, cpaId, partyId, properties.getAction())));
-	}
+    private SyncReply createSyncReply(OutgoingMessageProperties properties) {
+        val cpaId = properties.getCpaId();
+        val fromParty = Party.of(properties.getFromPartyId(), properties.getFromRole());
+        val partyId =
+                cpaManager
+                        .getFromPartyInfo(
+                                cpaId, fromParty, properties.getService(), properties.getAction())
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        FROM_PARTY_INFO,
+                                        cpaId,
+                                        fromParty,
+                                        properties.getService(),
+                                        properties.getAction()))
+                        .getPartyIds();
+        return EbMSMessageUtils.createSyncReply(
+                cpaManager
+                        .getDefaultDeliveryChannel(cpaId, partyId, properties.getAction())
+                        .orElseThrow(() ->
+                                StreamUtils.illegalStateException(
+                                        DEFAULT_DELIVERY_CHANNEL,
+                                        cpaId,
+                                        partyId,
+                                        properties.getAction())));
+    }
 
-	private StatusResponse createStatusResponse(StatusRequest statusRequest, EbMSMessageStatus status, Instant timestamp) throws DatatypeConfigurationException
-	{
-		val result = new StatusResponse();
-		result.setVersion(Constants.EBMS_VERSION);
-		result.setRefToMessageId(statusRequest.getRefToMessageId());
-		if (status != null)
-		{
-			result.setMessageStatus(status.getStatusCode());
-			if (MessageStatusType.RECEIVED.equals(status.getStatusCode()) || MessageStatusType.PROCESSED.equals(status.getStatusCode()))
-				result.setTimestamp(timestamp);
-		}
-		return result;
-	}
+    private StatusResponse createStatusResponse(
+            StatusRequest statusRequest, EbMSMessageStatus status, Instant timestamp)
+            throws DatatypeConfigurationException {
+        val result = new StatusResponse();
+        result.setVersion(Constants.EBMS_VERSION);
+        result.setRefToMessageId(statusRequest.getRefToMessageId());
+        if (status != null) {
+            result.setMessageStatus(status.getStatusCode());
+            if (MessageStatusType.RECEIVED.equals(status.getStatusCode())
+                    || MessageStatusType.PROCESSED.equals(status.getStatusCode()))
+                result.setTimestamp(timestamp);
+        }
+        return result;
+    }
 }

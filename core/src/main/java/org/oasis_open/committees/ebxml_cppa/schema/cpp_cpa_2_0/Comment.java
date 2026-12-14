@@ -24,14 +24,14 @@ import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.XmlValue;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;simpleContent>
@@ -43,57 +43,53 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"value"})
+@XmlType(
+        name = "",
+        propOrder = {"value"})
 @XmlRootElement(name = "Comment")
-public class Comment implements Serializable
-{
+public class Comment implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlValue
-	protected String value;
-	@XmlAttribute(name = "lang", namespace = "http://www.w3.org/XML/1998/namespace")
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlSchemaType(name = "language")
-	protected String lang;
+    private static final long serialVersionUID = 1L;
+    @XmlValue protected String value;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getValue()
-	{
-		return value;
-	}
+    @XmlAttribute(name = "lang", namespace = "http://www.w3.org/XML/1998/namespace")
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlSchemaType(name = "language")
+    protected String lang;
 
-	/**
-	 * Sets the value of the value property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setValue(String value)
-	{
-		this.value = value;
-	}
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getValue() {
+        return value;
+    }
 
-	/**
-	 * Gets the value of the lang property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getLang()
-	{
-		return lang;
-	}
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
 
-	/**
-	 * Sets the value of the lang property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setLang(String value)
-	{
-		this.lang = value;
-	}
+    /**
+     * Gets the value of the lang property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getLang() {
+        return lang;
+    }
 
+    /**
+     * Sets the value of the lang property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setLang(String value) {
+        this.lang = value;
+    }
 }

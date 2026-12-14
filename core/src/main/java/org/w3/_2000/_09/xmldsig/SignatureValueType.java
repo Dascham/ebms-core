@@ -24,14 +24,14 @@ import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.XmlValue;
 import jakarta.xml.bind.annotation.adapters.CollapsedStringAdapter;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for SignatureValueType complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="SignatureValueType">
  *   &lt;simpleContent>
@@ -43,57 +43,53 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "SignatureValueType", propOrder = {"value"})
-public class SignatureValueType implements Serializable
-{
+@XmlType(
+        name = "SignatureValueType",
+        propOrder = {"value"})
+public class SignatureValueType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlValue
-	protected byte[] value;
-	@XmlAttribute(name = "Id")
-	@XmlJavaTypeAdapter(CollapsedStringAdapter.class)
-	@XmlID
-	@XmlSchemaType(name = "ID")
-	protected String id;
+    private static final long serialVersionUID = 1L;
+    @XmlValue protected byte[] value;
 
-	/**
-	 * Gets the value of the value property.
-	 * 
-	 * @return possible object is byte[]
-	 */
-	public byte[] getValue()
-	{
-		return value;
-	}
+    @XmlAttribute(name = "Id")
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlID
+    @XmlSchemaType(name = "ID")
+    protected String id;
 
-	/**
-	 * Sets the value of the value property.
-	 * 
-	 * @param value allowed object is byte[]
-	 */
-	public void setValue(byte[] value)
-	{
-		this.value = ((byte[])value);
-	}
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is byte[]
+     */
+    public byte[] getValue() {
+        return value;
+    }
 
-	/**
-	 * Gets the value of the id property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getId()
-	{
-		return id;
-	}
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is byte[]
+     */
+    public void setValue(byte[] value) {
+        this.value = ((byte[]) value);
+    }
 
-	/**
-	 * Sets the value of the id property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setId(String value)
-	{
-		this.id = value;
-	}
+    /**
+     * Gets the value of the id property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getId() {
+        return id;
+    }
 
+    /**
+     * Sets the value of the id property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setId(String value) {
+        this.id = value;
+    }
 }

@@ -22,41 +22,30 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-public interface WithFile
-{
-	default String readFile(String path)
-	{
-		return readFileS(path);
-	}
+public interface WithFile {
+    default String readFile(String path) {
+        return readFileS(path);
+    }
 
-	default File getFile(String path)
-	{
-		try
-		{
-			var filePath = Paths.get(ClassLoader.getSystemResource(path).toURI());
-			return filePath.toFile();
-		}
-		catch (URISyntaxException e)
-		{
-			throw new IllegalStateException(e);
-		}
-	}
+    default File getFile(String path) {
+        try {
+            var filePath = Paths.get(ClassLoader.getSystemResource(path).toURI());
+            return filePath.toFile();
+        } catch (URISyntaxException e) {
+            throw new IllegalStateException(e);
+        }
+    }
 
-	static String readFileS(String path)
-	{
-		try
-		{
-			var filePath = Paths.get(ClassLoader.getSystemResource(path).toURI());
-			var contentBuilder = new StringBuilder();
-			try (var stream = Files.lines(filePath, StandardCharsets.UTF_8))
-			{
-				stream.forEach(s -> contentBuilder.append(s).append("\n"));
-			}
-			return contentBuilder.toString();
-		}
-		catch (URISyntaxException | IOException e)
-		{
-			throw new IllegalStateException(e);
-		}
-	}
+    static String readFileS(String path) {
+        try {
+            var filePath = Paths.get(ClassLoader.getSystemResource(path).toURI());
+            var contentBuilder = new StringBuilder();
+            try (var stream = Files.lines(filePath, StandardCharsets.UTF_8)) {
+                stream.forEach(s -> contentBuilder.append(s).append("\n"));
+            }
+            return contentBuilder.toString();
+        } catch (URISyntaxException | IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
 }

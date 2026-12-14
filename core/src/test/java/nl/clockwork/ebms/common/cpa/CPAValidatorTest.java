@@ -16,13 +16,11 @@
 package nl.clockwork.ebms.common.cpa;
 
 import static nl.clockwork.ebms.api.cpa.CPATestUtils.loadCPA;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 import static org.mockito.Mockito.when;
 
-import java.time.Instant;
-import java.util.function.BiPredicate;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
@@ -33,48 +31,46 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.time.Instant;
+import java.util.function.BiPredicate;
+import java.util.stream.Stream;
+
 @TestInstance(value = Lifecycle.PER_CLASS)
-class CPAValidatorTest
-{
-	private static final String DEFAULT_CPA_ID = "cpaStubEBF.rm.https.signed";
-	private static final String ENCRYPTED_CPA_ID = "cpaStubEBF.rm.https.signed.encrypted";
-	private static final String SYNC_CPA_ID = "cpaStubEBF.rm.https.signed.sync";
-	private static final String NOT_EXISTING_CPA_ID = "cpaStubEBF.rm.https.signed.not.existing";
+class CPAValidatorTest {
+    private static final String DEFAULT_CPA_ID = "cpaStubEBF.rm.https.signed";
+    private static final String ENCRYPTED_CPA_ID = "cpaStubEBF.rm.https.signed.encrypted";
+    private static final String SYNC_CPA_ID = "cpaStubEBF.rm.https.signed.sync";
+    private static final String NOT_EXISTING_CPA_ID = "cpaStubEBF.rm.https.signed.not.existing";
 
-	@Mock
-	CPARepository cpaRepository;
-	BiPredicate<String, Instant> isValidCPA;
+    @Mock CPARepository cpaRepository;
+    BiPredicate<String, Instant> isValidCPA;
 
-	@BeforeAll
-	void init()
-	{
-		MockitoAnnotations.openMocks(this);
-		when(cpaRepository.getCPA(DEFAULT_CPA_ID)).thenReturn(loadCPA(DEFAULT_CPA_ID));
-		when(cpaRepository.getCPA(ENCRYPTED_CPA_ID)).thenReturn(loadCPA(ENCRYPTED_CPA_ID));
-		when(cpaRepository.getCPA(SYNC_CPA_ID)).thenReturn(loadCPA(SYNC_CPA_ID));
-		isValidCPA = CPAConfig.isValidCPA(cpaRepository);
-	}
+    @BeforeAll
+    void init() {
+        MockitoAnnotations.openMocks(this);
+        when(cpaRepository.getCPA(DEFAULT_CPA_ID)).thenReturn(loadCPA(DEFAULT_CPA_ID));
+        when(cpaRepository.getCPA(ENCRYPTED_CPA_ID)).thenReturn(loadCPA(ENCRYPTED_CPA_ID));
+        when(cpaRepository.getCPA(SYNC_CPA_ID)).thenReturn(loadCPA(SYNC_CPA_ID));
+        isValidCPA = CPAConfig.isValidCPA(cpaRepository);
+    }
 
-	@ParameterizedTest
-	@ValueSource(strings = {"2011-01-01T00:00:00Z", "2020-01-01T00:00:00.00Z", "2021-01-01T00:00:00Z"})
-	void isValid(String timestamp)
-	{
-		assertThat(isValidCPA.test(DEFAULT_CPA_ID, Instant.parse(timestamp))).isTrue();
-	}
+    @ParameterizedTest
+    @ValueSource(
+            strings = {"2011-01-01T00:00:00Z", "2020-01-01T00:00:00.00Z", "2021-01-01T00:00:00Z"})
+    void isValid(String timestamp) {
+        assertThat(isValidCPA.test(DEFAULT_CPA_ID, Instant.parse(timestamp))).isTrue();
+    }
 
-	@ParameterizedTest
-	@MethodSource
-	void isNotValid(String cpaId, String timestamp)
-	{
-		assertThat(isValidCPA.test(cpaId, Instant.parse(timestamp))).isFalse();
-	}
+    @ParameterizedTest
+    @MethodSource
+    void isNotValid(String cpaId, String timestamp) {
+        assertThat(isValidCPA.test(cpaId, Instant.parse(timestamp))).isFalse();
+    }
 
-	private static Stream<Arguments> isNotValid()
-	{
-		return Stream.of(
-				arguments(DEFAULT_CPA_ID, "2010-12-31T23:59:59Z"),
-				arguments(DEFAULT_CPA_ID, "2031-01-01T00:00:01Z"),
-				arguments(NOT_EXISTING_CPA_ID, "2020-01-01T00:00:00.00Z"));
-	}
-
+    private static Stream<Arguments> isNotValid() {
+        return Stream.of(
+                arguments(DEFAULT_CPA_ID, "2010-12-31T23:59:59Z"),
+                arguments(DEFAULT_CPA_ID, "2031-01-01T00:00:01Z"),
+                arguments(NOT_EXISTING_CPA_ID, "2020-01-01T00:00:00.00Z"));
+    }
 }

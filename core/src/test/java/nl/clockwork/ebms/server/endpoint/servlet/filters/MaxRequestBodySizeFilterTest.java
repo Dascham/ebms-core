@@ -30,126 +30,126 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.PrintWriter;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-class MaxRequestBodySizeFilterTest
-{
-	private MaxRequestBodySizeFilter filter;
-	private HttpServletRequest request;
-	private HttpServletResponse response;
-	private FilterChain chain;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.PrintWriter;
 
-	@BeforeEach
-	void setUp() throws Exception
-	{
-		filter = new MaxRequestBodySizeFilter();
-		FilterConfig config = mock(FilterConfig.class);
-		when(config.getInitParameter("maxRequestBytes")).thenReturn("16");
-		filter.init(config);
-		request = mock(HttpServletRequest.class);
-		response = mock(HttpServletResponse.class);
-		chain = mock(FilterChain.class);
-		when(response.getWriter()).thenReturn(Mockito.mock(PrintWriter.class));
-	}
+class MaxRequestBodySizeFilterTest {
+    private MaxRequestBodySizeFilter filter;
+    private HttpServletRequest request;
+    private HttpServletResponse response;
+    private FilterChain chain;
 
-	@Test
-	void rejectsBodyLargerThanDeclaredContentLength() throws Exception
-	{
-		when(request.getContentLengthLong()).thenReturn(1024L);
+    @BeforeEach
+    void setUp() throws Exception {
+        filter = new MaxRequestBodySizeFilter();
+        FilterConfig config = mock(FilterConfig.class);
+        when(config.getInitParameter("maxRequestBytes")).thenReturn("16");
+        filter.init(config);
+        request = mock(HttpServletRequest.class);
+        response = mock(HttpServletResponse.class);
+        chain = mock(FilterChain.class);
+        when(response.getWriter()).thenReturn(Mockito.mock(PrintWriter.class));
+    }
 
-		filter.doFilter(request, response, chain);
+    @Test
+    void rejectsBodyLargerThanDeclaredContentLength() throws Exception {
+        when(request.getContentLengthLong()).thenReturn(1024L);
 
-		verify(response).setStatus(HttpServletResponse.SC_REQUEST_ENTITY_TOO_LARGE);
-		verifyNoInteractions(chain);
-	}
+        filter.doFilter(request, response, chain);
 
-	@Test
-	void capsChunkedBodyThatStreamsMoreThanLimit() throws Exception
-	{
-		// No declared length (chunked) so the fast path does not reject; the actual read must be capped.
-		when(request.getContentLengthLong()).thenReturn(-1L);
-		when(request.getInputStream()).thenReturn(servletStream(new byte[64]));
-		Mockito.doAnswer(invocation ->
-		{
-			((HttpServletRequest)invocation.getArgument(0, ServletRequest.class)).getInputStream().readAllBytes();
-			return null;
-		}).when(chain).doFilter(any(HttpServletRequest.class), any(ServletResponse.class));
+        verify(response).setStatus(HttpServletResponse.SC_REQUEST_ENTITY_TOO_LARGE);
+        verifyNoInteractions(chain);
+    }
 
-		assertThatThrownBy(() -> filter.doFilter(request, response, chain)).isInstanceOf(IOException.class);
-	}
+    @Test
+    void capsChunkedBodyThatStreamsMoreThanLimit() throws Exception {
+        // No declared length (chunked) so the fast path does not reject; the actual read must be
+        // capped.
+        when(request.getContentLengthLong()).thenReturn(-1L);
+        when(request.getInputStream()).thenReturn(servletStream(new byte[64]));
+        Mockito.doAnswer(
+                        invocation -> {
+                            ((HttpServletRequest) invocation.getArgument(0, ServletRequest.class))
+                                    .getInputStream()
+                                    .readAllBytes();
+                            return null;
+                        })
+                .when(chain)
+                .doFilter(any(HttpServletRequest.class), any(ServletResponse.class));
 
-	@Test
-	void allowsBodyWithinStreamLimit() throws Exception
-	{
-		when(request.getContentLengthLong()).thenReturn(-1L);
-		when(request.getInputStream()).thenReturn(servletStream(new byte[8]));
-		Mockito.doAnswer(invocation ->
-		{
-			((HttpServletRequest)invocation.getArgument(0, ServletRequest.class)).getInputStream().readAllBytes();
-			return null;
-		}).when(chain).doFilter(any(HttpServletRequest.class), any(ServletResponse.class));
+        assertThatThrownBy(() -> filter.doFilter(request, response, chain))
+                .isInstanceOf(IOException.class);
+    }
 
-		// Should not throw: 8 bytes < 16 limit.
-		filter.doFilter(request, response, chain);
-	}
+    @Test
+    void allowsBodyWithinStreamLimit() throws Exception {
+        when(request.getContentLengthLong()).thenReturn(-1L);
+        when(request.getInputStream()).thenReturn(servletStream(new byte[8]));
+        Mockito.doAnswer(
+                        invocation -> {
+                            ((HttpServletRequest) invocation.getArgument(0, ServletRequest.class))
+                                    .getInputStream()
+                                    .readAllBytes();
+                            return null;
+                        })
+                .when(chain)
+                .doFilter(any(HttpServletRequest.class), any(ServletResponse.class));
 
-	@Test
-	void init_requiresPositiveLimit()
-	{
-		MaxRequestBodySizeFilter other = new MaxRequestBodySizeFilter();
-		FilterConfig config = mock(FilterConfig.class);
-		when(config.getInitParameter("maxRequestBytes")).thenReturn("0");
-		assertThatThrownBy(() -> other.init(config)).isInstanceOf(jakarta.servlet.ServletException.class);
-	}
+        // Should not throw: 8 bytes < 16 limit.
+        filter.doFilter(request, response, chain);
+    }
 
-	@Test
-	void init_requiresLimitParameter()
-	{
-		MaxRequestBodySizeFilter other = new MaxRequestBodySizeFilter();
-		FilterConfig config = mock(FilterConfig.class);
-		when(config.getInitParameter("maxRequestBytes")).thenReturn(null);
-		assertThatThrownBy(() -> other.init(config)).isInstanceOf(jakarta.servlet.ServletException.class);
-	}
+    @Test
+    void init_requiresPositiveLimit() {
+        MaxRequestBodySizeFilter other = new MaxRequestBodySizeFilter();
+        FilterConfig config = mock(FilterConfig.class);
+        when(config.getInitParameter("maxRequestBytes")).thenReturn("0");
+        assertThatThrownBy(() -> other.init(config))
+                .isInstanceOf(jakarta.servlet.ServletException.class);
+    }
 
-	private static ServletInputStream servletStream(byte[] data)
-	{
-		ByteArrayInputStream source = new ByteArrayInputStream(data);
-		return new ServletInputStream()
-		{
-			@Override
-			public boolean isFinished()
-			{
-				return source.available() == 0;
-			}
+    @Test
+    void init_requiresLimitParameter() {
+        MaxRequestBodySizeFilter other = new MaxRequestBodySizeFilter();
+        FilterConfig config = mock(FilterConfig.class);
+        when(config.getInitParameter("maxRequestBytes")).thenReturn(null);
+        assertThatThrownBy(() -> other.init(config))
+                .isInstanceOf(jakarta.servlet.ServletException.class);
+    }
 
-			@Override
-			public boolean isReady()
-			{
-				return true;
-			}
+    private static ServletInputStream servletStream(byte[] data) {
+        ByteArrayInputStream source = new ByteArrayInputStream(data);
+        return new ServletInputStream() {
+            @Override
+            public boolean isFinished() {
+                return source.available() == 0;
+            }
 
-			@Override
-			public void setReadListener(ReadListener readListener)
-			{
-				throw new UnsupportedOperationException();
-			}
+            @Override
+            public boolean isReady() {
+                return true;
+            }
 
-			@Override
-			public int read()
-			{
-				return source.read();
-			}
+            @Override
+            public void setReadListener(ReadListener readListener) {
+                throw new UnsupportedOperationException();
+            }
 
-			@Override
-			public int read(byte[] buffer, int offset, int length)
-			{
-				return source.read(buffer, offset, length);
-			}
-		};
-	}
+            @Override
+            public int read() {
+                return source.read();
+            }
+
+            @Override
+            public int read(byte[] buffer, int offset, int length) {
+                return source.read(buffer, offset, length);
+            }
+        };
+    }
 }

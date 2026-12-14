@@ -18,21 +18,21 @@ package nl.clockwork.ebms.common.security;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.security.NoSuchAlgorithmException;
 import org.apache.xml.security.encryption.XMLCipher;
 import org.junit.jupiter.api.Test;
 
-class SecurityUtilsTest
-{
-	@Test
-	void shouldGenerateAesKey() throws Exception
-	{
-		assertNotNull(SecurityUtils.generateKey(XMLCipher.AES_256));
-	}
+import java.security.NoSuchAlgorithmException;
 
-	@Test
-	void shouldRejectLegacyTripleDesAlgorithm()
-	{
-		assertThrows(NoSuchAlgorithmException.class, () -> SecurityUtils.generateKey(XMLCipher.TRIPLEDES));
-	}
+class SecurityUtilsTest {
+    @Test
+    void shouldGenerateAesKey() throws Exception {
+        assertNotNull(SecurityUtils.generateKey(XMLCipher.AES_256));
+    }
+
+    @Test
+    void shouldRejectLegacyTripleDesAlgorithm() {
+        assertThrows(
+                NoSuchAlgorithmException.class,
+                () -> SecurityUtils.generateKey(XMLCipher.TRIPLEDES));
+    }
 }

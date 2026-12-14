@@ -15,43 +15,40 @@
  */
 package nl.clockwork.ebms.common.model;
 
-import java.io.Serializable;
-import java.util.List;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
+
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.PartyId;
+
+import java.io.Serializable;
+import java.util.List;
 
 @Value
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor(staticName = "of")
-public class Party implements Serializable
-{
-	private static final long serialVersionUID = 1L;
-	@NonNull
-	String partyId;
-	String role;
+public class Party implements Serializable {
+    private static final long serialVersionUID = 1L;
+    @NonNull String partyId;
+    String role;
 
-	public PartyId getPartyId(List<PartyId> partyIds)
-	{
-		if (partyId == null || partyIds == null)
-			return null;
-		return partyIds.stream().filter(id -> partyId.equals(id.toString())).findFirst().orElse(null);
-	}
+    public PartyId getPartyId(List<PartyId> partyIds) {
+        if (partyId == null || partyIds == null) return null;
+        return partyIds.stream()
+                .filter(id -> partyId.equals(id.toString()))
+                .findFirst()
+                .orElse(null);
+    }
 
-	public boolean matches(List<PartyId> partyIds)
-	{
-		if (partyId == null && (partyIds == null || partyIds.isEmpty()))
-			return true;
-		if (partyId == null || partyIds == null)
-			return false;
-		return partyIds.stream().anyMatch(id -> partyId.equals(id.toString()));
-	}
+    public boolean matches(List<PartyId> partyIds) {
+        if (partyId == null && (partyIds == null || partyIds.isEmpty())) return true;
+        if (partyId == null || partyIds == null) return false;
+        return partyIds.stream().anyMatch(id -> partyId.equals(id.toString()));
+    }
 
-	public boolean matches(org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.Role role)
-	{
-		return this.role.equals(role.getName());
-	}
+    public boolean matches(org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.Role role) {
+        return this.role.equals(role.getName());
+    }
 }

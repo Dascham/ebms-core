@@ -17,16 +17,15 @@ package nl.clockwork.ebms.common.xml.dsig;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.util.List;
 import org.junit.jupiter.api.Test;
 
-class EbMSAttachmentResolverTest
-{
-	@Test
-	void testEbMSAttachmentResolver()
-	{
-		// Test that EbMSAttachmentResolver can be instantiated
-		EbMSAttachmentResolver resolver = new EbMSAttachmentResolver(List.of());
-		assertThat(resolver).isNotNull();
-	}
+import java.util.List;
+
+class EbMSAttachmentResolverTest {
+    @Test
+    void testEbMSAttachmentResolver() {
+        // Test that EbMSAttachmentResolver can be instantiated
+        EbMSAttachmentResolver resolver = new EbMSAttachmentResolver(List.of());
+        assertThat(resolver).isNotNull();
+    }
 }

@@ -17,22 +17,22 @@ package nl.clockwork.ebms.server.config;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.server.endpoint.http.EbMSHttpHandler;
 import nl.clockwork.ebms.server.message.processor.EbMSMessageRouter;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EbMSServerConfig
-{
-	@Bean
-	public EbMSHttpHandler httpHandler(
-			EbMSMessageRouter messageProcessor,
-			@Value("${ebms.request.maxBytes:5242880}") long maxRequestBytes,
-			@Value("${ebms.logging.maxPayloadChars:8192}") int maxLoggedPayloadChars)
-	{
-		return new EbMSHttpHandler(messageProcessor, maxRequestBytes, maxLoggedPayloadChars);
-	}
+public class EbMSServerConfig {
+    @Bean
+    public EbMSHttpHandler httpHandler(
+            EbMSMessageRouter messageProcessor,
+            @Value("${ebms.request.maxBytes:5242880}") long maxRequestBytes,
+            @Value("${ebms.logging.maxPayloadChars:8192}") int maxLoggedPayloadChars) {
+        return new EbMSHttpHandler(messageProcessor, maxRequestBytes, maxLoggedPayloadChars);
+    }
 }

@@ -20,22 +20,21 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.ErrorList;
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.MessageHeader;
 import org.w3._2000._09.xmldsig.SignatureType;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Getter
-public class EbMSMessageError extends EbMSMessageResponse
-{
-	private static final long serialVersionUID = 1L;
-	@NonNull
-	ErrorList errorList;
+public class EbMSMessageError extends EbMSMessageResponse {
+    private static final long serialVersionUID = 1L;
+    @NonNull ErrorList errorList;
 
-	@Builder
-	public EbMSMessageError(MessageHeader messageHeader, SignatureType signature, @NonNull ErrorList errorList)
-	{
-		super(messageHeader, signature);
-		this.errorList = errorList;
-	}
+    @Builder
+    public EbMSMessageError(
+            MessageHeader messageHeader, SignatureType signature, @NonNull ErrorList errorList) {
+        super(messageHeader, signature);
+        this.errorList = errorList;
+    }
 }

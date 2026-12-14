@@ -15,36 +15,37 @@
  */
 package nl.clockwork.ebms.plugin.messaging.jms;
 
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Future;
 import lombok.AccessLevel;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+
 import nl.clockwork.ebms.client.client.DeliveryTask;
 import nl.clockwork.ebms.client.client.DeliveryTaskDispatcher;
+
 import org.springframework.jms.core.JmsTemplate;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Future;
 
 @Slf4j
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class JMSDeliveryTaskDispatcher implements DeliveryTaskDispatcher
-{
-	@NonNull
-	JmsTemplate jmsTemplate;
-	@NonNull
-	String destinationName;
+public class JMSDeliveryTaskDispatcher implements DeliveryTaskDispatcher {
+    @NonNull JmsTemplate jmsTemplate;
+    @NonNull String destinationName;
 
-	@Override
-	public Future<Void> dispatch(DeliveryTask task)
-	{
-		log.debug("Enqueuing delivery task {} on {}", task.getMessageId(), destinationName);
-		jmsTemplate.convertAndSend(destinationName, task, message ->
-		{
-			message.setJMSCorrelationID(task.getMessageId());
-			return message;
-		});
-		return CompletableFuture.completedFuture(null);
-	}
+    @Override
+    public Future<Void> dispatch(DeliveryTask task) {
+        log.debug("Enqueuing delivery task {} on {}", task.getMessageId(), destinationName);
+        jmsTemplate.convertAndSend(
+                destinationName,
+                task,
+                message -> {
+                    message.setJMSCorrelationID(task.getMessageId());
+                    return message;
+                });
+        return CompletableFuture.completedFuture(null);
+    }
 }

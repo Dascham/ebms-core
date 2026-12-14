@@ -16,16 +16,16 @@
 package nl.clockwork.ebms.persistence;
 
 import jakarta.xml.bind.JAXBException;
-import java.util.List;
-import java.util.Optional;
-import javax.xml.parsers.ParserConfigurationException;
+
 import lombok.AccessLevel;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.common.cpa.CPARepository;
 import nl.clockwork.ebms.common.jaxb.JAXBParser;
+
 import org.oasis_open.committees.ebxml_cppa.schema.cpp_cpa_2_0.CollaborationProtocolAgreement;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.CacheEvict;
@@ -35,90 +35,94 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.xml.sax.SAXException;
 
+import java.util.List;
+import java.util.Optional;
+
+import javax.xml.parsers.ParserConfigurationException;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @CacheConfig(cacheNames = {"CPA"})
-class CPARepositoryImpl implements nl.clockwork.ebms.api.cpa.repository.CPARepository, CPARepository
-{
-	@NonNull
-	JdbcTemplate jdbcTemplate;
+class CPARepositoryImpl
+        implements nl.clockwork.ebms.api.cpa.repository.CPARepository, CPARepository {
+    @NonNull JdbcTemplate jdbcTemplate;
 
-	@Override
-	@CacheEvict(cacheNames = {"CPA", "CPAManager"}, allEntries = true)
-	public void clearCache()
-	{
-		// do nothing
-	}
+    @Override
+    @CacheEvict(
+            cacheNames = {"CPA", "CPAManager"},
+            allEntries = true)
+    public void clearCache() {
+        // do nothing
+    }
 
-	@Override
-	@Cacheable(cacheNames = "CPA", keyGenerator = "ebMSKeyGenerator")
-	public boolean existsCPA(String cpaId)
-	{
-		val result = jdbcTemplate.queryForObject("select count(*) from cpa where cpa_id = ?", Integer.class, cpaId);
-		return result != null && result > 0;
-	}
+    @Override
+    @Cacheable(cacheNames = "CPA", keyGenerator = "ebMSKeyGenerator")
+    public boolean existsCPA(String cpaId) {
+        val result =
+                jdbcTemplate.queryForObject(
+                        "select count(*) from cpa where cpa_id = ?", Integer.class, cpaId);
+        return result != null && result > 0;
+    }
 
-	@Override
-	@Cacheable(cacheNames = "CPA", keyGenerator = "ebMSKeyGenerator")
-	public Optional<CollaborationProtocolAgreement> getCPA(String cpaId)
-	{
-		try
-		{
-			val result = jdbcTemplate.queryForObject("select cpa from cpa where cpa_id = ?", String.class, cpaId);
-			return Optional.of(JAXBParser.getInstance(CollaborationProtocolAgreement.class).handle(result));
-		}
-		catch (EmptyResultDataAccessException e)
-		{
-			return Optional.empty();
-		}
-		catch (JAXBException | SAXException | ParserConfigurationException e)
-		{
-			throw new DataRetrievalFailureException("", e);
-		}
-	}
+    @Override
+    @Cacheable(cacheNames = "CPA", keyGenerator = "ebMSKeyGenerator")
+    public Optional<CollaborationProtocolAgreement> getCPA(String cpaId) {
+        try {
+            val result =
+                    jdbcTemplate.queryForObject(
+                            "select cpa from cpa where cpa_id = ?", String.class, cpaId);
+            return Optional.of(
+                    JAXBParser.getInstance(CollaborationProtocolAgreement.class).handle(result));
+        } catch (EmptyResultDataAccessException e) {
+            return Optional.empty();
+        } catch (JAXBException | SAXException | ParserConfigurationException e) {
+            throw new DataRetrievalFailureException("", e);
+        }
+    }
 
-	@Override
-	@Cacheable(cacheNames = "CPA", keyGenerator = "ebMSKeyGenerator")
-	public List<String> getCPAIds()
-	{
-		return jdbcTemplate.queryForList("select cpa_id from cpa order by cpa_id asc", String.class);
-	}
+    @Override
+    @Cacheable(cacheNames = "CPA", keyGenerator = "ebMSKeyGenerator")
+    public List<String> getCPAIds() {
+        return jdbcTemplate.queryForList(
+                "select cpa_id from cpa order by cpa_id asc", String.class);
+    }
 
-	@Override
-	@CacheEvict(cacheNames = {"CPA", "CPAManager"}, allEntries = true)
-	public String insertCPA(CollaborationProtocolAgreement cpa)
-	{
-		try
-		{
-			jdbcTemplate
-					.update("insert into cpa (cpa_id,cpa) values (?,?)", cpa.getCpaid(), JAXBParser.getInstance(CollaborationProtocolAgreement.class).handle(cpa));
-			return cpa.getCpaid();
-		}
-		catch (JAXBException e)
-		{
-			throw new IllegalArgumentException(e);
-		}
-	}
+    @Override
+    @CacheEvict(
+            cacheNames = {"CPA", "CPAManager"},
+            allEntries = true)
+    public String insertCPA(CollaborationProtocolAgreement cpa) {
+        try {
+            jdbcTemplate.update(
+                    "insert into cpa (cpa_id,cpa) values (?,?)",
+                    cpa.getCpaid(),
+                    JAXBParser.getInstance(CollaborationProtocolAgreement.class).handle(cpa));
+            return cpa.getCpaid();
+        } catch (JAXBException e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
 
-	@Override
-	@CacheEvict(cacheNames = {"CPA", "CPAManager"}, allEntries = true)
-	public int updateCPA(CollaborationProtocolAgreement cpa)
-	{
-		try
-		{
-			return jdbcTemplate
-					.update("update cpa set cpa = ? where cpa_id = ?", JAXBParser.getInstance(CollaborationProtocolAgreement.class).handle(cpa), cpa.getCpaid());
-		}
-		catch (JAXBException e)
-		{
-			throw new IllegalArgumentException(e);
-		}
-	}
+    @Override
+    @CacheEvict(
+            cacheNames = {"CPA", "CPAManager"},
+            allEntries = true)
+    public int updateCPA(CollaborationProtocolAgreement cpa) {
+        try {
+            return jdbcTemplate.update(
+                    "update cpa set cpa = ? where cpa_id = ?",
+                    JAXBParser.getInstance(CollaborationProtocolAgreement.class).handle(cpa),
+                    cpa.getCpaid());
+        } catch (JAXBException e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
 
-	@Override
-	@CacheEvict(cacheNames = {"CPA", "CPAManager"}, allEntries = true)
-	public int deleteCPA(String cpaId)
-	{
-		return jdbcTemplate.update("delete from cpa where cpa_id = ?", cpaId);
-	}
+    @Override
+    @CacheEvict(
+            cacheNames = {"CPA", "CPAManager"},
+            allEntries = true)
+    public int deleteCPA(String cpaId) {
+        return jdbcTemplate.update("delete from cpa where cpa_id = ?", cpaId);
+    }
 }

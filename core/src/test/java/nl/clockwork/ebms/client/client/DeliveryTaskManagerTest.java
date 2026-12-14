@@ -20,143 +20,158 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import java.time.Instant;
-import java.util.Optional;
 import nl.clockwork.ebms.client.delivery.EbMSDAO;
 import nl.clockwork.ebms.client.delivery.task.DeliveryTaskDAO;
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-class DeliveryTaskManagerTest
-{
-	@Mock
-	EbMSDAO ebMSDAO;
-	@Mock
-	DeliveryTaskDAO deliveryTaskDAO;
-	@Mock
-	CPAManager cpaManager;
+import java.time.Instant;
+import java.util.Optional;
 
-	AutoCloseable mocks;
-	int nrAutoRetries;
-	long autoRetryInterval;
-	TestDeliveryTaskManager manager;
+class DeliveryTaskManagerTest {
+    @Mock EbMSDAO ebMSDAO;
+    @Mock DeliveryTaskDAO deliveryTaskDAO;
+    @Mock CPAManager cpaManager;
 
-	@BeforeEach
-	void setUp()
-	{
-		mocks = MockitoAnnotations.openMocks(this);
-		nrAutoRetries = 3;
-		autoRetryInterval = 5;
-		manager = new TestDeliveryTaskManager(ebMSDAO, deliveryTaskDAO, cpaManager, nrAutoRetries, autoRetryInterval);
-	}
+    AutoCloseable mocks;
+    int nrAutoRetries;
+    long autoRetryInterval;
+    TestDeliveryTaskManager manager;
 
-	@AfterEach
-	void tearDown() throws Exception
-	{
-		mocks.close();
-	}
+    @BeforeEach
+    void setUp() {
+        mocks = MockitoAnnotations.openMocks(this);
+        nrAutoRetries = 3;
+        autoRetryInterval = 5;
+        manager =
+                new TestDeliveryTaskManager(
+                        ebMSDAO, deliveryTaskDAO, cpaManager, nrAutoRetries, autoRetryInterval);
+    }
 
-	private DeliveryTask task(int retries)
-	{
-		return DeliveryTask.builder().cpaId("cpaId").receiveDeliveryChannelId("recvChannel").messageId("msgId").timestamp(Instant.now()).retries(retries).build();
-	}
+    @AfterEach
+    void tearDown() throws Exception {
+        mocks.close();
+    }
 
-	private void action(EbMSAction action)
-	{
-		when(ebMSDAO.getMessageAction("msgId")).thenReturn(Optional.of(action));
-	}
+    private DeliveryTask task(int retries) {
+        return DeliveryTask.builder()
+                .cpaId("cpaId")
+                .receiveDeliveryChannelId("recvChannel")
+                .messageId("msgId")
+                .timestamp(Instant.now())
+                .retries(retries)
+                .build();
+    }
 
-	@Test
-	void shouldRetryUnreliable_whenFailedAndUnrecoverableAndUnderLimit()
-	{
-		action(EbMSAction.ACKNOWLEDGMENT);
-		assertTrue(manager.shouldRetryUnreliable(task(0), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
-	}
+    private void action(EbMSAction action) {
+        when(ebMSDAO.getMessageAction("msgId")).thenReturn(Optional.of(action));
+    }
 
-	@Test
-	void shouldRetryUnreliable_whenMessageErrorAction()
-	{
-		action(EbMSAction.MESSAGE_ERROR);
-		assertTrue(manager.shouldRetryUnreliable(task(1), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
-	}
+    @Test
+    void shouldRetryUnreliable_whenFailedAndUnrecoverableAndUnderLimit() {
+        action(EbMSAction.ACKNOWLEDGMENT);
+        assertTrue(
+                manager.shouldRetryUnreliable(
+                        task(0), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
+    }
 
-	@Test
-	void shouldNotRetryUnreliable_whenSucceeded()
-	{
-		action(EbMSAction.ACKNOWLEDGMENT);
-		assertFalse(manager.shouldRetryUnreliable(task(0), DeliveryTaskStatus.SUCCEEDED, new RuntimeException(), false));
-	}
+    @Test
+    void shouldRetryUnreliable_whenMessageErrorAction() {
+        action(EbMSAction.MESSAGE_ERROR);
+        assertTrue(
+                manager.shouldRetryUnreliable(
+                        task(1), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
+    }
 
-	@Test
-	void shouldNotRetryUnreliable_whenUnrecoverableException()
-	{
-		action(EbMSAction.ACKNOWLEDGMENT);
-		assertFalse(manager.shouldRetryUnreliable(task(0), DeliveryTaskStatus.FAILED, mock(EbMSUnrecoverableResponseException.class), false));
-	}
+    @Test
+    void shouldNotRetryUnreliable_whenSucceeded() {
+        action(EbMSAction.ACKNOWLEDGMENT);
+        assertFalse(
+                manager.shouldRetryUnreliable(
+                        task(0), DeliveryTaskStatus.SUCCEEDED, new RuntimeException(), false));
+    }
 
-	@Test
-	void shouldNotRetryUnreliable_whenReliableMessaging()
-	{
-		action(EbMSAction.ACKNOWLEDGMENT);
-		assertFalse(manager.shouldRetryUnreliable(task(0), DeliveryTaskStatus.FAILED, new RuntimeException(), true));
-	}
+    @Test
+    void shouldNotRetryUnreliable_whenUnrecoverableException() {
+        action(EbMSAction.ACKNOWLEDGMENT);
+        assertFalse(
+                manager.shouldRetryUnreliable(
+                        task(0),
+                        DeliveryTaskStatus.FAILED,
+                        mock(EbMSUnrecoverableResponseException.class),
+                        false));
+    }
 
-	@Test
-	void shouldNotRetryUnreliable_whenRetriesExhausted()
-	{
-		action(EbMSAction.ACKNOWLEDGMENT);
-		assertFalse(manager.shouldRetryUnreliable(task(nrAutoRetries), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
-	}
+    @Test
+    void shouldNotRetryUnreliable_whenReliableMessaging() {
+        action(EbMSAction.ACKNOWLEDGMENT);
+        assertFalse(
+                manager.shouldRetryUnreliable(
+                        task(0), DeliveryTaskStatus.FAILED, new RuntimeException(), true));
+    }
 
-	@Test
-	void shouldNotRetryUnreliable_whenNoMessageAction()
-	{
-		when(ebMSDAO.getMessageAction("msgId")).thenReturn(Optional.empty());
-		assertFalse(manager.shouldRetryUnreliable(task(0), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
-	}
+    @Test
+    void shouldNotRetryUnreliable_whenRetriesExhausted() {
+        action(EbMSAction.ACKNOWLEDGMENT);
+        assertFalse(
+                manager.shouldRetryUnreliable(
+                        task(nrAutoRetries),
+                        DeliveryTaskStatus.FAILED,
+                        new RuntimeException(),
+                        false));
+    }
 
-	@Test
-	void shouldNotRetryUnreliable_whenUnrelatedAction()
-	{
-		action(EbMSAction.PING);
-		assertFalse(manager.shouldRetryUnreliable(task(0), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
-	}
+    @Test
+    void shouldNotRetryUnreliable_whenNoMessageAction() {
+        when(ebMSDAO.getMessageAction("msgId")).thenReturn(Optional.empty());
+        assertFalse(
+                manager.shouldRetryUnreliable(
+                        task(0), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
+    }
 
-	private static class TestDeliveryTaskManager extends DeliveryTaskManager
-	{
-		TestDeliveryTaskManager(EbMSDAO ebMSDAO, DeliveryTaskDAO deliveryTaskDAO, CPAManager cpaManager, int nrAutoRetries, long autoRetryInterval)
-		{
-			super(ebMSDAO, deliveryTaskDAO, cpaManager, nrAutoRetries, autoRetryInterval);
-		}
+    @Test
+    void shouldNotRetryUnreliable_whenUnrelatedAction() {
+        action(EbMSAction.PING);
+        assertFalse(
+                manager.shouldRetryUnreliable(
+                        task(0), DeliveryTaskStatus.FAILED, new RuntimeException(), false));
+    }
 
-		@Override
-		public void insertTask(DeliveryTask task)
-		{
-		}
+    private static class TestDeliveryTaskManager extends DeliveryTaskManager {
+        TestDeliveryTaskManager(
+                EbMSDAO ebMSDAO,
+                DeliveryTaskDAO deliveryTaskDAO,
+                CPAManager cpaManager,
+                int nrAutoRetries,
+                long autoRetryInterval) {
+            super(ebMSDAO, deliveryTaskDAO, cpaManager, nrAutoRetries, autoRetryInterval);
+        }
 
-		@Override
-		public void updateTask(DeliveryTask task, String url, DeliveryTaskStatus status)
-		{
-		}
+        @Override
+        public void insertTask(DeliveryTask task) {}
 
-		@Override
-		public void updateTask(DeliveryTask task, String url, DeliveryTaskStatus status, String errorMessage)
-		{
-		}
+        @Override
+        public void updateTask(DeliveryTask task, String url, DeliveryTaskStatus status) {}
 
-		@Override
-		public void updateTask(DeliveryTask task, String url, DeliveryTaskStatus status, String errorMessage, Exception e)
-		{
-		}
+        @Override
+        public void updateTask(
+                DeliveryTask task, String url, DeliveryTaskStatus status, String errorMessage) {}
 
-		@Override
-		public void deleteTask(String messageId)
-		{
-		}
-	}
+        @Override
+        public void updateTask(
+                DeliveryTask task,
+                String url,
+                DeliveryTaskStatus status,
+                String errorMessage,
+                Exception e) {}
+
+        @Override
+        public void deleteTask(String messageId) {}
+    }
 }

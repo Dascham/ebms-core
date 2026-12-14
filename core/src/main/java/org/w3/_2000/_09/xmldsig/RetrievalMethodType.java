@@ -21,14 +21,14 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for RetrievalMethodType complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="RetrievalMethodType">
  *   &lt;complexContent>
@@ -44,78 +44,75 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "RetrievalMethodType", propOrder = {"transforms"})
-public class RetrievalMethodType implements Serializable
-{
+@XmlType(
+        name = "RetrievalMethodType",
+        propOrder = {"transforms"})
+public class RetrievalMethodType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "Transforms")
-	protected TransformsType transforms;
-	@XmlAttribute(name = "URI")
-	@XmlSchemaType(name = "anyURI")
-	protected String uri;
-	@XmlAttribute(name = "Type")
-	@XmlSchemaType(name = "anyURI")
-	protected String type;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the transforms property.
-	 * 
-	 * @return possible object is {@link TransformsType }
-	 */
-	public TransformsType getTransforms()
-	{
-		return transforms;
-	}
+    @XmlElement(name = "Transforms")
+    protected TransformsType transforms;
 
-	/**
-	 * Sets the value of the transforms property.
-	 * 
-	 * @param value allowed object is {@link TransformsType }
-	 */
-	public void setTransforms(TransformsType value)
-	{
-		this.transforms = value;
-	}
+    @XmlAttribute(name = "URI")
+    @XmlSchemaType(name = "anyURI")
+    protected String uri;
 
-	/**
-	 * Gets the value of the uri property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getURI()
-	{
-		return uri;
-	}
+    @XmlAttribute(name = "Type")
+    @XmlSchemaType(name = "anyURI")
+    protected String type;
 
-	/**
-	 * Sets the value of the uri property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setURI(String value)
-	{
-		this.uri = value;
-	}
+    /**
+     * Gets the value of the transforms property.
+     *
+     * @return possible object is {@link TransformsType }
+     */
+    public TransformsType getTransforms() {
+        return transforms;
+    }
 
-	/**
-	 * Gets the value of the type property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getType()
-	{
-		return type;
-	}
+    /**
+     * Sets the value of the transforms property.
+     *
+     * @param value allowed object is {@link TransformsType }
+     */
+    public void setTransforms(TransformsType value) {
+        this.transforms = value;
+    }
 
-	/**
-	 * Sets the value of the type property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setType(String value)
-	{
-		this.type = value;
-	}
+    /**
+     * Gets the value of the uri property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getURI() {
+        return uri;
+    }
 
+    /**
+     * Sets the value of the uri property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setURI(String value) {
+        this.uri = value;
+    }
+
+    /**
+     * Gets the value of the type property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getType() {
+        return type;
+    }
+
+    /**
+     * Sets the value of the type property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setType(String value) {
+        this.type = value;
+    }
 }

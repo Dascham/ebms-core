@@ -22,16 +22,16 @@ import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlMixed;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <p>
  * Java class for CanonicalizationMethodType complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="CanonicalizationMethodType">
  *   &lt;complexContent>
@@ -46,59 +46,58 @@ import java.util.List;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "CanonicalizationMethodType", propOrder = {"content"})
-public class CanonicalizationMethodType implements Serializable
-{
+@XmlType(
+        name = "CanonicalizationMethodType",
+        propOrder = {"content"})
+public class CanonicalizationMethodType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlMixed
-	@XmlAnyElement(lax = true)
-	protected List<Object> content;
-	@XmlAttribute(name = "Algorithm", required = true)
-	@XmlSchemaType(name = "anyURI")
-	protected String algorithm;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the content property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the content property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getContent().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link Object } {@link String }
-	 */
-	public List<Object> getContent()
-	{
-		if (content == null)
-		{
-			content = new ArrayList<Object>();
-		}
-		return this.content;
-	}
+    @XmlMixed
+    @XmlAnyElement(lax = true)
+    protected List<Object> content;
 
-	/**
-	 * Gets the value of the algorithm property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getAlgorithm()
-	{
-		return algorithm;
-	}
+    @XmlAttribute(name = "Algorithm", required = true)
+    @XmlSchemaType(name = "anyURI")
+    protected String algorithm;
 
-	/**
-	 * Sets the value of the algorithm property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setAlgorithm(String value)
-	{
-		this.algorithm = value;
-	}
+    /**
+     * Gets the value of the content property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the content property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getContent().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link Object } {@link String }
+     */
+    public List<Object> getContent() {
+        if (content == null) {
+            content = new ArrayList<Object>();
+        }
+        return this.content;
+    }
 
+    /**
+     * Gets the value of the algorithm property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getAlgorithm() {
+        return algorithm;
+    }
+
+    /**
+     * Sets the value of the algorithm property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setAlgorithm(String value) {
+        this.algorithm = value;
+    }
 }

@@ -15,43 +15,45 @@
  */
 package nl.clockwork.ebms.common.dao;
 
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 import nl.clockwork.ebms.common.model.EbMSAttachment;
 import nl.clockwork.ebms.common.model.EbMSBaseMessage;
 import nl.clockwork.ebms.common.model.EbMSDocument;
 import nl.clockwork.ebms.common.model.EbMSMessageProperties;
 import nl.clockwork.ebms.common.protocol.EbMSAction;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
+
 import org.w3c.dom.Document;
 
-public interface EbMSDAO
-{
-	boolean existsMessage(String messageId);
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 
-	boolean existsIdenticalMessage(EbMSBaseMessage message);
+public interface EbMSDAO {
+    boolean existsMessage(String messageId);
 
-	Optional<EbMSMessageProperties> getEbMSMessageProperties(String messageId);
+    boolean existsIdenticalMessage(EbMSBaseMessage message);
 
-	Optional<EbMSMessageProperties> getEbMSMessagePropertiesByRefToMessageId(String cpaId, String refToMessageId, EbMSAction...actions);
+    Optional<EbMSMessageProperties> getEbMSMessageProperties(String messageId);
 
-	Optional<Document> getDocument(String messageId);
+    Optional<EbMSMessageProperties> getEbMSMessagePropertiesByRefToMessageId(
+            String cpaId, String refToMessageId, EbMSAction... actions);
 
-	Optional<EbMSDocument> getEbMSDocumentByRefToMessageId(String cpaId, String refToMessageId, EbMSAction...actions);
+    Optional<Document> getDocument(String messageId);
 
-	Optional<Instant> getPersistTime(String messageId);
+    Optional<EbMSDocument> getEbMSDocumentByRefToMessageId(
+            String cpaId, String refToMessageId, EbMSAction... actions);
 
-	String insertMessage(
-			Instant timestamp,
-			Instant persistTime,
-			Document document,
-			EbMSBaseMessage message,
-			List<EbMSAttachment> attachments,
-			EbMSMessageStatus status);
+    Optional<Instant> getPersistTime(String messageId);
 
-	int updateMessage(String messageId, EbMSMessageStatus oldStatus, EbMSMessageStatus newStatus);
+    String insertMessage(
+            Instant timestamp,
+            Instant persistTime,
+            Document document,
+            EbMSBaseMessage message,
+            List<EbMSAttachment> attachments,
+            EbMSMessageStatus status);
 
-	int deleteAttachments(String messageId);
+    int updateMessage(String messageId, EbMSMessageStatus oldStatus, EbMSMessageStatus newStatus);
 
+    int deleteAttachments(String messageId);
 }

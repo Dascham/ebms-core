@@ -17,11 +17,9 @@ package nl.clockwork.ebms.plugin.messaging.jms;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class JmsMessagingPluginProvider extends PluginProvider
-{
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return JmsMessagingPluginConfig.class;
-	}
+public class JmsMessagingPluginProvider extends PluginProvider {
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return JmsMessagingPluginConfig.class;
+    }
 }

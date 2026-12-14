@@ -15,12 +15,10 @@
  */
 package nl.clockwork.ebms.api.certificate.exception;
 
-public class CertificateNotFoundException extends CertificateMappingControllerException
-{
-	private static final long serialVersionUID = 1L;
+public class CertificateNotFoundException extends CertificateMappingControllerException {
+    private static final long serialVersionUID = 1L;
 
-	public CertificateNotFoundException()
-	{
-		super("Certificate not found");
-	}
+    public CertificateNotFoundException() {
+        super("Certificate not found");
+    }
 }

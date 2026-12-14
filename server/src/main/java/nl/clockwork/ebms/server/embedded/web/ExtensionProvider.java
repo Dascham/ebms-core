@@ -19,12 +19,10 @@ import java.util.List;
 import java.util.ServiceLoader;
 import java.util.ServiceLoader.Provider;
 
-public abstract class ExtensionProvider
-{
-	public static List<ExtensionProvider> get()
-	{
-		return ServiceLoader.load(ExtensionProvider.class).stream().map(Provider::get).toList();
-	}
+public abstract class ExtensionProvider {
+    public static List<ExtensionProvider> get() {
+        return ServiceLoader.load(ExtensionProvider.class).stream().map(Provider::get).toList();
+    }
 
-	public abstract Class<?> getSpringConfigurationClass();
+    public abstract Class<?> getSpringConfigurationClass();
 }

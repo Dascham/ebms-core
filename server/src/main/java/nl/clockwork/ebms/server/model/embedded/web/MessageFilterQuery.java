@@ -16,70 +16,82 @@
 package nl.clockwork.ebms.server.model.embedded.web;
 
 import jakarta.ws.rs.QueryParam;
-import java.time.LocalDateTime;
-import java.util.List;
+
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.api.ebms.model.Party;
 import nl.clockwork.ebms.common.protocol.EbMSMessageStatus;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class MessageFilterQuery
-{
-	@QueryParam("cpaId")
-	String cpaId;
-	@QueryParam("fromPartyId")
-	String fromPartyId;
-	@QueryParam("fromRole")
-	String fromRole;
-	@QueryParam("toPartyId")
-	String toPartyId;
-	@QueryParam("toRole")
-	String toRole;
-	@QueryParam("service")
-	String service;
-	@QueryParam("action")
-	String action;
-	@QueryParam("conversationId")
-	String conversationId;
-	@QueryParam("messageId")
-	String messageId;
-	@QueryParam("refToMessageId")
-	String refToMessageId;
-	@QueryParam("serviceMessage")
-	Boolean serviceMessage;
-	@QueryParam("status")
-	List<EbMSMessageStatus> statuses;
-	@QueryParam("from")
-	LocalDateTime from;
-	@QueryParam("to")
-	LocalDateTime to;
+public class MessageFilterQuery {
+    @QueryParam("cpaId")
+    String cpaId;
 
-	public EbMSMessageFilter toFilter()
-	{
-		var result = new EbMSMessageFilter();
-		result.setCpaId(cpaId);
-		result.setFromParty(toParty(fromPartyId, fromRole));
-		result.setToParty(toParty(toPartyId, toRole));
-		result.setService(service);
-		result.setAction(action);
-		result.setConversationId(conversationId);
-		result.setMessageId(messageId);
-		result.setRefToMessageId(refToMessageId);
-		result.setServiceMessage(serviceMessage);
-		if (statuses != null)
-			result.setStatuses(statuses);
-		result.setFrom(from);
-		result.setTo(to);
-		return result;
-	}
+    @QueryParam("fromPartyId")
+    String fromPartyId;
 
-	private static Party toParty(String partyId, String role)
-	{
-		return partyId == null ? null : new Party(partyId, role);
-	}
+    @QueryParam("fromRole")
+    String fromRole;
+
+    @QueryParam("toPartyId")
+    String toPartyId;
+
+    @QueryParam("toRole")
+    String toRole;
+
+    @QueryParam("service")
+    String service;
+
+    @QueryParam("action")
+    String action;
+
+    @QueryParam("conversationId")
+    String conversationId;
+
+    @QueryParam("messageId")
+    String messageId;
+
+    @QueryParam("refToMessageId")
+    String refToMessageId;
+
+    @QueryParam("serviceMessage")
+    Boolean serviceMessage;
+
+    @QueryParam("status")
+    List<EbMSMessageStatus> statuses;
+
+    @QueryParam("from")
+    LocalDateTime from;
+
+    @QueryParam("to")
+    LocalDateTime to;
+
+    public EbMSMessageFilter toFilter() {
+        var result = new EbMSMessageFilter();
+        result.setCpaId(cpaId);
+        result.setFromParty(toParty(fromPartyId, fromRole));
+        result.setToParty(toParty(toPartyId, toRole));
+        result.setService(service);
+        result.setAction(action);
+        result.setConversationId(conversationId);
+        result.setMessageId(messageId);
+        result.setRefToMessageId(refToMessageId);
+        result.setServiceMessage(serviceMessage);
+        if (statuses != null) result.setStatuses(statuses);
+        result.setFrom(from);
+        result.setTo(to);
+        return result;
+    }
+
+    private static Party toParty(String partyId, String role) {
+        return partyId == null ? null : new Party(partyId, role);
+    }
 }

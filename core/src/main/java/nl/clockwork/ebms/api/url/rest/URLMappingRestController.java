@@ -23,49 +23,46 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
-import java.util.List;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.api.WithController;
 import nl.clockwork.ebms.api.url.soap.URLMappingController;
 import nl.clockwork.ebms.common.cpa.url.URLMapping;
+
+import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
-public class URLMappingRestController implements WithController
-{
-	@NonNull
-	URLMappingController mappingController;
+public class URLMappingRestController implements WithController {
+    @NonNull URLMappingController mappingController;
 
-	@POST
-	@Path("")
-	public void setURLMapping(URLMapping urlMapping)
-	{
-		execute(() -> mappingController.setURLMapping(urlMapping));
-	}
+    @POST
+    @Path("")
+    public void setURLMapping(URLMapping urlMapping) {
+        execute(() -> mappingController.setURLMapping(urlMapping));
+    }
 
-	@DELETE
-	@Path("{id}")
-	public void deleteURLMapping(@PathParam("id") String source)
-	{
-		execute(() -> mappingController.deleteURLMapping(source));
-	}
+    @DELETE
+    @Path("{id}")
+    public void deleteURLMapping(@PathParam("id") String source) {
+        execute(() -> mappingController.deleteURLMapping(source));
+    }
 
-	@GET
-	@Path("")
-	public List<URLMapping> getURLMappings()
-	{
-		return execute(() -> mappingController.getURLMappings());
-	}
+    @GET
+    @Path("")
+    public List<URLMapping> getURLMappings() {
+        return execute(() -> mappingController.getURLMappings());
+    }
 
-	@DELETE
-	@Path("cache")
-	public void deleteCache()
-	{
-		execute(mappingController::deleteCache);
-	}
+    @DELETE
+    @Path("cache")
+    public void deleteCache() {
+        execute(mappingController::deleteCache);
+    }
 }

@@ -16,35 +16,34 @@
 package nl.clockwork.ebms.architecture;
 
 import com.tngtech.archunit.library.freeze.ViolationLineMatcher;
+
 import java.util.regex.Pattern;
 
 /**
- * Matches a frozen violation against a current one while ignoring every parenthesised part: parameter lists of methods and constructors, and the
- * {@code (File.java:42)} source location.
- * <p>
- * ArchUnit's default matcher only ignores line numbers, so changing the type of an <em>unrelated</em> parameter of a method that has a frozen violation (for
- * example because that type moved package during a refactoring) makes the unchanged violation look new. With this matcher a frozen violation still matches as
- * long as the same member of the same class depends on the same target in the same way; a different target type, a new member or a new class is still a new
- * violation. Configured in archunit.properties as {@code freeze.lineMatcher}.
+ * Matches a frozen violation against a current one while ignoring every parenthesised part:
+ * parameter lists of methods and constructors, and the {@code (File.java:42)} source location.
+ *
+ * <p>ArchUnit's default matcher only ignores line numbers, so changing the type of an
+ * <em>unrelated</em> parameter of a method that has a frozen violation (for example because that
+ * type moved package during a refactoring) makes the unchanged violation look new. With this
+ * matcher a frozen violation still matches as long as the same member of the same class depends on
+ * the same target in the same way; a different target type, a new member or a new class is still a
+ * new violation. Configured in archunit.properties as {@code freeze.lineMatcher}.
  */
-public class SignatureInsensitiveLineMatcher implements ViolationLineMatcher
-{
-	private static final Pattern PARENTHESISED = Pattern.compile("\\([^()]*\\)");
+public class SignatureInsensitiveLineMatcher implements ViolationLineMatcher {
+    private static final Pattern PARENTHESISED = Pattern.compile("\\([^()]*\\)");
 
-	@Override
-	public boolean matches(String lineFromFirstViolation, String lineFromSecondViolation)
-	{
-		return normalize(lineFromFirstViolation).equals(normalize(lineFromSecondViolation));
-	}
+    @Override
+    public boolean matches(String lineFromFirstViolation, String lineFromSecondViolation) {
+        return normalize(lineFromFirstViolation).equals(normalize(lineFromSecondViolation));
+    }
 
-	static String normalize(String line)
-	{
-		var result = line;
-		for (var previous = ""; !result.equals(previous);)
-		{
-			previous = result;
-			result = PARENTHESISED.matcher(result).replaceAll("()");
-		}
-		return result;
-	}
+    static String normalize(String line) {
+        var result = line;
+        for (var previous = ""; !result.equals(previous); ) {
+            previous = result;
+            result = PARENTHESISED.matcher(result).replaceAll("()");
+        }
+        return result;
+    }
 }

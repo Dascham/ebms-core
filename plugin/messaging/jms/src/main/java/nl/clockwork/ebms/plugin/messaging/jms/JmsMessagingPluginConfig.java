@@ -21,7 +21,10 @@ import org.springframework.context.annotation.PropertySource;
 
 @Configuration
 @PropertySource("classpath:nl/clockwork/ebms/plugin/messaging/jms/default.properties")
-@Import({JmsBrokerConfig.class, JmsDeliveryTaskHandlerConfig.class, JmsDeliveryManagerConfig.class, JmsMessageEventListenerConfig.class})
-public class JmsMessagingPluginConfig
-{
-}
+@Import({
+    JmsBrokerConfig.class,
+    JmsDeliveryTaskHandlerConfig.class,
+    JmsDeliveryManagerConfig.class,
+    JmsMessageEventListenerConfig.class
+})
+public class JmsMessagingPluginConfig {}

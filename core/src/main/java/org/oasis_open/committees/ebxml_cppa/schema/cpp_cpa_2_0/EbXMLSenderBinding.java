@@ -23,18 +23,19 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+import nl.clockwork.ebms.common.jaxb.DurationAdapter;
+
 import java.io.Serializable;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import nl.clockwork.ebms.common.jaxb.DurationAdapter;
 
 /**
- * <p>
  * Java class for anonymous complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType>
  *   &lt;complexContent>
@@ -53,148 +54,152 @@ import nl.clockwork.ebms.common.jaxb.DurationAdapter;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "", propOrder = {"reliableMessaging", "persistDuration", "senderNonRepudiation", "senderDigitalEnvelope", "namespaceSupported"})
+@XmlType(
+        name = "",
+        propOrder = {
+            "reliableMessaging",
+            "persistDuration",
+            "senderNonRepudiation",
+            "senderDigitalEnvelope",
+            "namespaceSupported"
+        })
 @XmlRootElement(name = "ebXMLSenderBinding")
-public class EbXMLSenderBinding implements Serializable
-{
+public class EbXMLSenderBinding implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "ReliableMessaging")
-	protected ReliableMessaging reliableMessaging;
-	@XmlElement(name = "PersistDuration", type = String.class)
-	@XmlJavaTypeAdapter(DurationAdapter.class)
-	@XmlSchemaType(name = "duration")
-	protected Duration persistDuration;
-	@XmlElement(name = "SenderNonRepudiation")
-	protected SenderNonRepudiation senderNonRepudiation;
-	@XmlElement(name = "SenderDigitalEnvelope")
-	protected SenderDigitalEnvelope senderDigitalEnvelope;
-	@XmlElement(name = "NamespaceSupported")
-	protected List<NamespaceSupported> namespaceSupported;
-	@XmlAttribute(name = "version", namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd", required = true)
-	protected String version;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the reliableMessaging property.
-	 * 
-	 * @return possible object is {@link ReliableMessaging }
-	 */
-	public ReliableMessaging getReliableMessaging()
-	{
-		return reliableMessaging;
-	}
+    @XmlElement(name = "ReliableMessaging")
+    protected ReliableMessaging reliableMessaging;
 
-	/**
-	 * Sets the value of the reliableMessaging property.
-	 * 
-	 * @param value allowed object is {@link ReliableMessaging }
-	 */
-	public void setReliableMessaging(ReliableMessaging value)
-	{
-		this.reliableMessaging = value;
-	}
+    @XmlElement(name = "PersistDuration", type = String.class)
+    @XmlJavaTypeAdapter(DurationAdapter.class)
+    @XmlSchemaType(name = "duration")
+    protected Duration persistDuration;
 
-	/**
-	 * Gets the value of the persistDuration property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public Duration getPersistDuration()
-	{
-		return persistDuration;
-	}
+    @XmlElement(name = "SenderNonRepudiation")
+    protected SenderNonRepudiation senderNonRepudiation;
 
-	/**
-	 * Sets the value of the persistDuration property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setPersistDuration(Duration value)
-	{
-		this.persistDuration = value;
-	}
+    @XmlElement(name = "SenderDigitalEnvelope")
+    protected SenderDigitalEnvelope senderDigitalEnvelope;
 
-	/**
-	 * Gets the value of the senderNonRepudiation property.
-	 * 
-	 * @return possible object is {@link SenderNonRepudiation }
-	 */
-	public SenderNonRepudiation getSenderNonRepudiation()
-	{
-		return senderNonRepudiation;
-	}
+    @XmlElement(name = "NamespaceSupported")
+    protected List<NamespaceSupported> namespaceSupported;
 
-	/**
-	 * Sets the value of the senderNonRepudiation property.
-	 * 
-	 * @param value allowed object is {@link SenderNonRepudiation }
-	 */
-	public void setSenderNonRepudiation(SenderNonRepudiation value)
-	{
-		this.senderNonRepudiation = value;
-	}
+    @XmlAttribute(
+            name = "version",
+            namespace = "http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd",
+            required = true)
+    protected String version;
 
-	/**
-	 * Gets the value of the senderDigitalEnvelope property.
-	 * 
-	 * @return possible object is {@link SenderDigitalEnvelope }
-	 */
-	public SenderDigitalEnvelope getSenderDigitalEnvelope()
-	{
-		return senderDigitalEnvelope;
-	}
+    /**
+     * Gets the value of the reliableMessaging property.
+     *
+     * @return possible object is {@link ReliableMessaging }
+     */
+    public ReliableMessaging getReliableMessaging() {
+        return reliableMessaging;
+    }
 
-	/**
-	 * Sets the value of the senderDigitalEnvelope property.
-	 * 
-	 * @param value allowed object is {@link SenderDigitalEnvelope }
-	 */
-	public void setSenderDigitalEnvelope(SenderDigitalEnvelope value)
-	{
-		this.senderDigitalEnvelope = value;
-	}
+    /**
+     * Sets the value of the reliableMessaging property.
+     *
+     * @param value allowed object is {@link ReliableMessaging }
+     */
+    public void setReliableMessaging(ReliableMessaging value) {
+        this.reliableMessaging = value;
+    }
 
-	/**
-	 * Gets the value of the namespaceSupported property.
-	 * <p>
-	 * This accessor method returns a reference to the live list, not a snapshot. Therefore any modification you make to the returned list will be present inside
-	 * the JAXB object. This is why there is not a <CODE>set</CODE> method for the namespaceSupported property.
-	 * <p>
-	 * For example, to add a new item, do as follows:
-	 * 
-	 * <pre>
-	 * getNamespaceSupported().add(newItem);
-	 * </pre>
-	 * <p>
-	 * Objects of the following type(s) are allowed in the list {@link NamespaceSupported }
-	 */
-	public List<NamespaceSupported> getNamespaceSupported()
-	{
-		if (namespaceSupported == null)
-		{
-			namespaceSupported = new ArrayList<NamespaceSupported>();
-		}
-		return this.namespaceSupported;
-	}
+    /**
+     * Gets the value of the persistDuration property.
+     *
+     * @return possible object is {@link String }
+     */
+    public Duration getPersistDuration() {
+        return persistDuration;
+    }
 
-	/**
-	 * Gets the value of the version property.
-	 * 
-	 * @return possible object is {@link String }
-	 */
-	public String getVersion()
-	{
-		return version;
-	}
+    /**
+     * Sets the value of the persistDuration property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setPersistDuration(Duration value) {
+        this.persistDuration = value;
+    }
 
-	/**
-	 * Sets the value of the version property.
-	 * 
-	 * @param value allowed object is {@link String }
-	 */
-	public void setVersion(String value)
-	{
-		this.version = value;
-	}
+    /**
+     * Gets the value of the senderNonRepudiation property.
+     *
+     * @return possible object is {@link SenderNonRepudiation }
+     */
+    public SenderNonRepudiation getSenderNonRepudiation() {
+        return senderNonRepudiation;
+    }
 
+    /**
+     * Sets the value of the senderNonRepudiation property.
+     *
+     * @param value allowed object is {@link SenderNonRepudiation }
+     */
+    public void setSenderNonRepudiation(SenderNonRepudiation value) {
+        this.senderNonRepudiation = value;
+    }
+
+    /**
+     * Gets the value of the senderDigitalEnvelope property.
+     *
+     * @return possible object is {@link SenderDigitalEnvelope }
+     */
+    public SenderDigitalEnvelope getSenderDigitalEnvelope() {
+        return senderDigitalEnvelope;
+    }
+
+    /**
+     * Sets the value of the senderDigitalEnvelope property.
+     *
+     * @param value allowed object is {@link SenderDigitalEnvelope }
+     */
+    public void setSenderDigitalEnvelope(SenderDigitalEnvelope value) {
+        this.senderDigitalEnvelope = value;
+    }
+
+    /**
+     * Gets the value of the namespaceSupported property.
+     *
+     * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore any
+     * modification you make to the returned list will be present inside the JAXB object. This is
+     * why there is not a <CODE>set</CODE> method for the namespaceSupported property.
+     *
+     * <p>For example, to add a new item, do as follows:
+     *
+     * <pre>
+     * getNamespaceSupported().add(newItem);
+     * </pre>
+     *
+     * <p>Objects of the following type(s) are allowed in the list {@link NamespaceSupported }
+     */
+    public List<NamespaceSupported> getNamespaceSupported() {
+        if (namespaceSupported == null) {
+            namespaceSupported = new ArrayList<NamespaceSupported>();
+        }
+        return this.namespaceSupported;
+    }
+
+    /**
+     * Gets the value of the version property.
+     *
+     * @return possible object is {@link String }
+     */
+    public String getVersion() {
+        return version;
+    }
+
+    /**
+     * Sets the value of the version property.
+     *
+     * @param value allowed object is {@link String }
+     */
+    public void setVersion(String value) {
+        this.version = value;
+    }
 }

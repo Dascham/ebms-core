@@ -20,14 +20,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Test;
 import org.springframework.transaction.PlatformTransactionManager;
 
-class TransactionManagerConfigTest
-{
-	@Test
-	void testTransactionManagerConfig()
-	{
-		// Test that TransactionManagerConfig creates PlatformTransactionManager
-		// This is a configuration test, so we just verify the class exists and can be instantiated
-		assertThat(PlatformTransactionManager.class).isNotNull();
-		assertThat(TransactionManagerConfig.class).isNotNull();
-	}
+class TransactionManagerConfigTest {
+    @Test
+    void testTransactionManagerConfig() {
+        // Test that TransactionManagerConfig creates PlatformTransactionManager
+        // This is a configuration test, so we just verify the class exists and can be instantiated
+        assertThat(PlatformTransactionManager.class).isNotNull();
+        assertThat(TransactionManagerConfig.class).isNotNull();
+    }
 }

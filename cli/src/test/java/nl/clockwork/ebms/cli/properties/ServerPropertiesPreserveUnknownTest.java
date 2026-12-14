@@ -17,84 +17,85 @@ package nl.clockwork.ebms.cli.properties;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import lombok.val;
+
+import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayInputStream;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
-import lombok.val;
-import org.junit.jupiter.api.Test;
 
-class ServerPropertiesPreserveUnknownTest
-{
-	private final String content = """
-			database.start=true
-			ebms.jdbc.driverClassName=org.h2.Driver
-			ebms.jdbc.url=jdbc:h2:tcp://localhost:9092/ebms
-			ebms.jdbc.username=sa
-			ebms.jdbc.password=secret
-			# a custom key that is not part of the model
-			custom.feature.enabled=true
-			my.extra.key=value with spaces
-			""";
+class ServerPropertiesPreserveUnknownTest {
+    private final String content =
+            """
+            database.start=true
+            ebms.jdbc.driverClassName=org.h2.Driver
+            ebms.jdbc.url=jdbc:h2:tcp://localhost:9092/ebms
+            ebms.jdbc.username=sa
+            ebms.jdbc.password=secret
+            # a custom key that is not part of the model
+            custom.feature.enabled=true
+            my.extra.key=value with spaces
+            """;
 
-	private ServerProperties read(String content) throws Exception
-	{
-		try (val in = new ByteArrayInputStream(content.getBytes(StandardCharsets.ISO_8859_1)))
-		{
-			return new ServerPropertiesReader(in).read();
-		}
-	}
+    private ServerProperties read(String content) throws Exception {
+        try (val in = new ByteArrayInputStream(content.getBytes(StandardCharsets.ISO_8859_1))) {
+            return new ServerPropertiesReader(in).read();
+        }
+    }
 
-	private String write(ServerProperties model) throws Exception
-	{
-		val out = new StringWriter();
-		new ServerPropertiesWriter(out).write(model);
-		return out.toString();
-	}
+    private String write(ServerProperties model) throws Exception {
+        val out = new StringWriter();
+        new ServerPropertiesWriter(out).write(model);
+        return out.toString();
+    }
 
-	@Test
-	void shouldCollectUnmodeledPropertiesAsAdditional() throws Exception
-	{
-		val model = read(content);
-		assertThat(model.getAdditionalProperties()).containsEntry("custom.feature.enabled", "true").containsEntry("my.extra.key", "value with spaces");
-	}
+    @Test
+    void shouldCollectUnmodeledPropertiesAsAdditional() throws Exception {
+        val model = read(content);
+        assertThat(model.getAdditionalProperties())
+                .containsEntry("custom.feature.enabled", "true")
+                .containsEntry("my.extra.key", "value with spaces");
+    }
 
-	@Test
-	void shouldNotCollectModeledPropertiesAsAdditional() throws Exception
-	{
-		val model = read(content);
-		assertThat(model.getAdditionalProperties())
-				.doesNotContainKeys("database.start", "ebms.jdbc.driverClassName", "ebms.jdbc.url", "ebms.jdbc.username", "ebms.jdbc.password");
-	}
+    @Test
+    void shouldNotCollectModeledPropertiesAsAdditional() throws Exception {
+        val model = read(content);
+        assertThat(model.getAdditionalProperties())
+                .doesNotContainKeys(
+                        "database.start",
+                        "ebms.jdbc.driverClassName",
+                        "ebms.jdbc.url",
+                        "ebms.jdbc.username",
+                        "ebms.jdbc.password");
+    }
 
-	@Test
-	void shouldPreserveUnmodeledPropertiesOnWrite() throws Exception
-	{
-		val model = read(content);
-		// the user edits a modeled value
-		model.getJdbcProperties().setPassword("changed");
-		val props = toProperties(write(model));
-		assertThat(props.getProperty("custom.feature.enabled")).isEqualTo("true");
-		assertThat(props.getProperty("my.extra.key")).isEqualTo("value with spaces");
-		assertThat(props.getProperty("ebms.jdbc.password")).isEqualTo("changed");
-	}
+    @Test
+    void shouldPreserveUnmodeledPropertiesOnWrite() throws Exception {
+        val model = read(content);
+        // the user edits a modeled value
+        model.getJdbcProperties().setPassword("changed");
+        val props = toProperties(write(model));
+        assertThat(props.getProperty("custom.feature.enabled")).isEqualTo("true");
+        assertThat(props.getProperty("my.extra.key")).isEqualTo("value with spaces");
+        assertThat(props.getProperty("ebms.jdbc.password")).isEqualTo("changed");
+    }
 
-	@Test
-	void shouldKeepUnmodeledPropertyWhenItMatchesACuratedSection() throws Exception
-	{
-		// a key that the user changed is written from the model, but still kept in the output
-		val model = read(content);
-		assertThat(model.getAdditionalProperties()).hasSize(2);
-		// after a full round trip the same two unmodeled keys remain
-		val props = toProperties(write(model));
-		assertThat(props).containsKeys("custom.feature.enabled", "my.extra.key");
-	}
+    @Test
+    void shouldKeepUnmodeledPropertyWhenItMatchesACuratedSection() throws Exception {
+        // a key that the user changed is written from the model, but still kept in the output
+        val model = read(content);
+        assertThat(model.getAdditionalProperties()).hasSize(2);
+        // after a full round trip the same two unmodeled keys remain
+        val props = toProperties(write(model));
+        assertThat(props).containsKeys("custom.feature.enabled", "my.extra.key");
+    }
 
-	private static Properties toProperties(String content) throws Exception
-	{
-		val props = new Properties();
-		props.load(new StringReader(content));
-		return props;
-	}
+    private static Properties toProperties(String content) throws Exception {
+        val props = new Properties();
+        props.load(new StringReader(content));
+        return props;
+    }
 }

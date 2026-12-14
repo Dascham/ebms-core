@@ -15,9 +15,9 @@
  */
 package nl.clockwork.ebms.plugin.cache.ehcache;
 
-import java.io.IOException;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
@@ -29,35 +29,36 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 
+import java.io.IOException;
+
 @Configuration
 @EnableCaching(proxyTargetClass = true)
 @PropertySource(value = {"classpath:nl/clockwork/ebms/plugin/cache/ehcache/default.properties"})
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EhCacheConfig
-{
-	private static final String DEFAULT_CONFIG_LOCATION = "nl/clockwork/ebms/plugin/cache/ehcache/ehcache.xml";
+public class EhCacheConfig {
+    private static final String DEFAULT_CONFIG_LOCATION =
+            "nl/clockwork/ebms/plugin/cache/ehcache/ehcache.xml";
 
-	@Value("${cache.configLocation}")
-	Resource configLocation;
+    @Value("${cache.configLocation}")
+    Resource configLocation;
 
-	@Bean
-	public JCacheManagerFactoryBean cacheManagerFactoryBean() throws IOException
-	{
-		JCacheManagerFactoryBean jCacheManagerFactoryBean = new JCacheManagerFactoryBean();
-		jCacheManagerFactoryBean.setCacheManagerUri(getConfigLocation().getURI());
-		return jCacheManagerFactoryBean;
-	}
+    @Bean
+    public JCacheManagerFactoryBean cacheManagerFactoryBean() throws IOException {
+        JCacheManagerFactoryBean jCacheManagerFactoryBean = new JCacheManagerFactoryBean();
+        jCacheManagerFactoryBean.setCacheManagerUri(getConfigLocation().getURI());
+        return jCacheManagerFactoryBean;
+    }
 
-	@Bean
-	public CacheManager cacheManager(JCacheManagerFactoryBean jCacheManagerFactoryBean)
-	{
-		final JCacheCacheManager jCacheCacheManager = new JCacheCacheManager();
-		jCacheCacheManager.setCacheManager(jCacheManagerFactoryBean.getObject());
-		return jCacheCacheManager;
-	}
+    @Bean
+    public CacheManager cacheManager(JCacheManagerFactoryBean jCacheManagerFactoryBean) {
+        final JCacheCacheManager jCacheCacheManager = new JCacheCacheManager();
+        jCacheCacheManager.setCacheManager(jCacheManagerFactoryBean.getObject());
+        return jCacheCacheManager;
+    }
 
-	private Resource getConfigLocation()
-	{
-		return configLocation == null ? new ClassPathResource(DEFAULT_CONFIG_LOCATION) : configLocation;
-	}
+    private Resource getConfigLocation() {
+        return configLocation == null
+                ? new ClassPathResource(DEFAULT_CONFIG_LOCATION)
+                : configLocation;
+    }
 }

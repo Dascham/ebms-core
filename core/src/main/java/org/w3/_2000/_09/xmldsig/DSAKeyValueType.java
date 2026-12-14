@@ -19,14 +19,14 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlType;
+
 import java.io.Serializable;
 
 /**
- * <p>
  * Java class for DSAKeyValueType complex type.
- * <p>
- * The following schema fragment specifies the expected content contained within this class.
- * 
+ *
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ *
  * <pre>
  * &lt;complexType name="DSAKeyValueType">
  *   &lt;complexContent>
@@ -50,164 +50,157 @@ import java.io.Serializable;
  * </pre>
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "DSAKeyValueType", propOrder = {"p", "q", "g", "y", "j", "seed", "pgenCounter"})
-public class DSAKeyValueType implements Serializable
-{
+@XmlType(
+        name = "DSAKeyValueType",
+        propOrder = {"p", "q", "g", "y", "j", "seed", "pgenCounter"})
+public class DSAKeyValueType implements Serializable {
 
-	private final static long serialVersionUID = 1L;
-	@XmlElement(name = "P")
-	protected byte[] p;
-	@XmlElement(name = "Q")
-	protected byte[] q;
-	@XmlElement(name = "G")
-	protected byte[] g;
-	@XmlElement(name = "Y", required = true)
-	protected byte[] y;
-	@XmlElement(name = "J")
-	protected byte[] j;
-	@XmlElement(name = "Seed")
-	protected byte[] seed;
-	@XmlElement(name = "PgenCounter")
-	protected byte[] pgenCounter;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Gets the value of the p property.
-	 * 
-	 * @return possible object is byte[]
-	 */
-	public byte[] getP()
-	{
-		return p;
-	}
+    @XmlElement(name = "P")
+    protected byte[] p;
 
-	/**
-	 * Sets the value of the p property.
-	 * 
-	 * @param value allowed object is byte[]
-	 */
-	public void setP(byte[] value)
-	{
-		this.p = ((byte[])value);
-	}
+    @XmlElement(name = "Q")
+    protected byte[] q;
 
-	/**
-	 * Gets the value of the q property.
-	 * 
-	 * @return possible object is byte[]
-	 */
-	public byte[] getQ()
-	{
-		return q;
-	}
+    @XmlElement(name = "G")
+    protected byte[] g;
 
-	/**
-	 * Sets the value of the q property.
-	 * 
-	 * @param value allowed object is byte[]
-	 */
-	public void setQ(byte[] value)
-	{
-		this.q = ((byte[])value);
-	}
+    @XmlElement(name = "Y", required = true)
+    protected byte[] y;
 
-	/**
-	 * Gets the value of the g property.
-	 * 
-	 * @return possible object is byte[]
-	 */
-	public byte[] getG()
-	{
-		return g;
-	}
+    @XmlElement(name = "J")
+    protected byte[] j;
 
-	/**
-	 * Sets the value of the g property.
-	 * 
-	 * @param value allowed object is byte[]
-	 */
-	public void setG(byte[] value)
-	{
-		this.g = ((byte[])value);
-	}
+    @XmlElement(name = "Seed")
+    protected byte[] seed;
 
-	/**
-	 * Gets the value of the y property.
-	 * 
-	 * @return possible object is byte[]
-	 */
-	public byte[] getY()
-	{
-		return y;
-	}
+    @XmlElement(name = "PgenCounter")
+    protected byte[] pgenCounter;
 
-	/**
-	 * Sets the value of the y property.
-	 * 
-	 * @param value allowed object is byte[]
-	 */
-	public void setY(byte[] value)
-	{
-		this.y = ((byte[])value);
-	}
+    /**
+     * Gets the value of the p property.
+     *
+     * @return possible object is byte[]
+     */
+    public byte[] getP() {
+        return p;
+    }
 
-	/**
-	 * Gets the value of the j property.
-	 * 
-	 * @return possible object is byte[]
-	 */
-	public byte[] getJ()
-	{
-		return j;
-	}
+    /**
+     * Sets the value of the p property.
+     *
+     * @param value allowed object is byte[]
+     */
+    public void setP(byte[] value) {
+        this.p = ((byte[]) value);
+    }
 
-	/**
-	 * Sets the value of the j property.
-	 * 
-	 * @param value allowed object is byte[]
-	 */
-	public void setJ(byte[] value)
-	{
-		this.j = ((byte[])value);
-	}
+    /**
+     * Gets the value of the q property.
+     *
+     * @return possible object is byte[]
+     */
+    public byte[] getQ() {
+        return q;
+    }
 
-	/**
-	 * Gets the value of the seed property.
-	 * 
-	 * @return possible object is byte[]
-	 */
-	public byte[] getSeed()
-	{
-		return seed;
-	}
+    /**
+     * Sets the value of the q property.
+     *
+     * @param value allowed object is byte[]
+     */
+    public void setQ(byte[] value) {
+        this.q = ((byte[]) value);
+    }
 
-	/**
-	 * Sets the value of the seed property.
-	 * 
-	 * @param value allowed object is byte[]
-	 */
-	public void setSeed(byte[] value)
-	{
-		this.seed = ((byte[])value);
-	}
+    /**
+     * Gets the value of the g property.
+     *
+     * @return possible object is byte[]
+     */
+    public byte[] getG() {
+        return g;
+    }
 
-	/**
-	 * Gets the value of the pgenCounter property.
-	 * 
-	 * @return possible object is byte[]
-	 */
-	public byte[] getPgenCounter()
-	{
-		return pgenCounter;
-	}
+    /**
+     * Sets the value of the g property.
+     *
+     * @param value allowed object is byte[]
+     */
+    public void setG(byte[] value) {
+        this.g = ((byte[]) value);
+    }
 
-	/**
-	 * Sets the value of the pgenCounter property.
-	 * 
-	 * @param value allowed object is byte[]
-	 */
-	public void setPgenCounter(byte[] value)
-	{
-		this.pgenCounter = ((byte[])value);
-	}
+    /**
+     * Gets the value of the y property.
+     *
+     * @return possible object is byte[]
+     */
+    public byte[] getY() {
+        return y;
+    }
 
+    /**
+     * Sets the value of the y property.
+     *
+     * @param value allowed object is byte[]
+     */
+    public void setY(byte[] value) {
+        this.y = ((byte[]) value);
+    }
+
+    /**
+     * Gets the value of the j property.
+     *
+     * @return possible object is byte[]
+     */
+    public byte[] getJ() {
+        return j;
+    }
+
+    /**
+     * Sets the value of the j property.
+     *
+     * @param value allowed object is byte[]
+     */
+    public void setJ(byte[] value) {
+        this.j = ((byte[]) value);
+    }
+
+    /**
+     * Gets the value of the seed property.
+     *
+     * @return possible object is byte[]
+     */
+    public byte[] getSeed() {
+        return seed;
+    }
+
+    /**
+     * Sets the value of the seed property.
+     *
+     * @param value allowed object is byte[]
+     */
+    public void setSeed(byte[] value) {
+        this.seed = ((byte[]) value);
+    }
+
+    /**
+     * Gets the value of the pgenCounter property.
+     *
+     * @return possible object is byte[]
+     */
+    public byte[] getPgenCounter() {
+        return pgenCounter;
+    }
+
+    /**
+     * Sets the value of the pgenCounter property.
+     *
+     * @param value allowed object is byte[]
+     */
+    public void setPgenCounter(byte[] value) {
+        this.pgenCounter = ((byte[]) value);
+    }
 }

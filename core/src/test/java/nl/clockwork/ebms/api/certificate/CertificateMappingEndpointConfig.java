@@ -16,21 +16,26 @@
 package nl.clockwork.ebms.api.certificate;
 
 import jakarta.xml.ws.Endpoint;
-import javax.xml.namespace.QName;
+
 import nl.clockwork.ebms.api.certificate.soap.CertificateMappingController;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
-public class CertificateMappingEndpointConfig
-{
-	static final QName SERVICE_NAME = new QName("http://www.ordina.nl/cpa/certificateMapping/2.18", "CertificateMappingService");
-	static final QName PORT_NAME = new QName("http://www.ordina.nl/cpa/certificateMapping/2.18", "CertificateMappingPort");
-	static final String SERVICE_ENDPOINT = "http://localhost:8080/service/certificateMapping";
+import javax.xml.namespace.QName;
 
-	@Bean(name = "certificateMappingEndpoint")
-	Endpoint publishEndpoint(CertificateMappingController mappingService)
-	{
-		return Endpoint.publish(SERVICE_ENDPOINT, mappingService);
-	}
+@Configuration
+public class CertificateMappingEndpointConfig {
+    static final QName SERVICE_NAME =
+            new QName(
+                    "http://www.ordina.nl/cpa/certificateMapping/2.18",
+                    "CertificateMappingService");
+    static final QName PORT_NAME =
+            new QName("http://www.ordina.nl/cpa/certificateMapping/2.18", "CertificateMappingPort");
+    static final String SERVICE_ENDPOINT = "http://localhost:8080/service/certificateMapping";
+
+    @Bean(name = "certificateMappingEndpoint")
+    Endpoint publishEndpoint(CertificateMappingController mappingService) {
+        return Endpoint.publish(SERVICE_ENDPOINT, mappingService);
+    }
 }

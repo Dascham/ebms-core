@@ -21,12 +21,12 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 
 @Configuration
-@PropertySource(value = {"classpath:nl/clockwork/ebms/default.properties"}, ignoreResourceNotFound = false)
-public class PropertiesConfig
-{
-	@Bean
-	public static PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer()
-	{
-		return new PropertySourcesPlaceholderConfigurer();
-	}
+@PropertySource(
+        value = {"classpath:nl/clockwork/ebms/default.properties"},
+        ignoreResourceNotFound = false)
+public class PropertiesConfig {
+    @Bean
+    public static PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {
+        return new PropertySourcesPlaceholderConfigurer();
+    }
 }

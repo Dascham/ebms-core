@@ -18,51 +18,46 @@ package nl.clockwork.ebms.cli.properties;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import lombok.val;
+
 import org.junit.jupiter.api.Test;
 
-class JdbcUrlTest
-{
-	@Test
-	void shouldParseH2TcpUrlWithPort()
-	{
-		val url = JdbcUrl.parse("jdbc:h2:tcp://localhost:9092/ebms");
-		assertThat(url).isPresent();
-		assertThat(url.get().getHost()).isEqualTo("localhost");
-		assertThat(url.get().getPort()).isEqualTo(9092);
-		assertThat(url.get().getDatabase()).isEqualTo("ebms");
-	}
+class JdbcUrlTest {
+    @Test
+    void shouldParseH2TcpUrlWithPort() {
+        val url = JdbcUrl.parse("jdbc:h2:tcp://localhost:9092/ebms");
+        assertThat(url).isPresent();
+        assertThat(url.get().getHost()).isEqualTo("localhost");
+        assertThat(url.get().getPort()).isEqualTo(9092);
+        assertThat(url.get().getDatabase()).isEqualTo("ebms");
+    }
 
-	@Test
-	void shouldParsePostgresUrlWithPort()
-	{
-		val url = JdbcUrl.parse("jdbc:postgresql://db.example.com:5432/ebms");
-		assertThat(url).isPresent();
-		assertThat(url.get().getHost()).isEqualTo("db.example.com");
-		assertThat(url.get().getPort()).isEqualTo(5432);
-		assertThat(url.get().getDatabase()).isEqualTo("ebms");
-	}
+    @Test
+    void shouldParsePostgresUrlWithPort() {
+        val url = JdbcUrl.parse("jdbc:postgresql://db.example.com:5432/ebms");
+        assertThat(url).isPresent();
+        assertThat(url.get().getHost()).isEqualTo("db.example.com");
+        assertThat(url.get().getPort()).isEqualTo(5432);
+        assertThat(url.get().getDatabase()).isEqualTo("ebms");
+    }
 
-	@Test
-	void shouldParseUrlWithoutPort()
-	{
-		val url = JdbcUrl.parse("jdbc:postgresql://db.example.com/ebms");
-		assertThat(url).isPresent();
-		assertThat(url.get().getHost()).isEqualTo("db.example.com");
-		assertThat(url.get().getPort()).isNull();
-		assertThat(url.get().getDatabase()).isEqualTo("ebms");
-	}
+    @Test
+    void shouldParseUrlWithoutPort() {
+        val url = JdbcUrl.parse("jdbc:postgresql://db.example.com/ebms");
+        assertThat(url).isPresent();
+        assertThat(url.get().getHost()).isEqualTo("db.example.com");
+        assertThat(url.get().getPort()).isNull();
+        assertThat(url.get().getDatabase()).isEqualTo("ebms");
+    }
 
-	@Test
-	void shouldReturnEmptyForBlankUrl()
-	{
-		assertThat(JdbcUrl.parse("")).isEmpty();
-		assertThat(JdbcUrl.parse(null)).isEmpty();
-	}
+    @Test
+    void shouldReturnEmptyForBlankUrl() {
+        assertThat(JdbcUrl.parse("")).isEmpty();
+        assertThat(JdbcUrl.parse(null)).isEmpty();
+    }
 
-	@Test
-	void shouldReturnEmptyForUrlWithoutNetworkPart()
-	{
-		// in-memory urls have no host part, so host/port/database are left to the caller's defaults
-		assertThat(JdbcUrl.parse("jdbc:h2:mem:ebms")).isEmpty();
-	}
+    @Test
+    void shouldReturnEmptyForUrlWithoutNetworkPart() {
+        // in-memory urls have no host part, so host/port/database are left to the caller's defaults
+        assertThat(JdbcUrl.parse("jdbc:h2:mem:ebms")).isEmpty();
+    }
 }

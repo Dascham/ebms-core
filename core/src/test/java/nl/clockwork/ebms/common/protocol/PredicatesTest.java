@@ -17,36 +17,33 @@ package nl.clockwork.ebms.common.protocol;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.util.function.Predicate;
 import org.junit.jupiter.api.Test;
 
-class PredicatesTest
-{
-	@Test
-	void testContains()
-	{
-		Predicate<String> predicate = Predicates.contains("foo", "bar");
-		assertThat(predicate.test("foo")).isTrue();
-		assertThat(predicate.test("bar")).isTrue();
-		assertThat(predicate.test("baz")).isFalse();
-		assertThat(predicate.test("foobar")).isTrue();
-	}
+import java.util.function.Predicate;
 
-	@Test
-	void testStartsWith()
-	{
-		Predicate<String> predicate = Predicates.startsWith("foo");
-		assertThat(predicate.test("foo")).isTrue();
-		assertThat(predicate.test("foobar")).isTrue();
-		assertThat(predicate.test("barfoo")).isFalse();
-	}
+class PredicatesTest {
+    @Test
+    void testContains() {
+        Predicate<String> predicate = Predicates.contains("foo", "bar");
+        assertThat(predicate.test("foo")).isTrue();
+        assertThat(predicate.test("bar")).isTrue();
+        assertThat(predicate.test("baz")).isFalse();
+        assertThat(predicate.test("foobar")).isTrue();
+    }
 
-	@Test
-	void testEndsWith()
-	{
-		Predicate<String> predicate = Predicates.endsWith("foo");
-		assertThat(predicate.test("foo")).isTrue();
-		assertThat(predicate.test("barfoo")).isTrue();
-		assertThat(predicate.test("foobar")).isFalse();
-	}
+    @Test
+    void testStartsWith() {
+        Predicate<String> predicate = Predicates.startsWith("foo");
+        assertThat(predicate.test("foo")).isTrue();
+        assertThat(predicate.test("foobar")).isTrue();
+        assertThat(predicate.test("barfoo")).isFalse();
+    }
+
+    @Test
+    void testEndsWith() {
+        Predicate<String> predicate = Predicates.endsWith("foo");
+        assertThat(predicate.test("foo")).isTrue();
+        assertThat(predicate.test("barfoo")).isTrue();
+        assertThat(predicate.test("foobar")).isFalse();
+    }
 }

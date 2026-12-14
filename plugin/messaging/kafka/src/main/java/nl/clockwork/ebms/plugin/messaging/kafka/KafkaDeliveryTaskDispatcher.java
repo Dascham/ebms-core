@@ -15,29 +15,28 @@
  */
 package nl.clockwork.ebms.plugin.messaging.kafka;
 
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Future;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.client.client.DeliveryTask;
 import nl.clockwork.ebms.client.client.DeliveryTaskDispatcher;
+
 import org.springframework.kafka.core.KafkaTemplate;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Future;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class KafkaDeliveryTaskDispatcher implements DeliveryTaskDispatcher
-{
-	@NonNull
-	KafkaTemplate<String, Object> kafkaTemplate;
-	@NonNull
-	String topic;
+public class KafkaDeliveryTaskDispatcher implements DeliveryTaskDispatcher {
+    @NonNull KafkaTemplate<String, Object> kafkaTemplate;
+    @NonNull String topic;
 
-	@Override
-	public Future<Void> dispatch(DeliveryTask task)
-	{
-		kafkaTemplate.send(topic, task.getMessageId(), task);
-		return CompletableFuture.completedFuture(null);
-	}
+    @Override
+    public Future<Void> dispatch(DeliveryTask task) {
+        kafkaTemplate.send(topic, task.getMessageId(), task);
+        return CompletableFuture.completedFuture(null);
+    }
 }

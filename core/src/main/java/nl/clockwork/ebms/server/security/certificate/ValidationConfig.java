@@ -15,48 +15,52 @@
  */
 package nl.clockwork.ebms.server.security.certificate;
 
-import java.time.Instant;
-import java.util.function.BiPredicate;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.cpa.CPAManager;
 import nl.clockwork.ebms.common.dao.EbMSDAO;
 import nl.clockwork.ebms.common.security.EbMSMessageDecrypter;
 import nl.clockwork.ebms.common.security.EbMSSignatureValidator;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Instant;
+import java.util.function.BiPredicate;
+
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ValidationConfig
-{
-	@Autowired
-	CPAManager cpaManager;
-	@Value("${https.clientCertificateAuthentication}")
-	boolean clientCertificateValidatorEnabled;
+public class ValidationConfig {
+    @Autowired CPAManager cpaManager;
 
-	@Bean
-	public CPAValidator cpaValidator(BiPredicate<String, Instant> isValidCPA)
-	{
-		return new CPAValidator(isValidCPA);
-	}
+    @Value("${https.clientCertificateAuthentication}")
+    boolean clientCertificateValidatorEnabled;
 
-	@Bean
-	public
-			EbMSMessageValidator
-			messageValidator(EbMSDAO ebMSDAO, EbMSSignatureValidator signatureValidator, EbMSMessageDecrypter messageDecrypter, CPAValidator cpaValidator)
-	{
-		return EbMSMessageValidator.builder()
-				.ebMSDAO(ebMSDAO)
-				.cpaManager(cpaManager)
-				.clientCertificateValidator(ClientCertificateValidator.of(cpaManager, clientCertificateValidatorEnabled))
-				.cpaValidator(cpaValidator)
-				.messageHeaderValidator(new MessageHeaderValidator(ebMSDAO, cpaManager))
-				.manifestValidator(new ManifestValidator())
-				.signatureValidator(new SignatureValidator(cpaManager, signatureValidator))
-				.messageDecrypter(messageDecrypter)
-				.build();
-	}
+    @Bean
+    public CPAValidator cpaValidator(BiPredicate<String, Instant> isValidCPA) {
+        return new CPAValidator(isValidCPA);
+    }
+
+    @Bean
+    public EbMSMessageValidator messageValidator(
+            EbMSDAO ebMSDAO,
+            EbMSSignatureValidator signatureValidator,
+            EbMSMessageDecrypter messageDecrypter,
+            CPAValidator cpaValidator) {
+        return EbMSMessageValidator.builder()
+                .ebMSDAO(ebMSDAO)
+                .cpaManager(cpaManager)
+                .clientCertificateValidator(
+                        ClientCertificateValidator.of(
+                                cpaManager, clientCertificateValidatorEnabled))
+                .cpaValidator(cpaValidator)
+                .messageHeaderValidator(new MessageHeaderValidator(ebMSDAO, cpaManager))
+                .manifestValidator(new ManifestValidator())
+                .signatureValidator(new SignatureValidator(cpaManager, signatureValidator))
+                .messageDecrypter(messageDecrypter)
+                .build();
+    }
 }

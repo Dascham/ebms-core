@@ -16,33 +16,30 @@
 package nl.clockwork.ebms.common.util;
 
 import jakarta.xml.bind.JAXBException;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
+
 import nl.clockwork.ebms.common.jaxb.JAXBParser;
+
 import org.oasis_open.committees.ebxml_msg.schema.msg_header_2_0.Error;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 @Getter
-public class EbMSValidationException extends ValidationException
-{
-	private static final long serialVersionUID = 1L;
-	@NonNull
-	final Error error;
+public class EbMSValidationException extends ValidationException {
+    private static final long serialVersionUID = 1L;
+    @NonNull final Error error;
 
-	@Override
-	public String getMessage()
-	{
-		try
-		{
-			return JAXBParser.getInstance(Error.class).handle(error);
-		}
-		catch (JAXBException e)
-		{
-			return error.getErrorCode();
-		}
-	}
+    @Override
+    public String getMessage() {
+        try {
+            return JAXBParser.getInstance(Error.class).handle(error);
+        } catch (JAXBException e) {
+            return error.getErrorCode();
+        }
+    }
 }

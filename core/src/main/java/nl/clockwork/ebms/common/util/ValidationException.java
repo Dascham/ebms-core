@@ -18,23 +18,18 @@ package nl.clockwork.ebms.common.util;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
-public class ValidationException extends ValidatorException
-{
-	private static final long serialVersionUID = 1L;
+public class ValidationException extends ValidatorException {
+    private static final long serialVersionUID = 1L;
 
-	public ValidationException(String message, Throwable cause)
-	{
-		super(message, cause);
-	}
+    public ValidationException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	public ValidationException(String message)
-	{
-		super(message);
-	}
+    public ValidationException(String message) {
+        super(message);
+    }
 
-	public ValidationException(Throwable cause)
-	{
-		super(cause);
-	}
-
+    public ValidationException(Throwable cause) {
+        super(cause);
+    }
 }

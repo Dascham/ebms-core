@@ -20,70 +20,85 @@ import jakarta.jws.WebParam;
 import jakarta.jws.WebResult;
 import jakarta.jws.WebService;
 import jakarta.xml.bind.annotation.XmlElement;
-import java.util.List;
+
 import nl.clockwork.ebms.api.cpa.exception.CPAControllerException;
 
-@WebService(name = "CPAService", targetNamespace = "http://www.ordina.nl/cpa/2.18", serviceName = "CPAService", portName = "CPAPort")
-public interface CPAController
-{
-	/**
-	 * Validates CPA cpa
-	 * 
-	 * @param cpa
-	 * @throws CPAControllerException
-	 */
-	@WebMethod(operationName = "validateCPA")
-	void validateCPA(@WebParam(name = "cpa") @XmlElement(required = true) /* CollaborationProtocolAgreement */String cpa) throws CPAControllerException;
+import java.util.List;
 
-	/**
-	 * Stores CPA cpa. If overwrite is true and the CPA exists, the CPA will be overwritten
-	 * 
-	 * @param cpa
-	 * @param overwrite
-	 * @return The cpaId of the CPA
-	 * @throws CPAControllerException
-	 */
-	@WebResult(name = "cpaId")
-	@WebMethod(operationName = "insertCPA")
-	String insertCPA(
-			@WebParam(name = "cpa") @XmlElement(required = true) /* CollaborationProtocolAgreement */String cpa,
-			@WebParam(name = "overwrite") Boolean overwrite) throws CPAControllerException;
+@WebService(
+        name = "CPAService",
+        targetNamespace = "http://www.ordina.nl/cpa/2.18",
+        serviceName = "CPAService",
+        portName = "CPAPort")
+public interface CPAController {
+    /**
+     * Validates CPA cpa
+     *
+     * @param cpa
+     * @throws CPAControllerException
+     */
+    @WebMethod(operationName = "validateCPA")
+    void validateCPA(
+            @WebParam(name = "cpa")
+                    @XmlElement(required = true) /* CollaborationProtocolAgreement */
+                    String cpa)
+            throws CPAControllerException;
 
-	/**
-	 * Removes CPA identified by cpaId
-	 * 
-	 * @param cpaId
-	 * @throws CPAControllerException
-	 */
-	@WebMethod(operationName = "deleteCPA")
-	void deleteCPA(@WebParam(name = "cpaId") @XmlElement(required = true) String cpaId) throws CPAControllerException;
+    /**
+     * Stores CPA cpa. If overwrite is true and the CPA exists, the CPA will be overwritten
+     *
+     * @param cpa
+     * @param overwrite
+     * @return The cpaId of the CPA
+     * @throws CPAControllerException
+     */
+    @WebResult(name = "cpaId")
+    @WebMethod(operationName = "insertCPA")
+    String insertCPA(
+            @WebParam(name = "cpa")
+                    @XmlElement(required = true) /* CollaborationProtocolAgreement */
+                    String cpa,
+            @WebParam(name = "overwrite") Boolean overwrite)
+            throws CPAControllerException;
 
-	/**
-	 * Returns a list of all cpaIds
-	 * 
-	 * @return The list of cpaIds
-	 * @throws CPAControllerException
-	 */
-	@WebResult(name = "cpaId")
-	@WebMethod(operationName = "getCPAIds")
-	List<String> getCPAIds() throws CPAControllerException;
+    /**
+     * Removes CPA identified by cpaId
+     *
+     * @param cpaId
+     * @throws CPAControllerException
+     */
+    @WebMethod(operationName = "deleteCPA")
+    void deleteCPA(@WebParam(name = "cpaId") @XmlElement(required = true) String cpaId)
+            throws CPAControllerException;
 
-	/**
-	 * Returns the CPA identified by cpaId
-	 * 
-	 * @param cpaId
-	 * @return The CPA
-	 * @throws CPAControllerException
-	 */
-	@WebResult(name = "cpa")
-	@WebMethod(operationName = "getCPA")
-	/* CollaborationProtocolAgreement */String getCPA(@WebParam(name = "cpaId") @XmlElement(required = true) String cpaId) throws CPAControllerException;
+    /**
+     * Returns a list of all cpaIds
+     *
+     * @return The list of cpaIds
+     * @throws CPAControllerException
+     */
+    @WebResult(name = "cpaId")
+    @WebMethod(operationName = "getCPAIds")
+    List<String> getCPAIds() throws CPAControllerException;
 
-	/**
-	 * Deletes the CPA cache
-	 * 
-	 * @throws CPAControllerException
-	 */
-	@WebMethod(operationName = "deleteCache")
-	void deleteCache() throws CPAControllerException;
+    /**
+     * Returns the CPA identified by cpaId
+     *
+     * @param cpaId
+     * @return The CPA
+     * @throws CPAControllerException
+     */
+    @WebResult(name = "cpa")
+    @WebMethod(operationName = "getCPA")
+    /* CollaborationProtocolAgreement */ String getCPA(
+            @WebParam(name = "cpaId") @XmlElement(required = true) String cpaId)
+            throws CPAControllerException;
+
+    /**
+     * Deletes the CPA cache
+     *
+     * @throws CPAControllerException
+     */
+    @WebMethod(operationName = "deleteCache")
+    void deleteCache() throws CPAControllerException;
 }

@@ -18,6 +18,7 @@ package nl.clockwork.ebms.server.config;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.client.client.DeliveryManager;
 import nl.clockwork.ebms.client.client.DeliveryTaskManager;
 import nl.clockwork.ebms.common.cpa.CPAManager;
@@ -29,48 +30,48 @@ import nl.clockwork.ebms.common.transaction.UnitOfWork;
 import nl.clockwork.ebms.server.message.processor.EbMSMessageRouter;
 import nl.clockwork.ebms.server.message.processor.duplicate.DuplicateMessageHandler;
 import nl.clockwork.ebms.server.security.certificate.EbMSMessageValidator;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration("ebMSMessageRouterConfig")
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EbMSMessageProcessorConfig
-{
-	@Value("${ebmsMessage.deleteContentOnProcessed}")
-	boolean deleteEbMSAttachmentsOnMessageProcessed;
+public class EbMSMessageProcessorConfig {
+    @Value("${ebmsMessage.deleteContentOnProcessed}")
+    boolean deleteEbMSAttachmentsOnMessageProcessed;
 
-	@Bean
-	public EbMSMessageRouter messageProcessor(
-			DeliveryTaskManager deliveryTaskManager,
-			MessageEventListener messageEventListener,
-			EbMSDAO ebMSDAO,
-			UnitOfWork unitOfWork,
-			CPAManager cpaManager,
-			EbMSMessageFactory ebMSMessageFactory,
-			DeliveryManager deliveryManager,
-			EbMSSignatureGenerator signatureGenerator,
-			EbMSMessageValidator messageValidator)
-	{
-		val duplicateMessageHandler = DuplicateMessageHandler.builder()
-				.ebMSDAO(ebMSDAO)
-				.unitOfWork(unitOfWork)
-				.cpaManager(cpaManager)
-				.deliveryTaskManager(deliveryTaskManager)
-				.messageValidator(messageValidator)
-				.build();
-		return EbMSMessageRouter.builder()
-				.deliveryManager(deliveryManager)
-				.messageEventListener(messageEventListener)
-				.ebMSDAO(ebMSDAO)
-				.unitOfWork(unitOfWork)
-				.cpaManager(cpaManager)
-				.ebMSMessageFactory(ebMSMessageFactory)
-				.deliveryTaskManager(deliveryTaskManager)
-				.signatureGenerator(signatureGenerator)
-				.messageValidator(messageValidator)
-				.duplicateMessageHandler(duplicateMessageHandler)
-				.deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
-				.build();
-	}
+    @Bean
+    public EbMSMessageRouter messageProcessor(
+            DeliveryTaskManager deliveryTaskManager,
+            MessageEventListener messageEventListener,
+            EbMSDAO ebMSDAO,
+            UnitOfWork unitOfWork,
+            CPAManager cpaManager,
+            EbMSMessageFactory ebMSMessageFactory,
+            DeliveryManager deliveryManager,
+            EbMSSignatureGenerator signatureGenerator,
+            EbMSMessageValidator messageValidator) {
+        val duplicateMessageHandler =
+                DuplicateMessageHandler.builder()
+                        .ebMSDAO(ebMSDAO)
+                        .unitOfWork(unitOfWork)
+                        .cpaManager(cpaManager)
+                        .deliveryTaskManager(deliveryTaskManager)
+                        .messageValidator(messageValidator)
+                        .build();
+        return EbMSMessageRouter.builder()
+                .deliveryManager(deliveryManager)
+                .messageEventListener(messageEventListener)
+                .ebMSDAO(ebMSDAO)
+                .unitOfWork(unitOfWork)
+                .cpaManager(cpaManager)
+                .ebMSMessageFactory(ebMSMessageFactory)
+                .deliveryTaskManager(deliveryTaskManager)
+                .signatureGenerator(signatureGenerator)
+                .messageValidator(messageValidator)
+                .duplicateMessageHandler(duplicateMessageHandler)
+                .deleteEbMSAttachmentsOnMessageProcessed(deleteEbMSAttachmentsOnMessageProcessed)
+                .build();
+    }
 }

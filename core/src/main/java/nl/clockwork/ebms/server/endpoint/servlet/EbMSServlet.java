@@ -22,41 +22,42 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
+
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import nl.clockwork.ebms.common.exception.EbMSProcessorException;
 import nl.clockwork.ebms.server.endpoint.http.EbMSHttpHandler;
+
 import org.springframework.web.context.support.WebApplicationContextUtils;
 
+import java.io.IOException;
+
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EbMSServlet extends GenericServlet
-{
-	private static final long serialVersionUID = 1L;
-	transient EbMSHttpHandler httpHandler;
+public class EbMSServlet extends GenericServlet {
+    private static final long serialVersionUID = 1L;
+    transient EbMSHttpHandler httpHandler;
 
-	@Override
-	public void init(ServletConfig config) throws ServletException
-	{
-		super.init(config);
-		val wac = WebApplicationContextUtils.getRequiredWebApplicationContext(java.util.Objects.requireNonNull(getServletContext()));
-		httpHandler = wac.getBean(EbMSHttpHandler.class);
-	}
+    @Override
+    public void init(ServletConfig config) throws ServletException {
+        super.init(config);
+        val wac =
+                WebApplicationContextUtils.getRequiredWebApplicationContext(
+                        java.util.Objects.requireNonNull(getServletContext()));
+        httpHandler = wac.getBean(EbMSHttpHandler.class);
+    }
 
-	@Override
-	public void service(final ServletRequest request, ServletResponse response) throws ServletException, IOException
-	{
-		if (!(request instanceof HttpServletRequest httpRequest) || !(response instanceof HttpServletResponse httpResponse))
-			throw new ServletException("HTTP request/response required");
-		try
-		{
-			httpHandler.handle(httpRequest, httpResponse);
-		}
-		catch (EbMSProcessorException e)
-		{
-			throw new ServletException(e);
-		}
-	}
-
+    @Override
+    public void service(final ServletRequest request, ServletResponse response)
+            throws ServletException, IOException {
+        if (!(request instanceof HttpServletRequest httpRequest)
+                || !(response instanceof HttpServletResponse httpResponse))
+            throw new ServletException("HTTP request/response required");
+        try {
+            httpHandler.handle(httpRequest, httpResponse);
+        } catch (EbMSProcessorException e) {
+            throw new ServletException(e);
+        }
+    }
 }

@@ -20,15 +20,15 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 
-public class HealthServlet extends GenericServlet
-{
-	private static final long serialVersionUID = 1L;
+public class HealthServlet extends GenericServlet {
+    private static final long serialVersionUID = 1L;
 
-	@Override
-	public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException
-	{
-		((HttpServletResponse)res).setStatus(HttpServletResponse.SC_OK);
-	}
+    @Override
+    public void service(ServletRequest req, ServletResponse res)
+            throws ServletException, IOException {
+        ((HttpServletResponse) res).setStatus(HttpServletResponse.SC_OK);
+    }
 }

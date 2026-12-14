@@ -15,22 +15,22 @@
  */
 package nl.clockwork.ebms.server.embedded.dao;
 
-import javax.sql.DataSource;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import javax.sql.DataSource;
+
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class AdminDAOConfig
-{
-	@Bean("ebMSAdminDAO")
-	public EbMSDAO ebMSDAO(@org.jspecify.annotations.NonNull DataSource dataSource)
-	{
-		val jdbcTemplate = new JdbcTemplate(dataSource);
-		return new EbMSDAOImpl(jdbcTemplate);
-	}
+public class AdminDAOConfig {
+    @Bean("ebMSAdminDAO")
+    public EbMSDAO ebMSDAO(@org.jspecify.annotations.NonNull DataSource dataSource) {
+        val jdbcTemplate = new JdbcTemplate(dataSource);
+        return new EbMSDAOImpl(jdbcTemplate);
+    }
 }

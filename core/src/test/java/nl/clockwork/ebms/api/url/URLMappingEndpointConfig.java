@@ -16,21 +16,24 @@
 package nl.clockwork.ebms.api.url;
 
 import jakarta.xml.ws.Endpoint;
-import javax.xml.namespace.QName;
+
 import nl.clockwork.ebms.api.url.soap.URLMappingController;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
-public class URLMappingEndpointConfig
-{
-	static final QName SERVICE_NAME = new QName("http://www.ordina.nl/cpa/urlMapping/2.18", "UrlMappingService");
-	static final QName PORT_NAME = new QName("http://www.ordina.nl/cpa/urlMapping/2.18", "UrlMappingPort");
-	static final String SERVICE_ENDPOINT = "http://localhost:8080/service/urlMapping";
+import javax.xml.namespace.QName;
 
-	@Bean(name = "urlMappingEndpoint")
-	Endpoint publishEndpoint(URLMappingController mappingService)
-	{
-		return Endpoint.publish(SERVICE_ENDPOINT, mappingService);
-	}
+@Configuration
+public class URLMappingEndpointConfig {
+    static final QName SERVICE_NAME =
+            new QName("http://www.ordina.nl/cpa/urlMapping/2.18", "UrlMappingService");
+    static final QName PORT_NAME =
+            new QName("http://www.ordina.nl/cpa/urlMapping/2.18", "UrlMappingPort");
+    static final String SERVICE_ENDPOINT = "http://localhost:8080/service/urlMapping";
+
+    @Bean(name = "urlMappingEndpoint")
+    Endpoint publishEndpoint(URLMappingController mappingService) {
+        return Endpoint.publish(SERVICE_ENDPOINT, mappingService);
+    }
 }

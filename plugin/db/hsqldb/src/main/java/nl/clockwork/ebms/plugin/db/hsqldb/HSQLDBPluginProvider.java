@@ -17,13 +17,10 @@ package nl.clockwork.ebms.plugin.db.hsqldb;
 
 import nl.clockwork.ebms.PluginProvider;
 
-public class HSQLDBPluginProvider extends PluginProvider
-{
+public class HSQLDBPluginProvider extends PluginProvider {
 
-	@Override
-	public Class<?> getSpringConfigurationClass()
-	{
-		return HSQLDBConfig.class;
-	}
-
+    @Override
+    public Class<?> getSpringConfigurationClass() {
+        return HSQLDBConfig.class;
+    }
 }

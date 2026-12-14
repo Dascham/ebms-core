@@ -15,6 +15,12 @@
  */
 package nl.clockwork.ebms.common.security;
 
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.ToString;
+import lombok.experimental.FieldDefaults;
+
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
@@ -25,53 +31,39 @@ import java.util.Enumeration;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.NonNull;
-import lombok.ToString;
-import lombok.experimental.FieldDefaults;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @Getter
 @ToString
-public class EbMSTrustStore
-{
-	private static Map<String, EbMSTrustStore> trustStores = new ConcurrentHashMap<>();
-	@NonNull
-	KeyStore keyStore;
+public class EbMSTrustStore {
+    private static Map<String, EbMSTrustStore> trustStores = new ConcurrentHashMap<>();
+    @NonNull KeyStore keyStore;
 
-	public static EbMSTrustStore of(KeyStoreType type, String path, String password)
-	{
-		return trustStores.computeIfAbsent(path, p ->
-		{
-			try
-			{
-				return new EbMSTrustStore(KeyStoreUtils.loadKeyStore(type, p, password));
-			}
-			catch (GeneralSecurityException | IOException e)
-			{
-				throw new IllegalStateException(e);
-			}
-		});
-	}
+    public static EbMSTrustStore of(KeyStoreType type, String path, String password) {
+        return trustStores.computeIfAbsent(
+                path,
+                p -> {
+                    try {
+                        return new EbMSTrustStore(KeyStoreUtils.loadKeyStore(type, p, password));
+                    } catch (GeneralSecurityException | IOException e) {
+                        throw new IllegalStateException(e);
+                    }
+                });
+    }
 
-	public EbMSTrustStore(@NonNull KeyStore keyStore)
-	{
-		this.keyStore = keyStore;
-	}
+    public EbMSTrustStore(@NonNull KeyStore keyStore) {
+        this.keyStore = keyStore;
+    }
 
-	public Enumeration<String> aliases() throws KeyStoreException
-	{
-		return keyStore.aliases();
-	}
+    public Enumeration<String> aliases() throws KeyStoreException {
+        return keyStore.aliases();
+    }
 
-	public Optional<Certificate> getCertificate(String alias) throws KeyStoreException
-	{
-		return Optional.ofNullable(keyStore.getCertificate(alias));
-	}
+    public Optional<Certificate> getCertificate(String alias) throws KeyStoreException {
+        return Optional.ofNullable(keyStore.getCertificate(alias));
+    }
 
-	public Optional<String> getCertificateAlias(X509Certificate cert) throws KeyStoreException
-	{
-		return Optional.ofNullable(keyStore.getCertificateAlias(cert));
-	}
+    public Optional<String> getCertificateAlias(X509Certificate cert) throws KeyStoreException {
+        return Optional.ofNullable(keyStore.getCertificateAlias(cert));
+    }
 }
