@@ -86,6 +86,13 @@
     <system>Tickets</system>
     <url>https://sourceforge.net/p/muleebmsadapter/tickets/</url>
   </issueManagement>
+  <distributionManagement>
+    <!-- Placeholder: site:stage needs a URL to lay out the module sites; nothing is deployed to it. -->
+    <site>
+      <id>ebms-site</id>
+      <url>https://site.invalid/ebms</url>
+    </site>
+  </distributionManagement>
   <properties>
     <activemq.version>6.3.2</activemq.version>
     <cxf.version>4.2.4</cxf.version>
