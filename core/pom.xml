@@ -56,10 +56,6 @@
       <artifactId>cxf-rt-frontend-jaxws</artifactId>
     </dependency>
     <dependency>
-      <groupId>nl.clockwork.ebms.common</groupId>
-      <artifactId>ebms-common</artifactId>
-    </dependency>
-    <dependency>
       <groupId>org.flywaydb</groupId>
       <artifactId>flyway-core</artifactId>
     </dependency>

@@ -1,6 +1,6 @@
 # ebms-core architecture map
 
-Read this before refactoring architecture, persistence, SOAP/transport or plugin APIs.
+Read this before refactoring architecture, persistence, SOAP/transport or extension APIs.
 Package names are relative to `nl.clockwork.ebms` in `core/src/main/java` unless noted. In core,
 `client.*` means **outbound** EbMS and `server.*` means **inbound** EbMS. Neither is the `server`
 Maven module, which lives under `server.embedded.*` and `server.model.*` in its own jar.
@@ -24,32 +24,25 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
   - `org.apache.cxf.io.CachedOutputStream`, a spill-to-disk buffer, in
     `common.model.CachedEbMSAttachment`, `common.message.EbMSAttachmentFactory` and
     `common.security.StreamingXmlEncrypter`/`StreamingXmlDecrypter`.
-- **`plugin/db/h2` contains no SQL logic.** It holds only:
-  - the H2 JDBC driver
-  - `H2Config` (starts the H2 TCP server when `database.start=true`) + `H2PluginProvider`
-  - `default.properties` (driver class, URL)
-
-  The modules for the other databases were removed; their driver and `flyway-database-*` module go
-  straight on the classpath. Until step 4c each db module also shipped its Flyway scripts at
-  `db/migration/{default,strict}/V*.sql`. They now live in core under `db/migration/<vendor>/{default,strict}/`. Their histories differ per
-  database: H2 has 5 files, Postgres/Oracle/HSQLDB 20.
-
+- **There are no plugin modules and no plugin discovery.** The server jar bundles the H2 driver; the
+  driver and `flyway-database-*` module of any other database go straight on the classpath (see
+  "Databases" in [core.md](modules/core.md#databases)). Until step 4c each db module also shipped its
+  Flyway scripts at `db/migration/{default,strict}/V*.sql`. They now live in core under
+  `db/migration/<vendor>/{default,strict}/`. Their histories differ per database: H2 has 5 files,
+  Postgres/Oracle/HSQLDB 20.
 - **Runtime SQL is already one portable dialect** in core: ANSI `offset 0 rows fetch first ? rows only`
   and `setBinaryStream`/`getBinaryStream`, with no dialect branching. ShedLock's `JdbcLockProvider`
   handles its own dialects. Dialect differences exist **only in the DDL migrations**.
-
 - **Wiring is Java `@Configuration`** (24 classes in core) plus property-driven
   `@Conditional(*Type)` beans. There is no Spring XML.
 
 ## Modules
 
-|     Module     |                                                                                                                    Owns                                                                                                                    |
-|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `common`       | SPI only: `PluginProvider` (ServiceLoader), `ThrowingFunction`                                                                                                                                                                             |
-| `core`         | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                    |
-| `server`       | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
-| `e2e`          | Opt-in (`-De2e`) black-box two-adapter test of the packaged server jar in Testcontainers; no artifact                                                                                                                                      |
-| `plugin/db/h2` | H2 driver, default properties and the H2 TCP server starter (see above); kept until `e2e` no longer needs it                                                                                                                               |
+|  Module  |                                                                                                                    Owns                                                                                                                    |
+|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `core`   | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                    |
+| `server` | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
+| `e2e`    | Opt-in (`-De2e`) black-box two-adapter test of the packaged server jar in Testcontainers; no artifact                                                                                                                                      |
 
 There are no split packages across jars.
 
@@ -59,13 +52,11 @@ Every active module has a living doc under `docs/modules/`. Each one has the sam
 and artifact, dependency position, interfaces and ownership, internals and flow, and Spring
 configuration and properties (with coupling and quirks). They don't repeat this document.
 
-|     Module     |               Doc                |                                    Covers                                    |
-|----------------|----------------------------------|------------------------------------------------------------------------------|
-| `common`       | [common.md](modules/common.md)   | The `PluginProvider` SPI                                                     |
-| `core`         | [core.md](modules/core.md)       | Engine, wire adapter, management API controllers, persistence and migrations |
-| `server`       | [server.md](modules/server.md)   | Jetty host, connectors, CXF bus, admin API, DB tools, property sources       |
-| `e2e`          | [e2e.md](modules/e2e.md)         | Two-adapter Testcontainers test of the packaged server                       |
-| `plugin/db/h2` | [plugins.md](modules/plugins.md) | The plugin contract, then H2                                                 |
+|  Module  |              Doc               |                                    Covers                                    |
+|----------|--------------------------------|------------------------------------------------------------------------------|
+| `core`   | [core.md](modules/core.md)     | Engine, wire adapter, management API controllers, persistence and migrations |
+| `server` | [server.md](modules/server.md) | Jetty host, connectors, CXF bus, admin API, DB tools, property sources       |
+| `e2e`    | [e2e.md](modules/e2e.md)       | Two-adapter Testcontainers test of the packaged server                       |
 
 ## Core packages
 
@@ -146,18 +137,16 @@ Edges that point **upward** from the kernel or would-be Engine:
   (`deliveryManager.type`, `deliveryTaskHandler.type`, `eventListener.type`, `cache.type`, …).
   Moving a config class must keep its condition. Beans supplied from outside core rely on the same mechanism.
 - **ServiceLoader:**
-  - Plugins: `PluginProvider` (`common`) via `META-INF/services/nl.clockwork.ebms.PluginProvider`,
-    merged by the shade `ServicesResourceTransformer`.
-  - Flyway database support and CXF `META-INF/cxf/bus-extensions.txt` also depend on shade merging.
+  - JDBC drivers and Flyway database support (merged by the shade `ServicesResourceTransformer`) and CXF `META-INF/cxf/bus-extensions.txt` depend on shade merging.
   - `ExtensionProvider` (server module) has no implementations in this repo.
-- **Plugin API surface, frozen in practice.** No in-repo plugin compiles against core any more, but
-  external messaging plugins may use:
+- **Extension API surface, frozen in practice.** Nothing in this repo implements these, but host
+  applications may:
   - `client.client.{DeliveryManager, DeliveryTask, DeliveryTaskDispatcher, EbMSClient}`
   - `client.delivery.{EbMSDAO, DeliveryManagerConfig.DeliveryManagerType, handler.DeliveryTaskHandler}`
   - `client.transport.http.EbMSHttpClientFactory`
   - `common.event.*`, `common.model.*` and `common.exception.{EbMSProcessorException, EbMSProcessingException}`
 
-  Moving any of these breaks external plugins, and no module in this reactor would catch it.
+  Moving any of these breaks external implementations, and no module in this reactor would catch it.
 
 - **Public contract:** the `api.ebms.model` classes are JAXB-annotated and exposed via JAX-WS
   (`targetNamespace="http://www.ordina.nl/ebms/2.18"`) and JSON. Never move or rename them without a
@@ -284,9 +273,8 @@ or `org.springframework.jdbc.*`.
        `ebms.jdbc.migrationBasePath` explicitly points at the old shared path
        (`classpath:/db/migration/`) finds no scripts any more; drop the property or point it at
        `classpath:/db/migration/<vendor>/`.
-   - **Release cleanup (partly done):** the db modules for DB2, HSQLDB, MariaDB, MSSQL, Oracle and
-     Postgres are gone, as are the cache and messaging plugins. `plugin/db/h2` stays until `e2e`
-     no longer needs it.
+   - **Release cleanup (done):** the db modules for DB2, HSQLDB, MariaDB, MSSQL, Oracle and
+     Postgres are gone, as are the H2, cache and messaging plugins and the plugin discovery.
 5. **Wire adapter:**
    - **Done: engine off the wire adapter.**
      - The engine-owned port `client.client.EbMSClientFactory` (`getEbMSClient(alias)`) is implemented by
@@ -354,8 +342,8 @@ Steps 0–2 change neither wiring nor contracts, so the two-adapter end-to-end t
 - Build or packaging changes: compare `dependency:list` per module and jar entries (name plus CRC)
   against the base commit.
 - Anything touching `api.*`: a diff of the generated WSDL and of the REST JSON.
-- Moves of plugin API types: nothing in the reactor compiles against them, so check the list under
-  "Plugin API surface" by hand.
+- Moves of extension API types: nothing outside core compiles against them, so check the list under
+  "Extension API surface" by hand.
 - Known test gaps:
   - The Maven suite sends no signed, HTTPS or encrypted message end-to-end.
   - DAO SQL only runs on PostgreSQL and H2.

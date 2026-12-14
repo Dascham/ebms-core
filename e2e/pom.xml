@@ -50,22 +50,9 @@
     </dependency>
     <!--
       Build-order only: type=pom with every transitive dependency excluded puts nothing on the test
-      classpath but makes the reactor build (and package) the server and the H2 plugin first.
-      The jars themselves are copied by maven-dependency-plugin below and run inside containers.
+      classpath but makes the reactor build (and package) the server first.
+      The jar itself is copied by maven-dependency-plugin below and runs inside a container.
     -->
-    <dependency>
-      <groupId>nl.clockwork.ebms.plugin.db</groupId>
-      <artifactId>ebms-h2-db-plugin</artifactId>
-      <version>${project.version}</version>
-      <type>pom</type>
-      <scope>test</scope>
-      <exclusions>
-        <exclusion>
-          <groupId>*</groupId>
-          <artifactId>*</artifactId>
-        </exclusion>
-      </exclusions>
-    </dependency>
     <dependency>
       <groupId>nl.clockwork.ebms.server</groupId>
       <artifactId>ebms-server</artifactId>
@@ -132,7 +119,7 @@
         <artifactId>maven-dependency-plugin</artifactId>
         <executions>
           <execution>
-            <id>copy-adapter-jars</id>
+            <id>copy-adapter-jar</id>
             <goals>
               <goal>copy</goal>
             </goals>
@@ -145,11 +132,6 @@
                 <artifactItem>
                   <groupId>nl.clockwork.ebms.server</groupId>
                   <artifactId>ebms-server</artifactId>
-                  <version>${project.version}</version>
-                </artifactItem>
-                <artifactItem>
-                  <groupId>nl.clockwork.ebms.plugin.db</groupId>
-                  <artifactId>ebms-h2-db-plugin</artifactId>
                   <version>${project.version}</version>
                 </artifactItem>
               </artifactItems>

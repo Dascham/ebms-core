@@ -29,7 +29,7 @@
 #   scripts/release-admin-companion.sh --version <v> --branch <branch> \
 #       [--token-env EBMS_ADMIN_TOKEN] [--admin-repo eluinstra/ebms-admin] \
 #       [--admin-jar-glob 'target/ebms-admin-<version>.jar'] \
-#       [--plugins-glob 'plugin/db/*/target/ebms-*-<version>.jar' ...] \
+#       [--plugins-glob '<dir>/target/<name>-<version>.jar' ...] \
 #       [--work-dir <dir>]
 #
 #   <version> is validated and its SNAPSHOT derived via release-version.sh, so
@@ -37,7 +37,7 @@
 #   <version> and the derived <snapshot> are pushed to <branch> (e.g.
 #   dev-2.21.x).
 #   Repeat --plugins-glob for each asset pattern, relative to the current
-#   directory (e.g. plugin/db/*/target/ebms-*-<version>.jar); <version> in a
+#   directory; the release workflow passes none. <version> in a
 #   pattern is substituted. No --plugins-glob: the admin jar alone is
 #   released. sources/original variants of a jar are never collected.
 

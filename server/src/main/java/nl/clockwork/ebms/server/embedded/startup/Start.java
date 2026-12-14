@@ -22,7 +22,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
-import nl.clockwork.ebms.PluginProvider;
 import nl.clockwork.ebms.common.security.KeyStoreType;
 import nl.clockwork.ebms.common.util.LoopbackUtils;
 import nl.clockwork.ebms.server.embedded.config.EbMSKeyStore;
@@ -131,7 +130,6 @@ public class Start implements SystemInterface {
         try (AnnotationConfigWebApplicationContext context =
                 new AnnotationConfigWebApplicationContext()) {
             context.scan("nl.clockwork.ebms");
-            getPluginConfigClasses().forEach(context::register);
             getConfigClasses().forEach(context::register);
             val contextLoaderListener = new ContextLoaderListener(context);
             if (isSoapEnabled() || !isHeadless()) {
@@ -171,14 +169,6 @@ public class Start implements SystemInterface {
     protected List<Class<?>> getConfigClasses() {
         return new ArrayList<>(
                 ExtensionProvider.get().stream()
-                        .filter(p -> p.getSpringConfigurationClass() != null)
-                        .map(p -> (Class<?>) p.getSpringConfigurationClass())
-                        .toList());
-    }
-
-    protected List<Class<?>> getPluginConfigClasses() {
-        return new ArrayList<>(
-                PluginProvider.get().stream()
                         .filter(p -> p.getSpringConfigurationClass() != null)
                         .map(p -> (Class<?>) p.getSpringConfigurationClass())
                         .toList());

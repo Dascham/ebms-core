@@ -59,10 +59,8 @@
     </developer>
   </developers>
   <modules>
-    <module>common</module>
     <module>core</module>
     <module>e2e</module>
-    <module>plugin/db/h2</module>
     <module>server</module>
   </modules>
   <scm>
@@ -184,18 +182,8 @@
         <version>4.0.0</version>
       </dependency>
       <dependency>
-        <groupId>nl.clockwork.ebms.common</groupId>
-        <artifactId>ebms-common</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
         <groupId>nl.clockwork.ebms</groupId>
         <artifactId>ebms-core</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>nl.clockwork.ebms.plugin.db</groupId>
-        <artifactId>ebms-h2-db-plugin</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

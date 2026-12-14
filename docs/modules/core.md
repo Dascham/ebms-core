@@ -17,13 +17,13 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
 
 ## Dependency position
 
-- Depends on `common` (compile) and nothing else in the reactor.
-- Depended on by `server` (compile) only; no plugin in this repo compiles against core.
+- Depends on nothing else in the reactor. Its `common.*` packages are the shared kernel, not a module.
+- Depended on by `server` (compile) only.
 - Notable compile dependencies: CXF `cxf-rt-frontend-jaxws`/`-jaxrs` (the management API and the
   `CachedOutputStream` buffer only, never the EbMS wire path), Santuario `xmlsec`, mime4j, Spring JDBC,
   HikariCP, Flyway core, ShedLock and MapStruct.
 - JDBC drivers and the vendor `flyway-database-*` modules are **test** scope only. At runtime they come
-  from the classpath: the `plugin/db/h2` jar, or the driver and Flyway module of another database.
+  from the host's classpath, see [Databases](#databases).
 
 ## Interfaces & ownership
 
@@ -39,15 +39,16 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
 - **Database schema:** core owns every table, including `shedlock`. Migrations live in
   `src/main/resources/db/migration/<vendor>/{default,strict}/`, and `persistence.MigrationLocation`
   picks the vendor from the JDBC URL. Never edit an applied script; add a new one per vendor.
+- **Databases:** see [Databases](#databases) for drivers and defaults.
 - **Engine-owned ports** (implemented in `persistence` or the wire adapter): `common.transaction.UnitOfWork`,
   `client.client.EbMSClientFactory`, `common.cpa.url.URLMappingRepository`,
   `common.cpa.ClientCertificateAliases`, `common.model.AttachmentBuffer` and the DAO interfaces
   `common.dao.EbMSDAO`, `client.delivery.EbMSDAO`, `client.delivery.task.DeliveryTaskDAO`,
   `common.event.MessageEventDAO`.
-- **Plugin extension points** (no implementations outside core in this repo):
+- **Extension points** (no implementations outside core in this repo):
   `client.client.DeliveryManager`, `client.client.DeliveryTaskDispatcher`,
   `common.event.MessageEventListener` and the `DeliveryTaskHandler` they drive. Their full compile-time
-  surface is listed under "Plugin API surface" in `architecture.md`.
+  surface is listed under "Extension API surface" in `architecture.md`.
 
 ## Internals & flow
 
@@ -98,9 +99,9 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
   | `deliveryTaskHandler.start` | `true`/`false`      | gates the executor, dispatcher and ShedLock `lockProvider` |
   | `eventListener.type`        | `DEFAULT`, `DAO`    | logging listener (`DEFAULT`), DAO listener (`DAO`)         |
   | `cache.type`                | `DEFAULT`, `PLUGIN` | `simpleCacheManager` (`ConcurrentMapCache`) when `DEFAULT` |
-  | `database.start`            | `true`/`false`      | placeholder `databaseServer` bean when `false`             |
+  | `database.start`            | `true`/`false`      | placeholder `databaseServer` bean; leave it `false`        |
 
-  `cache.type=PLUGIN` expects a `CacheManager` from an external plugin.
+  `cache.type=PLUGIN` expects a `CacheManager` for those caches from the host application.
 
 - **Property prefixes** (defaults in `src/main/resources/nl/clockwork/ebms/default.properties`):
 
@@ -119,9 +120,28 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
     module the `api.*` controllers and `EbMSServlet` are never exposed.
   - `persistence.DataSourceConfig` runs Flyway on `ContextRefreshedEvent` when `ebms.jdbc.update=true`
     and makes the pool `@DependsOn("databaseServer")`. Core registers a placeholder `databaseServer`
-    unless `database.start=true`, in which case the H2 plugin's bean starts the H2 TCP server first.
+    unless `database.start=true`. **Don't set that property:** nothing provides the real bean any more,
+    so startup fails with `No bean named 'databaseServer' available`. Both will be removed in a later
+    change.
   - `persistence.EbMSDAOImpl` implements three DAO interfaces, and the repositories each implement an
     `api.*` and an engine interface (see "Duplicate and role interfaces" in `architecture.md`).
   - The test classpath carries every JDBC driver and Testcontainers module for the per-vendor migration
     ITs (`persistence.migration`, see [`migration-tests.md`](../migration-tests.md)).
+
+## Databases
+
+Core picks the migrations from `ebms.jdbc.url`. Its own default is an in-memory H2 database
+(`jdbc:h2:mem:ebms;DB_CLOSE_DELAY=-1`), which is lost when the JVM stops; the server overrides it with a
+file (see [server.md](server.md)). Core doesn't bundle a driver. Put the JDBC driver and, where listed,
+the Flyway module on the classpath and set `ebms.jdbc.{driverClassName,url,username,password}`.
+
+| Database |                 Driver                 |               Flyway module               |
+|----------|----------------------------------------|-------------------------------------------|
+| DB2      | `com.ibm.db2:jcc`                      | `org.flywaydb:flyway-database-db2`        |
+| H2       | `com.h2database:h2`                    | none                                      |
+| HSQLDB   | `org.hsqldb:hsqldb`                    | `org.flywaydb:flyway-database-hsqldb`     |
+| MariaDB  | `org.mariadb.jdbc:mariadb-java-client` | `org.flywaydb:flyway-mysql`               |
+| MSSQL    | `com.microsoft.sqlserver:mssql-jdbc`   | `org.flywaydb:flyway-sqlserver`           |
+| Oracle   | `com.oracle.database.jdbc:ojdbc11`     | `org.flywaydb:flyway-database-oracle`     |
+| Postgres | `org.postgresql:postgresql`            | `org.flywaydb:flyway-database-postgresql` |
 

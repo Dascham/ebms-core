@@ -84,10 +84,6 @@
       <artifactId>disruptor</artifactId>
     </dependency>
     <dependency>
-      <groupId>nl.clockwork.ebms.common</groupId>
-      <artifactId>ebms-common</artifactId>
-    </dependency>
-    <dependency>
       <groupId>nl.clockwork.ebms</groupId>
       <artifactId>ebms-core</artifactId>
     </dependency>
@@ -177,11 +173,11 @@
       <groupId>org.webjars</groupId>
       <artifactId>swagger-ui</artifactId>
     </dependency>
-    <!-- Default H2 database plugin. Other plugins are optional: add their jars to the classpath at runtime to enable them. -->
+    <!-- Default database. For another database, add its JDBC driver and Flyway module to the classpath at runtime. -->
     <dependency>
-      <groupId>nl.clockwork.ebms.plugin.db</groupId>
-      <artifactId>ebms-h2-db-plugin</artifactId>
-      <scope>provided</scope>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>runtime</scope>
     </dependency>
     <dependency>
       <groupId>org.assertj</groupId>

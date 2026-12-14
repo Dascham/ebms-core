@@ -3,7 +3,7 @@ Copilot instructions - ebms-core
 Scope
 
 - Applies to files under ebms-core/.
-- This module is the parent for common, core, and plugin components.
+- This module is the parent for the core, server and e2e modules.
 
 Build and test
 
@@ -13,7 +13,7 @@ Build and test
 
 High-impact change rules
 
-- If changing core APIs, verify callers in the server and plugin modules.
+- If changing core APIs, verify callers in the server module.
 - If changing SQL/schema in core's db/migration scripts, update matching test resources under
   ebms-core/core/resources/test and document migration implications.
 - Keep tests deterministic and prefer targeted tests before full verify.

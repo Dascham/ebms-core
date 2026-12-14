@@ -26,7 +26,8 @@ class MigrationLocationTest {
     @ParameterizedTest
     @CsvSource({
         "jdbc:db2://localhost:50000/ebms, db2",
-        "jdbc:h2:tcp://localhost:9092/tmp/ebms, h2",
+        "jdbc:h2:file:./h2/h2, h2",
+        "jdbc:h2:mem:ebms;DB_CLOSE_DELAY=-1, h2",
         "jdbc:hsqldb:hsql://localhost:9000/ebms, hsqldb",
         "jdbc:mariadb://localhost:3306/database, mariadb",
         "jdbc:mysql://localhost:3306/database, mariadb",

@@ -36,7 +36,7 @@ jobs:
 
       # One reactor build runs everything: unit tests (surefire), integration
       # tests (failsafe, Docker-backed via Testcontainers) and, with -De2e, the
-      # ebms-e2e module. ebms-e2e takes the ebms-server and H2 plugin jars from
+      # ebms-e2e module. ebms-e2e takes the ebms-server jar from
       # this reactor, so nothing is installed into the (cached) local repository.
       # Adapter 1 = the ebms-server jar built here, adapter 2 = the published
       # eluinstra/ebms-adapter-bin image; both run on one Docker network.

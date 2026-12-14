@@ -1,6 +1,6 @@
 EbMS Core
 
-Main multi-module parent for common, core and plugin modules.
+Main multi-module parent for the core, server and e2e modules.
 
 Build from repository root:
 
@@ -20,11 +20,11 @@ Build only one module with dependencies:
 Examples:
 
 	mvn -f ebms-core/pom.xml -pl core -am -B test
-	mvn -f ebms-core/pom.xml -pl plugin/db/h2 -am -B verify
+	mvn -f ebms-core/pom.xml -pl server -am -B verify
 
 Notes:
 
-- API changes in core can impact the server and plugin modules.
+- API changes in core can impact the server module.
 - DB schema changes are new Flyway scripts per vendor under
 	core/src/main/resources/db/migration/<vendor>/{default,strict}/; reflect SQL
 	changes in the test resources under core/resources/test.

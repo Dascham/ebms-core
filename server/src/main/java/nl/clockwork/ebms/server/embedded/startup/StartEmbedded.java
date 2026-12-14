@@ -102,7 +102,6 @@ public class StartEmbedded extends Start {
             try (AnnotationConfigWebApplicationContext context =
                     new AnnotationConfigWebApplicationContext()) {
                 context.scan("nl.clockwork.ebms");
-                getPluginConfigClasses().forEach(context::register);
                 getConfigClasses().forEach(context::register);
                 val contextLoaderListener = new ContextLoaderListener(context);
                 if (isSoapEnabled() || !isHeadless()) {
@@ -133,7 +132,6 @@ public class StartEmbedded extends Start {
             try (AnnotationConfigApplicationContext context =
                     new AnnotationConfigApplicationContext()) {
                 context.register(EmbeddedAppConfig.class);
-                getPluginConfigClasses().forEach(context::register);
                 getConfigClasses().forEach(context::register);
                 println("Starting Server...");
                 context.refresh();

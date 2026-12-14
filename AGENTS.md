@@ -14,14 +14,14 @@
 
 ## Architecture
 
-- Read `docs/architecture.md` before refactoring architecture, persistence, SOAP/transport or plugin APIs. It covers the package map, coupling hotspots, frozen plugin API surface and extraction order.
+- Read `docs/architecture.md` before refactoring architecture, persistence, SOAP/transport or extension APIs. It covers the package map, coupling hotspots, frozen extension API surface and extraction order.
 - Per-module docs (role, reactor position, interfaces, flow, Spring config and property prefixes) live in `docs/modules/`, indexed in `docs/architecture.md` ("Per-module docs"). Update the module's doc when you change its boundaries, wiring or properties.
 - `ArchitectureTest` (core) freezes today's layering violations in `core/src/test/resources/archunit_store` and fails on new ones. Never refreeze (`-Darchunit.freeze.refreeze=true`) to make a refactor pass unless the user explicitly accepts the new dependency. When a refactor removes violations, commit the shrunken store. A *failing* run also deletes stored lines it couldn't match: restore the store from git (`git checkout -- core/src/test/resources/archunit_store`) before retrying.
 
 ## POM conventions
 
 - All dependency versions live in the root `pom.xml` (`<dependencyManagement>`, shared families via `*.version` properties); child POMs declare dependencies without `<version>`.
-- `maven-shade-plugin` is configured once in the root `pluginManagement`; a plugin module only overrides `artifactSet`/`filters` with `combine.self="override"` (ebms-server appends its main-class transformer).
+- `maven-shade-plugin` is configured once in the root `pluginManagement`; `ebms-server`, the only shaded module, overrides `artifactSet` with `combine.self="override"` and appends its main-class transformer.
 - Spotless `sortPom` checks POM order in `verify`: keep POMs in its order, or run `mvn spotless:apply`.
 
 ## High availability (Gen3: ShedLock)
@@ -36,7 +36,8 @@
 
 - Flyway scripts live in core under `core/src/main/resources/db/migration/<vendor>/{default,strict}/` (vendors: db2, h2, hsqldb, mariadb, mssql, oracle, postgres); `persistence.MigrationLocation` picks the vendor from the JDBC URL, and a configured `ebms.jdbc.migrationBasePath` overrides it.
 - Never edit or rename an existing script: Flyway validates applied scripts by relative name and checksum. Add a new versioned script per vendor instead.
-- `plugin/db/h2` is the only db plugin left: the H2 driver, default properties and the H2 TCP server starter. It stays until `e2e` no longer needs it. For other databases, put the JDBC driver and the `flyway-database-*` module on the classpath (see `docs/modules/plugins.md`). Per-vendor migration ITs live in core (`persistence.migration`, see `docs/migration-tests.md`).
+- There are no database plugins. The server jar bundles the H2 driver (`runtime` scope) and defaults to `jdbc:h2:file:./h2/h2`; core defaults to in-memory H2, and the e2e test uses that too. For other databases, put the JDBC driver and the `flyway-database-*` module on the classpath (see "Databases" in `docs/modules/core.md`). Per-vendor migration ITs live in core (`persistence.migration`, see `docs/migration-tests.md`).
+- H2 limitations: stop the server before running `DBClean`/`DBExecute` on H2 (the file is locked while it runs; do not use `AUTO_SERVER=TRUE`), and `database.start=true` is no longer supported (startup fails with `No bean named 'databaseServer'`).
 
 ## Naming
 
@@ -44,8 +45,8 @@
 
 ## End-to-end test
 
-- Module `e2e/` (`ebms-e2e`, Testcontainers + JUnit 5) is the end-to-end test. `TwoAdapterMessagingIT` runs the packaged `ebms-server` + H2 plugin jars in an `eclipse-temurin` container and the released `eluinstra/ebms-adapter-bin:2.20.4` peer (`-De2e.peerImage=...` to change) on one Docker network with mapped ports, then checks health, CPA and URL mappings, ping both ways, sendMessage both ways and sendMessageMTOM via the REST APIs. Needs Docker. Green = 9 tests passed.
+- Module `e2e/` (`ebms-e2e`, Testcontainers + JUnit 5) is the end-to-end test. `TwoAdapterMessagingIT` runs the packaged `ebms-server` jar (in-memory H2) in an `eclipse-temurin` container and the released `eluinstra/ebms-adapter-bin:2.20.4` peer (`-De2e.peerImage=...` to change) on one Docker network with mapped ports, then checks health, CPA and URL mappings, ping both ways, sendMessage both ways and sendMessageMTOM via the REST APIs. Needs Docker. Green = 9 tests passed.
 - Skipped unless `-De2e`. The full build `mvn -B -T 1C clean verify -De2e` runs it last (what CI does). On its own: `mvn -B verify -De2e -pl e2e -am` (add `-Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=TwoAdapterMessagingIT -Dfailsafe.failIfNoSpecifiedTests=false` to skip the upstream tests), or `mvn -B -pl e2e verify -De2e` after an `install`.
-- The module never installs, deploys, flattens or packages anything. Its dependencies on `ebms-server`/`ebms-h2-db-plugin` are `type=pom` with all transitives excluded, for reactor order only; `maven-dependency-plugin` copies the jars to `e2e/target/e2e-artifacts` at `pre-integration-test`.
+- The module never installs, deploys, flattens or packages anything. Its dependency on `ebms-server` is `type=pom` with all transitives excluded, for reactor order only; `maven-dependency-plugin` copies the jar to `e2e/target/e2e-artifacts` at `pre-integration-test`.
 - Container output (both adapters) goes to `e2e/target/failsafe-reports/*-output.txt`.
 

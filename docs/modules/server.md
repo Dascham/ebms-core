@@ -22,11 +22,10 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
 
 ## Dependency position
 
-- Depends on `core` and `common` (compile), so both, with all their dependencies, end up in the fat
-  jar.
-- Declares `ebms-h2-db-plugin` with `provided` scope: it's on the compile and test classpath but **not**
-  bundled. H2, like every other plugin, is added to the classpath at runtime (the e2e test does
-  exactly that).
+- Depends on `core` (compile), so core and all its dependencies end up in the fat jar.
+- Declares the H2 driver (`com.h2database:h2`) with `runtime` scope, so it's bundled and the jar runs on
+  its own. For another database, add its driver and Flyway module to the classpath (see
+  [core.md](core.md#databases)).
 - Adds the hosting stack core doesn't have: Jetty (server, servlet, security, JMX), the CXF Jetty
   transport, logging feature, CORS and OpenAPI, the Jackson JAX-RS provider, Swagger UI webjar, jline
   (interactive prompts), log4j2 and the LMAX disruptor (async logging).
@@ -57,7 +56,7 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
   `server.model.embedded.web.*`. It owns no tables; any schema change in core's migrations must be
   checked against this SQL.
 - **Extension SPI:** `server.embedded.web.ExtensionProvider` (ServiceLoader). Its configuration classes
-  are registered like plugin configs. There are no implementations in this repo.
+  are registered next to the component scan. There are no implementations in this repo.
 
 ## Internals & flow
 
@@ -65,8 +64,8 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
 2. `Start.init()` copies `-Dapi.configDir` into `ebms.configDir`, the directory the property files are
    read from.
 3. When any HTTP endpoint is enabled, it creates an `AnnotationConfigWebApplicationContext`:
-   `context.scan("nl.clockwork.ebms")`, then the `PluginProvider` and `ExtensionProvider` configuration
-   classes. The context is started by a `ContextLoaderListener` shared by the `web` and `ebms` handlers.
+   `context.scan("nl.clockwork.ebms")`, then the `ExtensionProvider` configuration classes. The context is
+   started by a `ContextLoaderListener` shared by the `web` and `ebms` handlers.
 4. Otherwise (headless, no SOAP, no health, EbMS server disabled) it runs a plain
    `AnnotationConfigApplicationContext` from `server.embedded.config.EmbeddedAppConfig`. That's a
    delivery-only worker.
@@ -110,6 +109,12 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
     the merged files.
   - The server has no data source of its own: the admin DAO, `DBClean` and `DBExecute` all use core's
     `persistence.DataSourceConfig` (through `EmbeddedAppConfig` or `DBConfig`).
+  - The default database is the embedded H2 file `./h2/h2.mv.db` (`jdbc:h2:file:./h2/h2`), relative to the
+    working directory. One JVM at a time can open it: **stop the server before running `DBClean` or
+    `DBExecute` on H2**, or they fail with "Database may be already in use". Other databases don't have
+    this limit.
+  - `database.start=true` is no longer supported: there's no H2 TCP server, and startup fails with
+    `No bean named 'databaseServer' available`.
   - `server.embedded.config.EbMSKeyStore` is a separate loader for Jetty's TLS stores, not core's
     `common.security.EbMSKeyStore`.
   - Two SQL locations: core's DAOs and the admin `EbMSDAOImpl` (with its own `WithMessageFilter`).

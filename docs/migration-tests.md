@@ -1,7 +1,7 @@
 # Flyway migration integration tests
 
 The migration scripts live in ebms-core under `core/src/main/resources/db/migration/<flavour>/<variant>/`
-(moved there from the `plugin/db/<flavour>` modules in architecture step 4c). Each flavour has a
+(moved there from the former database plugin modules in architecture step 4c). Each flavour has a
 `*FlywayMigrationIT.java` integration test in `core/src/test/java/nl/clockwork/ebms/persistence/migration/`.
 The tests apply that flavour's scripts against a real database and assert that `flyway.migrate()`
 succeeds and applies at least one migration.

@@ -33,9 +33,9 @@ import java.util.Map;
  * Host ports are assigned by Docker; the adapters reach each other by network alias.
  *
  * <ul>
- *   <li>Adapter 1, {@value #DIGIPOORT_ALIAS}: the ebms-server jar and H2 plugin jar built by this
- *       reactor, started like the "StartEmbedded SSL Server" launch configuration (REST/SOAP over
- *       self-signed TLS, health, in-process H2).
+ *   <li>Adapter 1, {@value #DIGIPOORT_ALIAS}: the ebms-server jar built by this reactor, started
+ *       like the "StartEmbedded SSL Server" launch configuration (REST/SOAP over self-signed TLS,
+ *       health), with an in-memory H2 database.
  *   <li>Adapter 2, {@value #OVERHEID_ALIAS}: a published adapter image (system property {@code
  *       e2e.peerImage}), configured with the same keystore and truststore so both sides accept each
  *       other's TLS certificate and signatures.
@@ -59,7 +59,6 @@ final class Adapters {
     private static final Duration STARTUP_TIMEOUT = Duration.ofMinutes(4);
     private static final String APP_DIR = "/opt/ebms";
     private static final String SERVER_JAR = "ebms-server.jar";
-    private static final String H2_PLUGIN_JAR = "ebms-h2-db-plugin.jar";
     private static final String MAIN_CLASS =
             "nl.clockwork.ebms.server.embedded.startup.StartEmbedded";
     private static final String PEER_HOME = "/home/user";
@@ -75,9 +74,6 @@ final class Adapters {
                         MountableFile.forHostPath(adapterJar(SERVER_JAR)),
                         APP_DIR + "/" + SERVER_JAR)
                 .withCopyFileToContainer(
-                        MountableFile.forHostPath(adapterJar(H2_PLUGIN_JAR)),
-                        APP_DIR + "/" + H2_PLUGIN_JAR)
-                .withCopyFileToContainer(
                         MountableFile.forClasspathResource(Resources.ADAPTER_LOG_CONFIG),
                         APP_DIR + "/log4j2.xml")
                 .withWorkingDirectory(APP_DIR)
@@ -85,12 +81,12 @@ final class Adapters {
                         "java",
                         "-Djavax.net.ssl.trustStore=",
                         "-Dlog4j.configurationFile=log4j2.xml",
+                        "-Debms.jdbc.url=jdbc:h2:mem:ebms;DB_CLOSE_DELAY=-1",
                         "-Debms.jdbc.update=true",
                         "-Debms.verifyHostnames=false",
                         // outbound EbMS goes to https://overheid:8888 while the shared certificate
                         // is issued to localhost
                         "-Dhttps.verifyHostnames=false",
-                        "-Ddatabase.start=true",
                         "-Dapi.ssl.enabled=true",
                         "-Dapi.ssl.keyStorePassword=" + Resources.STORE_PASSWORD,
                         "-Dapi.health.enabled=true",
@@ -100,8 +96,7 @@ final class Adapters {
                         // mapped port
                         "-Dapi.allowUnauthenticated=true",
                         "-cp",
-                        // the separator of the container's (Linux) JVM, whatever the host OS
-                        APP_DIR + "/" + SERVER_JAR + ":" + APP_DIR + "/" + H2_PLUGIN_JAR,
+                        APP_DIR + "/" + SERVER_JAR,
                         MAIN_CLASS)
                 .withExposedPorts(DIGIPOORT_API_PORT, HEALTH_PORT)
                 .waitingFor(
@@ -187,7 +182,7 @@ final class Adapters {
         if (!Files.isRegularFile(result))
             throw new IllegalStateException(
                     result
-                            + " not found. Run the E2E tests through Maven with the reactor, e.g. mvn verify -De2e -pl e2e -am, so the server and H2 plugin are packaged and copied first.");
+                            + " not found. Run the E2E tests through Maven with the reactor, e.g. mvn verify -De2e -pl e2e -am, so the server is packaged and copied first.");
         return result;
     }
 
