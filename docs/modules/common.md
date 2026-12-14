@@ -19,7 +19,6 @@ names are relative to `nl.clockwork.ebms`.
 - Depended on by:
   - `core` and `server` with compile scope (bundled into the server's shaded jar);
   - every plugin with `provided` scope: the host supplies it at runtime.
-- `cli` gets it transitively through `core`.
 
 ## Interfaces & ownership
 

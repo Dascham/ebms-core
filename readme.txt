@@ -24,7 +24,7 @@ Examples:
 
 Notes:
 
-- API changes in core can impact the server, cli and plugin modules.
+- API changes in core can impact the server and plugin modules.
 - DB schema changes are new Flyway scripts per vendor under
 	core/src/main/resources/db/migration/<vendor>/{default,strict}/; reflect SQL
 	changes in the test resources under core/resources/test.

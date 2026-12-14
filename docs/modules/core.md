@@ -19,7 +19,7 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
 
 - Depends on `common` (compile) and nothing else in the reactor.
 - Depended on by:
-  - `server` and `cli` (compile);
+  - `server` (compile);
   - `plugin/messaging/{jms,kafka}` (`provided`): the only plugins that compile against core.
 - Notable compile dependencies: CXF `cxf-rt-frontend-jaxws`/`-jaxrs` (the management API and the
   `CachedOutputStream` buffer only, never the EbMS wire path), Santuario `xmlsec`, mime4j, Spring JDBC,

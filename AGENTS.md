@@ -21,7 +21,7 @@
 ## POM conventions
 
 - All dependency versions live in the root `pom.xml` (`<dependencyManagement>`, shared families via `*.version` properties); child POMs declare dependencies without `<version>`.
-- `maven-shade-plugin` is configured once in the root `pluginManagement`; a plugin module only overrides `artifactSet`/`filters` with `combine.self="override"` (ebms-server/cli append their main-class transformer).
+- `maven-shade-plugin` is configured once in the root `pluginManagement`; a plugin module only overrides `artifactSet`/`filters` with `combine.self="override"` (ebms-server appends its main-class transformer).
 - Spotless `sortPom` checks POM order in `verify`: keep POMs in its order, or run `mvn spotless:apply`.
 
 ## High availability (Gen3: ShedLock)
