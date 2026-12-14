@@ -8,6 +8,7 @@
 - Integration tests (`*IT`) run under failsafe via `verify`, same skips plus `-Dfailsafe.failIfNoSpecifiedTests=false`.
 - GOTCHA: stale `target/` classes cause spurious `VerifyError`/`ClassFormatError` ("Invalid method Code length 0") in Lombok `@Builder` classes — always `clean` the module (or use `clean verify`) before trusting such failures; it is a build artifact issue, not a code issue.
 - Java sources are formatted with google-java-format, AOSP style (**4 spaces**, 100 columns), via Spotless. `verify` runs `spotless:check` and fails on violations (Java, POM, markdown, JSON/YAML, properties); run `mvn spotless:apply` to fix. `.editorconfig` mirrors these rules for editors; change both together. The bulk reformat commit is listed in `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).
+- Checkstyle (`resources/reporting/checkstyle.xml`) runs `checkstyle:check` in `verify` on main and test sources and fails on errors. It covers naming, imports, modifiers and bug prevention only; never add layout rules, Spotless owns those. `ConstantName` and `RedundantModifier` are warnings (site report only) until the existing violations are fixed. The checked-in JAXB packages (`org.oasis_open`, `org.w3`, `org.xmlsoap`) are excluded.
 - Site reports: `mvn -B site` (also runs the unit tests); output in `target/site` per module.
 - `core/logs/`, `server/logs/` are log4j runtime output (gitignored); delete after test runs if created.
 

@@ -88,9 +88,6 @@
   </issueManagement>
   <properties>
     <activemq.version>6.3.2</activemq.version>
-    <checkstyle.cache.file>${project.build.directory}/checkstyle-cachefile</checkstyle.cache.file>
-    <checkstyle.config-location>${basedir}/resources/reporting/checkstyle.xml</checkstyle.config-location>
-    <checkstyle.header.file>${basedir}/resources/reporting/license.txt</checkstyle.header.file>
     <cxf.version>4.2.4</cxf.version>
     <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
     <dependency-check.skip>true</dependency-check.skip>
@@ -635,6 +632,23 @@
     <pluginManagement>
       <plugins>
         <plugin>
+          <artifactId>maven-checkstyle-plugin</artifactId>
+          <version>3.6.0</version>
+          <configuration>
+            <configLocation>${maven.multiModuleProjectDirectory}/resources/reporting/checkstyle.xml</configLocation>
+            <includeTestSourceDirectory>true</includeTestSourceDirectory>
+            <excludeGeneratedSources>true</excludeGeneratedSources>
+            <excludes>org/oasis_open/**,org/w3/**,org/xmlsoap/**</excludes>
+          </configuration>
+          <dependencies>
+            <dependency>
+              <groupId>com.puppycrawl.tools</groupId>
+              <artifactId>checkstyle</artifactId>
+              <version>14.5.0</version>
+            </dependency>
+          </dependencies>
+        </plugin>
+        <plugin>
           <artifactId>maven-dependency-plugin</artifactId>
           <version>3.11.0</version>
         </plugin>
@@ -883,6 +897,17 @@
               <goal>add-third-party</goal>
             </goals>
             <phase>prepare-package</phase>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>checkstyle-check</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
           </execution>
         </executions>
       </plugin>
@@ -1137,9 +1162,7 @@
           <enableFilesSummary>true</enableFilesSummary>
           <enableRulesSummary>true</enableRulesSummary>
           <enableSeveritySummary>true</enableSeveritySummary>
-          <headerLocation>${maven.multiModuleProjectDirectory}/resources/reporting/license.txt</headerLocation>
           <linkXRef>true</linkXRef>
-          <configLocation>${maven.multiModuleProjectDirectory}/resources/reporting/checkstyle.xml</configLocation>
         </configuration>
         <reportSets>
           <reportSet>
