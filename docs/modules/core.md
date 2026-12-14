@@ -20,12 +20,12 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
 - Depends on `common` (compile) and nothing else in the reactor.
 - Depended on by:
   - `server` (compile);
-  - `plugin/messaging/{jms,kafka}` (`provided`): the only plugins that compile against core.
+  - `plugin/messaging/kafka` (`provided`): the only plugin that compiles against core.
 - Notable compile dependencies: CXF `cxf-rt-frontend-jaxws`/`-jaxrs` (the management API and the
   `CachedOutputStream` buffer only, never the EbMS wire path), Santuario `xmlsec`, mime4j, Spring JDBC,
   HikariCP, Flyway core, ShedLock and MapStruct.
 - JDBC drivers and the vendor `flyway-database-*` modules are **test** scope only. At runtime they come
-  from the `plugin/db/*` jars.
+  from the classpath: the `plugin/db/h2` jar, or the driver and Flyway module of another database.
 
 ## Interfaces & ownership
 
@@ -46,7 +46,7 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
   `common.cpa.ClientCertificateAliases`, `common.model.AttachmentBuffer` and the DAO interfaces
   `common.dao.EbMSDAO`, `client.delivery.EbMSDAO`, `client.delivery.task.DeliveryTaskDAO`,
   `common.event.MessageEventDAO`.
-- **Plugin extension points** (selected by property, implemented by the messaging plugins):
+- **Plugin extension points** (selected by property, implemented by the Kafka plugin):
   `client.client.DeliveryManager`, `client.client.DeliveryTaskDispatcher`,
   `common.event.MessageEventListener` and the `DeliveryTaskHandler` they drive. Their full compile-time
   surface is listed under "Plugin API surface" in `architecture.md`.
@@ -65,15 +65,15 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
   2. `client.delivery.handler.DAODeliveryTaskExecutor` polls due tasks. It only runs while it holds the
      ShedLock lease `ebms-delivery-task-executor` (lease rules in `AGENTS.md`).
   3. It hands each task to a `DeliveryTaskDispatcher`: in-process (`DirectDeliveryTaskDispatcher`) by
-     default, or a JMS queue or Kafka topic from a messaging plugin.
+     default, or a Kafka topic from the Kafka plugin.
   4. `DeliveryTaskHandler` sends the message through the `EbMSClientFactory` port, then updates, retries
      or deletes the task and records a message event.
 - **Synchronous exchanges** (ping, status request, sync replies) go through `DeliveryManager`. The
   default `client.delivery.DefaultDeliveryManager` correlates responses in an in-memory
-  `EbMSMessageQueue`, which works on one node only; the JMS and Kafka variants correlate across nodes.
+  `EbMSMessageQueue`, which works on one node only; the Kafka variant correlates across nodes.
 - **Message events:** `MessageEventListener` implementations are chosen by `eventListener.type`. The
   default logs, `DAO` stores events in the database for polling through the API, and the plugin types
-  publish them to JMS or Kafka.
+  publish them to Kafka.
 - **Caching:** `CPAManager` and the CPA, URL-mapping and certificate-mapping repositories are
   `@Cacheable` over the caches `CPA`, `CPAManager`, `URLMapping` and `CertificateMapping`.
 
@@ -101,6 +101,10 @@ means **inbound** EbMS. The package map, layering rules, coupling hotspots and r
   | `eventListener.type`        | `DEFAULT`, `DAO`, `SIMPLE_JMS`, `JMS`, `JMS_TEXT`, `SIMPLE_KAFKA`, `KAFKA`, `KAFKA_TEXT` | logging listener (`DEFAULT`), DAO listener (`DAO`)         |
   | `cache.type`                | `DEFAULT`, `PLUGIN`                                                                      | `simpleCacheManager` (`ConcurrentMapCache`) when `DEFAULT` |
   | `database.start`            | `true`/`false`                                                                           | placeholder `databaseServer` bean when `false`             |
+
+  The `JMS`, `SIMPLE_JMS` and `JMS_TEXT` values are leftovers: nothing in this repo implements them since
+  the JMS plugin was removed, so selecting one leaves the context without that bean.
+  `cache.type=PLUGIN` likewise expects a `CacheManager` from an external plugin.
 
 - **Property prefixes** (defaults in `src/main/resources/nl/clockwork/ebms/default.properties`):
 

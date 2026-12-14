@@ -36,7 +36,7 @@
 
 - Flyway scripts live in core under `core/src/main/resources/db/migration/<vendor>/{default,strict}/` (vendors: db2, h2, hsqldb, mariadb, mssql, oracle, postgres); `persistence.MigrationLocation` picks the vendor from the JDBC URL, and a configured `ebms.jdbc.migrationBasePath` overrides it.
 - Never edit or rename an existing script: Flyway validates applied scripts by relative name and checksum. Add a new versioned script per vendor instead.
-- `plugin/db/*` modules now hold only the driver, Flyway database module and default properties; dropping them is a planned release cleanup. Per-vendor migration ITs live in core (`persistence.migration`, see `docs/migration-tests.md`).
+- `plugin/db/h2` is the only db plugin left: the H2 driver, default properties and the H2 TCP server starter. It stays until `e2e` no longer needs it. For other databases, put the JDBC driver and the `flyway-database-*` module on the classpath (see `docs/modules/plugins.md`). Per-vendor migration ITs live in core (`persistence.migration`, see `docs/migration-tests.md`).
 
 ## Naming
 

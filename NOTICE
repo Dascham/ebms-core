@@ -17,12 +17,9 @@ developed by the OASIS (http://www.oasis-open.org/):
 - http://www.oasis-open.org/committees/ebxml-cppa/schema/cpp-cpa-2_0.xsd
 - http://www.oasis-open.org/committees/ebxml-msg/schema/msg-header-2_0.xsd
 
-The ebms-core library and its database and cache plugins depend on or
-bundle third-party components. The generated THIRD-PARTY.txt file in
-each jar lists the components and the license under which each
-component is distributed. All database plugins bundle Flyway,
-licensed under the Apache License, Version 2.0. The database plugins
-additionally depend on a database driver supplied by the deployment
-environment (H2, HSQLDB, PostgreSQL, MariaDB, Microsoft SQL Server,
-DB2, Oracle); the driver of the corresponding plugin is documented in
-the root NOTICE of the repository and in the plugin's pom.xml.
+The ebms-core library and its plugins depend on or bundle third-party
+components. The generated THIRD-PARTY.txt file in each jar lists the
+components and the license under which each component is distributed.
+The H2 database plugin bundles the H2 driver. Drivers for other
+databases (HSQLDB, PostgreSQL, MariaDB, Microsoft SQL Server, DB2,
+Oracle) are supplied by the deployment environment.

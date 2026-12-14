@@ -24,14 +24,14 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
   - `org.apache.cxf.io.CachedOutputStream`, a spill-to-disk buffer, in
     `common.model.CachedEbMSAttachment`, `common.message.EbMSAttachmentFactory` and
     `common.security.StreamingXmlEncrypter`/`StreamingXmlDecrypter`.
-- **`plugin/db/*` contains no SQL logic.** Each module holds only:
-  - a JDBC driver
-  - a `flyway-database-*` module
-  - `*Config` + `*PluginProvider`
+- **`plugin/db/h2` contains no SQL logic.** It holds only:
+  - the H2 JDBC driver
+  - `H2Config` (starts the H2 TCP server when `database.start=true`) + `H2PluginProvider`
   - `default.properties` (driver class, URL)
 
-  Until step 4c each module also shipped its Flyway scripts at `db/migration/{default,strict}/V*.sql`.
-  They now live in core under `db/migration/<vendor>/{default,strict}/`. Their histories differ per
+  The modules for the other databases were removed; their driver and `flyway-database-*` module go
+  straight on the classpath. Until step 4c each db module also shipped its Flyway scripts at
+  `db/migration/{default,strict}/V*.sql`. They now live in core under `db/migration/<vendor>/{default,strict}/`. Their histories differ per
   database: H2 has 5 files, Postgres/Oracle/HSQLDB 20.
 
 - **Runtime SQL is already one portable dialect** in core: ANSI `offset 0 rows fetch first ? rows only`
@@ -39,20 +39,18 @@ split Maven modules. Every step must preserve behaviour (see "Verification gates
   handles its own dialects. Dialect differences exist **only in the DDL migrations**.
 
 - **Wiring is Java `@Configuration`** (24 classes in core) plus property-driven
-  `@Conditional(*Type)` beans. The only Spring XML is the ActiveMQ broker
-  (`plugin/messaging/jms/.../activemq.xml`).
+  `@Conditional(*Type)` beans. There is no Spring XML.
 
 ## Modules
 
-|               Module               |                                                                                                                    Owns                                                                                                                    |
-|------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `common`                           | SPI only: `PluginProvider` (ServiceLoader), `ThrowingFunction`                                                                                                                                                                             |
-| `core`                             | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                    |
-| `server`                           | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
-| `e2e`                              | Opt-in (`-De2e`) black-box two-adapter test of the packaged server jar in Testcontainers; no artifact                                                                                                                                      |
-| `plugin/db/*`                      | Driver + Flyway database module (see above); dropping them is a planned release cleanup                                                                                                                                                    |
-| `plugin/cache/{ehcache,hazelcast}` | Cache provider config                                                                                                                                                                                                                      |
-| `plugin/messaging/{jms,kafka}`     | Delivery manager, delivery task handler and event listener implementations                                                                                                                                                                 |
+|          Module          |                                                                                                                    Owns                                                                                                                    |
+|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `common`                 | SPI only: `PluginProvider` (ServiceLoader), `ThrowingFunction`                                                                                                                                                                             |
+| `core`                   | about 216 hand-written classes plus about 120 JAXB-generated (`org.oasis_open`, `org.xmlsoap`, `org.w3`). Engine, transports, management API, JDBC DAOs                                                                                    |
+| `server`                 | Embedded Jetty app: `server.embedded.startup.{Start,StartEmbedded}`, the CXF bus (`EmbeddedWebConfig`), the admin API with **its own SQL** (`server.embedded.dao.EbMSDAOImpl`), `server.embedded.db.{DBMigrate,DBClean}`, `server.model.*` |
+| `e2e`                    | Opt-in (`-De2e`) black-box two-adapter test of the packaged server jar in Testcontainers; no artifact                                                                                                                                      |
+| `plugin/db/h2`           | H2 driver, default properties and the H2 TCP server starter (see above); kept until `e2e` no longer needs it                                                                                                                               |
+| `plugin/messaging/kafka` | Delivery manager, delivery task handler and event listener implementations                                                                                                                                                                 |
 
 There are no split packages across jars.
 
@@ -62,13 +60,13 @@ Every active module has a living doc under `docs/modules/`. Each one has the sam
 and artifact, dependency position, interfaces and ownership, internals and flow, and Spring
 configuration and properties (with coupling and quirks). They don't repeat this document.
 
-|                        Module                         |               Doc                |                                    Covers                                    |
-|-------------------------------------------------------|----------------------------------|------------------------------------------------------------------------------|
-| `common`                                              | [common.md](modules/common.md)   | The `PluginProvider` SPI                                                     |
-| `core`                                                | [core.md](modules/core.md)       | Engine, wire adapter, management API controllers, persistence and migrations |
-| `server`                                              | [server.md](modules/server.md)   | Jetty host, connectors, CXF bus, admin API, DB tools, property sources       |
-| `e2e`                                                 | [e2e.md](modules/e2e.md)         | Two-adapter Testcontainers test of the packaged server                       |
-| `plugin/messaging/*`, `plugin/cache/*`, `plugin/db/*` | [plugins.md](modules/plugins.md) | The plugin contract, then JMS, Kafka, EhCache, Hazelcast and the db plugins  |
+|                  Module                  |               Doc                |                                    Covers                                    |
+|------------------------------------------|----------------------------------|------------------------------------------------------------------------------|
+| `common`                                 | [common.md](modules/common.md)   | The `PluginProvider` SPI                                                     |
+| `core`                                   | [core.md](modules/core.md)       | Engine, wire adapter, management API controllers, persistence and migrations |
+| `server`                                 | [server.md](modules/server.md)   | Jetty host, connectors, CXF bus, admin API, DB tools, property sources       |
+| `e2e`                                    | [e2e.md](modules/e2e.md)         | Two-adapter Testcontainers test of the packaged server                       |
+| `plugin/messaging/kafka`, `plugin/db/h2` | [plugins.md](modules/plugins.md) | The plugin contract, then Kafka and H2                                       |
 
 ## Core packages
 
@@ -147,19 +145,19 @@ Edges that point **upward** from the kernel or would-be Engine:
   Leaving the root, or adding a config class, changes the context.
 - **Conditional beans:** implementations are chosen by `@Conditional(*Type)` on properties
   (`deliveryManager.type`, `deliveryTaskHandler.type`, `eventListener.type`, `cache.type`, …).
-  Moving a config class must keep its condition. The JMS and Kafka plugins rely on the same mechanism.
+  Moving a config class must keep its condition. The Kafka plugin relies on the same mechanism.
 - **ServiceLoader:**
   - Plugins: `PluginProvider` (`common`) via `META-INF/services/nl.clockwork.ebms.PluginProvider`,
     merged by the shade `ServicesResourceTransformer`.
   - Flyway database support and CXF `META-INF/cxf/bus-extensions.txt` also depend on shade merging.
   - `ExtensionProvider` (server module) has no implementations in this repo.
-- **Plugin API surface, frozen in practice.** `plugin/messaging/{jms,kafka}` compile against:
+- **Plugin API surface, frozen in practice.** `plugin/messaging/kafka` compiles against:
   - `client.client.{DeliveryManager, DeliveryTask, DeliveryTaskDispatcher, EbMSClient}`
   - `client.delivery.{EbMSDAO, DeliveryManagerConfig.DeliveryManagerType, handler.DeliveryTaskHandler}`
   - `client.transport.http.EbMSHttpClientFactory`
   - `common.event.*`, `common.model.*` and `common.exception.{EbMSProcessorException, EbMSProcessingException}`
 
-  Moving any of these breaks external plugins, so move the in-repo plugins in the same change.
+  Moving any of these breaks external plugins, so move the in-repo plugin in the same change.
 
 - **Public contract:** the `api.ebms.model` classes are JAXB-annotated and exposed via JAX-WS
   (`targetNamespace="http://www.ordina.nl/ebms/2.18"`) and JSON. Never move or rename them without a
@@ -279,15 +277,16 @@ or `org.springframework.jdbc.*`.
        core location.
      - The vendor ITs (`*FlywayMigrationIT`) moved to core (`persistence.migration`) with their test
        dependencies; `docs/migration-tests.md` (formerly `plugin/db/resources/MIGRATION-TESTS.md`)
-       describes them. Core's test dependency on `ebms-postgres-db-plugin` became direct
+       describes them. Core's test dependency on the Postgres db plugin became direct
        `postgresql` + `flyway-database-postgresql` test dependencies; core's own ITs now migrate their
        Testcontainers Postgres from core's scripts.
      - Externally visible: the plugin jars no longer contain scripts. A deployment whose
        `ebms.jdbc.migrationBasePath` explicitly points at the old shared path
        (`classpath:/db/migration/`) finds no scripts any more; drop the property or point it at
        `classpath:/db/migration/<vendor>/`.
-   - **Release cleanup (open):** drop the `plugin/db/*` modules. Each holds only a driver, a Flyway
-     database module, `*Config`/`*PluginProvider` and `default.properties`.
+   - **Release cleanup (partly done):** the db modules for DB2, HSQLDB, MariaDB, MSSQL, Oracle and
+     Postgres are gone, as are the cache plugins and the JMS plugin. `plugin/db/h2` stays until `e2e`
+     no longer needs it. Core's selector enums still list the JMS values; removing them is open.
 5. **Wire adapter:**
    - **Done: engine off the wire adapter.**
      - The engine-owned port `client.client.EbMSClientFactory` (`getEbMSClient(alias)`) is implemented by
@@ -355,7 +354,7 @@ Steps 0–2 change neither wiring nor contracts, so the two-adapter end-to-end t
 - Build or packaging changes: compare `dependency:list` per module and jar entries (name plus CRC)
   against the base commit.
 - Anything touching `api.*`: a diff of the generated WSDL and of the REST JSON.
-- Moves of plugin API types: build `plugin/messaging/{jms,kafka}` in the same reactor.
+- Moves of plugin API types: build `plugin/messaging/kafka` in the same reactor.
 - Known test gaps:
   - The Maven suite sends no signed, HTTPS or encrypted message end-to-end.
   - DAO SQL only runs on PostgreSQL and H2.

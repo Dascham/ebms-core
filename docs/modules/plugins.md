@@ -1,18 +1,15 @@
 # Plugins (`plugin/*`)
 
 Part of the per-module docs indexed in [`architecture.md`](../architecture.md#per-module-docs). Package
-names are relative to `nl.clockwork.ebms`. One document covers all active plugin modules: they share
-one contract and most of their structure.
+names are relative to `nl.clockwork.ebms`. One document covers both plugin modules, Kafka and H2: they share
+one contract. The JMS, cache and other database plugins were removed.
 
 ## Role & artifact
 
-|          Module          |                 Artifact (`groupId:artifactId`)                  |                                              Provides                                              |
-|--------------------------|------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| `plugin/messaging/jms`   | `nl.clockwork.ebms.plugin.messaging:ebms-jms-messaging-plugin`   | JMS delivery manager, task dispatcher/listener, event listeners; optional embedded ActiveMQ broker |
-| `plugin/messaging/kafka` | `nl.clockwork.ebms.plugin.messaging:ebms-kafka-messaging-plugin` | Kafka delivery manager, task dispatcher/listener, event listeners; topic auto-creation             |
-| `plugin/cache/ehcache`   | `nl.clockwork.ebms.plugin.cache:ebms-ehcache-cache-plugin`       | Local JCache (EhCache 3) `CacheManager`                                                            |
-| `plugin/cache/hazelcast` | `nl.clockwork.ebms.plugin.cache:ebms-hazelcast-cache-plugin`     | Distributed Hazelcast `CacheManager`                                                               |
-| `plugin/db/<vendor>`     | `nl.clockwork.ebms.plugin.db:ebms-<vendor>-db-plugin`            | JDBC driver, Flyway database module, default `ebms.jdbc.*`; planned for removal                    |
+|          Module          |                 Artifact (`groupId:artifactId`)                  |                                           Provides                                            |
+|--------------------------|------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| `plugin/messaging/kafka` | `nl.clockwork.ebms.plugin.messaging:ebms-kafka-messaging-plugin` | Kafka delivery manager, task dispatcher/listener, event listeners; topic auto-creation        |
+| `plugin/db/h2`           | `nl.clockwork.ebms.plugin.db:ebms-h2-db-plugin`                  | H2 driver, default `ebms.jdbc.*`, optional H2 TCP server; kept until `e2e` no longer needs it |
 
 - Each is a shaded jar, dropped onto the server's classpath at runtime. None is bundled in the server
   jar (`ebms-h2-db-plugin` is only a `provided` dependency of the server).
@@ -23,15 +20,13 @@ one contract and most of their structure.
 ## Dependency position
 
 - Every plugin depends on `common` with `provided` scope (the SPI).
-- Only the two messaging plugins also compile against `core` (`provided`). The cache and db plugins
-  need nothing from core, only Spring (`provided`).
+- Only the Kafka plugin also compiles against `core` (`provided`). The H2 plugin needs nothing from
+  core, only Spring (`provided`).
 - Nothing in the reactor depends on a plugin, except the build-order links from `server` (H2,
   `provided`) and `e2e` (H2, `type=pom`).
 - Bundled versus host-supplied:
-  - The cache plugins bundle EhCache or Hazelcast, and the db plugins bundle their driver and
-    `flyway-database-*` module.
-  - The messaging plugins bundle almost nothing of their stack. ActiveMQ, `jakarta.jms-api`,
-    `spring-jms` and `xbean-spring` (JMS), and `kafka-clients` and `spring-kafka` (Kafka), are
+  - The H2 plugin bundles the H2 driver.
+  - The Kafka plugin bundles almost nothing of its stack. `kafka-clients` and `spring-kafka` are
     `provided` and must be on the runtime classpath separately.
 
 ## Interfaces & ownership
@@ -49,41 +44,22 @@ one contract and most of their structure.
    core uses, so exactly one implementation is active. A plugin jar on the classpath registers its
    configuration but changes nothing until its type is selected.
 
-|   Kind    |                                       Selector (core)                                       |                                     Core interface the plugin implements                                     |
-|-----------|---------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| messaging | `deliveryManager.type` = `JMS`/`KAFKA`                                                      | `client.client.DeliveryManager`                                                                              |
-| messaging | `deliveryTaskHandler.type` = `JMS`/`KAFKA` (and `deliveryTaskHandler.start`)                | `client.client.DeliveryTaskDispatcher` plus a listener calling `client.delivery.handler.DeliveryTaskHandler` |
-| messaging | `eventListener.type` = `SIMPLE_JMS`/`JMS`/`JMS_TEXT` or `SIMPLE_KAFKA`/`KAFKA`/`KAFKA_TEXT` | `common.event.MessageEventListener`                                                                          |
-| cache     | `cache.type` = `PLUGIN`                                                                     | Spring `CacheManager` for the caches `CPA`, `CPAManager`, `URLMapping`, `CertificateMapping`                 |
-| db        | none: picked by `ebms.jdbc.driverClassName`/`ebms.jdbc.url`                                 | none: driver and Flyway database support only                                                                |
+|   Kind    |                            Selector (core)                             |                                      Core interface the plugin implements                                       |
+|-----------|------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| messaging | `deliveryManager.type` = `KAFKA`                                       | `client.client.DeliveryManager`                                                                                 |
+| messaging | `deliveryTaskHandler.type` = `KAFKA` (and `deliveryTaskHandler.start`) | `client.client.DeliveryTaskDispatcher` plus a listener calling `client.delivery.handler.DeliveryTaskHandler`    |
+| messaging | `eventListener.type` = `SIMPLE_KAFKA`/`KAFKA`/`KAFKA_TEXT`             | `common.event.MessageEventListener`                                                                             |
+| cache     | `cache.type` = `PLUGIN`                                                | No in-repo plugin. Spring `CacheManager` for the caches `CPA`, `CPAManager`, `URLMapping`, `CertificateMapping` |
+| db        | none: picked by `ebms.jdbc.driverClassName`/`ebms.jdbc.url`            | none: driver and Flyway database support only                                                                   |
 
-- **Core surface used by the messaging plugins** (compile-time): the frozen list under "Plugin API
+- **Core surface used by the Kafka plugin** (compile-time): the frozen list under "Plugin API
   surface" in `architecture.md`, plus `common.cpa.CPAManager`, `common.message.EbMSMessageUtils`,
   `common.event.{LoggingMessageEventListener, MessageEventException, MessageEventType}` and
   `common.protocol.Constants`. Moving any of them breaks external plugins.
 - **Ownership:** no plugin owns database tables or migrations; since step 4c all DDL lives in core.
-  The messaging plugins own their broker destinations and topics.
+  The Kafka plugin owns its topics.
 
 ## Internals & flow
-
-### Messaging: JMS (`plugin.messaging.jms`)
-
-- **Broker:** `JmsBrokerConfig` creates `EbMSBrokerFactoryBean`. With `jms.broker.start=true` it starts
-  an embedded ActiveMQ broker from `jms.broker.config` (default `activemq.xml`, the only Spring XML in
-  the repo). It also creates a `PooledConnectionFactory` on `jms.brokerURL` (`jms.pool.maxPoolSize`)
-  and a `jmsTransactionManager`.
-- **Delivery tasks:** core's `DAODeliveryTaskExecutor` still polls the database under the ShedLock
-  lease. `JMSDeliveryTaskDispatcher` puts each task on the `deliveryTaskHandler.jms.destinationName`
-  queue, and a listener container (`JMSDeliveryTaskListener`, `concurrentConsumers` to
-  `maxConcurrentConsumers`) runs `DeliveryTaskHandler` on whichever node consumes it.
-- **Synchronous replies:** `JMSDeliveryManager` sends over HTTP through core's `EbMSHttpClientFactory`.
-  Replies are put on the `MESSAGE` queue with their `refToMessageId` as JMS correlation ID, and the
-  waiting node receives them with a selector on the request's message ID (3-minute receive timeout).
-- **Events:** `SIMPLE_JMS` sends only the message ID. `JMS` and `JMS_TEXT` also look up the message
-  properties (CPA, parties, service, action and so on) through `client.delivery.EbMSDAO` and send them
-  as JMS message properties, `JMS_TEXT` in a `TextMessage`. Each event type gets its own destination:
-  a queue named after the `MessageEventType`, or `VirtualTopic.<type>` when
-  `eventListener.jms.destinationType=TOPIC`.
 
 ### Messaging: Kafka (`plugin.messaging.kafka`)
 
@@ -99,47 +75,49 @@ one contract and most of their structure.
 - **Synchronous replies:** `KafkaDeliveryManager` publishes replies to the shared reply topic, keyed by
   `refToMessageId`. Every instance consumes that topic in its own consumer group and completes only
   the futures it is waiting on (`deliveryManager.kafka.replyTimeout`).
-- **Events:** `SIMPLE_KAFKA`, `KAFKA` and `KAFKA_TEXT` mirror the three JMS variants;
+- **Events:** `SIMPLE_KAFKA` sends only the message ID. `KAFKA` and `KAFKA_TEXT` also look up the message
+  properties (CPA, parties, service, action and so on) through `client.delivery.EbMSDAO` and send them
+  as record headers; `KAFKA` has the properties object as payload, `KAFKA_TEXT` a fixed text.
   `KafkaEventTopicMapper` maps each event type to its topic.
 
-### Cache: EhCache and Hazelcast (`plugin.cache.*`)
+### Database: H2 (`plugin.db.h2`)
 
-- Both enable Spring caching and expose a single `CacheManager`: JCache over EhCache 3 (default config
-  `ehcache.xml` in the jar), or a Hazelcast member (Hazelcast's default config lookup, or the file at
-  `cache.configLocation`).
-- Their `default.properties` sets `cache.type=PLUGIN`, the value that switches off core's
-  `simpleCacheManager`. Core's own `default.properties` sets `DEFAULT`, and which file wins depends on
-  `@PropertySource` processing order, so set `cache.type=PLUGIN` explicitly in `ebms-server.properties`.
-- With more than one node, only Hazelcast keeps the CPA and mapping caches consistent across nodes.
+- `H2Config` brings `@PropertySource` defaults (`ebms.jdbc.*`) and registers `databaseServer` when
+  `database.start=true`. That starts an H2 TCP server in `database.dir` on the port from
+  `ebms.jdbc.url` (localhost only). Core's data source `@DependsOn` that bean.
+- There's no SQL in it, and H2 needs no extra Flyway module.
+- It stays until `e2e` no longer needs it. Dropping it means finding a new home for the server starter.
 
-### Database: `plugin/db/{db2,h2,hsqldb,mariadb,mssql,oracle,postgres}` (planned for removal)
+### Other databases (no plugin)
 
-- Each holds only a `*Config` with `@PropertySource` defaults (`ebms.jdbc.driverClassName`, `url`,
-  `username`, `password`), a `*PluginProvider`, the JDBC driver and the vendor's `flyway-database-*`
-  module. H2 needs no extra Flyway module. There's no SQL left in them.
-- **H2 is the exception:** `H2Config` registers `databaseServer` when `database.start=true`, which
-  starts an H2 TCP server in `database.dir` on the port from `ebms.jdbc.url` (localhost only). Core's
-  data source `@DependsOn` that bean.
-- Dropping these modules is a planned release cleanup. Drivers would then be supplied directly, and
-  the H2 server starter would need a new home.
+Core holds the migrations for every vendor and picks them from `ebms.jdbc.url`. Put the JDBC driver and
+the Flyway module on the classpath and set `ebms.jdbc.{driverClassName,url,username,password}`; there are
+no vendor defaults any more.
+
+| Database |                 Driver                 |               Flyway module               |
+|----------|----------------------------------------|-------------------------------------------|
+| DB2      | `com.ibm.db2:jcc`                      | `org.flywaydb:flyway-database-db2`        |
+| HSQLDB   | `org.hsqldb:hsqldb`                    | `org.flywaydb:flyway-database-hsqldb`     |
+| MariaDB  | `org.mariadb.jdbc:mariadb-java-client` | `org.flywaydb:flyway-mysql`               |
+| MSSQL    | `com.microsoft.sqlserver:mssql-jdbc`   | `org.flywaydb:flyway-sqlserver`           |
+| Oracle   | `com.oracle.database.jdbc:ojdbc11`     | `org.flywaydb:flyway-database-oracle`     |
+| Postgres | `org.postgresql:postgresql`            | `org.flywaydb:flyway-database-postgresql` |
 
 ## Spring configuration & properties
 
-|  Plugin   |                                                                            Entry configuration                                                                            |                                                    Prefixes                                                     |
-|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| JMS       | `JmsMessagingPluginConfig` → `JmsBrokerConfig`, `JmsDeliveryTaskHandlerConfig`, `JmsDeliveryManagerConfig`, `JmsMessageEventListenerConfig`                               | `jms.broker.*`, `jms.brokerURL`, `jms.pool.*`, `deliveryTaskHandler.jms.*`, `eventListener.jms.destinationType` |
-| Kafka     | `KafkaMessagingPluginConfig` → `KafkaClientConfig`, `KafkaTopicConfig`, `KafkaDeliveryTaskHandlerConfig`, `KafkaDeliveryManagerConfig`, `KafkaMessageEventListenerConfig` | `kafka.*`, `deliveryTaskHandler.kafka.*`, `deliveryManager.kafka.replyTimeout`                                  |
-| EhCache   | `EhCacheConfig`                                                                                                                                                           | `cache.type`, `cache.configLocation`                                                                            |
-| Hazelcast | `HazelcastConfig`                                                                                                                                                         | `cache.type`, `cache.configLocation`                                                                            |
-| db (each) | `<Vendor>Config` (`H2Config`, `PostgresConfig`, …)                                                                                                                        | `ebms.jdbc.*`; H2 also `database.start`, `database.dir`                                                         |
+| Plugin |                                                                            Entry configuration                                                                            |                                    Prefixes                                    |
+|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| Kafka  | `KafkaMessagingPluginConfig` → `KafkaClientConfig`, `KafkaTopicConfig`, `KafkaDeliveryTaskHandlerConfig`, `KafkaDeliveryManagerConfig`, `KafkaMessageEventListenerConfig` | `kafka.*`, `deliveryTaskHandler.kafka.*`, `deliveryManager.kafka.replyTimeout` |
+| H2     | `H2Config`                                                                                                                                                                | `ebms.jdbc.*`, `database.start`, `database.dir`                                |
 
 - **Coupling and quirks:**
-  - The JMS and Kafka plugins inject core's concrete `EbMSHttpClientFactory`, not the
+  - The Kafka plugin injects core's concrete `EbMSHttpClientFactory`, not the
     `client.client.EbMSClientFactory` port, and its bean must keep its type.
   - The selector enums `DeliveryManagerType`, `DeliveryTaskHandlerType` and `EventListenerType` live in
-    core and already list the JMS and Kafka values. A new messaging plugin type needs a core change.
-  - `StartEmbedded` sets `org.apache.activemq.SERIALIZABLE_PACKAGES=*` for the JMS plugin's
-    object messages, whether or not the plugin is present.
-  - Running JMS or Kafka for delivery doesn't replace the ShedLock gate: tasks are still read from the
+    core. They list the Kafka values and still list the JMS ones, which nothing implements any more. A new
+    messaging plugin type needs a core change.
+  - `StartEmbedded` sets `org.apache.activemq.SERIALIZABLE_PACKAGES=*`, a leftover from the removed
+    JMS plugin.
+  - Running Kafka for delivery doesn't replace the ShedLock gate: tasks are still read from the
     database by one leader and only fanned out over the broker.
 

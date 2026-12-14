@@ -62,16 +62,7 @@
     <module>common</module>
     <module>core</module>
     <module>e2e</module>
-    <module>plugin/cache/ehcache</module>
-    <module>plugin/cache/hazelcast</module>
-    <module>plugin/db/db2</module>
     <module>plugin/db/h2</module>
-    <module>plugin/db/hsqldb</module>
-    <module>plugin/db/mariadb</module>
-    <module>plugin/db/mssql</module>
-    <module>plugin/db/oracle</module>
-    <module>plugin/db/postgres</module>
-    <module>plugin/messaging/jms</module>
     <module>plugin/messaging/kafka</module>
     <module>server</module>
   </modules>
@@ -93,7 +84,6 @@
     </site>
   </distributionManagement>
   <properties>
-    <activemq.version>6.3.2</activemq.version>
     <cxf.version>4.2.4</cxf.version>
     <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
     <dependency-check.skip>true</dependency-check.skip>
@@ -128,26 +118,6 @@
         <version>${jetty.version}</version>
         <type>pom</type>
         <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.activemq</groupId>
-        <artifactId>activemq-broker</artifactId>
-        <version>${activemq.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.activemq</groupId>
-        <artifactId>activemq-client</artifactId>
-        <version>${activemq.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.activemq</groupId>
-        <artifactId>activemq-kahadb-store</artifactId>
-        <version>${activemq.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.activemq</groupId>
-        <artifactId>activemq-spring</artifactId>
-        <version>${activemq.version}</version>
       </dependency>
       <dependency>
         <groupId>org.apache.james</groupId>
@@ -231,24 +201,8 @@
       </dependency>
       <dependency>
         <groupId>nl.clockwork.ebms.plugin.messaging</groupId>
-        <artifactId>ebms-jms-messaging-plugin</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>nl.clockwork.ebms.plugin.messaging</groupId>
         <artifactId>ebms-kafka-messaging-plugin</artifactId>
         <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>nl.clockwork.ebms.plugin.db</groupId>
-        <artifactId>ebms-postgres-db-plugin</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.ehcache</groupId>
-        <artifactId>ehcache</artifactId>
-        <version>3.12.0</version>
-        <classifier>jakarta</classifier>
       </dependency>
       <dependency>
         <groupId>org.flywaydb</groupId>
@@ -296,11 +250,6 @@
         <version>${h2.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.hazelcast</groupId>
-        <artifactId>hazelcast-spring</artifactId>
-        <version>5.7.0</version>
-      </dependency>
-      <dependency>
         <groupId>com.zaxxer</groupId>
         <artifactId>HikariCP</artifactId>
         <version>7.1.0</version>
@@ -324,11 +273,6 @@
         <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
         <artifactId>jackson-jakarta-rs-json-provider</artifactId>
         <version>${jackson.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>jakarta.jms</groupId>
-        <artifactId>jakarta.jms-api</artifactId>
-        <version>3.1.0</version>
       </dependency>
       <dependency>
         <groupId>jakarta.jws</groupId>
@@ -457,11 +401,6 @@
       </dependency>
       <dependency>
         <groupId>org.springframework</groupId>
-        <artifactId>spring-context</artifactId>
-        <version>${spring.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.springframework</groupId>
         <artifactId>spring-context-support</artifactId>
         <version>${spring.version}</version>
       </dependency>
@@ -494,11 +433,6 @@
         <groupId>io.vavr</groupId>
         <artifactId>vavr</artifactId>
         <version>1.0.1</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.xbean</groupId>
-        <artifactId>xbean-spring</artifactId>
-        <version>4.31</version>
       </dependency>
       <dependency>
         <groupId>org.apache.santuario</groupId>

@@ -61,7 +61,8 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
 
 ## Internals & flow
 
-1. `StartEmbedded.main` sets `org.apache.activemq.SERIALIZABLE_PACKAGES=*`, and forces
+1. `StartEmbedded.main` sets `org.apache.activemq.SERIALIZABLE_PACKAGES=*` (a leftover from the
+   removed JMS plugin), and forces
    `deliveryTaskHandler.start=false` when `ebms.client.disabled=true`.
 2. `Start.init()` copies `-Dapi.configDir` into `ebms.configDir`, the directory the property files are
    read from.
