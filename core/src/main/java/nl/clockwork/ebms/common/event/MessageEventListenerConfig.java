@@ -31,10 +31,7 @@ import org.springframework.core.type.AnnotatedTypeMetadata;
 public class MessageEventListenerConfig {
     public enum EventListenerType {
         DEFAULT,
-        DAO,
-        SIMPLE_KAFKA,
-        KAFKA,
-        KAFKA_TEXT
+        DAO
     }
 
     @Bean

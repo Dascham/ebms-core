@@ -63,7 +63,6 @@
     <module>core</module>
     <module>e2e</module>
     <module>plugin/db/h2</module>
-    <module>plugin/messaging/kafka</module>
     <module>server</module>
   </modules>
   <scm>
@@ -200,11 +199,6 @@
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>nl.clockwork.ebms.plugin.messaging</groupId>
-        <artifactId>ebms-kafka-messaging-plugin</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
         <groupId>org.flywaydb</groupId>
         <artifactId>flyway-core</artifactId>
         <version>${flyway.version}</version>
@@ -335,11 +329,6 @@
         <version>4.4.8</version>
       </dependency>
       <dependency>
-        <groupId>org.apache.kafka</groupId>
-        <artifactId>kafka-clients</artifactId>
-        <version>4.4.0</version>
-      </dependency>
-      <dependency>
         <groupId>org.apache.logging.log4j</groupId>
         <artifactId>log4j-core</artifactId>
         <version>${log4j.version}</version>
@@ -407,16 +396,6 @@
       <dependency>
         <groupId>org.springframework</groupId>
         <artifactId>spring-jdbc</artifactId>
-        <version>${spring.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.springframework.kafka</groupId>
-        <artifactId>spring-kafka</artifactId>
-        <version>4.0.8</version>
-      </dependency>
-      <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-messaging</artifactId>
         <version>${spring.version}</version>
       </dependency>
       <dependency>
@@ -527,12 +506,6 @@
       <dependency>
         <groupId>org.testcontainers</groupId>
         <artifactId>testcontainers-junit-jupiter</artifactId>
-        <version>${testcontainers.version}</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.testcontainers</groupId>
-        <artifactId>testcontainers-kafka</artifactId>
         <version>${testcontainers.version}</version>
         <scope>test</scope>
       </dependency>

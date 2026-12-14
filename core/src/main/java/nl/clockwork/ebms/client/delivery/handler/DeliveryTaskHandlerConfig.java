@@ -53,8 +53,7 @@ public class DeliveryTaskHandlerConfig {
     private static final String DELIVERY_TASK_HANDLER_TYPE = "deliveryTaskHandler.type";
 
     public enum DeliveryTaskHandlerType {
-        DEFAULT,
-        KAFKA;
+        DEFAULT;
     }
 
     @Value("${ebms.serverId:#{null}}")
@@ -106,7 +105,7 @@ public class DeliveryTaskHandlerConfig {
                             + configuredTaskHandlerType
                             + "' for property '"
                             + DELIVERY_TASK_HANDLER_TYPE
-                            + "'. Supported values are DEFAULT (lock-gated DAO executor sending directly via HTTP) and KAFKA (requires the Kafka messaging plugin).");
+                            + "'. The only supported value is DEFAULT (lock-gated DAO executor sending directly via HTTP).");
         }
     }
 

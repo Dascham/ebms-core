@@ -39,7 +39,7 @@ name: Release
 #      created
 #   4. Commit + tag + push (ebms-core-<v>)
 #   5. Create a GitHub release on the new tag, with the built JARs attached
-#      as assets (core jar, ebms-server shaded jar + the H2 and Kafka plugins)
+#      as assets (core jar, ebms-server shaded jar + the H2 plugin)
 #   6. Bump to the next development iteration SNAPSHOT ("prepare for next
 #      development iteration": <next patch>-SNAPSHOT for a stable release,
 #      <base>-SNAPSHOT for a pre-release), commit + push
@@ -191,7 +191,7 @@ jobs:
           cp "core/target/ebms-core-${VERSION}.jar" dist/ebms-core/
           # the embedded server fat jar (replaces the former ebms-admin jar)
           cp "server/target/ebms-server-${VERSION}.jar" dist/ebms-core/
-          # plugin JARs (H2 + Kafka)
+          # plugin JAR (H2)
           for j in $(find plugin -name "ebms-*-${VERSION}.jar"); do
             cp "$j" dist/ebms-core/
           done

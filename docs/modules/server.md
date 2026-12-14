@@ -30,8 +30,6 @@ names are relative to `nl.clockwork.ebms`. This module's own code lives under `s
 - Adds the hosting stack core doesn't have: Jetty (server, servlet, security, JMX), the CXF Jetty
   transport, logging feature, CORS and OpenAPI, the Jackson JAX-RS provider, Swagger UI webjar, jline
   (interactive prompts), log4j2 and the LMAX disruptor (async logging).
-- Bundles `spring-messaging` for the Kafka plugin: `spring-kafka` needs it and the plugin jar leaves it
-  out. The server's own code doesn't use it.
 - Depended on by `e2e` only, as a build-order `type=pom` dependency.
 
 ## Interfaces & ownership

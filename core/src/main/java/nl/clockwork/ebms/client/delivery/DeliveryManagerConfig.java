@@ -36,8 +36,7 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class DeliveryManagerConfig {
     public enum DeliveryManagerType {
-        DEFAULT,
-        KAFKA;
+        DEFAULT;
     }
 
     @Value("${deliveryManager.minThreads}")

@@ -66,5 +66,5 @@ run it, and the commands CI uses, are in `AGENTS.md` ("End-to-end test").
     isn't in the fat jar).
   - It's coupled to `api.*`, `ebms.*` and `keystore.*`/`truststore.*` property names and to the
     `/service/rest/v19` paths. Renaming any of them breaks it, which is exactly what it's for.
-  - Known gaps (from `architecture.md`): H2 only, one peer version, no Kafka plugin.
+  - Known gaps (from `architecture.md`): H2 only, one peer version.
 
