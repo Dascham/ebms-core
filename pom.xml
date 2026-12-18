@@ -726,17 +726,67 @@
         <artifactId>jacoco-maven-plugin</artifactId>
         <version>0.8.16</version>
         <executions>
+          <!-- unit tests (surefire): target/jacoco.exec -->
           <execution>
+            <id>prepare-agent</id>
             <goals>
               <goal>prepare-agent</goal>
             </goals>
           </execution>
+          <!-- integration tests (failsafe): target/jacoco-it.exec; replaces the unit agent in argLine -->
+          <execution>
+            <id>prepare-agent-integration</id>
+            <goals>
+              <goal>prepare-agent-integration</goal>
+            </goals>
+          </execution>
+          <!-- unit + integration tests: target/jacoco-merged.exec -->
+          <execution>
+            <id>merge</id>
+            <goals>
+              <goal>merge</goal>
+            </goals>
+            <phase>post-integration-test</phase>
+            <configuration>
+              <fileSets>
+                <fileSet>
+                  <directory>${project.build.directory}</directory>
+                  <includes>
+                    <include>jacoco.exec</include>
+                    <include>jacoco-it.exec</include>
+                  </includes>
+                </fileSet>
+              </fileSets>
+              <destFile>${project.build.directory}/jacoco-merged.exec</destFile>
+            </configuration>
+          </execution>
+          <!-- target/site/jacoco -->
           <execution>
             <id>report</id>
             <goals>
               <goal>report</goal>
             </goals>
-            <phase>verify</phase>
+            <phase>post-integration-test</phase>
+          </execution>
+          <!-- target/site/jacoco-it -->
+          <execution>
+            <id>report-integration</id>
+            <goals>
+              <goal>report-integration</goal>
+            </goals>
+            <phase>post-integration-test</phase>
+          </execution>
+          <!-- target/site/jacoco-merged -->
+          <execution>
+            <id>report-merged</id>
+            <goals>
+              <goal>report</goal>
+            </goals>
+            <phase>post-integration-test</phase>
+            <configuration>
+              <dataFile>${project.build.directory}/jacoco-merged.exec</dataFile>
+              <outputDirectory>${project.reporting.outputDirectory}/jacoco-merged</outputDirectory>
+            </configuration>
           </execution>
         </executions>
       </plugin>
